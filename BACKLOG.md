@@ -15,4 +15,5 @@ Ranked by impact on the goal in SITE_LOOP.md. The top unblocked item goes next. 
 11. **Accessibility pass.** Keyboard, focus, contrast, landmarks, reduced motion.
 12. **Performance pass.** Bundle size, fonts, image sizes, first paint.
 13. **README refresh** to match the new site, written in Mev's voice.
-14. **Writing section.** Decide with DIRECTION.md how writing appears (homepage link, nav, or both) and restyle `/writing` pages to match.
+14. **His story (low priority).** If DIRECTION.md has a natural place for it, a short plain-language version of his path into CS, using only the story facts in SITE_LOOP.md and never painting him in a bad light.
+15. **Writing section.** Decide with DIRECTION.md how writing appears (homepage link, nav, or both) and restyle `/writing` pages to match.

@@ -18,3 +18,9 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Meta description, Open Graph, Twitter, and JSON-LD updated (no location). Removed an em dash and en dash from a CSS comment.
 - Verified: build passes with no warnings, no console errors, screenshots at 1440 and 390 in both themes look right. Reviewed in the setup chat (no reviewer agent this cycle, content only).
 - Next: backlog item 1, write DIRECTION.md.
+
+## Answers · 2026-12-14 14:50 · Mev answered all 6 questions
+
+- Applied in the setup chat. Commit `baf9df7` on `loop`: shop-watch is now encore everywhere (projects, alt text, README) and the subscriber count is gone. The About stats card now shows "5 Merge requests at Truckstop" instead.
+- Brief updated with his answers (Truckstop numbers, story facts and limits, no photo, pick a plain RAG project name). Added a low priority story item to the backlog.
+- Next: backlog item 1, write DIRECTION.md.

@@ -41,13 +41,14 @@ If a fact isn't here, in QUESTIONS.md answers, or already in the repo's content 
    - He did not know .NET or Angular when he was hired and learned both on the job.
    - Shipped a feature end to end to production: a new phone field on customer accounts. It starts in Salesforce, gets copied into the company database, a producer publishes a Kafka event, a consumer reads the event and saves it to the database, and the Angular frontend reads it through GraphQL queries. He also updated the SQL. In his words, it was "a full lifecycle thing."
    - Fixed bugs in the Angular frontend.
+   - Numbers he's OK sharing: about 5 merge requests merged, and the feature took about 6 weeks from when it was introduced to done. Say "about" for both.
    - **Internal info rule:** describe this work only at the level above. Never name internal services, repos, databases, tables, Kafka topics, GraphQL types or fields, teams, coworkers, or customers. No Truckstop code, screenshots, or internal diagrams. A generic diagram you draw yourself (Salesforce, database, producer, Kafka, consumer, GraphQL, Angular) is fine. No numbers unless Mev adds them.
 2. **IT Help Desk Technician, Boise State University OIT**, Feb. 2025 to Dec. 2026. Built the RAG support agent (facts in `src/data/experience.ts` and `src/data/projects.ts` on `main`). Mev dislikes the name "help desk agent" for it and prefers a plain descriptive name.
 3. **Software Engineering Immersive Resident, Hack Reactor**, May 2024 to Sep. 2024 (facts in `src/data/experience.ts`).
 
 **Projects**
 - Facts for JavaDropbox, GoProxy, shop-watch, and the RAG agent are in `src/data/projects.ts` on `main`, plus the JavaDropbox post at `/writing/two-sources-of-truth-zero-reconciliation`.
-- shop-watch was renamed **encore** in Oct. 2026 and is being rebuilt as a self-serve product. Its subscriber count is an open question (QUESTIONS.md). Until Mev answers, don't write the subscriber number anywhere new.
+- shop-watch was renamed **encore** in Oct. 2026 and is being rebuilt as a self-serve product. Always call it encore. Never mention a subscriber count anywhere (it's down to 1). Older facts like "about 300 Shopify listings" and the 30 second polling are fine.
 - JavaDropbox has a public demo at javadropbox.mevcaus.dev. Link it only after checking with WebFetch that it loads.
 - gocache is early and should not be featured.
 
@@ -102,7 +103,11 @@ Each run does exactly one cycle.
 
 ## Answers from Mev
 
-(Facts copied here from answered questions.)
+- **Dec 14: encore.** Call it encore, never mention subscriber count. (Applied in commit `baf9df7`.)
+- **Dec 14: resume.** He'll make a new resume PDF eventually. Keep the current one and keep linking it.
+- **Dec 14: his story.** OK to use, but low priority (he's not sure it matters). It must never paint him in a bad light. Usable facts: worked retail and service jobs before tech (deli, bank teller, call center rep, cashier, social media coordinator); studied economics, where a mentor introduced him to coding; taught himself, went through the Hack Reactor bootcamp, then came back to school as a CS major; first-generation college student; born in Bosnia and raised by immigrant parents. Frame it as a deliberate path. Never mention his age, how long school took, switching majors several times, withdrawals, cumulative GPA, or anything about his living situation.
+- **Dec 14: no photo** of Mev on the site.
+- **Dec 14: RAG project name.** Pick a plain, descriptive name yourself (not "help desk agent").
 
 ## Mev's notes
 
