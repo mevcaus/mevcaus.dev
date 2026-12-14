@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 12 · Dec 14, 4:54 PM · `631f90b`
+
+Each project now has a small diagram of how it works, drawn in the same thin line and open stop style as the hero route.
+
+[Open this version live](https://c9d6f7d6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1654-631f90b/desktop.jpg" width="480" alt="Cycle 12 desktop, full page"> <img src="history/2026-12-14-1654-631f90b/mobile.jpg" width="195" alt="Cycle 12 mobile, top of page">
+
+
 ## Cycle 11 · Dec 14, 4:46 PM · `777e720`
 
 Contact is now part of the log: the email address large with a Copy button, then the resume and profiles as plain links, then a simpler form with clear sending, error, and sent states.

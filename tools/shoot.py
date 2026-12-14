@@ -57,6 +57,9 @@ def main():
                     page.goto(f"http://127.0.0.1:{port}{route}", wait_until="networkidle")
                     # Reveal animations wait for scroll; force them visible.
                     page.add_style_tag(content=".reveal{opacity:1!important;transform:none!important}")
+                    # Lazy images never load in a full-page capture; load them now.
+                    page.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; })")
+                    page.wait_for_load_state("networkidle")
                     page.wait_for_timeout(1500)
                     slug = route.strip("/").replace("/", "_") or "home"
                     base = out / f"{slug}-{vp_name}-{theme}"
