@@ -8,21 +8,6 @@
   margin: 0 auto;
 }
 
-.section--alt {
-  position: relative;
-}
-
-.section--alt::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100vw;
-  background: var(--color-section-alt);
-  z-index: -1;
-}
-
 .section-title {
   font-family: var(--font-serif);
   font-size: var(--text-section);

@@ -1,0 +1,48 @@
+/* The page rail: on wide screens one thin line runs down the left of every
+   section, with an open stop beside each heading, so the page reads like
+   the hero's route. It ends at the last heading. Static, no scroll effects.
+   Hidden where there's no room outside the text column. */
+
+@media (min-width: 1200px) {
+  .section {
+    --rail-offset: 40px; /* from the text edge to the rail */
+    --rail-line: 1px;
+    --rail-stop: 11px;
+    position: relative;
+  }
+
+  .section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    /* Sections pad their text by --space-xl, so measure from there. */
+    left: calc(var(--space-xl) - var(--rail-offset));
+    width: var(--rail-line);
+    background: var(--text-3);
+  }
+
+  /* Stop the line at the last heading's center. */
+  main > .section:last-child::after {
+    bottom: auto;
+    height: calc(var(--space-section) + var(--fs-heading) * 0.6);
+  }
+
+  .section-title {
+    position: relative;
+  }
+
+  .section-title::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: calc(var(--rail-line) / 2 - var(--rail-offset) - var(--rail-stop) / 2);
+    width: var(--rail-stop);
+    height: var(--rail-stop);
+    margin-top: calc(var(--rail-stop) / -2);
+    border: 1.5px solid var(--text-3);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+}

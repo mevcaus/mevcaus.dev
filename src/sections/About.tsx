@@ -7,7 +7,7 @@ const STATS = [
 
 function About() {
   return (
-    <section className="section section--alt" id="about">
+    <section className="section" id="about">
       <h2 className="section-title">About</h2>
 
       <div className="about-grid">

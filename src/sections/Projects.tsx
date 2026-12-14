@@ -4,7 +4,7 @@ import { PROJECTS } from '../data/projects';
 
 function Projects() {
   return (
-    <section className="section section--alt" id="projects">
+    <section className="section" id="projects">
       <h2 className="section-title">Projects</h2>
 
       <div className="projects-grid">
