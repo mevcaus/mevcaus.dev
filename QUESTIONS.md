@@ -4,7 +4,14 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 
 ## Open
 
-(none right now)
+7. **A decision at Truckstop.** For the phone field feature, is there one problem you hit or one choice you made that you're OK describing in general terms (no service, table, topic, or team names)? For example how you tested it, what broke along the way, or what was hardest about learning .NET or Angular. Engineers will respect one real decision more than the list of stops.
+   Answer:
+
+8. **What you'd change.** For each project (JavaDropbox, GoProxy, encore, the Boise State support assistant), one thing you'd change or haven't finished. One line each is plenty. Honest gaps read well to engineers.
+   Answer:
+
+9. **The new look (optional).** Cycle 2 picked a direction in `DIRECTION.md`: ink on paper with one blue accent, IBM Plex type, and a thin "route line" that traces your Truckstop feature from Salesforce to Angular. Cycles 3 and up will build it. If any of that feels wrong, say what, here or under "Mev's notes".
+   Answer:
 
 ## Answered
 

@@ -30,3 +30,14 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Mev asked to see every version so he can pick one he likes. Added `HISTORY.md` (newest first, live preview link plus desktop full page and mobile screenshots per version) and `tools/history.py`. Backfilled the live site (main), Cycle 1, and Cycle 1b.
 - Protocol now has a history step after every push, and a step for going back to an earlier version when Mev asks in "Mev's notes".
 - Next: backlog item 1, write DIRECTION.md (Cycle 2).
+
+## Cycle 2 · 2026-12-14 15:03 · design direction
+
+- Item: backlog 1, write DIRECTION.md. No site code changed, so nothing was pushed to `loop` and there is no history entry this cycle.
+- Scored the current `loop` build (`baf9df7`) from screenshots at 1440 and 390, both themes: 10-second 6, depth 6, taste 3, copy 6, craft 6, accessibility 5 (tertiary text is 2.4:1 in light, 4.1:1 in dark), performance 6, code 5, reach-out 5.
+- Looked at samwho.dev, healeycodes.com, jim-nielsen.com, brittanychiang.com, tjll.net, maggieappleton.com, brianlovin.com, danluu.com, jvns.ca, and two hiring manager guides, for patterns only.
+- Direction "follow the data": ink on paper with one ultramarine accent (all text tokens checked for AA in both themes), IBM Plex Sans and Mono self-hosted (3 files), a two column log layout, no cards or chips. Signature: a route line that traces the Truckstop field from Salesforce to Angular in the hero, the same route running down the page's left rail, and small diagrams of each project's real structure.
+- A fresh reviewer read the draft and expected about 8 / 7 / 6 / 8 / 7 / 8 / 8 / 6 / 7 if built well. Fixed from its notes: the route is now structural (page rail) and projects get real structure diagrams instead of icons, the hero caption no longer pairs "about 6 weeks" with the merge request count, school status is written so it won't go stale, the mobile nav keeps Contact and drops Resume, encore is reframed as a self-serve rebuild, and the Vite move is planned. Checked "BS, Computer Science" against his resume and the site repo is public.
+- Questions 7 to 9 added (a Truckstop decision, what he'd change in each project, and an optional gut check on the direction).
+- Backlog rewritten around DIRECTION.md (18 items).
+- Next: backlog 1, tokens, fonts, and cleanup.
