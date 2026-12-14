@@ -39,18 +39,18 @@ export const PROJECTS: Project[] = [
       React.createElement('path', { d: 'M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9' }),
       React.createElement('path', { d: 'M13.73 21a2 2 0 0 1-3.46 0' })
     ),
-    title: 'shop-watch',
+    title: 'encore',
     label: 'Private repo (paid service)',
     description:
       'A paid restock and price-drop alert service for Shopify stores.',
     screenshot: {
       src: '/shop-watch-alert.png',
-      alt: 'A shop-watch restock alert in Discord showing the product, price, store, stock status, and add-to-cart buttons',
+      alt: 'An encore restock alert in Discord showing the product, price, store, stock status, and add-to-cart buttons',
       width: 1336,
       height: 756,
     },
     highlights: [
-      'Run a paid Go service that watches about 300 Shopify listings, polling products every 30 seconds with jitter, and alerts 10 paying subscribers to restocks and price drops on Discord with one-tap cart links.',
+      'Run a paid Go service that watches about 300 Shopify listings, polling products every 30 seconds with jitter, and alerts paying subscribers to restocks and price drops on Discord with one-tap cart links.',
       'Deployed it on a DigitalOcean droplet under a hardened systemd unit behind Caddy TLS, with Bash and PowerShell scripts for go vet, cross-compiling, health checks, and rollback. Running since September 2026.',
       'Added a 15-minute dead-man switch for failed polls and a /health endpoint that returns 503 when degraded.',
     ],

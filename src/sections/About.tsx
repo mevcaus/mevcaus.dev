@@ -2,7 +2,7 @@ const STATS = [
   { value: "Dec '26", label: 'Graduating' },
   { value: '3.79', label: 'Major GPA' },
   { value: '20', label: 'Coworkers using my AI agent' },
-  { value: '10', label: 'Paying subscribers' },
+  { value: '5', label: 'Merge requests at Truckstop' },
 ];
 
 function About() {
