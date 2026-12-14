@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 6 · Dec 14, 3:50 PM · `1628e4a`
+
+New header: the route glyph and mevcaus.dev, then Work, Projects, Writing, Contact, Resume, and the theme toggle. No hamburger menu, and it fits on a 320px phone.
+
+[Open this version live](https://a6d6853b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1550-1628e4a/desktop.jpg" width="480" alt="Cycle 6 desktop, full page"> <img src="history/2026-12-14-1550-1628e4a/mobile.jpg" width="195" alt="Cycle 6 mobile, top of page">
+
+
 ## Cycle 5 · Dec 14, 3:42 PM · `90b8b8f`
 
 Added the route line under the hero: the phone field's eight stops from Salesforce to Angular, with one dot that travels once. New favicon.
