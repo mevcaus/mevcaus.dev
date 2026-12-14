@@ -38,9 +38,9 @@
   --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
 
-  /* Modular type scale (~1.25 ratio) — deliberate, distinct hierarchy steps.
+  /* Modular type scale (~1.25 ratio). Deliberate, distinct hierarchy steps.
      xs/sm carry the many small "supporting" roles that were previously
-     spread across 0.7–0.95rem; the eye can now tell levels apart. */
+     spread across 0.7 to 0.95rem; the eye can now tell levels apart. */
   --text-xs: 0.75rem;    /* micro-labels, eyebrows, tags, meta */
   --text-sm: 0.875rem;   /* secondary/supporting & interactive text */
   --text-base: 1rem;     /* body */

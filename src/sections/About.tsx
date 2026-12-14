@@ -25,11 +25,14 @@ function About() {
             I'm most at home working on the <strong>backend and
             full-stack side of things</strong>. REST APIs, CI/CD
             pipelines, databases, that kind of stuff. Most of what I build
-            is in Java with Spring Boot, Go, and React.
+            on my own is in Java with Spring Boot, Go, and React. At work
+            it's C# with .NET, Angular, Kafka, and GraphQL.
           </p>
           <p>
-            Right now I also work at Boise State's IT Help Desk, where I
-            help 25,000+ people figure out why their stuff isn't working.
+            Right now I'm a software engineering intern at Truckstop. I
+            hadn't used .NET or Angular before I started, so I learned them
+            on the job. Before that I worked at Boise State's IT Help Desk,
+            helping 25,000+ people figure out why their stuff wasn't working.
             Turns out the hardest part of engineering isn't the code, it's
             explaining the code to someone who just wants their email back.
           </p>

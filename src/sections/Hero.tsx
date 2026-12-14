@@ -18,10 +18,10 @@ function Hero() {
         </h1>
         <p className="hero-title">Software Engineer</p>
         <p className="hero-tagline">
-          CS senior at Boise State, graduating December 2026 and
-          available January 2027. I build backend services in Java,
-          Spring Boot, and Go. Right now that's an AI support agent 20 of
-          my coworkers use and a restock alert service 10 people pay for.
+          Software engineering intern at Truckstop, where I've shipped a
+          feature to production end to end in Angular, .NET, Kafka, and
+          GraphQL. CS senior at Boise State, graduating December 2026 and
+          looking for new grad roles starting early 2027.
         </p>
         <div className="hero-cta-group">
           <button

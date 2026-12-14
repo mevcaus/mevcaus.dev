@@ -21,7 +21,6 @@ function Experience() {
               </div>
               <div className="experience-card-meta">
                 <span>{job.dates}</span>
-                <span>{job.location}</span>
               </div>
             </div>
             <ul className="experience-card-bullets">
