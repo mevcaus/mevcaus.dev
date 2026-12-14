@@ -92,3 +92,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: build passes with no warnings, no console errors, screenshots at 1440 and 390 in both themes plus 641, 768, and 861 (no horizontal scroll), skip link moves focus to the hero's first action. Dash and location checks clean.
 - Review (fresh agent, first draft): 10-second 7, depth 7, taste 6, copy 7, craft 5, accessibility 8, performance 7, code 6, reach-out 6. Fixed before commit: About and Projects squeezed into narrow columns between 641 and 768px (now one column below 860px). Added to backlog: the centered Contact heading and a reason to write. Noted: old `--color-*` and `--space-xl` names still mix with the new tokens until each section is rebuilt.
 - Next: backlog 1, route rail and section cleanup (together with the Work section if it fits).
+
+## Cycle 8 · 2026-12-14 15:58 · page rail
+
+- Item: backlog 1 (route rail and section cleanup), split. This cycle did the rail. Commit `3968391` on `loop`.
+- New `src/styles/rail.css`: at 1200px and wider, a 1px `--text-3` line runs down the left of every section, 40px from the text edge, with an open 11px stop centered beside each heading. It ends at the last heading. CSS only, static. Offsets are derived from the section padding, not hand numbers.
+- Removed the dead `section--alt` class and its transparent tint.
+- Verified: build passes, no console errors, screenshots at 1440 and 390 in both themes, and measured at 1200 and 1440 that every stop center sits exactly on the line and the line ends at the Contact heading's center. No horizontal scroll. Off below 1200px. Dash and location checks clean.
+- Review (fresh agent, first draft): 10-second 9, depth 7, taste 7, copy 7, craft 8, accessibility 8, performance 9, code 8, reach-out 7. No regressions. Fixed before commit: the line ran about 930px past the last stop into the footer, and the offsets were hand worked from the 32px padding. Added to backlog: join the rail to the hero route. The Contact stop sits far from its centered heading until the Contact rebuild.
+- Run ended after 46 minutes (cycles 3 to 8). Next: backlog 1, section cleanup together with the Work section.

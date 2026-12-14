@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 8 · Dec 14, 3:59 PM · `3968391`
+
+On wide screens a thin line now runs down the left of the page with a stop beside each section heading, like the route in the hero.
+
+[Open this version live](https://8030fd9c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1559-3968391/desktop.jpg" width="480" alt="Cycle 8 desktop, full page"> <img src="history/2026-12-14-1559-3968391/mobile.jpg" width="195" alt="Cycle 8 mobile, top of page">
+
+
 ## Cycle 7 · Dec 14, 3:54 PM · `44a52c0`
 
 Section headings are plain nouns (About, Work, Projects, Skills, Contact) with no spaced caps labels, and keyboard users get a Skip to content link.
