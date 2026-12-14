@@ -72,3 +72,9 @@
     --section-gap: 64px;
   }
 }
+
+@media (max-width: 374px) {
+  :root {
+    --gutter: 16px;
+  }
+}

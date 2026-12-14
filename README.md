@@ -13,11 +13,11 @@ This is the source code for my portfolio. It showcases my experience, projects, 
 ## Features
 
 - **Dark / Light Theme**: System-preference-aware with manual toggle, persisted via `localStorage`
-- **Responsive Design**: Mobile-first layout with an accessible hamburger menu, focus trapping, and keyboard navigation
+- **Responsive Design**: One header that fits on a 320px phone without a hamburger menu, with 44px tap targets
 - **Code-Splitting & Performance**: Leverages `React.lazy()` and `<Suspense>` to load the `/writing` routes dynamically, reducing initial bundle size
 - **Strictly Typed**: Built entirely with TypeScript, utilizing strict typing for components, events, and hooks
-- **Scroll Animations**: Section reveal effects powered by `IntersectionObserver`
-- **Résumé**: The navbar and hero buttons open `resume.pdf` in a new tab, and `/resume` redirects to it
+- **Route Line**: The hero draws one Truckstop feature's path from Salesforce to Angular as an ordered list styled in CSS, with one dot that travels once (static under `prefers-reduced-motion`)
+- **Résumé**: The header and hero link to `resume.pdf`, and `/resume` redirects to it
 - **Writing**: Blog posts at `/writing`, linked from the project cards
 - **Contact Form**: Submissions handled via [Formspree](https://formspree.io) (no backend required)
 - **SEO & Open Graph**: Structured data (JSON-LD), meta tags, OG images, and Twitter cards
@@ -41,21 +41,22 @@ mevcaus.dev/
 ├── public/
 │   ├── index.html              # HTML shell with SEO, OG, and JSON-LD
 │   ├── _redirects              # SPA fallback and /resume redirect to the PDF
-│   ├── resume.pdf              # Résumé (opened from the navbar and hero)
+│   ├── resume.pdf              # Résumé (linked from the header and hero)
 │   ├── og-image.png            # Open Graph preview image
 │   ├── favicon.svg             # Site favicon
 │   ├── shop-watch-alert.png    # encore alert screenshot
 │   └── *-logo.png              # Project logo assets
 ├── src/
 │   ├── components/
-│   │   ├── Navbar.tsx          # Responsive nav with active-section tracking
+│   │   ├── SiteHeader.tsx      # Header with the route glyph and nav
+│   │   ├── RouteLine.tsx       # The hero's route line
+│   │   ├── marks/              # Small SVG marks (the route glyph)
 │   │   ├── ContactForm.tsx     # Formspree-powered contact form
 │   │   ├── SocialLinks.tsx     # GitHub, LinkedIn, and email links
 │   │   ├── ThemeToggle.tsx     # Dark/light mode switch
-│   │   ├── BackToTop.tsx       # Scroll-to-top button
 │   │   └── Footer.tsx          # Site footer
 │   ├── sections/
-│   │   ├── Hero.tsx            # Landing hero with animated orbs
+│   │   ├── Hero.tsx            # Name, role, Truckstop proof, contact
 │   │   ├── About.tsx           # Bio and quick stats
 │   │   ├── Experience.tsx      # Work history
 │   │   ├── Projects.tsx        # Featured project cards
@@ -64,19 +65,22 @@ mevcaus.dev/
 │   │   ├── WritingList.tsx     # /writing post list
 │   │   └── WritingPost.tsx     # /writing/:slug post page
 │   ├── hooks/
-│   │   ├── useTheme.ts         # Theme state + system preference sync
-│   │   └── useActiveSection.ts # IntersectionObserver-based nav highlight
+│   │   └── useTheme.ts         # Theme state + system preference sync
 │   ├── data/
+│   │   ├── contact.ts          # Email, resume, GitHub, and LinkedIn links
 │   │   ├── experience.ts       # Abstracted experience data
 │   │   ├── posts.ts            # Blog posts
 │   │   ├── projects.ts         # Abstracted project data
+│   │   ├── route.ts            # The route line's stops
 │   │   └── skills.ts           # Abstracted skills data
 │   ├── utils/
-│   │   ├── date.ts             # Post date formatting
-│   │   └── scroll.ts           # Smooth scroll helper
+│   │   └── date.ts             # Post date formatting
 │   ├── App.tsx                 # Root component with Suspense routing
-│   ├── App.css                 # Global styles and design system
-│   └── index.css               # CSS reset and base tokens
+│   ├── styles/
+│   │   ├── tokens.css          # Colors, type steps, spacing
+│   │   └── controls.css        # Shared buttons and links
+│   ├── App.css                 # Styles for sections not rebuilt yet
+│   └── index.css               # CSS reset and base styles
 ├── tsconfig.json               # TypeScript configuration
 └── package.json
 ```

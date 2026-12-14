@@ -2,7 +2,7 @@ import { EXPERIENCE } from '../data/experience';
 
 function Experience() {
   return (
-    <section className="section" id="experience">
+    <section className="section" id="work">
       <p className="section-label">Experience</p>
       <h2 className="section-title">
         Where I've worked

@@ -1,11 +1,15 @@
+import type { Theme } from '../hooks/useTheme';
+import './ThemeToggle.css';
+
 interface ThemeToggleProps {
-  theme: string;
+  theme: Theme;
   toggleTheme: () => void;
 }
 
 function ThemeToggle({ theme, toggleTheme }: ThemeToggleProps) {
   return (
     <button
+      type="button"
       className="theme-toggle"
       onClick={toggleTheme}
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}

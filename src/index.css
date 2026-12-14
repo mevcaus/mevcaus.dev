@@ -26,8 +26,6 @@
   --color-accent-glow: transparent;
   --color-accent-glow-strong: transparent;
 
-  --color-bg-translucent: var(--bg);
-  --color-bg-overlay: var(--bg);
   --color-shadow: transparent;
   --color-section-alt: transparent;
 
@@ -64,7 +62,6 @@
   --transition-slower: var(--ease);
 
   --max-width: var(--frame);
-  --nav-height: 72px;
 }
 
 html {

@@ -1,0 +1,60 @@
+/* Not sticky: it scrolls away with the page. Every target is 44px tall. */
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  max-width: var(--frame);
+  margin: 0 auto;
+  padding: var(--space-12) var(--gutter);
+}
+
+.site-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 28px;
+  min-height: 44px;
+  margin-right: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--text);
+}
+
+.site-nav ul {
+  display: flex;
+  align-items: center;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-8);
+  font-size: var(--fs-small);
+  color: var(--text-2);
+  transition: color var(--ease);
+}
+
+.site-nav a:hover,
+.site-mark:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .site-mark-text,
+  .site-nav-wide {
+    display: none;
+  }
+}
+
+/* Small phones: the glyph, four links, and the toggle still fit on one line. */
+@media (max-width: 374px) {
+  .site-header-inner {
+    gap: 0;
+  }
+
+  .site-nav a {
+    padding: 0 var(--space-4);
+  }
+}

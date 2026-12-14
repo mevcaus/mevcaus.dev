@@ -1,6 +1,5 @@
 .hero {
-  /* The header is fixed for now, so clear it. */
-  padding: calc(var(--nav-height) + var(--space-64)) var(--gutter) var(--space-64);
+  padding: var(--space-48) var(--gutter) var(--space-64);
 }
 
 .hero-inner {
@@ -48,7 +47,7 @@
 
 @media (max-width: 640px) {
   .hero {
-    padding-top: calc(var(--nav-height) + var(--space-32));
+    padding-top: var(--space-24);
     padding-bottom: var(--space-48);
   }
 

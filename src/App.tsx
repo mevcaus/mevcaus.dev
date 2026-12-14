@@ -2,7 +2,8 @@ import React, { useEffect, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.css';
 import { useTheme } from './hooks/useTheme';
-import Navbar from './components/Navbar';
+import type { Theme } from './hooks/useTheme';
+import SiteHeader from './components/SiteHeader';
 import Hero from './sections/Hero';
 import About from './sections/About';
 import Experience from './sections/Experience';
@@ -16,14 +17,14 @@ const WritingList = React.lazy(() => import('./sections/WritingList'));
 const WritingPost = React.lazy(() => import('./sections/WritingPost'));
 
 interface HomePageProps {
-  theme: string;
+  theme: Theme;
   toggleTheme: () => void;
 }
 
 function HomePage({ theme, toggleTheme }: HomePageProps) {
   return (
     <>
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
+      <SiteHeader theme={theme} toggleTheme={toggleTheme} />
       <Hero />
       <About />
       <Experience />

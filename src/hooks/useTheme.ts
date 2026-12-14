@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark';
 
 // Matches --bg in styles/tokens.css, so the browser UI follows the toggle.
 const THEME_COLOR: Record<Theme, string> = { light: '#f7f7f5', dark: '#0f1113' };
