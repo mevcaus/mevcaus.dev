@@ -82,7 +82,7 @@ Each run does exactly one cycle.
    - `npm ci` (or `npm install` if the lockfile changed), then `npm run build`. It must pass with no new warnings.
    - Serve `build/` with SPA fallback and take Playwright screenshots (Python Playwright with Chromium works) of every changed page at 1440x900 and 390x844, in both themes if the site has a theme toggle. Look at every screenshot yourself.
    - No console errors on load.
-   - `grep -rn $'—\|–' src public --include='*.ts*' --include='*.css' --include='*.html' --include='*.json' --include='*.md'` finds nothing, and no city or state appears in `src` or `public/index.html`.
+   - `grep -rnP '[\x{2013}\x{2014}]' src public --include='*.ts*' --include='*.css' --include='*.html' --include='*.json' --include='*.md'` finds nothing, and no city or state appears in `src` or `public/index.html`.
 9. **Review.** For any change visible on the page, start a fresh reviewer agent that hasn't seen your work. Give it the Goal section, the Rubric, the screenshot paths, and the diff. Ask it to play a skeptical senior engineer and a busy technical recruiter, score each rubric line 1 to 10, and name the top 3 problems. Fix anything that is a regression or breaks a rule before committing. Add the rest to the backlog.
 10. **Commit and push** to `loop` with a message in Mev's style: `git -c push.negotiate=true push origin loop`.
 11. **Log.** Append to LOG.md: Denver date and time, the item, what changed (a few lines), review scores, and the next item. Update BACKLOG.md (remove what's done, add new ideas, re-rank so the top item is the highest impact on the goal). Add any questions to QUESTIONS.md.
