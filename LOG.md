@@ -62,3 +62,13 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent, first draft): 10-second 8, depth 4, taste 5, copy 7, craft 7, accessibility 8, performance 8, code 8, reach-out 6. Fixed before commit: "a new field" undersold the work (now names the phone field and the stops, which also brings Kafka and GraphQL back), the role ask was buried in the third paragraph (now the lead line), the email address now shows as text, "Resume" and "Résumé ↗" no longer disagree, the resume button says PDF, "class of December 2026" is now a plain degree line, and contact links were duplicated in four files. Left for later items: the empty right side at 1440 (route line), About repeating the hero (page structure).
 - Asked Mev about the location and phone number on the resume PDF (question 10).
 - Next: backlog 1, the route line in the hero.
+
+## Cycle 5 · 2026-12-14 15:41 · route line
+
+- Item: backlog 1, the route line in the hero. Commit `90b8b8f` on `loop`.
+- New `RouteLine` component (`src/components/RouteLine.tsx` and `.css`) with the stops in `src/data/route.ts`: Salesforce, database, producer, Kafka, consumer, database, GraphQL, Angular. It's an ordered list, drawn in CSS. Wide screens: one horizontal line across the frame, first and last stops on the text edges. At 960px and below: vertical, like a transit map. One accent dot travels once (2 s) when the line is 60% on screen, then Angular fills in. Under `prefers-reduced-motion` the dot starts at the end. Resizing across the breakpoint doesn't restart it.
+- Hero proof now says the feature took about 6 weeks and crosses eight stops, so the route carries the stack instead of repeating it.
+- New favicon: an open stop joined by a diagonal line to a filled accent stop, light and dark.
+- Verified: build passes with no warnings, no console errors, screenshots at 1440 and 390 in both themes plus close-ups at 961, 1024, 960, and 390, after the animation and with reduced motion. No horizontal scroll at any of those widths. Dash and location checks clean.
+- Review (fresh agent, first draft): 10-second 8, depth 5, taste 7, copy 6, craft 6, accessibility 8, performance 8, code 8, reach-out 7. Fixed before commit: the paragraph, route, and caption all said the same thing (dropped the caption, the paragraph now adds about 6 weeks), labels touched between 641 and 720px (now switches at 960px), the line started 61px in from the text edge, the dot traveled off screen on phones (now starts when visible), resizing restarted the animation, Safari could drop the list role, and the favicon read as a toggle switch (now diagonal). Also fixed the vertical line painting over the stops.
+- Next: backlog 1, header and nav.

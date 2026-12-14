@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 5 · Dec 14, 3:42 PM · `90b8b8f`
+
+Added the route line under the hero: the phone field's eight stops from Salesforce to Angular, with one dot that travels once. New favicon.
+
+[Open this version live](https://751728ff.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1542-90b8b8f/desktop.jpg" width="480" alt="Cycle 5 desktop, full page"> <img src="history/2026-12-14-1542-90b8b8f/mobile.jpg" width="195" alt="Cycle 5 mobile, top of page">
+
+
 ## Cycle 4 · Dec 14, 3:33 PM · `08635c9`
 
 New hero: your name, what you want, the Truckstop feature from Salesforce to Angular, and your email as the main button.
