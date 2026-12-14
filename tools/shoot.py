@@ -1,0 +1,79 @@
+"""Serve a built site with SPA fallback and screenshot pages with Playwright.
+
+Usage:
+  python3 shoot.py BUILD_DIR OUT_DIR [PATH ...]
+
+Defaults to the paths "/" and "/writing". Takes full-page screenshots at
+1440x900 and 390x844 in dark and light themes, and prints any console
+errors or failed requests. Exits 1 if there were console errors.
+"""
+import http.server
+import socketserver
+import sys
+import threading
+from functools import partial
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+VIEWPORTS = {"desktop": (1440, 900), "mobile": (390, 844)}
+THEMES = ("dark", "light")
+
+
+class SpaHandler(http.server.SimpleHTTPRequestHandler):
+    def send_head(self):
+        path = Path(self.translate_path(self.path))
+        if not path.exists():
+            self.path = "/index.html"
+        return super().send_head()
+
+    def log_message(self, *args):
+        pass
+
+
+def main():
+    build = Path(sys.argv[1]).resolve()
+    out = Path(sys.argv[2]).resolve()
+    paths = sys.argv[3:] or ["/", "/writing"]
+    out.mkdir(parents=True, exist_ok=True)
+
+    handler = partial(SpaHandler, directory=str(build))
+    socketserver.TCPServer.allow_reuse_address = True
+    server = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    port = server.server_address[1]
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    errors = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        for theme in THEMES:
+            for vp_name, (w, h) in VIEWPORTS.items():
+                ctx = browser.new_context(viewport={"width": w, "height": h})
+                ctx.add_init_script(f"localStorage.setItem('theme', '{theme}')")
+                page = ctx.new_page()
+                page.on("console", lambda m: m.type == "error" and errors.append(m.text))
+                page.on("pageerror", lambda e: errors.append(str(e)))
+                for route in paths:
+                    page.goto(f"http://127.0.0.1:{port}{route}", wait_until="networkidle")
+                    # Reveal animations wait for scroll; force them visible.
+                    page.add_style_tag(content=".reveal{opacity:1!important;transform:none!important}")
+                    page.wait_for_timeout(1500)
+                    slug = route.strip("/").replace("/", "_") or "home"
+                    base = out / f"{slug}-{vp_name}-{theme}"
+                    page.screenshot(path=f"{base}-top.png")
+                    page.screenshot(path=f"{base}-full.png", full_page=True)
+                    print(f"saved {base}-top.png and -full.png")
+                ctx.close()
+        browser.close()
+    server.shutdown()
+
+    if errors:
+        print("CONSOLE ERRORS:")
+        for e in sorted(set(errors)):
+            print("  ", e)
+        sys.exit(1)
+    print("no console errors")
+
+
+if __name__ == "__main__":
+    main()
