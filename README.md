@@ -30,56 +30,61 @@ This is the source code for my portfolio. It showcases my experience, projects, 
 | Framework     | [React 18](https://react.dev) (TypeScript)             |
 | Routing       | [React Router v7](https://reactrouter.com)             |
 | Styling       | Vanilla CSS (custom properties, no utility frameworks)  |
-| Typography    | Inter, Instrument Serif, JetBrains Mono (Google Fonts) |
+| Typography    | IBM Plex Sans and Plex Mono, self-hosted (Fontsource)  |
 | Contact Form  | [Formspree](https://formspree.io)                      |
-| Build Tooling | [Create React App](https://create-react-app.dev)       |
+| Build Tooling | [Vite](https://vite.dev)                               |
 
 ## Project Structure
 
 ```
 mevcaus.dev/
+├── index.html                  # HTML shell with SEO, OG, and JSON-LD
+├── vite.config.ts              # Vite config (builds to build/ for Cloudflare Pages)
+├── .node-version               # Node version Cloudflare builds with
 ├── public/
-│   ├── index.html              # HTML shell with SEO, OG, and JSON-LD
 │   ├── _redirects              # SPA fallback and /resume redirect to the PDF
 │   ├── resume.pdf              # Résumé (linked from the header and hero)
 │   ├── og-image.png            # Open Graph preview image
 │   ├── favicon.svg             # Site favicon
-│   ├── shop-watch-alert.png    # encore alert screenshot
-│   └── *-logo.png              # Project logo assets
-├── src/
+│   ├── manifest.json           # Web app manifest
+│   ├── robots.txt              # Crawler rules
+│   └── shop-watch-alert.png    # encore alert screenshot
+├── src/                        # Each component or section keeps its CSS next to it
 │   ├── components/
 │   │   ├── SiteHeader.tsx      # Header with the route glyph and nav
 │   │   ├── RouteLine.tsx       # The hero's route line
-│   │   ├── marks/              # Small SVG marks (the route glyph)
-│   │   ├── ContactForm.tsx     # Formspree-powered contact form
-│   │   ├── SocialLinks.tsx     # GitHub, LinkedIn, and email links
+│   │   ├── marks/              # Small SVG drawings (route glyph, project diagrams)
+│   │   ├── ContactForm.tsx     # Formspree contact form
+│   │   ├── CopyButton.tsx      # Copies the email address
 │   │   ├── ThemeToggle.tsx     # Dark/light mode switch
 │   │   └── Footer.tsx          # Site footer
 │   ├── sections/
 │   │   ├── Hero.tsx            # Name, role, Truckstop proof, contact
-│   │   ├── About.tsx           # Bio and quick stats
-│   │   ├── Experience.tsx      # Work history
-│   │   ├── Projects.tsx        # Featured project cards
-│   │   ├── Skills.tsx          # Categorized tech skills
-│   │   ├── Contact.tsx         # Contact section with socials
+│   │   ├── Work.tsx            # Jobs, education, and stack as a log
+│   │   ├── Projects.tsx        # Projects with diagrams and decisions
+│   │   ├── Contact.tsx         # Email, links, and the form
 │   │   ├── WritingList.tsx     # /writing post list
 │   │   └── WritingPost.tsx     # /writing/:slug post page
 │   ├── hooks/
-│   │   └── useTheme.ts         # Theme state + system preference sync
+│   │   ├── useTheme.ts         # Theme state + system preference sync
+│   │   └── useHashScroll.ts    # Lands /#section links after the first render
 │   ├── data/
 │   │   ├── contact.ts          # Email, resume, GitHub, and LinkedIn links
-│   │   ├── experience.ts       # Abstracted experience data
+│   │   ├── experience.ts       # Jobs, education, and stack
+│   │   ├── projects.ts         # Projects
+│   │   ├── diagrams.ts         # Project diagram specs
 │   │   ├── posts.ts            # Blog posts
-│   │   ├── projects.ts         # Abstracted project data
-│   │   ├── route.ts            # The route line's stops
-│   │   └── skills.ts           # Abstracted skills data
+│   │   └── route.ts            # The route line's stops
 │   ├── utils/
-│   │   └── date.ts             # Post date formatting
-│   ├── App.tsx                 # Root component with Suspense routing
+│   │   └── date.ts             # Date formatting
 │   ├── styles/
 │   │   ├── tokens.css          # Colors, type steps, spacing
-│   │   └── controls.css        # Shared buttons and links
-│   ├── App.css                 # Styles for sections not rebuilt yet
+│   │   ├── controls.css        # Shared buttons and links
+│   │   ├── log.css             # The two column log layout
+│   │   └── rail.css            # The page rail on wide screens
+│   ├── App.tsx                 # Root component with Suspense routing
+│   ├── NotFound.tsx            # 404 page
+│   ├── App.css                 # Styles for parts not rebuilt yet
 │   └── index.css               # CSS reset and base styles
 ├── tsconfig.json               # TypeScript configuration
 └── package.json
@@ -89,7 +94,7 @@ mevcaus.dev/
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) ≥ 16
+- [Node.js](https://nodejs.org) 22 (see `.node-version`)
 - npm (ships with Node)
 
 ### Installation
@@ -106,7 +111,7 @@ npm install
 npm start
 ```
 
-Opens [http://localhost:3000](http://localhost:3000) in your browser. The page hot-reloads on changes.
+Starts the Vite dev server at [http://localhost:5173](http://localhost:5173). The page hot-reloads on changes.
 
 ### Production Build
 
@@ -114,7 +119,7 @@ Opens [http://localhost:3000](http://localhost:3000) in your browser. The page h
 npm run build
 ```
 
-Outputs an optimized bundle to the `build/` directory, ready for deployment.
+Type checks with `tsc`, then writes the bundle to `build/`, which is what Cloudflare Pages serves. `npm run preview` serves that build locally.
 
 ## Featured Projects
 

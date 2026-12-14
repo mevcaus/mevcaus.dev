@@ -37,7 +37,6 @@ function RouteLine({ stops, label }: RouteLineProps) {
       style={{ '--stops': stops.length } as CSSProperties}
     >
       {/* Safari drops list semantics when list-style is none, so say it. */}
-      {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
       <ol className="route-stops" role="list" aria-label={label}>
         {stops.map((stop, i) => (
           <li
