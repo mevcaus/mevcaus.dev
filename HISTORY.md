@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 7 · Dec 14, 3:54 PM · `44a52c0`
+
+Section headings are plain nouns (About, Work, Projects, Skills, Contact) with no spaced caps labels, and keyboard users get a Skip to content link.
+
+[Open this version live](https://8b725b1c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1554-44a52c0/desktop.jpg" width="480" alt="Cycle 7 desktop, full page"> <img src="history/2026-12-14-1554-44a52c0/mobile.jpg" width="195" alt="Cycle 7 mobile, top of page">
+
+
 ## Cycle 6 · Dec 14, 3:50 PM · `1628e4a`
 
 New header: the route glyph and mevcaus.dev, then Work, Projects, Writing, Contact, Resume, and the theme toggle. No hamburger menu, and it fits on a 320px phone.

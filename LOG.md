@@ -81,3 +81,14 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: build passes with no warnings, no console errors, screenshots of home and /writing at 1440 and 390 in both themes, header measured at 320, 375, 390, and 641 (no horizontal scroll, every target 44px tall, header and hero share the same left edge), keyboard focus visible, the home link stays at the top, Writing navigates without a reload. Dash and location checks clean.
 - Review (fresh agent, first draft): 10-second 8, depth 6, taste 8, copy 8, craft 7, accessibility 8, performance 8, code 7, reach-out 7. Fixed before commit: the home link scrolled down to `#hero` (now `#top`), Writing reloaded the page (now a router link), the README described deleted code, two unused color aliases, a loose `theme: string` type, and the 16px header gutter on small phones not matching the page. Added to backlog: `<main>` and a skip link, the same header on /writing, and old `/#experience` links.
 - Next: backlog 1, page structure and the route rail.
+
+## Cycle 7 · 2026-12-14 15:53 · plain headings and landmarks
+
+- Item: backlog 1 (page structure), split. This cycle did the first piece. Commit `44a52c0` on `loop`.
+- Section headings are now plain nouns: About, Work, Projects, Skills, Contact. Removed the spaced caps eyebrow labels and "A bit about me", "Where I've worked", "Selected projects", "Technologies I work with", and "Let's talk." Deleted their CSS and the `--text-contact` alias.
+- Sections sit in `<main id="main">`, and a "Skip to content" link shows on the first Tab.
+- App.css's 768px breakpoints now match the 640px text breakpoint. The About, Projects, and Skills grids switch to one column at 860px instead, since they need more room.
+- Kept About and Skills for now: removing them before Work absorbs their facts would drop Dean's List, the GPA, and the stack from the page for a few cycles.
+- Verified: build passes with no warnings, no console errors, screenshots at 1440 and 390 in both themes plus 641, 768, and 861 (no horizontal scroll), skip link moves focus to the hero's first action. Dash and location checks clean.
+- Review (fresh agent, first draft): 10-second 7, depth 7, taste 6, copy 7, craft 5, accessibility 8, performance 7, code 6, reach-out 6. Fixed before commit: About and Projects squeezed into narrow columns between 641 and 768px (now one column below 860px). Added to backlog: the centered Contact heading and a reason to write. Noted: old `--color-*` and `--space-xl` names still mix with the new tokens until each section is rebuilt.
+- Next: backlog 1, route rail and section cleanup (together with the Work section if it fits).
