@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 10 · Dec 14, 4:38 PM · `0a07219`
+
+Projects are now a list in the same log layout as Work, each with first person decisions, an honest What I'd change line, links, and a captioned encore screenshot, with no cards, logos, or chips.
+
+[Open this version live](https://1a9a9f1e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1638-0a07219/desktop.jpg" width="480" alt="Cycle 10 desktop, full page"> <img src="history/2026-12-14-1638-0a07219/mobile.jpg" width="195" alt="Cycle 10 mobile, top of page">
+
+
 ## Cycle 9 · Dec 14, 4:22 PM · `433fa72`
 
 About and Skills are folded into one Work log with dates in a left column, Truckstop first with the load board tradeoff, then education and a three line stack.
