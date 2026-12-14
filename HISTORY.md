@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 9 · Dec 14, 4:22 PM · `433fa72`
+
+About and Skills are folded into one Work log with dates in a left column, Truckstop first with the load board tradeoff, then education and a three line stack.
+
+[Open this version live](https://b7184e95.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1622-433fa72/desktop.jpg" width="480" alt="Cycle 9 desktop, full page"> <img src="history/2026-12-14-1622-433fa72/mobile.jpg" width="195" alt="Cycle 9 mobile, top of page">
+
+
 ## Cycle 8 · Dec 14, 3:59 PM · `3968391`
 
 On wide screens a thin line now runs down the left of the page with a stop beside each section heading, like the route in the hero.

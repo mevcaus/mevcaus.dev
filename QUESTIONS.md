@@ -4,7 +4,11 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 
 ## Open
 
-(none right now)
+11. **Load board numbers.** The Work entry now tells the load board story (the join made the page about 200 ms slower, fewer than 20 loads, the team kept showing them). An engineer's next question is "200 ms out of what?" Roughly how long did the page take before the join? And did anyone try another way (an index, or a flag set when the contact info is saved) before deciding? Say if any of that is off limits.
+   Answer:
+
+12. **Your Boise State title.** The site says "IT Help Desk Technician". A note in your Claude memory says your official OIT title is "Zone Support Analyst". Which one should the site use?
+   Answer:
 
 ## Answered
 
