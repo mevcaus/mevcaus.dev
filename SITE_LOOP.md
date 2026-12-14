@@ -10,7 +10,7 @@ Files on this `loop-state` branch:
 - `QUESTIONS.md`: things only Mev can answer
 - `DIRECTION.md`: the current design direction (written by an early cycle)
 
-The site code lives on the `loop` branch. Cloudflare Pages builds a preview of it. Mev merges `loop` into `main` when he likes what he sees.
+The site code lives on the `loop` branch. Cloudflare Pages builds a preview of every push at https://loop.mevcaus-dev.pages.dev (the build check on each commit shows its status). Mev merges `loop` into `main` when he likes what he sees.
 
 ## Goal
 
