@@ -52,3 +52,13 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: build passes with no new warnings, no console errors, screenshots of home, writing, the post, and 404 at 1440 and 390 in both themes, dash and location checks clean.
 - Review (fresh agent): 10-second 7, depth 7, taste 5, copy 6, craft 6, accessibility 7, performance 7, code 6, reach-out 6. Fixed before commit: weight 500 rules rendering at 400, "Dec '26" wrapping at 390, no hover on solid accent buttons, buttons not inheriting line height, inputs with only a 1.3:1 boundary, the red error text failing AA, theme-color ignoring the toggle. Added to backlog: hero button heights, Shiki light colors failing AA, one breakpoint, nav blur, 404 page, the 429 KB GoProxy logo.
 - Next: backlog 1, new hero text and actions.
+
+## Cycle 4 · 2026-12-14 15:32 · new hero
+
+- Item: backlog 1, new hero text and actions. Commit `08635c9` on `loop`.
+- Hero is now left aligned on the page frame: the name, a lead line (intern at Truckstop, wants a new grad backend or full-stack role starting early 2027, anywhere in the US), the proof (the phone field from Salesforce through the database, Kafka, and GraphQL to Angular, and learning .NET and Angular on the job), a mono school line that won't go stale, then mev@mevcaus.dev as the primary button, Resume (PDF), GitHub, and LinkedIn. Removed the eyebrow, spaced caps title, accent surname, "View My Work", and the round icons.
+- Added `src/styles/controls.css` (shared button and text link, 44px targets), an `--accent-hover` token, and `src/data/contact.ts` so the email and profile links live in one place. The header now says Resume like the hero and uses the page gutter.
+- Verified: build passes, no console errors, screenshots at 1440 and 390 in both themes, dash and location checks clean.
+- Review (fresh agent, first draft): 10-second 8, depth 4, taste 5, copy 7, craft 7, accessibility 8, performance 8, code 8, reach-out 6. Fixed before commit: "a new field" undersold the work (now names the phone field and the stops, which also brings Kafka and GraphQL back), the role ask was buried in the third paragraph (now the lead line), the email address now shows as text, "Resume" and "Résumé ↗" no longer disagree, the resume button says PDF, "class of December 2026" is now a plain degree line, and contact links were duplicated in four files. Left for later items: the empty right side at 1440 (route line), About repeating the hero (page structure).
+- Asked Mev about the location and phone number on the resume PDF (question 10).
+- Next: backlog 1, the route line in the hero.

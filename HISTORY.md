@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 4 · Dec 14, 3:33 PM · `08635c9`
+
+New hero: your name, what you want, the Truckstop feature from Salesforce to Angular, and your email as the main button.
+
+[Open this version live](https://ca7d3619.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1533-08635c9/desktop.jpg" width="480" alt="Cycle 4 desktop, full page"> <img src="history/2026-12-14-1533-08635c9/mobile.jpg" width="195" alt="Cycle 4 mobile, top of page">
+
+
 ## Cycle 3 · Dec 14, 3:25 PM · `ff86fd0`
 
 New colors and type (IBM Plex, ink on paper with one blue accent), and the glow orbs, noise, scroll fade-ins, and back to top button are gone.

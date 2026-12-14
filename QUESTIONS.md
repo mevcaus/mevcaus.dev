@@ -4,7 +4,8 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 
 ## Open
 
-(none right now)
+10. **Resume PDF details.** The site never shows your city or state, but `public/resume.pdf` (now a main button in the hero) prints "Boise, ID" and your phone number. Fine as is, or should the new PDF leave those off? The loop won't touch the PDF either way.
+   Answer:
 
 ## Answered
 
