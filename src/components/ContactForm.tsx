@@ -1,105 +1,115 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { EMAIL } from '../data/contact';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mqeogppb';
 
-function ContactForm() {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState('idle');
+type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+interface Fields {
+  name: string;
+  email: string;
+  message: string;
+}
+
+const EMPTY: Fields = { name: '', email: '', message: '' };
+
+function ContactForm() {
+  const [fields, setFields] = useState<Fields>(EMPTY);
+  const [status, setStatus] = useState<Status>('idle');
+  const sentRef = useRef<HTMLParagraphElement>(null);
+
+  // The form goes away once it's sent, so move focus to the note that
+  // replaces it instead of dropping it on the page.
+  useEffect(() => {
+    if (status === 'sent') sentRef.current?.focus();
+  }, [status]);
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFields((prev) => ({ ...prev, [name]: value }));
   };
+
+  const sending = status === 'sending';
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (sending) return;
     setStatus('sending');
     try {
       const res = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(fields),
       });
-      if (res.ok) {
-        setStatus('success');
-        setFormData({ name: '', email: '', message: '' });
-      } else {
-        setStatus('error');
-      }
+      if (!res.ok) throw new Error(`Formspree returned ${res.status}`);
+      setFields(EMPTY);
+      setStatus('sent');
     } catch {
       setStatus('error');
     }
   };
 
-  if (status === 'success') {
+  if (status === 'sent') {
     return (
-      <div className="contact-form-success">
-        <div className="contact-form-success-icon">✓</div>
-        <p className="contact-form-success-text">
-          Message sent! I'll get back to you soon.
-        </p>
-      </div>
+      <p className="form-note" ref={sentRef} tabIndex={-1} role="status">
+        Sent. Thanks for writing.
+      </p>
     );
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit} noValidate>
-      <div className="contact-form-row">
-        <div className="contact-form-field">
-          <label htmlFor="contact-name" className="contact-form-label">
-            Name
-          </label>
+    <form className="form" onSubmit={handleSubmit} aria-label="Contact form">
+      <div className="form-row">
+        <label className="form-field">
+          <span className="form-label">Name</span>
           <input
+            className="form-input"
             type="text"
-            id="contact-name"
             name="name"
-            value={formData.name}
+            autoComplete="name"
+            value={fields.name}
             onChange={handleChange}
             required
-            className="contact-form-input"
-            placeholder="Your name"
           />
-        </div>
-        <div className="contact-form-field">
-          <label htmlFor="contact-email" className="contact-form-label">
-            Email
-          </label>
-          <input
-            type="email"
-            id="contact-email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-            className="contact-form-input"
-            placeholder="you@example.com"
-          />
-        </div>
-      </div>
-      <div className="contact-form-field">
-        <label htmlFor="contact-message" className="contact-form-label">
-          Message
         </label>
+        <label className="form-field">
+          <span className="form-label">Your email</span>
+          <input
+            className="form-input"
+            type="email"
+            name="email"
+            autoComplete="email"
+            value={fields.email}
+            onChange={handleChange}
+            required
+          />
+        </label>
+      </div>
+      <label className="form-field">
+        <span className="form-label">Message</span>
         <textarea
-          id="contact-message"
+          className="form-input form-textarea"
           name="message"
-          value={formData.message}
+          rows={5}
+          value={fields.message}
           onChange={handleChange}
           required
-          className="contact-form-input contact-form-textarea"
-          placeholder="What's on your mind?"
-          rows={5}
         />
-      </div>
+      </label>
+      {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
       <button
         type="submit"
-        className="contact-form-submit"
-        disabled={status === 'sending'}
+        className="button button--primary"
+        aria-disabled={sending}
       >
-        {status === 'sending' ? 'Sending...' : 'Send Message →'}
+        {sending ? 'Sending' : 'Send message'}
       </button>
       {status === 'error' && (
-        <p className="contact-form-error">
-          Something went wrong. Try again or email me directly.
+        <p className="form-error" role="alert">
+          That didn't send. Try again, or email me at{' '}
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
         </p>
       )}
     </form>

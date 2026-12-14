@@ -1,0 +1,117 @@
+/* Contact uses the shared log layout (styles/log.css): labels on the left,
+   the email first and large, then the resume and profiles, then the form.
+   The labels come first in the DOM here, since they name what follows. */
+
+.contact-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12) var(--space-24);
+}
+
+.contact-email a {
+  font-size: var(--fs-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: color var(--ease);
+}
+
+.contact-email a:hover {
+  color: var(--accent-hover);
+}
+
+/* Room for "Copied" so the button doesn't change width. */
+.contact-email .button {
+  min-width: 96px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-24);
+  list-style: none;
+}
+
+/* Form */
+
+.form {
+  display: grid;
+  gap: var(--space-16);
+  max-width: 560px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+}
+
+.form-field {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.form-label {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 16px; /* 16px keeps iOS from zooming in on focus */
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--text-3);
+  border-radius: var(--radius);
+  transition: border-color var(--ease);
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form .button {
+  justify-self: start;
+}
+
+.form .button[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-error {
+  font-size: var(--fs-small);
+  color: var(--error);
+}
+
+.form-error a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.form-note {
+  color: var(--text);
+}
+
+@media (max-width: 860px) {
+  .contact .log-meta {
+    margin: 0 0 var(--space-8);
+  }
+}
+
+@media (max-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

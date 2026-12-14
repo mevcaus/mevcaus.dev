@@ -1,27 +1,49 @@
-import { EMAIL } from '../data/contact';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from '../data/contact';
 import ContactForm from '../components/ContactForm';
-import SocialLinks from '../components/SocialLinks';
+import CopyButton from '../components/CopyButton';
+import './Contact.css';
 
 function Contact() {
   return (
     <section className="section contact" id="contact">
       <h2 className="section-title">Contact</h2>
-      <p className="contact-subtitle">
-        I'm looking for new grad software engineering roles starting
-        January 2027, anywhere in the US: remote, hybrid, or on-site. If
-        you've got something cool, want to collaborate, or just want to say
-        hey, I'm all ears.
-      </p>
 
-      <a href={`mailto:${EMAIL}`} className="contact-email-link">
-        {EMAIL} →
-      </a>
+      <div className="log-row">
+        <p className="log-meta">Email</p>
+        <p className="contact-email">
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <CopyButton text={EMAIL} copiedMessage="Email address copied" />
+        </p>
+        <p className="log-text">
+          Write about a role, or ask me about anything on this page.
+        </p>
+      </div>
 
-      <p className="contact-divider-text">or drop a message</p>
+      <div className="log-row">
+        <p className="log-meta">Resume and profiles</p>
+        <ul className="contact-links">
+          <li>
+            <a className="text-link" href={RESUME_URL}>
+              Resume (PDF)
+            </a>
+          </li>
+          <li>
+            <a className="text-link" href={LINKEDIN_URL}>
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a className="text-link" href={GITHUB_URL}>
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </div>
 
-      <ContactForm />
-
-      <SocialLinks className="contact-socials" />
+      <div className="log-row">
+        <p className="log-meta">Or use this form</p>
+        <ContactForm />
+      </div>
     </section>
   );
 }
