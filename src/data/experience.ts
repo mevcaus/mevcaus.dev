@@ -31,8 +31,7 @@ export const JOBS: Job[] = [
     start: '2025-02',
     end: '2026-12',
     paragraphs: [
-      'I built a support assistant for the help desk team, on my own, in about a month. About 20 coworkers use it.',
-      'It answers questions from 20,000+ past ServiceNow tickets and KB articles. Before indexing, a Python script I wrote uses regex to strip phone numbers, emails, and other personal info from every ticket.',
+      'I built a support assistant for the help desk team, on my own, in about a month. It answers questions from 20,000+ past tickets and KB articles, and about 20 coworkers use it.',
     ],
     link: { href: '#support-assistant', label: 'More in Projects' },
   },

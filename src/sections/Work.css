@@ -1,86 +1,22 @@
-/* The log layout: dates and labels in a narrow left column, the entry on
-   the right, rows split by hairlines. One column on small screens, with
-   the dates under the role. */
+/* Work uses the shared log layout (styles/log.css). This file only adds
+   the stack list, whose labels sit in the date column. */
 
-.log-row {
-  display: grid;
-  grid-template-columns: var(--log-rail) minmax(0, var(--log-body));
-  column-gap: var(--space-48);
-  align-items: baseline;
-}
-
-.log-row > * {
-  grid-column: 2;
-}
-
-/* Out of DOM order on purpose: beside the heading, in the left column. */
-.log-row > .log-meta {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.log-row + .log-row {
-  margin-top: var(--space-32);
-  padding-top: var(--space-32);
-  border-top: 1px solid var(--rule);
-}
-
-.log-title {
-  font-size: var(--fs-title);
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.log-sub {
-  font-size: var(--fs-small);
-  color: var(--text-2);
-}
-
-.log-meta,
-.log-stack,
-.stack {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-}
-
-.log-meta,
-.log-stack,
-.stack dt {
-  color: var(--text-3);
-}
-
-.log-text {
-  margin-top: var(--space-16);
-  color: var(--text-2);
-}
-
-.log-meta + .log-text {
-  margin-top: var(--space-12);
-}
-
-/* The link's 44px target is taller than its line. Pull the box in by the
-   difference so the gaps around it match the paragraphs. */
-.log-link {
-  --link-pad: calc((44px - var(--fs-small) * 1.6) / 2);
-  margin-top: calc(var(--space-16) - var(--link-pad));
-  margin-bottom: calc(var(--link-pad) * -1);
-}
-
-.log-stack {
-  margin-top: var(--space-16);
-}
-
-/* Stack: labels in the left column, lists on the right, like the dates. */
 .log-row > .stack {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: var(--log-rail) minmax(0, var(--log-body));
   gap: var(--space-8) var(--space-48);
   margin-top: var(--space-12);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
 }
 
 .stack-line {
   display: contents;
+}
+
+.stack dt {
+  color: var(--text-3);
 }
 
 .stack dd {
@@ -88,14 +24,6 @@
 }
 
 @media (max-width: 860px) {
-  .log-row {
-    display: block;
-  }
-
-  .log-meta {
-    margin-top: var(--space-4);
-  }
-
   .log-row > .stack,
   .stack-line {
     display: block;

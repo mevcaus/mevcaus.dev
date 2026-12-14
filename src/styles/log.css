@@ -1,0 +1,78 @@
+/* The log layout that Work and Projects share: dates and labels in a
+   narrow left column, the entry on the right, rows split by hairlines.
+   Each row is the grid itself, with the heading first in the DOM so
+   heading navigation lands on it. One column on small screens. */
+
+.log-row {
+  display: grid;
+  grid-template-columns: var(--log-rail) minmax(0, var(--log-body));
+  column-gap: var(--space-48);
+  align-items: baseline;
+}
+
+.log-row > * {
+  grid-column: 2;
+}
+
+/* Out of DOM order on purpose: beside the heading, in the left column.
+   Spanning two rows lets a two line label wrap without pushing the
+   entry's second line down. */
+.log-row > .log-meta {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.log-row + .log-row {
+  margin-top: var(--space-32);
+  padding-top: var(--space-32);
+  border-top: 1px solid var(--rule);
+}
+
+.log-title {
+  font-size: var(--fs-title);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.log-sub {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+.log-meta,
+.log-stack {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--text-3);
+}
+
+.log-text {
+  margin-top: var(--space-16);
+  color: var(--text-2);
+}
+
+.log-meta + .log-text {
+  margin-top: var(--space-12);
+}
+
+/* A 44px link target is taller than its line. Pull the box in by the
+   difference so the gaps around it match the paragraphs. */
+.log-link {
+  --link-pad: calc((44px - var(--fs-small) * 1.6) / 2);
+  margin-top: calc(var(--space-16) - var(--link-pad));
+  margin-bottom: calc(var(--link-pad) * -1);
+}
+
+.log-stack {
+  margin-top: var(--space-16);
+}
+
+@media (max-width: 860px) {
+  .log-row {
+    display: block;
+  }
+
+  .log-meta {
+    margin-top: var(--space-4);
+  }
+}

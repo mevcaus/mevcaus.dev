@@ -10,7 +10,6 @@
    picks up the new look at once. Each section rebuild deletes the names it
    no longer uses, until this block is gone. */
 :root {
-  --color-bg: var(--bg);
   --color-bg-raised: var(--bg-code);
   --color-bg-card: var(--bg);
   --color-bg-card-hover: var(--bg-code);
@@ -23,10 +22,6 @@
 
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-accent-glow: transparent;
-  --color-accent-glow-strong: transparent;
-
-  --color-shadow: transparent;
 
   --font-serif: var(--font-sans);
 
@@ -35,7 +30,6 @@
   --text-base: var(--fs-body);
   --text-md: var(--fs-title);
   --text-lg: var(--fs-title);
-  --text-xl: var(--fs-heading);
   --text-section: var(--fs-heading);
 
   --space-xs: var(--space-8);
@@ -54,8 +48,6 @@
 
   --transition-fast: var(--ease);
   --transition-base: var(--ease);
-  --transition-slow: var(--ease);
-  --transition-slower: var(--ease);
 
   --max-width: var(--frame);
 }
