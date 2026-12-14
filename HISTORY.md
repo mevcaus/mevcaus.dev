@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 3 · Dec 14, 3:25 PM · `ff86fd0`
+
+New colors and type (IBM Plex, ink on paper with one blue accent), and the glow orbs, noise, scroll fade-ins, and back to top button are gone.
+
+[Open this version live](https://45fae5a2.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1525-ff86fd0/desktop.jpg" width="480" alt="Cycle 3 desktop, full page"> <img src="history/2026-12-14-1525-ff86fd0/mobile.jpg" width="195" alt="Cycle 3 mobile, top of page">
+
+
 ## Cycle 1b (your answers) · Dec 14, 2:50 PM · `baf9df7`
 
 Renamed shop-watch to encore everywhere and removed the subscriber count.

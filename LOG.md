@@ -41,3 +41,14 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Questions 7 to 9 added (a Truckstop decision, what he'd change in each project, and an optional gut check on the direction).
 - Backlog rewritten around DIRECTION.md (18 items).
 - Next: backlog 1, tokens, fonts, and cleanup.
+
+## Cycle 3 · 2026-12-14 15:24 · tokens, fonts, and cleanup
+
+- Item: backlog 1. Commit `ff86fd0` on `loop`.
+- Added `src/styles/tokens.css` with DIRECTION.md's colors (light and dark), type steps, spacing, frame, and radius, plus `--on-accent` and an AA `--error` color. The old custom properties in `index.css` now point at the tokens, so every section picked up the new look at once. Tertiary text now passes AA (5.4:1 light, 6.2:1 dark, was 2.4:1 and 4.1:1).
+- IBM Plex Sans 400 and 600 and Plex Mono 400 are self-hosted with `@fontsource` (latin only, 3 woff2 files, about 61 KB). Google Fonts links are gone. Weight 500 and 300 rules moved to weights that exist, and the italic accents are upright.
+- Removed the noise overlay, glow orbs (home, writing, 404), hero scroll indicator, entrance animations, scroll reveals with their IntersectionObserver, hover lifts and glows, and the back to top button. App.css went from 1,772 to about 1,570 lines.
+- Inputs get the shared focus outline and a 5.4:1 border. The theme-color meta follows the theme toggle.
+- Verified: build passes with no new warnings, no console errors, screenshots of home, writing, the post, and 404 at 1440 and 390 in both themes, dash and location checks clean.
+- Review (fresh agent): 10-second 7, depth 7, taste 5, copy 6, craft 6, accessibility 7, performance 7, code 6, reach-out 6. Fixed before commit: weight 500 rules rendering at 400, "Dec '26" wrapping at 390, no hover on solid accent buttons, buttons not inheriting line height, inputs with only a 1.3:1 boundary, the red error text failing AA, theme-color ignoring the toggle. Added to backlog: hero button heights, Shiki light colors failing AA, one breakpoint, nav blur, 404 page, the 429 KB GoProxy logo.
+- Next: backlog 1, new hero text and actions.
