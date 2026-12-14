@@ -1,0 +1,58 @@
+.hero {
+  /* The header is fixed for now, so clear it. */
+  padding: calc(var(--nav-height) + var(--space-64)) var(--gutter) var(--space-64);
+}
+
+.hero-inner {
+  max-width: calc(var(--frame) - 2 * var(--gutter));
+  margin: 0 auto;
+}
+
+.hero-name {
+  font-size: var(--fs-name);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-24);
+}
+
+.hero-lead,
+.hero-proof {
+  max-width: 640px;
+}
+
+.hero-lead {
+  font-size: var(--fs-title);
+  line-height: 1.5;
+}
+
+.hero-proof {
+  margin-top: var(--space-16);
+  color: var(--text-2);
+}
+
+.hero-school {
+  margin-top: var(--space-16);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--text-3);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12) var(--space-16);
+  margin-top: var(--space-32);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: calc(var(--nav-height) + var(--space-32));
+    padding-bottom: var(--space-48);
+  }
+
+  .hero-name {
+    margin-bottom: var(--space-16);
+  }
+}

@@ -1,3 +1,5 @@
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../data/contact';
+
 interface SocialLinksProps {
   className: string;
 }
@@ -6,7 +8,7 @@ function SocialLinks({ className }: SocialLinksProps) {
   return (
     <div className={className}>
       <a
-        href="https://github.com/mevcaus"
+        href={GITHUB_URL}
         target="_blank"
         rel="noopener noreferrer"
         className="social-link"
@@ -17,7 +19,7 @@ function SocialLinks({ className }: SocialLinksProps) {
         </svg>
       </a>
       <a
-        href="https://www.linkedin.com/in/mevcaus"
+        href={LINKEDIN_URL}
         target="_blank"
         rel="noopener noreferrer"
         className="social-link"
@@ -28,7 +30,7 @@ function SocialLinks({ className }: SocialLinksProps) {
         </svg>
       </a>
       <a
-        href="mailto:mev@mevcaus.dev"
+        href={`mailto:${EMAIL}`}
         className="social-link"
         aria-label="Email"
       >

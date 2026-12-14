@@ -22,7 +22,7 @@
   --color-text-tertiary: var(--text-3);
 
   --color-accent: var(--accent);
-  --color-accent-hover: color-mix(in srgb, var(--accent) 80%, var(--text));
+  --color-accent-hover: var(--accent-hover);
   --color-accent-glow: transparent;
   --color-accent-glow-strong: transparent;
 
@@ -40,7 +40,6 @@
   --text-lg: var(--fs-title);
   --text-xl: var(--fs-heading);
   --text-2xl: 28px;
-  --text-hero: var(--fs-name);
   --text-section: var(--fs-heading);
   --text-contact: var(--fs-heading);
 

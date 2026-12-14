@@ -1,3 +1,4 @@
+import { EMAIL } from '../data/contact';
 import ContactForm from '../components/ContactForm';
 import SocialLinks from '../components/SocialLinks';
 
@@ -15,11 +16,8 @@ function Contact() {
         hey, I'm all ears.
       </p>
 
-      <a
-        href="mailto:mev@mevcaus.dev"
-        className="contact-email-link"
-      >
-        mev@mevcaus.dev →
+      <a href={`mailto:${EMAIL}`} className="contact-email-link">
+        {EMAIL} →
       </a>
 
       <p className="contact-divider-text">or drop a message</p>

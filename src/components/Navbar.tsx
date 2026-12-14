@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { scrollToSection } from '../utils/scroll';
 import { useActiveSection } from '../hooks/useActiveSection';
 import ThemeToggle from './ThemeToggle';
+import { RESUME_URL } from '../data/contact';
 
 interface NavbarProps {
   theme: string;
@@ -120,13 +121,11 @@ function Navbar({ theme, toggleTheme }: NavbarProps) {
             <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
             <div className="navbar-pill-group">
               <a
-                href="/resume.pdf"
+                href={RESUME_URL}
                 className="navbar-pill"
-                target="_blank"
-                rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
               >
-                Résumé ↗
+                Resume
               </a>
             </div>
           </div>

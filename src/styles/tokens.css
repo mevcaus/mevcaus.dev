@@ -56,6 +56,9 @@
   --section-gap: 96px;
   --radius: 4px;
   --ease: 120ms ease;
+
+  /* Hover for anything in --accent: a step toward --text keeps AA. */
+  --accent-hover: color-mix(in srgb, var(--accent) 80%, var(--text));
 }
 
 @media (max-width: 640px) {
