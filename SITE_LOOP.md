@@ -71,7 +71,7 @@ If a fact isn't here, in QUESTIONS.md answers, or already in the repo's content 
 
 ## Cycle protocol
 
-Each run does exactly one cycle.
+Each run keeps doing cycles for about 45 minutes (Mev asked for this on Dec 14 so the loop uses more of his usage). Take the lock once at the start and keep it between cycles. Each cycle runs steps 2 through 13 in full, with its own commit, push, history entry, and log entry. After each cycle, if less than 45 minutes have passed since the run started, start the next cycle at step 2. Otherwise do step 14 (Unlock) and end. Never start a new cycle after 45 minutes.
 
 1. **Lock.** If `LOCK` exists on `loop-state` and its timestamp is less than 90 minutes old, another run is active: stop without changing anything. Otherwise write `LOCK` with the current UTC time, commit (`lock`), and push. If that push is rejected, stop.
 2. **Sync.** If `main` has commits that `loop` doesn't, merge `main` into `loop` first (Mev may have edited `main` directly).
