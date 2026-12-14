@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 11 · Dec 14, 4:46 PM · `777e720`
+
+Contact is now part of the log: the email address large with a Copy button, then the resume and profiles as plain links, then a simpler form with clear sending, error, and sent states.
+
+[Open this version live](https://b5186ce3.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1646-777e720/desktop.jpg" width="480" alt="Cycle 11 desktop, full page"> <img src="history/2026-12-14-1646-777e720/mobile.jpg" width="195" alt="Cycle 11 mobile, top of page">
+
+
 ## Cycle 10 · Dec 14, 4:38 PM · `0a07219`
 
 Projects are now a list in the same log layout as Work, each with first person decisions, an honest What I'd change line, links, and a captioned encore screenshot, with no cards, logos, or chips.
