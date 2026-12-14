@@ -42,7 +42,7 @@ function ContactForm() {
   }
 
   return (
-    <form className="contact-form reveal reveal-delay-4" onSubmit={handleSubmit} noValidate>
+    <form className="contact-form" onSubmit={handleSubmit} noValidate>
       <div className="contact-form-row">
         <div className="contact-form-field">
           <label htmlFor="contact-name" className="contact-form-label">

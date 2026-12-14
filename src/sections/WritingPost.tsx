@@ -21,11 +21,6 @@ function WritingPost() {
 
   return (
     <div className="writing-page">
-      <div className="writing-page-bg">
-        <div className="hero-orb hero-orb-1"></div>
-        <div className="hero-orb hero-orb-2"></div>
-      </div>
-
       <div className="writing-toolbar no-print">
         <Link to="/writing" className="writing-toolbar-back">&larr; Back to Writing</Link>
       </div>

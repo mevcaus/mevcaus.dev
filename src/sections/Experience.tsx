@@ -3,17 +3,14 @@ import { EXPERIENCE } from '../data/experience';
 function Experience() {
   return (
     <section className="section" id="experience">
-      <p className="section-label reveal">Experience</p>
-      <h2 className="section-title reveal reveal-delay-1">
+      <p className="section-label">Experience</p>
+      <h2 className="section-title">
         Where I've worked
       </h2>
 
       <div className="experience-list">
-        {EXPERIENCE.map((job, i) => (
-          <article
-            key={job.title}
-            className={`experience-card reveal reveal-delay-${Math.min(i + 2, 4)}`}
-          >
+        {EXPERIENCE.map((job) => (
+          <article key={job.title} className="experience-card">
             <div className="experience-card-header">
               <div>
                 <h3 className="experience-card-title">{job.title}</h3>

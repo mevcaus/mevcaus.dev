@@ -5,16 +5,16 @@ import { PROJECTS } from '../data/projects';
 function Projects() {
   return (
     <section className="section section--alt" id="projects">
-      <p className="section-label reveal">Projects</p>
-      <h2 className="section-title reveal reveal-delay-1">
+      <p className="section-label">Projects</p>
+      <h2 className="section-title">
         Selected projects
       </h2>
 
       <div className="projects-grid">
-        {PROJECTS.map((project, i) => (
+        {PROJECTS.map((project) => (
           <article
             key={project.title}
-            className={`project-card${project.link ? '' : ' project-card--static'}${project.screenshot ? ' project-card--wide' : ''} reveal reveal-delay-${Math.min(i + 1, 4)}`}
+            className={`project-card${project.link ? '' : ' project-card--static'}${project.screenshot ? ' project-card--wide' : ''}`}
           >
             <div className="project-card-main">
               <div className="project-card-header">

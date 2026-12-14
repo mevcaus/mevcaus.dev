@@ -6,101 +6,66 @@
   box-sizing: border-box;
 }
 
+/* Old names, pointed at the tokens in styles/tokens.css so every section
+   picks up the new look at once. Each section rebuild deletes the names it
+   no longer uses, until this block is gone. */
 :root {
-  --color-bg: #09090b;
-  --color-bg-raised: #131316;
-  --color-bg-card: #18181b;
-  --color-bg-card-hover: #1f1f23;
-  --color-border: #27272a;
-  --color-border-hover: #3f3f46;
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-code);
+  --color-bg-card: var(--bg);
+  --color-bg-card-hover: var(--bg-code);
+  --color-border: var(--rule);
+  --color-border-hover: var(--text-3);
 
-  --color-text-primary: #fafafa;
-  --color-text-secondary: #a1a1aa;
-  --color-text-tertiary: #71717a;
+  --color-text-primary: var(--text);
+  --color-text-secondary: var(--text-2);
+  --color-text-tertiary: var(--text-3);
 
-  --color-accent: #f59e0b;
-  --color-accent-hover: #fbbf24;
-  --color-accent-glow: rgba(245, 158, 11, 0.15);
-  --color-accent-glow-strong: rgba(245, 158, 11, 0.3);
+  --color-accent: var(--accent);
+  --color-accent-hover: color-mix(in srgb, var(--accent) 80%, var(--text));
+  --color-accent-glow: transparent;
+  --color-accent-glow-strong: transparent;
 
+  --color-bg-translucent: var(--bg);
+  --color-bg-overlay: var(--bg);
+  --color-shadow: transparent;
+  --color-section-alt: transparent;
 
-  --color-bg-translucent: rgba(9, 9, 11, 0.8);
-  --color-bg-overlay: rgba(9, 9, 11, 0.97);
-  --color-shadow: rgba(0, 0, 0, 0.3);
-  /* Faint warm ambient glows for the hero background. Amber-only, so the
-     accent stays the single 10% color (60/30/10) instead of competing with
-     stray purple/blue hues. */
-  --color-ambient-warm: rgba(245, 158, 11, 0.1);
-  --color-ambient-warm-soft: rgba(245, 158, 11, 0.06);
-  --color-section-alt: rgba(255, 255, 255, 0.02);
+  --font-serif: var(--font-sans);
 
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  --text-xs: var(--fs-label);
+  --text-sm: var(--fs-small);
+  --text-base: var(--fs-body);
+  --text-md: var(--fs-title);
+  --text-lg: var(--fs-title);
+  --text-xl: var(--fs-heading);
+  --text-2xl: 28px;
+  --text-hero: var(--fs-name);
+  --text-section: var(--fs-heading);
+  --text-contact: var(--fs-heading);
 
-  /* Modular type scale (~1.25 ratio). Deliberate, distinct hierarchy steps.
-     xs/sm carry the many small "supporting" roles that were previously
-     spread across 0.7 to 0.95rem; the eye can now tell levels apart. */
-  --text-xs: 0.75rem;    /* micro-labels, eyebrows, tags, meta */
-  --text-sm: 0.875rem;   /* secondary/supporting & interactive text */
-  --text-base: 1rem;     /* body */
-  --text-md: 1.125rem;   /* lead paragraphs */
-  --text-lg: 1.25rem;    /* card titles, sub-headings */
-  --text-xl: 1.5rem;     /* larger sub-headings */
-  --text-2xl: 2rem;      /* display numerals */
-  /* Fluid heading steps */
-  --text-hero: clamp(3rem, 8vw, 7rem);       /* hero name */
-  --text-section: clamp(2rem, 4vw, 3rem);    /* section titles */
-  --text-contact: clamp(2.5rem, 5vw, 4rem);  /* contact heading */
+  --space-xs: var(--space-8);
+  --space-sm: var(--space-12);
+  --space-md: var(--space-16);
+  --space-lg: var(--space-24);
+  --space-xl: var(--space-32);
+  --space-2xl: var(--space-48);
+  --space-3xl: var(--space-64);
+  --space-4xl: var(--space-96);
+  --space-section: var(--section-gap);
 
-  --space-xs: 0.5rem;
-  --space-sm: 0.75rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
-  --space-2xl: 3rem;
-  --space-3xl: 4rem;
-  --space-4xl: 6rem;
-  --space-section: 8rem;
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --transition-fast: var(--ease);
+  --transition-base: var(--ease);
+  --transition-slow: var(--ease);
+  --transition-slower: var(--ease);
 
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slower: 600ms cubic-bezier(0.16, 1, 0.3, 1);
-
-  --max-width: 1200px;
+  --max-width: var(--frame);
   --nav-height: 72px;
-}
-
-[data-theme="light"] {
-  --color-bg: #fafaf9;
-  --color-bg-raised: #f0efed;
-  --color-bg-card: #ffffff;
-  --color-bg-card-hover: #f5f5f4;
-  --color-border: #e7e5e4;
-  --color-border-hover: #d6d3d1;
-
-  --color-text-primary: #1c1917;
-  --color-text-secondary: #57534e;
-  --color-text-tertiary: #a8a29e;
-
-  --color-accent: #d97706;
-  --color-accent-hover: #b45309;
-  --color-accent-glow: rgba(217, 119, 6, 0.1);
-  --color-accent-glow-strong: rgba(217, 119, 6, 0.2);
-
-
-  --color-bg-translucent: rgba(250, 250, 249, 0.8);
-  --color-bg-overlay: rgba(250, 250, 249, 0.97);
-  --color-shadow: rgba(0, 0, 0, 0.06);
-  --color-ambient-warm: rgba(217, 119, 6, 0.08);
-  --color-ambient-warm-soft: rgba(217, 119, 6, 0.05);
-  --color-section-alt: rgba(0, 0, 0, 0.02);
 }
 
 html {
@@ -112,8 +77,9 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-bg);
-  color: var(--color-text-primary);
+  font-size: var(--fs-body);
+  background-color: var(--bg);
+  color: var(--text);
   line-height: 1.6;
   overflow-x: hidden;
 }
@@ -124,7 +90,7 @@ a {
 }
 
 button {
-  font-family: inherit;
+  font: inherit;
   cursor: pointer;
   border: none;
   background: none;
@@ -141,76 +107,19 @@ ul, ol {
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-bg);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: var(--radius-sm);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 a:focus:not(:focus-visible),
 button:focus:not(:focus-visible) {
   outline: none;
 }
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -30px) scale(1.05); }
-  66% { transform: translate(-20px, 20px) scale(0.95); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 0.7; }
-}
-
-@keyframes grain {
-  0%, 100% { transform: translate(0, 0); }
-  10% { transform: translate(-5%, -10%); }
-  20% { transform: translate(-15%, 5%); }
-  30% { transform: translate(7%, -25%); }
-  40% { transform: translate(-5%, 25%); }
-  50% { transform: translate(-15%, 10%); }
-  60% { transform: translate(15%, 0%); }
-  70% { transform: translate(0%, 15%); }
-  80% { transform: translate(3%, 35%); }
-  90% { transform: translate(-10%, 10%); }
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity var(--transition-slower), transform var(--transition-slower);
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-delay-1 { transition-delay: 100ms; }
-.reveal-delay-2 { transition-delay: 200ms; }
-.reveal-delay-3 { transition-delay: 300ms; }
-.reveal-delay-4 { transition-delay: 400ms; }
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -220,15 +129,5 @@ button:focus:not(:focus-visible) {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .noise-overlay {
-    display: none;
   }
 }

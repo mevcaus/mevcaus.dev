@@ -8,13 +8,13 @@ const STATS = [
 function About() {
   return (
     <section className="section section--alt" id="about">
-      <p className="section-label reveal">About</p>
-      <h2 className="section-title reveal reveal-delay-1">
+      <p className="section-label">About</p>
+      <h2 className="section-title">
         A bit about me
       </h2>
 
       <div className="about-grid">
-        <div className="about-text reveal reveal-delay-2">
+        <div className="about-text">
           <p>
             I'm a <strong>Computer Science senior at Boise State</strong>,
             graduating in December 2026. I've made the Dean's List four
@@ -38,7 +38,7 @@ function About() {
           </p>
         </div>
 
-        <div className="about-visual reveal reveal-delay-3">
+        <div className="about-visual">
           <div className="about-visual-card">
             <div className="about-visual-pattern"></div>
             <div className="about-visual-accent"></div>

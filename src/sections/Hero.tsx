@@ -4,12 +4,6 @@ import SocialLinks from '../components/SocialLinks';
 function Hero() {
   return (
     <section className="hero" id="hero">
-      <div className="hero-bg">
-        <div className="hero-orb hero-orb-1"></div>
-        <div className="hero-orb hero-orb-2"></div>
-        <div className="hero-orb hero-orb-3"></div>
-      </div>
-
       <div className="hero-content">
         <p className="hero-greeting">Hello, I'm Mev</p>
         <h1 className="hero-name">
@@ -41,14 +35,6 @@ function Hero() {
         </div>
         <SocialLinks className="hero-socials" />
       </div>
-
-      <button
-        className="hero-scroll-indicator"
-        onClick={() => scrollToSection('about')}
-        aria-label="Scroll to about section"
-      >
-        <div className="hero-scroll-line"></div>
-      </button>
     </section>
   );
 }

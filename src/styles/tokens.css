@@ -1,0 +1,71 @@
+/* Design tokens. Ink on paper with one accent. Every text color passes
+   WCAG AA on --bg in both themes (contrast noted next to each). */
+
+:root,
+[data-theme='light'] {
+  --bg: #f7f7f5;
+  --bg-code: #efefeb;
+  --text: #15171a;     /* 16.7:1 */
+  --text-2: #4a4f57;   /* 7.7:1 */
+  --text-3: #62666f;   /* 5.4:1 */
+  --rule: #dcdbd5;     /* hairlines only, never meaning */
+  --accent: #1238b0;   /* 8.8:1 */
+  --on-accent: #ffffff;
+  --error: #b3261e;    /* 6.1:1 */
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0f1113;
+  --bg-code: #171a1d;
+  --text: #ecebe7;     /* 15.9:1 */
+  --text-2: #b4b7bd;   /* 9.4:1 */
+  --text-3: #8f949c;   /* 6.2:1 */
+  --rule: #2b2f34;
+  --accent: #93a6ff;   /* 8.2:1 */
+  --on-accent: #0f1113;
+  --error: #ff8f87;    /* 8.6:1 */
+  color-scheme: dark;
+}
+
+:root {
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Type steps in px, desktop first. Mobile values are below. */
+  --fs-name: 56px;
+  --fs-heading: 22px;
+  --fs-title: 18px;
+  --fs-body: 17px;
+  --fs-small: 15px;
+  --fs-label: 13px;
+
+  /* 4px base */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+
+  --frame: 1040px;
+  --gutter: 32px;
+  --section-gap: 96px;
+  --radius: 4px;
+  --ease: 120ms ease;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --fs-name: 40px;
+    --fs-heading: 20px;
+    --fs-title: 17px;
+    --fs-body: 16px;
+    --fs-small: 14px;
+    --gutter: 20px;
+    --section-gap: 64px;
+  }
+}

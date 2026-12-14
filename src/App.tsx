@@ -10,7 +10,6 @@ import Projects from './sections/Projects';
 import Skills from './sections/Skills';
 import Contact from './sections/Contact';
 import Footer from './components/Footer';
-import BackToTop from './components/BackToTop';
 import NotFound from './NotFound';
 
 const WritingList = React.lazy(() => import('./sections/WritingList'));
@@ -22,24 +21,6 @@ interface HomePageProps {
 }
 
 function HomePage({ theme, toggleTheme }: HomePageProps) {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    );
-
-    const elements = document.querySelectorAll('.reveal');
-    elements.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <>
       <Navbar theme={theme} toggleTheme={toggleTheme} />
@@ -50,7 +31,6 @@ function HomePage({ theme, toggleTheme }: HomePageProps) {
       <Skills />
       <Contact />
       <Footer />
-      <BackToTop />
     </>
   );
 }
@@ -70,7 +50,6 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="noise-overlay"></div>
       <Routes>
         <Route
           path="/"
