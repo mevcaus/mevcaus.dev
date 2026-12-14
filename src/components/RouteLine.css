@@ -1,0 +1,157 @@
+/* Wide screens: stops spread evenly along one horizontal line, the first
+   and last stop on the text edges. Narrow screens: the same list runs top
+   to bottom, like a transit map. The dot moves from (x0, y0) to (x1, y1),
+   which each layout sets, so resizing never restarts it. */
+
+.route {
+  --stop: 11px;
+  --line: 1.5px;
+  --row: 28px;
+  --dot: 9px;
+  --dot-x0: 0%;
+  --dot-y0: calc(var(--stop) / 2);
+  --dot-x1: 100%;
+  --dot-y1: var(--dot-y0);
+  position: relative;
+  /* Stop centers sit half a stop in, so the circles line up with the text. */
+  margin: var(--space-48) calc(var(--stop) / 2) 0;
+}
+
+.route-stops {
+  position: relative;
+  height: calc(var(--stop) + var(--space-12) + 1.2em);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: 1.2;
+}
+
+.route-stops::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--stop) / 2 - var(--line) / 2);
+  left: 0;
+  right: 0;
+  height: var(--line);
+  background: var(--text-2);
+}
+
+.route-stop {
+  position: absolute;
+  top: 0;
+  left: calc(100% * var(--i) / (var(--stops) - 1));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.route-stop:first-child {
+  transform: translateX(calc(var(--stop) / -2));
+  align-items: flex-start;
+}
+
+.route-stop:last-child {
+  transform: translateX(calc(-100% + var(--stop) / 2));
+  align-items: flex-end;
+  color: var(--text);
+}
+
+.route-stop::before {
+  content: '';
+  width: var(--stop);
+  height: var(--stop);
+  border: var(--line) solid var(--text-2);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.route-dot {
+  position: absolute;
+  left: var(--dot-x0);
+  top: var(--dot-y0);
+  width: var(--dot);
+  height: var(--dot);
+  margin: calc(var(--dot) / -2) 0 0 calc(var(--dot) / -2);
+  border-radius: 50%;
+  background: var(--accent);
+  animation: route-travel 2000ms ease-in-out 300ms both paused;
+}
+
+.route-stop:last-child::before {
+  animation: route-arrive 240ms ease 2300ms both paused;
+}
+
+.route--started .route-dot,
+.route--started .route-stop:last-child::before {
+  animation-play-state: running;
+}
+
+@keyframes route-travel {
+  to {
+    left: var(--dot-x1);
+    top: var(--dot-y1);
+  }
+}
+
+@keyframes route-arrive {
+  to {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+/* Below this width the first two labels would touch. */
+@media (max-width: 960px) {
+  .route {
+    --dot-x0: calc(var(--stop) / 2);
+    --dot-y0: calc(var(--row) / 2);
+    --dot-x1: var(--dot-x0);
+    --dot-y1: calc(100% - var(--row) / 2);
+    margin: var(--space-48) 0 0;
+  }
+
+  .route-stops {
+    height: auto;
+    display: grid;
+    grid-auto-rows: var(--row);
+  }
+
+  .route-stops::before {
+    top: calc(var(--row) / 2);
+    bottom: calc(var(--row) / 2);
+    left: calc(var(--stop) / 2 - var(--line) / 2);
+    right: auto;
+    width: var(--line);
+    height: auto;
+  }
+
+  /* Still positioned, so the stops paint over the line. */
+  .route-stop,
+  .route-stop:first-child,
+  .route-stop:last-child {
+    position: relative;
+    left: auto;
+    transform: none;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-16);
+  }
+}
+
+/* No travel: the dot already sits on the last stop, which is filled. */
+@media (prefers-reduced-motion: reduce) {
+  .route-dot {
+    animation: none;
+    left: var(--dot-x1);
+    top: var(--dot-y1);
+  }
+
+  .route-stop:last-child::before {
+    animation: none;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+}

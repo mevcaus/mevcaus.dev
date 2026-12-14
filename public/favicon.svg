@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#18181b"/>
-  <text x="16" y="23.5" font-family="Georgia, serif" font-size="22" font-weight="400" font-style="italic" fill="#f59e0b" text-anchor="middle">M</text>
+  <style>
+    .ink { stroke: #15171a; }
+    .stop { fill: #1238b0; }
+    @media (prefers-color-scheme: dark) {
+      .ink { stroke: #ecebe7; }
+      .stop { fill: #93a6ff; }
+    }
+  </style>
+  <line class="ink" x1="10.5" y1="21.5" x2="19" y2="13" stroke-width="3"/>
+  <circle class="ink" cx="8" cy="24" r="4.5" fill="none" stroke-width="3"/>
+  <circle class="stop" cx="23" cy="9" r="6"/>
 </svg>

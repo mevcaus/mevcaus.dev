@@ -1,4 +1,6 @@
+import RouteLine from '../components/RouteLine';
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from '../data/contact';
+import { TRUCKSTOP_ROUTE } from '../data/route';
 import './Hero.css';
 
 function Hero() {
@@ -15,10 +17,9 @@ function Hero() {
 
         <p className="hero-proof">
           I shipped a new phone field on customer accounts to production, end
-          to end. It starts in Salesforce, goes through the database and a
-          Kafka producer and consumer, and reaches the Angular screen through
-          GraphQL. I didn't know .NET or Angular when I started. I learned both
-          on the job.
+          to end. It took about 6 weeks and crosses eight stops, from
+          Salesforce to the Angular screen. I didn't know .NET or Angular when
+          I started. I learned both on the job.
         </p>
 
         <p className="hero-school">
@@ -47,6 +48,11 @@ function Hero() {
             </a>
           </li>
         </ul>
+
+        <RouteLine
+          stops={TRUCKSTOP_ROUTE}
+          label="The phone field's eight stops, in order"
+        />
       </div>
     </section>
   );
