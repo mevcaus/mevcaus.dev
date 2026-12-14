@@ -118,6 +118,7 @@ Each run keeps doing cycles for about 45 minutes (Mev asked for this on Dec 14 s
   - encore: it was built for one Discord server. The rebuild makes it self-serve (customers add the bot to their own server, pay, and set up tracking themselves), with automated deploys and encrypted nightly off-site database backups through GitHub Actions. Never mention subscriber counts or customers leaving.
   - Support assistant: tickets were a one-time export, so newer tickets never reach it (only the top 100 KB articles refresh weekly). And it has no usage metrics, so he knows about 20 coworkers use it but not which answers helped.
 - **Dec 14: DIRECTION.md looks good to Mev.** Build it.
+- **Dec 14: resume PDF.** "Boise, ID" and his phone number on `resume.pdf` are fine. He's open to relocating. The site itself still never shows a city or state (hard rule 4).
 
 ## Mev's notes
 

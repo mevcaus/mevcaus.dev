@@ -4,8 +4,7 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 
 ## Open
 
-10. **Resume PDF details.** The site never shows your city or state, but `public/resume.pdf` (now a main button in the hero) prints "Boise, ID" and your phone number. Fine as is, or should the new PDF leave those off? The loop won't touch the PDF either way.
-   Answer:
+(none right now)
 
 ## Answered
 
@@ -35,3 +34,6 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 
 9. **The new look (optional).** Cycle 2 picked a direction in `DIRECTION.md`: ink on paper with one blue accent, IBM Plex type, and a thin "route line" that traces your Truckstop feature from Salesforce to Angular. Cycles 3 and up will build it. If any of that feels wrong, say what, here or under "Mev's notes".
    Answer (Dec 14): Looks good.
+
+10. **Resume PDF details.** The site never shows your city or state, but `public/resume.pdf` (now a main button in the hero) prints "Boise, ID" and your phone number. Fine as is, or should the new PDF leave those off? The loop won't touch the PDF either way.
+   Answer (Dec 14): Boise, ID on the PDF is fine. He's open to relocating. Keep the PDF as is.
