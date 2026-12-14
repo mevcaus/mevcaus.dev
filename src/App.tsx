@@ -3,12 +3,11 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.css';
 import { useTheme } from './hooks/useTheme';
 import type { Theme } from './hooks/useTheme';
+import { useHashScroll } from './hooks/useHashScroll';
 import SiteHeader from './components/SiteHeader';
 import Hero from './sections/Hero';
-import About from './sections/About';
-import Experience from './sections/Experience';
+import Work from './sections/Work';
 import Projects from './sections/Projects';
-import Skills from './sections/Skills';
 import Contact from './sections/Contact';
 import Footer from './components/Footer';
 import NotFound from './NotFound';
@@ -22,15 +21,15 @@ interface HomePageProps {
 }
 
 function HomePage({ theme, toggleTheme }: HomePageProps) {
+  useHashScroll();
+
   return (
     <>
       <SiteHeader theme={theme} toggleTheme={toggleTheme} />
       <main id="main">
         <Hero />
-        <About />
-        <Experience />
+        <Work />
         <Projects />
-        <Skills />
         <Contact />
       </main>
       <Footer />

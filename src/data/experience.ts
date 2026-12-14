@@ -1,38 +1,82 @@
+/** A month as YYYY-MM, so it can go straight into <time dateTime>. */
+export type Month = `${number}-${number}`;
+
 export interface Job {
-  title: string;
-  company: string;
-  dates: string;
-  bullets: string[];
+  org: string;
+  role: string;
+  start: Month;
+  /** null while I still work there. */
+  end: Month | null;
+  paragraphs: string[];
+  link?: { href: string; label: string };
+  stack?: string[];
 }
 
-export const EXPERIENCE: Job[] = [
+export const JOBS: Job[] = [
   {
-    title: 'Software Engineering Intern',
-    company: 'Truckstop',
-    dates: 'Nov. 2026 to Present',
-    bullets: [
-      'Shipped a feature to production end to end: a new phone field on customer accounts that goes from Salesforce into our database, out as a Kafka event from a producer, back into the database through a consumer, and up to the Angular frontend through GraphQL queries, including the SQL changes.',
-      'Fixed bugs in the Angular frontend.',
-      'Learned .NET and Angular on the job, with no prior experience in either.',
+    org: 'Truckstop',
+    role: 'Software Engineering Intern',
+    start: '2026-11',
+    end: null,
+    paragraphs: [
+      'I shipped the phone field in the route above, end to end: copied in from Salesforce, published to Kafka by a producer, saved by a consumer, and read by Angular through GraphQL. I updated the SQL along the way.',
+      'On the load board, Truckstop\'s public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join made the page load about 200 ms slower. Fewer than 20 active loads had the problem, so the team decided to keep showing them. Not ideal for users, but not worth slowing the page for everyone.',
+      'I\'ve also fixed bugs in the Angular frontend, and I\'ve had about 5 merge requests merged.',
     ],
+    stack: ['Angular', 'TypeScript', 'C#', '.NET', 'Kafka', 'GraphQL', 'SQL', 'Salesforce'],
   },
   {
-    title: 'IT Help Desk Technician',
-    company: 'Boise State University',
-    dates: 'Feb. 2025 to Dec. 2026',
-    bullets: [
-      'Built a RAG support agent solo in about a month, on Claude Sonnet 5 after testing other LLMs, that answers help desk questions from past ServiceNow tickets and KB articles; about 20 coworkers use it.',
-      'Exported 20,000+ ServiceNow tickets and wrote a Python script that uses regex to strip phone numbers, emails, and other personal info before indexing.',
-      'Automated a weekly refresh: a ServiceNow scheduled job pulls the 100 most popular KB articles and updates the agent\'s knowledge base through a REST API.',
+    org: 'Boise State University',
+    role: 'IT Help Desk Technician',
+    start: '2025-02',
+    end: '2026-12',
+    paragraphs: [
+      'I built a support assistant for the help desk team, on my own, in about a month. About 20 coworkers use it.',
+      'It answers questions from 20,000+ past ServiceNow tickets and KB articles. Before indexing, a Python script I wrote uses regex to strip phone numbers, emails, and other personal info from every ticket.',
     ],
+    link: { href: '#support-assistant', label: 'More in Projects' },
   },
   {
-    title: 'Software Engineering Immersive Resident',
-    company: 'Hack Reactor',
-    dates: 'May 2024 to Sep. 2024',
-    bullets: [
-      'Ran 10 to 15 one-on-one debugging sessions a day over Zoom for a cohort of 25 students, working through Node.js environment errors, code bugs, and Git issues.',
-      'Taught students why and how each issue happened rather than fixing it, and answered questions in Slack.',
+    org: 'Hack Reactor',
+    role: 'Software Engineering Immersive Resident',
+    start: '2024-05',
+    end: '2024-09',
+    paragraphs: [
+      'I ran 10 to 15 one-on-one debugging sessions a day over Zoom for a cohort of 25 students: Node.js environment errors, code bugs, and Git issues. I taught them why each problem happened instead of fixing it for them, and answered questions in Slack.',
     ],
+  },
+];
+
+export interface Degree {
+  degree: string;
+  school: string;
+  end: Month;
+  note: string;
+}
+
+export const EDUCATION: Degree = {
+  degree: 'BS in Computer Science',
+  school: 'Boise State University',
+  end: '2026-12',
+  note: 'Dean\'s List with Highest Honors four straight terms, Fall 2024 to Spring 2026. 3.79 major GPA.',
+};
+
+export interface StackLine {
+  label: string;
+  items: string[];
+}
+
+export const STACK: StackLine[] = [
+  {
+    label: 'Languages',
+    items: ['Java', 'C#', 'Go', 'Python', 'TypeScript', 'JavaScript', 'SQL', 'C', 'Bash'],
+  },
+  {
+    label: 'Backend',
+    items: ['Spring Boot', '.NET', 'Node.js', 'Express', 'PostgreSQL', 'Kafka', 'GraphQL', 'JUnit 5', 'Testcontainers'],
+  },
+  {
+    label: 'Frontend and infra',
+    items: ['React', 'Angular', 'Playwright', 'Docker', 'GitHub Actions', 'Linux (systemd)', 'DigitalOcean', 'Git', 'Claude Code'],
   },
 ];

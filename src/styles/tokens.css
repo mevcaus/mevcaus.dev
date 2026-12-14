@@ -53,6 +53,8 @@
 
   --frame: 1040px;
   --gutter: 32px;
+  --log-rail: 200px;  /* dates and labels beside each entry */
+  --log-body: 680px;
   --section-gap: 96px;
   --radius: 4px;
   --ease: 120ms ease;

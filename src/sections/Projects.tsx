@@ -11,6 +11,7 @@ function Projects() {
         {PROJECTS.map((project) => (
           <article
             key={project.title}
+            id={project.id}
             className={`project-card${project.link ? '' : ' project-card--static'}${project.screenshot ? ' project-card--wide' : ''}`}
           >
             <div className="project-card-main">
