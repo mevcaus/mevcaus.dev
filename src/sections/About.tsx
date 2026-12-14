@@ -8,10 +8,7 @@ const STATS = [
 function About() {
   return (
     <section className="section section--alt" id="about">
-      <p className="section-label">About</p>
-      <h2 className="section-title">
-        A bit about me
-      </h2>
+      <h2 className="section-title">About</h2>
 
       <div className="about-grid">
         <div className="about-text">

@@ -25,12 +25,14 @@ function HomePage({ theme, toggleTheme }: HomePageProps) {
   return (
     <>
       <SiteHeader theme={theme} toggleTheme={toggleTheme} />
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
-      <Skills />
-      <Contact />
+      <main id="main">
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Contact />
+      </main>
       <Footer />
     </>
   );

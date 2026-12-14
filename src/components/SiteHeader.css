@@ -1,5 +1,24 @@
 /* Not sticky: it scrolls away with the page. Every target is 44px tall. */
 
+/* Hidden until a keyboard user tabs to it. */
+.skip-link {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-8);
+  z-index: 1;
+  padding: var(--space-12) var(--space-16);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  border-radius: var(--radius);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
 .site-header-inner {
   display: flex;
   align-items: center;

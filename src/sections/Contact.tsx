@@ -5,10 +5,7 @@ import SocialLinks from '../components/SocialLinks';
 function Contact() {
   return (
     <section className="section section--alt contact" id="contact">
-      <p className="section-label">Contact</p>
-      <h2 className="contact-heading">
-        Let's <span className="contact-heading-accent">talk.</span>
-      </h2>
+      <h2 className="section-title">Contact</h2>
       <p className="contact-subtitle">
         I'm looking for new grad software engineering roles starting
         January 2027, anywhere in the US: remote, hybrid, or on-site. If

@@ -5,10 +5,7 @@ import { PROJECTS } from '../data/projects';
 function Projects() {
   return (
     <section className="section section--alt" id="projects">
-      <p className="section-label">Projects</p>
-      <h2 className="section-title">
-        Selected projects
-      </h2>
+      <h2 className="section-title">Projects</h2>
 
       <div className="projects-grid">
         {PROJECTS.map((project) => (

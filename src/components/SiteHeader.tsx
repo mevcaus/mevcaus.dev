@@ -29,6 +29,9 @@ const LINKS: readonly NavLink[] = [
 function SiteHeader({ theme, toggleTheme }: SiteHeaderProps) {
   return (
     <header className="site-header">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <div className="site-header-inner">
         <a href="#top" className="site-mark" aria-label="mevcaus.dev, top of page">
           <RouteGlyph />

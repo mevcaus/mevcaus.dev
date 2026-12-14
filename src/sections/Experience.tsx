@@ -3,10 +3,7 @@ import { EXPERIENCE } from '../data/experience';
 function Experience() {
   return (
     <section className="section" id="work">
-      <p className="section-label">Experience</p>
-      <h2 className="section-title">
-        Where I've worked
-      </h2>
+      <h2 className="section-title">Work</h2>
 
       <div className="experience-list">
         {EXPERIENCE.map((job) => (
