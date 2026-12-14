@@ -24,3 +24,9 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Applied in the setup chat. Commit `baf9df7` on `loop`: shop-watch is now encore everywhere (projects, alt text, README) and the subscriber count is gone. The About stats card now shows "5 Merge requests at Truckstop" instead.
 - Brief updated with his answers (Truckstop numbers, story facts and limits, no photo, pick a plain RAG project name). Added a low priority story item to the backlog.
 - Next: backlog item 1, write DIRECTION.md.
+
+## History · 2026-12-14 15:00 · version history added
+
+- Mev asked to see every version so he can pick one he likes. Added `HISTORY.md` (newest first, live preview link plus desktop full page and mobile screenshots per version) and `tools/history.py`. Backfilled the live site (main), Cycle 1, and Cycle 1b.
+- Protocol now has a history step after every push, and a step for going back to an earlier version when Mev asks in "Mev's notes".
+- Next: backlog item 1, write DIRECTION.md (Cycle 2).

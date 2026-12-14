@@ -9,6 +9,7 @@ Files on this `loop-state` branch:
 - `LOG.md`: one entry per cycle, newest at the bottom
 - `QUESTIONS.md`: things only Mev can answer
 - `DIRECTION.md`: the current design direction (written by an early cycle)
+- `HISTORY.md` and `history/`: every version of the site with screenshots and a live preview link, newest first, so Mev can browse and pick
 
 The site code lives on the `loop` branch. Cloudflare Pages builds a preview of every push at https://loop.mevcaus-dev.pages.dev (the build check on each commit shows its status). Mev merges `loop` into `main` when he likes what he sees.
 
@@ -75,19 +76,21 @@ Each run does exactly one cycle.
 1. **Lock.** If `LOCK` exists on `loop-state` and its timestamp is less than 90 minutes old, another run is active: stop without changing anything. Otherwise write `LOCK` with the current UTC time, commit (`lock`), and push. If that push is rejected, stop.
 2. **Sync.** If `main` has commits that `loop` doesn't, merge `main` into `loop` first (Mev may have edited `main` directly).
 3. **Read.** This file, the last 10 entries of LOG.md, QUESTIONS.md, BACKLOG.md, and DIRECTION.md if it exists.
-4. **Apply answers.** For each newly answered question, copy the fact into "Answers from Mev" below, mark the question answered, and add or re-rank backlog items it unblocks.
-5. **Pick.** Take the top unblocked item in BACKLOG.md. If the backlog has fewer than 5 items, first run a critique pass (screenshot the current `loop` build, score it with the rubric) and add the weakest areas as items. If an item is too big for one cycle, split it and do the first piece.
-6. **Design.** Before coding, write 2 to 3 lines in your notes: what will change and how it serves the goal. Follow DIRECTION.md once it exists.
-7. **Build it.**
-8. **Verify.**
+4. **Apply Mev's notes.** If a note under "Mev's notes" asks to go back to or undo an earlier version (by cycle number or commit), that is this cycle's item: restore it with a new commit on `loop` (`git revert` the unwanted commits, or `git checkout <commit> -- <paths>` for part of the page), never by rewriting history. Then mark the note done by adding "(done in Cycle N)" after it.
+5. **Apply answers.** For each newly answered question, copy the fact into "Answers from Mev" below, mark the question answered, and add or re-rank backlog items it unblocks.
+6. **Pick.** Take the top unblocked item in BACKLOG.md. If the backlog has fewer than 5 items, first run a critique pass (screenshot the current `loop` build, score it with the rubric) and add the weakest areas as items. If an item is too big for one cycle, split it and do the first piece.
+7. **Design.** Before coding, write 2 to 3 lines in your notes: what will change and how it serves the goal. Follow DIRECTION.md once it exists.
+8. **Build it.**
+9. **Verify.**
    - `npm ci` (or `npm install` if the lockfile changed), then `npm run build`. It must pass with no new warnings.
    - Serve `build/` with SPA fallback and take Playwright screenshots (Python Playwright with Chromium works) of every changed page at 1440x900 and 390x844, in both themes if the site has a theme toggle. Look at every screenshot yourself.
    - No console errors on load.
    - `grep -rnP '[\x{2013}\x{2014}]' src public --include='*.ts*' --include='*.css' --include='*.html' --include='*.json' --include='*.md'` finds nothing, and no city or state appears in `src` or `public/index.html`.
-9. **Review.** For any change visible on the page, start a fresh reviewer agent that hasn't seen your work. Give it the Goal section, the Rubric, the screenshot paths, and the diff. Ask it to play a skeptical senior engineer and a busy technical recruiter, score each rubric line 1 to 10, and name the top 3 problems. Fix anything that is a regression or breaks a rule before committing. Add the rest to the backlog.
-10. **Commit and push** to `loop` with a message in Mev's style: `git -c push.negotiate=true push origin loop`.
-11. **Log.** Append to LOG.md: Denver date and time, the item, what changed (a few lines), review scores, and the next item. Update BACKLOG.md (remove what's done, add new ideas, re-rank so the top item is the highest impact on the goal). Add any questions to QUESTIONS.md.
-12. **Unlock.** Delete `LOCK`, commit the state files, and push `loop-state`.
+10. **Review.** For any change visible on the page, start a fresh reviewer agent that hasn't seen your work. Give it the Goal section, the Rubric, the screenshot paths, and the diff. Ask it to play a skeptical senior engineer and a busy technical recruiter, score each rubric line 1 to 10, and name the top 3 problems. Fix anything that is a regression or breaks a rule before committing. Add the rest to the backlog.
+11. **Commit and push** to `loop` with a message in Mev's style: `git -c push.negotiate=true push origin loop`.
+12. **Save the version to history.** From the `loop-state` checkout, run `python3 tools/history.py "Cycle N" <commit> <shots dir from step 9> "<one plain sentence on what changed>"`. It waits for the Cloudflare preview of that commit and adds screenshots plus the live link to the top of HISTORY.md. Re-take the screenshots first if you changed anything after step 9. Every cycle that pushes to `loop` gets a history entry.
+13. **Log.** Append to LOG.md: Denver date and time, the item, what changed (a few lines), review scores, and the next item. Update BACKLOG.md (remove what's done, add new ideas, re-rank so the top item is the highest impact on the goal). Add any questions to QUESTIONS.md.
+14. **Unlock.** Delete `LOCK`, commit the state files, and push `loop-state`.
 
 ## Rubric (score each 1 to 10)
 

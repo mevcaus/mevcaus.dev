@@ -1,0 +1,34 @@
+# Version history
+
+Every version of the site the loop has made, newest first. Each one has a link to that exact version live (Cloudflare keeps a preview for every commit), a full-page desktop screenshot, and the top of the page on mobile. All screenshots are in dark mode.
+
+**To go back to one you liked,** add a line under "Mev's notes" at the bottom of `SITE_LOOP.md`, for example `Go back to the Cycle 7 hero` or `Undo Cycle 9`. The next run restores it with a new commit. Nothing is ever deleted, so you can always change your mind.
+
+<!-- entries -->
+
+## Cycle 1b (your answers) · Dec 14, 2:50 PM · `baf9df7`
+
+Renamed shop-watch to encore everywhere and removed the subscriber count.
+
+[Open this version live](https://000e483f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1450-baf9df7/desktop.jpg" width="480" alt="Cycle 1b (your answers) desktop, full page"> <img src="history/2026-12-14-1450-baf9df7/mobile.jpg" width="195" alt="Cycle 1b (your answers) mobile, top of page">
+
+
+## Cycle 1 · Dec 14, 2:31 PM · `5231636`
+
+Added the Truckstop internship as your first experience entry, updated the hero, About, and skills, and removed your location.
+
+[Open this version live](https://05747c57.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1431-5231636/desktop.jpg" width="480" alt="Cycle 1 desktop, full page"> <img src="history/2026-12-14-1431-5231636/mobile.jpg" width="195" alt="Cycle 1 mobile, top of page">
+
+
+## Before the loop (live on mevcaus.dev now) · Oct 14, 3:38 PM · `90edf55`
+
+The site as it is on main today, last changed Oct. 14. This is your starting point.
+
+[Open this version live](https://mevcaus.dev)
+
+<img src="history/2026-10-14-1538-90edf55/desktop.jpg" width="480" alt="Before the loop (live on mevcaus.dev now) desktop, full page"> <img src="history/2026-10-14-1538-90edf55/mobile.jpg" width="195" alt="Before the loop (live on mevcaus.dev now) mobile, top of page">
+
