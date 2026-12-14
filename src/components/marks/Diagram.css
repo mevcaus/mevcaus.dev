@@ -1,0 +1,37 @@
+/* Same ink as the hero route: --text-2 lines and open stops, one accent dot. */
+
+.diagram {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.diagram-line {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+}
+
+.diagram-stop {
+  fill: var(--bg);
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+}
+
+.diagram-dot {
+  fill: var(--accent);
+}
+
+.diagram-label,
+.diagram-note {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.diagram-label {
+  fill: var(--text-2);
+}
+
+.diagram-note {
+  fill: var(--text-3);
+}

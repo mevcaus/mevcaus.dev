@@ -1,4 +1,11 @@
 import { GITHUB_URL } from './contact';
+import {
+  ENCORE_DIAGRAM,
+  GOPROXY_DIAGRAM,
+  JAVADROPBOX_DIAGRAM,
+  SUPPORT_ASSISTANT_DIAGRAM,
+} from './diagrams';
+import type { DiagramSpec } from './diagrams';
 
 export interface ProjectLink {
   label: string;
@@ -21,6 +28,8 @@ export interface Project {
   /** Short line in the left column: where the code lives. */
   kind: string;
   summary: string;
+  /** How it's put together, drawn like the hero's route. */
+  diagram: DiagramSpec;
   /** What I did and why, one per item. */
   decisions: string[];
   /** The honest gap, or what's changing. */
@@ -42,6 +51,7 @@ export const PROJECTS: Project[] = [
     kind: 'Public repo',
     summary:
       'Self-hosted file storage modeled on Dropbox: a Spring Boot REST API, PostgreSQL, and a React front end, with file versioning, signed share links, and an audit log.',
+    diagram: JAVADROPBOX_DIAGRAM,
     decisions: [
       'I kept the filesystem as the source of truth for files and PostgreSQL for ownership, versions, and audit history, so files added outside the app (scp, a mounted drive) still show up.',
       'Every POST was failing with 403. I traced it to Spring Security\'s deferred CSRF token loading, which a JSON-only SPA never triggers. I turned it off and added an Axios interceptor that sends the token in X-XSRF-TOKEN.',
@@ -63,6 +73,7 @@ export const PROJECTS: Project[] = [
     kind: 'Public repo',
     summary:
       'A Layer 7 HTTP load balancer written with only Go\'s standard library, no external dependencies.',
+    diagram: GOPROXY_DIAGRAM,
     decisions: [
       'It routes with round robin or least connections, with active health checks on the backends.',
       'I kept the shared routing state in lock-free sync/atomic counters. 26 tests run under go test -race, including one that hits the counters from 1,000 goroutines and checks the exact totals.',
@@ -75,6 +86,7 @@ export const PROJECTS: Project[] = [
     name: 'encore',
     kind: 'Private repo, running since Sep. 2026',
     summary: 'A restock and price-drop alert service for Shopify stores, on Discord.',
+    diagram: ENCORE_DIAGRAM,
     decisions: [
       'I wrote a Go service that watches about 300 Shopify listings, polling every 30 seconds with jitter, and posts restocks and price drops to Discord with one-tap cart links.',
       'I run it on a DigitalOcean droplet under a hardened systemd unit behind Caddy TLS, with Bash and PowerShell scripts for go vet, cross-compiling, health checks, and rollback.',
@@ -100,6 +112,7 @@ export const PROJECTS: Project[] = [
     kind: 'Internal tool at Boise State',
     summary:
       'A RAG assistant for Boise State\'s IT help desk that answers questions from past tickets and KB articles.',
+    diagram: SUPPORT_ASSISTANT_DIAGRAM,
     decisions: [
       'I exported 20,000+ ServiceNow tickets and wrote a Python script that uses regex to strip phone numbers, emails, and other personal info from every ticket before indexing.',
       'I built it on Claude Sonnet 5, which I picked after testing other LLMs.',

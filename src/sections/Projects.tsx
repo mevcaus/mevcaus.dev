@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { GITHUB_PROFILE, PROJECTS } from '../data/projects';
 import type { Project, ProjectLink } from '../data/projects';
+import Diagram from '../components/marks/Diagram';
 import './Projects.css';
 
 function LinkTo({ link }: { link: ProjectLink }) {
@@ -23,6 +24,10 @@ function ProjectEntry({ project }: { project: Project }) {
       <h3 className="log-title">{project.name}</h3>
       <p className="log-meta">{project.kind}</p>
       <p className="log-text project-summary">{project.summary}</p>
+
+      <div className="project-diagram">
+        <Diagram spec={project.diagram} />
+      </div>
 
       <ul className="project-decisions">
         {project.decisions.map((text) => (
