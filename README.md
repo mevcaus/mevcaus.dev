@@ -140,7 +140,7 @@ Type checks the site and the Node files (`npm run typecheck`), then writes the b
 npm run lint
 ```
 
-Runs ESLint with the TypeScript, React hooks, and jsx-a11y rules, then checks that every project diagram fits a 320px phone and no two of its labels overlap.
+Runs ESLint with the TypeScript, React hooks, and jsx-a11y rules, then checks that every project diagram fits a 320px phone and no label overlaps another label, a stop, or a line.
 
 ```bash
 npm test

@@ -1,6 +1,7 @@
 // Checks the project diagrams in src/data/diagrams.ts without a browser:
 // every diagram fits a 320px phone (288px), every label and stop stays
-// inside its drawing, and no two labels overlap. Labels are 12px Plex Mono,
+// inside its drawing, and no label overlaps another label, a stop, or a
+// line. Labels are 12px Plex Mono,
 // which is 7.2px a character, so their boxes can be worked out from the
 // text alone.
 //
@@ -17,6 +18,7 @@ const CHAR = 7.2; // 12px Plex Mono advance
 const ASCENT = 9; // cap height and a little, above the baseline
 const DESCENT = 3; // below the baseline (commas, the tail of a p)
 const STOP_RADIUS = 6; // 4.5 plus half the 1.5 stroke, rounded up
+const HALF_STROKE = 0.75; // lines are 1.5px
 
 /** @typedef {import('../src/data/diagrams').DiagramLabel} DiagramLabel */
 /** @typedef {import('../src/data/diagrams').DiagramSpec} DiagramSpec */
@@ -38,6 +40,40 @@ function labelBox({ x, y, text, anchor = 'start' }) {
   const width = text.length * CHAR;
   const left = anchor === 'start' ? x : anchor === 'middle' ? x - width / 2 : x - width;
   return { left, right: left + width, top: y - ASCENT, bottom: y + DESCENT };
+}
+
+/**
+ * The boxes the lines cover. Diagrams draw only straight runs, so path data
+ * is M, H, and V commands with absolute coordinates; anything else throws.
+ * @param {string} path
+ * @returns {Box[]}
+ */
+function lineBoxes(path) {
+  const tokens = path.trim().split(/\s+/);
+  /** @type {Box[]} */
+  const boxes = [];
+  let x = NaN;
+  let y = NaN;
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    const command = token[0];
+    const value = Number(token.slice(1));
+    if (command === 'M') {
+      x = value;
+      y = Number(tokens[++i]);
+      continue;
+    }
+    const [toX, toY] = command === 'H' ? [value, y] : command === 'V' ? [x, value] : [NaN, NaN];
+    if (Number.isNaN(toX) || Number.isNaN(toY)) throw new Error(`can't read "${token}" in "${path}"`);
+    boxes.push({
+      left: Math.min(x, toX) - HALF_STROKE,
+      right: Math.max(x, toX) + HALF_STROKE,
+      top: Math.min(y, toY) - HALF_STROKE,
+      bottom: Math.max(y, toY) + HALF_STROKE,
+    });
+    [x, y] = [toX, toY];
+  }
+  return boxes;
 }
 
 /** @param {Box} a @param {Box} b */
@@ -71,6 +107,18 @@ for (const [name, spec] of Object.entries(diagrams)) {
   for (const { x, y } of spec.stops) {
     if (x - STOP_RADIUS < 0 || x + STOP_RADIUS > spec.width || y - STOP_RADIUS < 0 || y + STOP_RADIUS > spec.height) {
       fail(`the stop at ${x},${y} runs outside the drawing`);
+    }
+    const stop = { left: x - STOP_RADIUS, right: x + STOP_RADIUS, top: y - STOP_RADIUS, bottom: y + STOP_RADIUS };
+    for (const { label, box } of boxes) {
+      if (overlaps(box, stop)) fail(`"${label.text}" overlaps the stop at ${x},${y}`);
+    }
+  }
+
+  for (const path of spec.lines) {
+    for (const line of lineBoxes(path)) {
+      for (const { label, box } of boxes) {
+        if (overlaps(box, line)) fail(`"${label.text}" overlaps the line "${path}"`);
+      }
     }
   }
 }
