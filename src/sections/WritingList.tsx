@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { POST_INDEX } from '../data/postIndex';
 import PostRow from '../components/PostRow';
+import HiringAsk from '../components/HiringAsk';
 import { SITE_TITLE, pageTitle } from '../data/site';
 
 function WritingList() {
@@ -20,6 +21,8 @@ function WritingList() {
       {POST_INDEX.map((post) => (
         <PostRow key={post.slug} post={post} heading="h2" />
       ))}
+
+      <HiringAsk />
     </section>
   );
 }

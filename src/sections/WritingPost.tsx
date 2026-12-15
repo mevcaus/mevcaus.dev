@@ -5,9 +5,9 @@ import { POSTS } from '../data/posts';
 import type { PostBlock } from '../data/posts';
 import { formatDate } from '../utils/date';
 import { SITE_TITLE, pageTitle } from '../data/site';
-import { EMAIL } from '../data/contact';
 import RouteLine from '../components/RouteLine';
 import InlineText from '../components/InlineText';
+import HiringAsk from '../components/HiringAsk';
 import './WritingPost.css';
 
 function WritingPost({ slug }: { slug: string }) {
@@ -39,17 +39,7 @@ function WritingPost({ slug }: { slug: string }) {
         {post.body.map((block, i) => renderBlock(block, i))}
       </div>
 
-      {/* Every post ends with the ask, since someone who read this far is
-          the reader most likely to write. */}
-      <footer className="post-footer">
-        <p className="post-ask">
-          I'm looking for a new grad backend or full-stack role starting early
-          2027, anywhere in the US. If you're hiring for one, email me at{' '}
-          <a className="link" href={`mailto:${EMAIL}`}>
-            {EMAIL}
-          </a>
-          .
-        </p>
+      <HiringAsk>
         <p className="post-links">
           <Link className="text-link" to="/writing">
             All writing
@@ -58,7 +48,7 @@ function WritingPost({ slug }: { slug: string }) {
             Contact
           </Link>
         </p>
-      </footer>
+      </HiringAsk>
     </article>
   );
 }

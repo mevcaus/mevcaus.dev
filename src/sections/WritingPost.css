@@ -3,8 +3,7 @@
    --bg-code with its file name above it. */
 
 .post-header,
-.post-body > p,
-.post-footer {
+.post-body > p {
   max-width: var(--log-body);
 }
 
@@ -26,8 +25,7 @@
   margin-top: var(--space-48);
 }
 
-.post-body > p,
-.post-ask {
+.post-body > p {
   color: var(--text);
   line-height: 1.7;
   overflow-wrap: break-word; /* long identifiers like fileMetadataRepository.findByPath(...) */
@@ -56,8 +54,7 @@
 
 /* Links inside a sentence (.link) keep the line's own height; inline
    links are exempt from the 44px target size. */
-.post-body > p .link,
-.post-ask .link {
+.post-body > p .link {
   text-underline-offset: 3px;
 }
 
@@ -94,14 +91,7 @@
   color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
-/* The ask and the way back, under a hairline like the one between home
-   page sections. */
-.post-footer {
-  margin-top: var(--space-48);
-  padding-top: var(--space-32);
-  border-top: 1px solid var(--rule);
-}
-
+/* The way back, under the ask (components/HiringAsk). */
 .post-links {
   display: flex;
   flex-wrap: wrap;
@@ -135,8 +125,7 @@
     margin-top: 0;
   }
 
-  .post-body > :not(.post-code, .post-route),
-  .post-footer {
+  .post-body > :not(.post-code, .post-route) {
     margin-left: var(--log-indent);
   }
 }

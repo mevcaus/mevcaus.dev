@@ -84,10 +84,11 @@ button:focus:not(:focus-visible) {
   }
 }
 
-/* Print: no header or post footer, ink on white. */
+/* Print: no header or links back into the site, ink on white. The ask
+   stays, since it's the one place a printed post gives the email. */
 @media print {
   .site-header,
-  .post-footer {
+  .post-links {
     display: none !important;
   }
 
