@@ -39,8 +39,8 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    /* Sections pad their text by --space-xl, so measure from there. */
-    left: calc(var(--space-xl) - var(--rail-offset));
+    /* Sections pad their text by --gutter, so measure from there. */
+    left: calc(var(--gutter) - var(--rail-offset));
     width: var(--rail-line);
     background: var(--rail-color);
   }
@@ -48,7 +48,7 @@
   /* Stop the line at the last heading's center. */
   main > .section:last-child::after {
     bottom: auto;
-    height: calc(var(--space-section) + var(--fs-heading) * 0.6);
+    height: calc(var(--section-gap) + var(--fs-heading) * 0.6);
   }
 
   .section-title {

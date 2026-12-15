@@ -6,44 +6,6 @@
   box-sizing: border-box;
 }
 
-/* Old names, pointed at the tokens in styles/tokens.css so every section
-   picks up the new look at once. Each section rebuild deletes the names it
-   no longer uses, until this block is gone. */
-:root {
-  --color-bg-raised: var(--bg-code);
-  --color-bg-card: var(--bg);
-  --color-bg-card-hover: var(--bg-code);
-
-  --color-text-primary: var(--text);
-  --color-text-secondary: var(--text-2);
-
-  --color-accent: var(--accent);
-
-  --font-serif: var(--font-sans);
-
-  --text-sm: var(--fs-small);
-  --text-base: var(--fs-body);
-  --text-md: var(--fs-title);
-  --text-lg: var(--fs-title);
-  --text-section: var(--fs-heading);
-
-  --space-sm: var(--space-12);
-  --space-lg: var(--space-24);
-  --space-xl: var(--space-32);
-  --space-2xl: var(--space-48);
-  --space-section: var(--section-gap);
-
-  --radius-sm: var(--radius);
-  --radius-md: var(--radius);
-  --radius-lg: var(--radius);
-  --radius-xl: var(--radius);
-
-  --transition-fast: var(--ease);
-  --transition-base: var(--ease);
-
-  --max-width: var(--frame);
-}
-
 /* The page is a column at least one screen tall, and main takes the spare
    room, so the footer sits at the bottom of short pages like /writing. */
 #root {
