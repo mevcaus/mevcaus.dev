@@ -5,18 +5,29 @@ import { RESUME_URL } from '../data/contact';
 import { NAME } from '../data/site';
 import './SiteHeader.css';
 
-interface NavLink {
+// Each link is exactly one kind, so a link with no target, or with two
+// kinds of target, is a type error.
+type NavLink = {
   label: string;
-  // A section of the home page (#work). On the home page the link scrolls
-  // there; from other pages it goes to /#work, or to page if there is one.
-  section?: string;
-  // A page inside the app (/writing): the router opens it without a
-  // reload, and it's marked current on that page and the pages under it.
-  page?: string;
-  // Anything else, like the resume PDF, is a plain link.
-  href?: string;
+  // Hidden at 640px and below, where the header has no room for it.
   wideOnly?: boolean;
-}
+} & (
+  | {
+      // A section of the home page (#work). On the home page the link
+      // scrolls there; from other pages it goes to /#work, or to page if
+      // there is one. A page (/writing) opens without a reload and is marked
+      // current on that page and the pages under it.
+      section: `#${string}`;
+      page?: `/${string}`;
+      href?: never;
+    }
+  | {
+      // Anything else, like the resume PDF, is a plain link.
+      href: string;
+      section?: never;
+      page?: never;
+    }
+);
 
 const LINKS: readonly NavLink[] = [
   { label: 'Work', section: '#work' },
@@ -27,7 +38,8 @@ const LINKS: readonly NavLink[] = [
 ];
 
 function NavItem({ link, pathname }: { link: NavLink; pathname: string }) {
-  if (link.section && pathname === '/') return <a href={link.section}>{link.label}</a>;
+  if (link.href !== undefined) return <a href={link.href}>{link.label}</a>;
+  if (pathname === '/') return <a href={link.section}>{link.label}</a>;
   if (link.page) {
     const current =
       pathname === link.page ? 'page' : pathname.startsWith(`${link.page}/`) ? 'true' : undefined;
@@ -37,8 +49,7 @@ function NavItem({ link, pathname }: { link: NavLink; pathname: string }) {
       </Link>
     );
   }
-  if (link.section) return <Link to={`/${link.section}`}>{link.label}</Link>;
-  return <a href={link.href}>{link.label}</a>;
+  return <Link to={`/${link.section}`}>{link.label}</Link>;
 }
 
 function SiteHeader() {
