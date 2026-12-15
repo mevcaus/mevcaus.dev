@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 120 · Dec 15, 3:47 AM · `837d2fb`
+
+The GPA sits beside the degree in the Education row, so neither education paragraph ends on a lone short line.
+
+[Open this version live](https://d1dc76cb.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0347-837d2fb/desktop.jpg" width="480" alt="Cycle 120 desktop, full page"> <img src="history/2026-12-15-0347-837d2fb/mobile.jpg" width="195" alt="Cycle 120 mobile, top of page">
+
+
 ## Cycle 118 · Dec 15, 3:18 AM · `2fcf442`
 
 The Truckstop post's route has a caption saying Truckstop's internal names are left out, and that aside is gone from the paragraph under it.
