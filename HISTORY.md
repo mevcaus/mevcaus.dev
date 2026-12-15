@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 121 · Dec 15, 3:58 AM · `1cd6de7`
+
+Lines no longer break inside hyphenated words (lock-free, self-serve, pre-existing) anywhere on the site, including the posts.
+
+[Open this version live](https://27d23cf9.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0358-1cd6de7/desktop.jpg" width="480" alt="Cycle 121 desktop, full page"> <img src="history/2026-12-15-0358-1cd6de7/mobile.jpg" width="195" alt="Cycle 121 mobile, top of page">
+
+
 ## Cycle 120 · Dec 15, 3:47 AM · `837d2fb`
 
 The GPA sits beside the degree in the Education row, so neither education paragraph ends on a lone short line.
