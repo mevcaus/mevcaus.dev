@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 233 · Dec 15, 2:23 PM · `413efde`
+
+Code blocks in posts are Tab stops only while they scroll sideways, so keyboard users skip the four that never do.
+
+[Open this version live](https://9463a46d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1423-413efde/desktop.jpg" width="480" alt="Cycle 233 desktop, full page"> <img src="history/2026-12-15-1423-413efde/mobile.jpg" width="195" alt="Cycle 233 mobile, top of page">
+
+
 ## Cycle 230 · Dec 15, 2:14 PM · `e1923a4`
 
 The theme toggle's screen reader name is right from first paint for light-mode visitors, not only after the app loads.
