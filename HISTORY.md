@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 17 · Dec 14, 5:18 PM · `666dba5`
+
+Same page; the link preview image is new: name, the one line role, and the route line, ink on paper, 22 KB instead of 528 KB.
+
+[Open this version live](https://1f5f793b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1718-666dba5/desktop.jpg" width="480" alt="Cycle 17 desktop, full page"> <img src="history/2026-12-14-1718-666dba5/mobile.jpg" width="195" alt="Cycle 17 mobile, top of page">
+
+
 ## Cycle 16 · Dec 14, 5:16 PM · `5531037`
 
 Same look; the page title, search and link preview text, and structured data now say BS in Computer Science (Dec. 2026) and looking for a role starting early 2027, instead of CS senior.

@@ -173,4 +173,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - The title is "Mevludin (Mev) Causevic | Software Engineer". The description, Open Graph, and Twitter text now say: intern at Truckstop, BS in CS from Boise State (Dec. 2026), looking for a new grad backend or full-stack role starting early 2027, anywhere in the US (it said "CS senior, graduating December 2026", which goes stale this month). JSON-LD adds the description, the email, and `knowsAbout` with his main stack. No location. Writing page titles now come from `src/data/site.ts` so they match.
 - Verified: build passes with no warnings, JSON-LD parses, titles checked on /, /writing, the post, and after navigating home, no console errors, screenshots of / and /writing. Dash and location checks clean.
 - Review (fresh agent, short, no visible change): ship it. Fixed before commit: the description dropped "anywhere in the US" and ended abruptly, and the stack keywords were gone from the head (now in `knowsAbout`).
-- Next: backlog 3, the share image (backlog 1 still needs WebFetch; backlog 2 is best after question 11).
+
+## Cycle 17 · 2026-12-14 17:19 · share image
+
+- Item: backlog 3, the share image (second piece of SEO and sharing). Commit `666dba5` on `loop`.
+- New `public/og-image.png` (1200x630): the route glyph and mevcaus.dev, "Mev Causevic", the one line role (intern at Truckstop, new grad backend or full-stack role starting early 2027), and the route line with labels alternating above and below, Angular filled in the accent. 22 KB, was 528 KB. It's rendered from `scripts/og-image.html` with the site's own fonts by `scripts/og_image.py` (Playwright, then a 64 color palette), so it can be regenerated when the copy changes. README lists the two scripts.
+- Verified: build passes, no console errors, dash and location checks clean, the image checked at full size.
+- Review (fresh agent, short): ship after small fixes. Fixed before commit: route labels were unreadable at preview size (now 22px and darker), the route was indented from the text edge (now edge to edge), and too much empty space above the route (bigger name and lead).
+- Run ended after cycles 9 to 17 (deadline 17:22). Next: backlog 1 if WebFetch is available, otherwise backlog 2, the Truckstop write-up.
