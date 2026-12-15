@@ -1,5 +1,13 @@
 /* Work uses the shared log layout (styles/log.css). This file only adds
-   the stack list, whose labels sit in the date column. */
+   the stack list, whose labels sit in the date column, and one rule for
+   the education row. */
+
+/* The education row's last paragraph ended on "college student." alone.
+   Only this row: on the longer job paragraphs, `pretty` moves words that
+   read fine. */
+.education .log-text {
+  text-wrap: pretty;
+}
 
 .log-row > .stack {
   grid-column: 1 / -1;

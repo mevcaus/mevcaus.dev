@@ -49,6 +49,12 @@ button {
   color: inherit;
 }
 
+/* Keeps a hyphenated word ("full-stack", "first-generation") from
+   breaking at its hyphen. */
+.nowrap {
+  white-space: nowrap;
+}
+
 img {
   max-width: 100%;
   display: block;

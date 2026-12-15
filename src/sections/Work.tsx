@@ -8,6 +8,15 @@ function MonthTime({ value }: { value: Month }) {
   return <time dateTime={value}>{formatMonth(value)}</time>;
 }
 
+// Each hyphenated word ("first-generation", "one-on-one") is kept whole, so
+// a line never breaks at its hyphen. The split keeps the words at odd
+// indexes.
+function keepCompounds(text: string) {
+  return text
+    .split(/(\w+(?:-\w+)+)/)
+    .map((piece, i) => (i % 2 === 1 ? <span key={i} className="nowrap">{piece}</span> : piece));
+}
+
 // A fragment, not a wrapper: each paragraph is its own item in the row's
 // grid.
 function LogText({ paragraphs }: { paragraphs: string[] }) {
@@ -15,7 +24,7 @@ function LogText({ paragraphs }: { paragraphs: string[] }) {
     <>
       {paragraphs.map((text) => (
         <p key={text} className="log-text">
-          {text}
+          {keepCompounds(text)}
         </p>
       ))}
     </>
@@ -54,11 +63,12 @@ function Work() {
         <JobEntry key={job.org} job={job} />
       ))}
 
-      {/* Titled like Stack below, so the degree doesn't read as a job. */}
-      <article className="log-row">
+      {/* Titled like Stack below, so the degree doesn't read as a job. The
+          GPA sits beside the degree, where a resume puts it. */}
+      <article className="log-row education">
         <h3 className="log-title">Education</h3>
         <p className="log-sub">
-          {EDUCATION.degree}, {EDUCATION.school}
+          {EDUCATION.degree}, {EDUCATION.school}, {EDUCATION.gpa}
         </p>
         <p className="log-meta">
           <MonthTime value={EDUCATION.end} />

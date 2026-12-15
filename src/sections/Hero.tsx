@@ -12,7 +12,7 @@ function Hero() {
         <p className="hero-lead">
           I'm a software engineering intern at Truckstop, with a BS in computer
           science from Boise State (December&nbsp;2026). I'm looking for a new
-          grad backend or <span className="hero-keep">full-stack</span> role
+          grad backend or <span className="nowrap">full-stack</span> role
           starting early 2027, anywhere in the US.
         </p>
 
