@@ -3,17 +3,18 @@
    reads like the hero's route. It leaves the route's first stop, turns
    down, and ends at the last heading. Only sections that follow the hero
    draw it, since other pages have no route to leave from. Static, no
-   scroll effects. Hidden where there's no room outside the text column. */
+   scroll effects. Where there's no room outside the text column, only
+   the stops remain, inline before each heading. */
+
+.hero,
+.section {
+  --rail-offset: 40px; /* from the text edge to the rail */
+  --rail-line: 1px;
+  --rail-stop: 11px;
+  --rail-color: var(--text-3);
+}
 
 @media (min-width: 1200px) {
-  .hero,
-  .section {
-    --rail-offset: 40px; /* from the text edge to the rail */
-    --rail-line: 1px;
-    --rail-stop: 11px;
-    --rail-color: var(--text-3);
-  }
-
   .section {
     position: relative;
   }
@@ -68,6 +69,26 @@
     border: 1.5px solid var(--rail-color);
     border-radius: 50%;
     background: var(--bg);
+  }
+}
+
+/* Narrower screens have no room for the line, so only the stops remain,
+   inline before each home section heading, laid out like the phone route's
+   stops. Sections then outrank the hairlines between their entries. */
+@media (width < 1200px) {
+  .hero ~ .section .section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+  }
+
+  .hero ~ .section .section-title::before {
+    content: '';
+    flex: none;
+    width: var(--rail-stop);
+    height: var(--rail-stop);
+    border: 1.5px solid var(--rail-color);
+    border-radius: 50%;
   }
 }
 
