@@ -34,9 +34,9 @@ export const JOBS: Job[] = [
     start: '2025-02',
     end: '2026-12',
     paragraphs: [
-      'I built a support assistant for the help desk team, on my own, in about a month. It answers questions from 20,000+ past tickets and KB articles, and about 20 coworkers use it.',
+      'I built a support assistant for the help desk team, on my own, in about a month. Coworkers ask it questions, and it answers from past tickets and KB articles.',
     ],
-    link: { href: '#support-assistant', label: 'More in Projects' },
+    link: { href: '#support-assistant', label: 'How I built it' },
   },
   {
     org: 'Hack Reactor',
