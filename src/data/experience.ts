@@ -42,7 +42,9 @@ export const JOBS: Job[] = [
     start: '2025-02',
     end: '2026-12',
     paragraphs: [
-      'I built a support assistant for the help desk in about a month, on my own. It answers questions from 20,000+ past ServiceNow tickets and the 100 most popular KB articles. About 20 coworkers use it.',
+      // The hero and Projects give the counts and who uses it. No-break
+      // spaces keep the model's name whole and the last word off a line alone.
+      'I built the help desk\'s support assistant on my own in about a month. It uses Claude\u00a0Sonnet\u00a05 and RAG over past ServiceNow tickets and KB\u00a0articles.',
     ],
     link: { href: '#support-assistant', label: 'How I built the support assistant' },
   },
