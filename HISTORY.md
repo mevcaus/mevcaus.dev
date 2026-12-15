@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 84 · Dec 15, 12:01 AM · `3691ada`
+
+The GoProxy and encore bullets now show sync/atomic, go test -race, go vet, and /health as code, like X-XSRF-TOKEN in JavaDropbox.
+
+[Open this version live](https://84658ec7.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0001-3691ada/desktop.jpg" width="480" alt="Cycle 84 desktop, full page"> <img src="history/2026-12-15-0001-3691ada/mobile.jpg" width="195" alt="Cycle 84 mobile, top of page">
+
+
 ## Cycle 83 · Dec 14, 11:51 PM · `49363a3`
 
 The encore screenshot is no longer a hidden link; its caption now ends with a visible Full size link to the PNG.
