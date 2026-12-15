@@ -55,6 +55,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 28. **The encore screenshot (optional).** A reviewer in Cycle 191 pointed out that the Discord alert on the site shows a real store's domain and an album title. It isn't against any rule, but a visitor could read it as a drop bot pointed at one shop. Keep it as is, or should the loop blur those two details (or swap in a different alert)?
    Answer:
 
+29. **Your resume PDF still says "10 paying subscribers".** The site links `resume.pdf` from the hero's second button, the header, Contact, and the footer. The PDF (Oct. 14) still calls encore "shop-watch" and says it "alerts 10 paying subscribers", while your Dec 14 answer says to call it encore and never mention a subscriber count. It also lists the help desk job as "Present" and has no Truckstop. The loop can't edit the PDF (hard rule 7). Do you want to upload a new one before merging, or should the site keep linking this one until then?
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
