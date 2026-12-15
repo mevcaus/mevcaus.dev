@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 62 · Dec 14, 10:03 PM · `ad71cfb`
+
+Home page sections now sit one gap apart (96px desktop, 64px phones) instead of two, so the page is about 290px shorter on desktop.
+
+[Open this version live](https://d973e308.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2203-ad71cfb/desktop.jpg" width="480" alt="Cycle 62 desktop, full page"> <img src="history/2026-12-14-2203-ad71cfb/mobile.jpg" width="195" alt="Cycle 62 mobile, top of page">
+
+
 ## Cycle 61 · Dec 14, 9:58 PM · `35eb691`
 
 Both posts now end with the same short ask (the role Mev wants and his email) above the links back, instead of only the Truckstop post.

@@ -532,3 +532,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint, typecheck, and build pass with no warnings, all 16 smoke checks pass, screenshots of every route at 1440 and 390 in both themes plus crops of both post endings. Dash check clean.
 - Review (fresh agent): copy 7, craft 7, accessibility 9, code 8, reach-out 6 on the first draft. Adopted before commit: body color and line height instead of `--text-2` (in grey it looked like the site's colophon right below it), the new second sentence, and one shared link underline rule. Not done: dropping "Contact" (that section also has LinkedIn, GitHub, and the form).
 - Next: section spacing.
+
+## Cycle 62 · 2026-12-14 22:03 · sections one gap apart
+
+- Item: backlog 1, section spacing (from the Cycle 59 critique). Commit `ad71cfb` on `loop`. CSS only.
+- `.section` padded `--section-gap` on top and bottom, so home sections sat two gaps apart (about 192px at 1440, 128 on phones), against the 96 and 64 in DIRECTION.md. Sections now pad only their top, and `#root > main` pads the page's bottom once. The home page is 288px shorter at 1440 and 192px shorter at 390. /writing, both posts, and the 404 have one section each and are pixel identical to Cycle 61.
+- Verified: lint, typecheck, and build pass with no warnings, all 16 smoke checks pass (the rail one included), full-res crops of the Stack to Projects and Writing to Contact joins: the rail line is continuous and each stop sits on its heading. Dash check clean.
+- Review (fresh agent): taste 8, craft 7, "the new rhythm is better". Fixed before commit: the first version put the page's bottom padding on `.section:last-child`, which anything added after Contact would break; it now lives on `main`, and the result is pixel identical. Added to backlog: a section hairline on phones, the 160px hero to Work gap, and the rail's own `:last-child` end.
+- Next: one date format.
