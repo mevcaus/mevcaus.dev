@@ -1,4 +1,11 @@
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, LOOKING_FOR, RESUME_URL } from '../data/contact';
+import {
+  EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  LOOKING_FOR,
+  RESUME_URL,
+  mailtoWithSubject,
+} from '../data/contact';
 import ContactForm from '../components/ContactForm';
 import CopyButton from '../components/CopyButton';
 import InlineText from '../components/InlineText';
@@ -17,12 +24,20 @@ function Contact() {
           </a>
           <CopyButton text={EMAIL} what="email address" copiedMessage="Email address copied" />
         </p>
-        {/* Two things the page tells, so an engineer has something to ask.
-            The no-break space keeps "JavaDropbox." off a line of its own. */}
+        {/* Two things the page tells, so an engineer has something to ask,
+            each a mailto link with its subject filled in. The no-break space
+            keeps "JavaDropbox." off a line of its own. */}
         <p className="log-text">
           <InlineText text={LOOKING_FOR} /> Write if you're hiring for one. You
-          can also ask me about the join we didn't ship at Truckstop, or what
-          I'd change in&nbsp;JavaDropbox.
+          can also ask me about{' '}
+          <a className="link" href={mailtoWithSubject('Question about the Truckstop join')}>
+            the join we didn't ship at Truckstop
+          </a>
+          , or{' '}
+          <a className="link" href={mailtoWithSubject('Question about JavaDropbox')}>
+            what I'd change in&nbsp;JavaDropbox
+          </a>
+          .
         </p>
       </div>
 
