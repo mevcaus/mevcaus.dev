@@ -27,14 +27,16 @@ export function matchRoute(pathname: string): Route {
     return { page: 'notFound' };
   }
 
-  if (section === 'writing') return { page: 'post', slug: decode(second) };
+  if (section === 'writing') return { page: 'post', slug: safeDecode(second) };
   return { page: 'notFound' };
 }
 
-function decode(segment: string): string {
+/** Percent-decodes a path or segment ("/caf%C3%A9" to "/café"), or returns
+    it as is when it isn't valid encoding ("/%E0"). */
+export function safeDecode(path: string): string {
   try {
-    return decodeURIComponent(segment);
+    return decodeURIComponent(path);
   } catch {
-    return segment;
+    return path;
   }
 }

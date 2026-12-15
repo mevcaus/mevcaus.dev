@@ -1,6 +1,6 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { matchRoute } from './routes.ts';
+import { matchRoute, safeDecode } from './routes.ts';
 
 describe('matchRoute', () => {
   test('matches each page', () => {
@@ -29,5 +29,15 @@ describe('matchRoute', () => {
     for (const path of ['/missing', '/writing/a/b', '/writing//a', '/resume/x', '/projects']) {
       assert.deepEqual(matchRoute(path), { page: 'notFound' }, path);
     }
+  });
+});
+
+describe('safeDecode', () => {
+  test('decodes a whole path for the 404 page', () => {
+    assert.equal(safeDecode('/caf%C3%A9/menu'), '/café/menu');
+  });
+
+  test('keeps a path as is when it is not valid encoding', () => {
+    assert.equal(safeDecode('/%E0%A4%A'), '/%E0%A4%A');
   });
 });

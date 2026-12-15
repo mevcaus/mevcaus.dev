@@ -1,20 +1,13 @@
 import { Link, usePathname } from './router';
+import { safeDecode } from './routes';
 import { EMAIL } from './data/contact';
 import { pageTitle } from './data/site';
 import { useDocumentTitle } from './hooks/useDocumentTitle';
 import './NotFound.css';
 
-// Show /café, not /caf%C3%A9. React still escapes it as text.
-function readablePath(path: string): string {
-  try {
-    return decodeURIComponent(path);
-  } catch {
-    return path;
-  }
-}
-
 function NotFound() {
-  const pathname = readablePath(usePathname());
+  // Show /café, not /caf%C3%A9. React still escapes it as text.
+  const pathname = safeDecode(usePathname());
   useDocumentTitle(pageTitle('Not found'));
 
   return (
