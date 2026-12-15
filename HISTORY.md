@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 66 · Dec 14, 10:16 PM · `42faf11`
+
+The hero's route now ends one section gap above Work (96px desktop, 64px phones) like every other section break, instead of 160px.
+
+[Open this version live](https://3202f1f2.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2216-42faf11/desktop.jpg" width="480" alt="Cycle 66 desktop, full page"> <img src="history/2026-12-14-2216-42faf11/mobile.jpg" width="195" alt="Cycle 66 mobile, top of page">
+
+
 ## Cycle 65 · Dec 14, 10:13 PM · `a1ee05d`
 
 Below 1200px each home section heading now starts with an open stop, lined up with the phone route's stops, so sections stand out from the entries inside them.

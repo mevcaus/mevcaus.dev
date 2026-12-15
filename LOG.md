@@ -564,3 +564,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint, typecheck, and build pass with no warnings, all 16 smoke checks pass, screenshots of / and /writing at 1440 and 390 in both themes, crops at 1199, 1000, 800, and 390, no sideways scroll at any of them. Dash check clean.
 - Review (fresh agent): taste 7, craft 7, ship ("better than plain headings"; no screen reader or forced colors issue). Adopted before commit: `width < 1200px` instead of `max-width: 1199px` (fractional widths fell between the two queries) and the shared variables. Not done: nudging the stop up about 1.5px to center it on the capitals rather than the line box (needs measuring at each size).
 - Next: hero to Work gap.
+
+## Cycle 66 · 2026-12-14 22:16 · hero to Work gap
+
+- Item: backlog 1, hero to Work gap (from the Cycle 62 review). Commit `42faf11` on `loop`. CSS only.
+- Hero to Work was 160px at 1440 (112 on phones): the hero's own bottom padding plus Work's top padding, while every other section break is one gap since Cycle 62. The hero now has no bottom padding, so the route's labels sit one section gap above Work, and Work's heading is 64px higher on the first screen at 1440. Cycle 38 closed this item when the other breaks were 192px; that reason no longer holds. The `--hero-pad-bottom` token is gone; the rail's join now ends at the route's bottom, which is Work's top, and its comment says so.
+- Verified: lint, typecheck, and build pass with no warnings, all 16 smoke checks pass (the rail one included), crops of the join at 1440 (one unbroken line with its corner) and of the route into Work on a phone. The cleanup after review is pixel identical to the first version. Dash check clean.
+- Review (fresh agent): taste 8, craft 8, ship ("the 160px gap made the route look stranded"). Adopted before commit: drop the now-constant token and fix the join's stale comment.
+- Next: the rail's end without `:last-child`.
