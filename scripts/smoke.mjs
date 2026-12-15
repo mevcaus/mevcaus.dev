@@ -396,6 +396,22 @@ try {
     await page.close();
   });
 
+  // A post names its project by id (postIndex.ts), and WritingPost links
+  // that project's public repo at the end. A renamed id fails silently, so
+  // check the JavaDropbox post has the link and the Truckstop post (whose
+  // code is internal) has none.
+  await test('a post links its project repo only when it has one', async () => {
+    const page = await context.newPage();
+    const repoLinks = () => page.locator('.post-links a[href^="https://github.com/"]');
+    await page.goto(`${origin}/writing/two-sources-of-truth-zero-reconciliation`);
+    const href = await repoLinks().getAttribute('href');
+    expect(href === 'https://github.com/mevcaus/JavaDropbox', `JavaDropbox post links ${href}`);
+    await page.goto(`${origin}/writing/one-field-eight-stops`);
+    const count = await repoLinks().count();
+    expect(count === 0, `Truckstop post has ${count} repo link(s)`);
+    await page.close();
+  });
+
   // The rail is scoped to sections that follow the hero, so a wrapper
   // around them would hide it without an error.
   await test('the page rail draws on the home page only', async () => {
