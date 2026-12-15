@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 97 · Dec 15, 1:11 AM · `e340c07`
+
+Colors are one light-dark() pair per token, so with JS off the site follows the system's dark setting, and printing from dark mode now prints in light colors.
+
+[Open this version live](https://55b42c54.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0111-e340c07/desktop.jpg" width="480" alt="Cycle 97 desktop, full page"> <img src="history/2026-12-15-0111-e340c07/mobile.jpg" width="195" alt="Cycle 97 mobile, top of page">
+
+
 ## Cycle 96 · Dec 15, 1:05 AM · `6b2b033`
 
 Repo only: post code blocks now take their colors from CSS variables, with no important overrides; the posts look the same.
