@@ -1153,3 +1153,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - The stack list's Testing line now ends "(700+ tests in JavaDropbox)", a plain anchor to `#javadropbox`, where the entry's bullet names the same tools. `StackLine` has an optional `proof` link; only Testing uses it. Non-breaking spaces keep the link text whole, so at 320 it moves to its own line as one piece.
 - Verified: lint and build pass with no warnings, smoke checks pass, no console errors, screenshots of / and /writing at 1440 and 390 in both themes plus the list at 1440, 390, and 320; no horizontal scroll. Dash check clean.
 - Review (fresh agent): depth 7, taste 8, ship, not noisy. Added to backlog (low): "700+" is now written in both `experience.ts` and `projects.ts`; the anchor lands on the JavaDropbox title, and the tests bullet is a scroll below it on phones.
+
+## Cycle 141 · 2026-12-15 05:21 · the test count written once
+
+- Item: "700+" written twice (low, from the Cycle 140 review). Commit `48ce73c` on `loop`.
+- `JAVADROPBOX_TESTS` in `projects.ts` feeds both the JavaDropbox tests bullet and the stack list's Testing link (`experience.ts` imports it). Both texts render exactly as before.
+- Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, both strings present in the built page. No page changed, so no reviewer; the history entry reuses Cycle 140's screenshots.
+- Run ended at 05:21 after cycles 130 to 141 (deadline 05:22). Pushed to `loop`: 130, 132, 133, 135, 136, 138, 139, 140, 141. Tried and kept the current text: 131 and 137 (the Truckstop Work entry's opening, now settled). 134 was a critique pass. Next: the top items left are low, conditional, or wait on Mev (questions 11, 15, 16, 17, 23), so the next run should start with a critique pass.

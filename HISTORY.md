@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 141 · Dec 15, 5:21 AM · `48ce73c`
+
+No visible change: JavaDropbox's test count is written once and used by both the project entry and the stack list.
+
+[Open this version live](https://a3546ee2.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0521-48ce73c/desktop.jpg" width="480" alt="Cycle 141 desktop, full page"> <img src="history/2026-12-15-0521-48ce73c/mobile.jpg" width="195" alt="Cycle 141 mobile, top of page">
+
+
 ## Cycle 140 · Dec 15, 5:19 AM · `16b13b3`
 
 The Testing line in the stack list now links to the 700+ tests in the JavaDropbox entry.
