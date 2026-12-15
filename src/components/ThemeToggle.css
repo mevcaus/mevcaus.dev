@@ -1,11 +1,15 @@
 .theme-toggle {
+  /* The header lines the icon up with the text edge from these
+     (SiteHeader.css). */
+  --toggle-size: 44px;
+  --toggle-icon: 18px;
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
+  width: var(--toggle-size);
+  height: var(--toggle-size);
   color: var(--text-2);
   transition: color var(--ease);
 }
@@ -16,8 +20,8 @@
 
 .theme-toggle-icon {
   position: absolute;
-  width: 18px;
-  height: 18px;
+  width: var(--toggle-icon);
+  height: var(--toggle-icon);
 }
 
 /* Show the icon for the theme you'd switch to. */
