@@ -1,4 +1,5 @@
 import { GITHUB_URL } from './contact';
+import type { LabeledParagraph } from './note';
 import {
   ENCORE_DIAGRAM,
   GOPROXY_DIAGRAM,
@@ -38,7 +39,7 @@ export interface Project {
   /** What I did and why, one per item. */
   decisions: string[];
   /** The honest gap, or what's changing. */
-  next?: { label: string; text: string };
+  next?: LabeledParagraph;
   figure?: Figure;
   links: SiteLink[];
   stack: string[];

@@ -1,5 +1,6 @@
 import { EDUCATION, JOBS, STACK } from '../data/experience';
 import type { Job, Month } from '../data/experience';
+import type { LabeledParagraph } from '../data/note';
 import { formatMonth } from '../utils/date';
 import InlineText from '../components/InlineText';
 import LinkTo from '../components/LinkTo';
@@ -10,15 +11,25 @@ function MonthTime({ value }: { value: Month }) {
 }
 
 // A fragment, not a wrapper: each paragraph is its own item in the row's
-// grid.
-function LogText({ paragraphs }: { paragraphs: string[] }) {
+// grid. A labeled one gets a small heading, styled like a project's "What
+// I'd change".
+function LogText({ paragraphs }: { paragraphs: (string | LabeledParagraph)[] }) {
   return (
     <>
-      {paragraphs.map((text) => (
-        <p key={text} className="log-text">
-          <InlineText text={text} />
-        </p>
-      ))}
+      {paragraphs.map((paragraph) =>
+        typeof paragraph === 'string' ? (
+          <p key={paragraph} className="log-text">
+            <InlineText text={paragraph} />
+          </p>
+        ) : (
+          <div key={paragraph.text} className="log-note">
+            <h4>{paragraph.label}</h4>
+            <p>
+              <InlineText text={paragraph.text} />
+            </p>
+          </div>
+        ),
+      )}
     </>
   );
 }

@@ -56,20 +56,6 @@
   color: var(--text-3);
 }
 
-.project-next {
-  margin-top: var(--space-24);
-}
-
-.project-next h4 {
-  font-size: var(--fs-small);
-  font-weight: 600;
-}
-
-.project-next p {
-  margin-top: var(--space-4);
-  color: var(--text-2);
-}
-
 .project-links {
   display: flex;
   flex-wrap: wrap;

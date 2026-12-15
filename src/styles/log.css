@@ -89,6 +89,22 @@
   color: var(--text-2);
 }
 
+/* A paragraph under a small heading: a project's "What I'd change", or a
+   story in a job entry. */
+.log-note {
+  margin-top: var(--space-24);
+}
+
+.log-note h4 {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.log-note p {
+  margin-top: var(--space-4);
+  color: var(--text-2);
+}
+
 .log-meta + .log-text {
   margin-top: var(--space-12);
 }
