@@ -22,6 +22,12 @@ export function useHashScroll() {
   }, []);
 }
 
+/** The element a #fragment points at, with old ids sent where they went. */
+export function hashTarget(hash: string): HTMLElement | null {
+  const id = hash.slice(1);
+  return id ? document.getElementById(OLD_IDS[id] ?? id) : null;
+}
+
 function scrollToHash(when: 'open' | 'change') {
   const hash = window.location.hash.slice(1);
   if (!hash) return;
@@ -29,7 +35,7 @@ function scrollToHash(when: 'open' | 'change') {
   const id = OLD_IDS[hash] ?? hash;
   if (when === 'change' && id === hash) return;
 
-  const target = document.getElementById(id);
+  const target = hashTarget(`#${hash}`);
   if (!target) return;
 
   if (id !== hash) {

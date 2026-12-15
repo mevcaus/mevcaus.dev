@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, Suspense } from 'react';
 import { BrowserRouter, usePathname, useNavigationType } from './router';
 import { matchRoute } from './routes';
 import type { Route } from './routes';
-import { useHashScroll } from './hooks/useHashScroll';
+import { useHashScroll, hashTarget } from './hooks/useHashScroll';
 import SiteHeader from './components/SiteHeader';
 import Hero from './sections/Hero';
 import Work from './sections/Work';
@@ -19,6 +19,23 @@ interface PageProps {
   children: React.ReactNode;
 }
 
+/**
+ * After a link opens a page, focus moves to the heading the reader lands
+ * on: the page's h1, or the heading of the #section the link points at
+ * (the same element useHashScroll scrolls to). A screen reader then
+ * announces the new page, and Tab carries on from there instead of from
+ * the top. It only focuses, so it never fights the scroll.
+ */
+function focusLanding(hash: string) {
+  const landing = hashTarget(hash) ?? document.getElementById('main');
+  const heading = landing?.querySelector('h1, h2, h3');
+  if (!(heading instanceof HTMLElement)) return;
+  // Focusable for this one landing only, so a click on it later does nothing.
+  heading.tabIndex = -1;
+  heading.addEventListener('blur', () => heading.removeAttribute('tabindex'), { once: true });
+  heading.focus({ preventScroll: true });
+}
+
 // Every page gets the same header, main landmark, and footer.
 function Page({ children }: PageProps) {
   const pathname = usePathname();
@@ -28,8 +45,10 @@ function Page({ children }: PageProps) {
   // Back and Forward (POP) leave the browser's own scroll restore alone.
   // Jump before paint: the page's smooth scrolling would glide otherwise.
   useLayoutEffect(() => {
-    if (navigationType === 'POP' || window.location.hash) return;
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (navigationType === 'POP') return;
+    const { hash } = window.location;
+    if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
+    if (navigationType === 'PUSH') focusLanding(hash);
   }, [pathname, navigationType]);
 
   return (

@@ -310,9 +310,9 @@ try {
     await page.close();
   });
 
-  // src/router.tsx: a link inside the site opens the page without a reload
-  // and starts it at the top, and Back returns without a reload to where
-  // the reader was (the browser restores it, since Back is a POP).
+  // src/router.tsx: a link inside the site opens the page without a reload,
+  // at the top with focus on its h1, and Back returns without a reload to
+  // where the reader was (the browser restores it, since Back is a POP).
   await test('links inside the site open pages without a reload', async () => {
     const page = await context.newPage();
     const errors = watchErrors(page);
@@ -335,6 +335,9 @@ try {
     expect(await kept(), 'opening a post reloaded the page');
     const top = await page.evaluate(() => window.scrollY);
     expect(top === 0, `the post opened at scrollY ${top}, not the top`);
+    // focusLanding in App.tsx, so a screen reader announces the post.
+    const focused = await page.evaluate(() => document.activeElement?.matches('h1.post-title'));
+    expect(focused === true, "focus isn't on the post's h1");
 
     await page.goBack();
     await page.waitForURL(`${origin}/`);
@@ -366,6 +369,11 @@ try {
     expect(postTitle !== homeTitle, `the post kept the home title "${postTitle}"`);
     await page.locator('.post-links a[href="/#contact"]').click();
     await page.waitForURL(`${origin}/#contact`);
+    // The URL changes on click, before the home page renders, so wait.
+    const onContact = await page
+      .waitForFunction(() => document.activeElement?.matches('#contact h2'), null, { timeout: 2000 })
+      .then(() => true, () => false);
+    expect(onContact, "focus isn't on the Contact heading");
     // The title is put back in an effect cleanup, which can run just after
     // the home page appears, so wait for it rather than read it once.
     const restored = await page
