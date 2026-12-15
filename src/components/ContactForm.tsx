@@ -11,6 +11,9 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
 function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
   const sentRef = useRef<HTMLParagraphElement>(null);
+  // Set synchronously, so a second click before React re-renders can't send
+  // the message twice. The status state is for what the visitor sees.
+  const inFlight = useRef(false);
 
   // The form goes away once it's sent, so move focus to the note that
   // replaces it instead of dropping it on the page.
@@ -22,7 +25,8 @@ function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (sending) return;
+    if (inFlight.current) return;
+    inFlight.current = true;
     const fields = Object.fromEntries(new FormData(e.currentTarget));
     setStatus('sending');
     try {
@@ -35,6 +39,8 @@ function ContactForm() {
       setStatus('sent');
     } catch {
       setStatus('error');
+    } finally {
+      inFlight.current = false;
     }
   };
 
@@ -55,6 +61,7 @@ function ContactForm() {
       method="POST"
       onSubmit={handleSubmit}
       aria-label="Contact form"
+      aria-busy={sending}
     >
       <div className="form-row">
         <label className="form-field">
@@ -64,6 +71,7 @@ function ContactForm() {
             type="text"
             name="name"
             autoComplete="name"
+            readOnly={sending}
             required
           />
         </label>
@@ -74,6 +82,7 @@ function ContactForm() {
             type="email"
             name="email"
             autoComplete="email"
+            readOnly={sending}
             required
           />
         </label>
@@ -84,6 +93,7 @@ function ContactForm() {
           className="form-input form-textarea"
           name="message"
           rows={5}
+          readOnly={sending}
           required
         />
       </label>
