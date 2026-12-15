@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 53 · Dec 14, 8:57 PM · `e8c6532`
+
+The hero now names both pieces of production work: the Truckstop phone field and the Boise State support assistant about 20 coworkers use.
+
+[Open this version live](https://1ceee24f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2057-e8c6532/desktop.jpg" width="480" alt="Cycle 53 desktop, full page"> <img src="history/2026-12-14-2057-e8c6532/mobile.jpg" width="195" alt="Cycle 53 mobile, top of page">
+
+
 ## Cycle 52 · Dec 14, 8:49 PM · `065143c`
 
 GitHub Actions now runs lint, the build, and the smoke test on every push; the site looks the same.
