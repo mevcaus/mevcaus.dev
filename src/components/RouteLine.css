@@ -17,6 +17,7 @@
   --stop: 11px;
   --line: 1.5px;
   --dot: 9px;
+  --arrow: 6px;
   position: relative;
   /* Stop centers sit half a stop in, so the circles line up with the text.
      Space above and below is up to the page that uses it. */
@@ -195,6 +196,22 @@
     right: calc(var(--line) / -2);
     border: var(--line) solid var(--text-2);
     border-left: 0;
+  }
+
+  /* A small chevron halfway down the turn, so the bottom row reads right
+     to left, the way the data goes. The turn is symmetric, so its middle is
+     the box's middle. The rotated V's ink sits low in its box, so -90%
+     lifts it until the ink, not the box, centers on the turn. */
+  .route-stops::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: var(--arrow);
+    height: var(--arrow);
+    border: solid var(--text-2);
+    border-width: 0 var(--line) var(--line) 0;
+    transform: translate(-50%, -90%) rotate(45deg);
   }
 
   .route-stop {
