@@ -1618,3 +1618,8 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent): craft 9, copy 9, code 9, "better, ship it". It found three leftovers, added to the backlog: "every 30 seconds" in `projects.ts` has a plain space; "Claude Sonnet 5" has plain spaces in `projects.ts` but no-break spaces in `experience.ts`; "100 KB articles" can read as 100 kilobytes.
 - Verified: lint, typecheck, build, unit tests (46) and smoke pass with no warnings, no console errors; screenshots of /, /writing, and the Truckstop post at 1440 and 390 in both themes match Cycle 203 apart from the hero dot's timing on the desktop home top; the paragraph at 512px before and after. Dash check clean.
 - Next: post paragraphs run long at 1440.
+
+## Cycle 205 · 2026-12-15 11:15 · post line length measured (no change)
+
+- Item: backlog 1, post paragraphs run long at 1440 (from the Cycle 199 critique). Nothing pushed to `loop`.
+- `.post-body > p` is capped at `--log-body` (680px), the same column as the home page's Work and Projects text, so a post's title and prose line up with /writing. DIRECTION.md says body max 68ch, and at 17px Plex Sans 68ch measures 694px, so the cap already meets that rule in CSS units. But `ch` is the width of "0", wider than Plex Sans's average letter, so measured in the browser the posts' full lines run a median of 83 (JavaDropbox) and 86 (Truckstop) characters, up to 93. About 70 characters would need roughly 570px. That changes how posts sit on the log grid (prose narrower than the title column and the full-width code), so it needs a design pass with screenshots and a review rather than a quick cap. Rewrote the backlog item with these numbers.
