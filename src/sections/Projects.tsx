@@ -79,7 +79,7 @@ function Projects() {
         <ProjectEntry key={project.id} project={project} />
       ))}
 
-      <p className="projects-more">
+      <p className="section-more">
         <LinkTo link={GITHUB_PROFILE} />
       </p>
     </section>

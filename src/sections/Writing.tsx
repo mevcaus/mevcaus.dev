@@ -1,8 +1,13 @@
 import { POST_INDEX } from '../data/postIndex';
 import PostRow from '../components/PostRow';
+import LinkTo from '../components/LinkTo';
 
-// The posts on the home page, listed like /writing. It reads from the post
-// index, so the post bodies stay out of the home page's bundle.
+const ALL_WRITING = { label: 'All writing', href: '/writing' };
+
+// The posts on the home page, listed like /writing, then a link to the
+// /writing page (the header's Writing link scrolls here on the home page).
+// It reads from the post index, so the post bodies stay out of the home
+// page's bundle.
 function Writing() {
   return (
     <section className="section" id="writing">
@@ -10,6 +15,9 @@ function Writing() {
       {POST_INDEX.map((post) => (
         <PostRow key={post.slug} post={post} heading="h3" />
       ))}
+      <p className="section-more">
+        <LinkTo link={ALL_WRITING} />
+      </p>
     </section>
   );
 }

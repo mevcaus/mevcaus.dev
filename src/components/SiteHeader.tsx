@@ -12,35 +12,37 @@ interface SiteHeaderProps {
 
 interface NavLink {
   label: string;
-  href: string;
-  // A page inside the app, so the router handles it without a reload.
-  route?: boolean;
-  // A section of the home page. From other pages it goes to /#section.
-  section?: boolean;
+  // A section of the home page (#work). On the home page the link scrolls
+  // there; from other pages it goes to /#work, or to page if there is one.
+  section?: string;
+  // A page inside the app (/writing): the router opens it without a
+  // reload, and it's marked current on that page and the pages under it.
+  page?: string;
+  // Anything else, like the resume PDF, is a plain link.
+  href?: string;
   wideOnly?: boolean;
 }
 
 const LINKS: readonly NavLink[] = [
-  { label: 'Work', href: '#work', section: true },
-  { label: 'Projects', href: '#projects', section: true },
-  { label: 'Writing', href: '/writing', route: true },
-  { label: 'Contact', href: '#contact', section: true },
+  { label: 'Work', section: '#work' },
+  { label: 'Projects', section: '#projects' },
+  { label: 'Writing', section: '#writing', page: '/writing' },
+  { label: 'Contact', section: '#contact' },
   { label: 'Resume', href: RESUME_URL, wideOnly: true },
 ];
 
 function NavItem({ link, pathname }: { link: NavLink; pathname: string }) {
-  if (link.route) {
-    // The page itself, or a page inside that part of the site.
+  if (link.section && pathname === '/') return <a href={link.section}>{link.label}</a>;
+  if (link.page) {
     const current =
-      pathname === link.href ? 'page' : pathname.startsWith(`${link.href}/`) ? 'true' : undefined;
+      pathname === link.page ? 'page' : pathname.startsWith(`${link.page}/`) ? 'true' : undefined;
     return (
-      <Link to={link.href} aria-current={current}>
+      <Link to={link.page} aria-current={current}>
         {link.label}
       </Link>
     );
   }
-  const onHome = pathname === '/';
-  if (link.section && !onHome) return <Link to={`/${link.href}`}>{link.label}</Link>;
+  if (link.section) return <Link to={`/${link.section}`}>{link.label}</Link>;
   return <a href={link.href}>{link.label}</a>;
 }
 

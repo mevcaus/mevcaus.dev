@@ -81,9 +81,20 @@
   margin-top: var(--space-16);
 }
 
+/* A section's closing link (More on GitHub, All writing) lines up with
+   the entries' text column. */
+.section-more {
+  margin-top: var(--space-24);
+  padding-left: var(--log-indent);
+}
+
 @media (max-width: 860px) {
   .log-row {
     display: block;
+  }
+
+  .section-more {
+    padding-left: 0;
   }
 
   .log-meta {

@@ -80,15 +80,3 @@
 .project-figure-link {
   display: block;
 }
-
-/* The closing link lines up with the entries' text column. */
-.projects-more {
-  margin-top: var(--space-24);
-  padding-left: var(--log-indent);
-}
-
-@media (max-width: 860px) {
-  .projects-more {
-    padding-left: 0;
-  }
-}
