@@ -1,22 +1,48 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { EMAIL } from './data/contact';
+import './NotFound.css';
+
+// Show /café, not /caf%C3%A9. React still escapes it as text.
+function readablePath(path: string): string {
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return path;
+  }
+}
 
 function NotFound() {
+  const pathname = readablePath(useLocation().pathname);
+
   return (
-    <div className="not-found">
-      <div className="not-found-content">
-        <p className="not-found-code">404</p>
-        <h1 className="not-found-title">
-          Well, this is{' '}
-          <span className="not-found-accent">awkward.</span>
-        </h1>
-        <p className="not-found-message">
-          This page doesn't exist. Maybe it's on a branch I forgot to merge.
-        </p>
-        <Link to="/" className="not-found-cta">
-          ← Back to Safety
-        </Link>
-      </div>
-    </div>
+    <section className="section not-found" aria-labelledby="not-found-title">
+      <p className="not-found-code">
+        404 <code>{pathname}</code>
+      </p>
+      <h1 className="not-found-title" id="not-found-title">
+        Nothing here.
+      </h1>
+      <p className="not-found-text">
+        This page doesn't exist. Maybe it's on a branch I forgot to merge.
+      </p>
+      <ul className="not-found-links">
+        <li>
+          <Link className="text-link" to="/">
+            Home
+          </Link>
+        </li>
+        <li>
+          <Link className="text-link" to="/writing">
+            Writing
+          </Link>
+        </li>
+        <li>
+          <a className="text-link" href={`mailto:${EMAIL}`}>
+            {EMAIL}
+          </a>
+        </li>
+      </ul>
+    </section>
   );
 }
 
