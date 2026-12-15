@@ -78,7 +78,7 @@
 .post-code pre {
   padding: var(--space-12) var(--space-24) var(--space-16);
   overflow-x: auto;
-  background: var(--bg-code) !important; /* over Shiki's inline white */
+  background: var(--bg-code);
   border-radius: var(--radius);
   font-family: var(--font-mono);
   font-size: 14px;
@@ -89,18 +89,13 @@
   font-family: inherit;
 }
 
+/* scripts/highlight.mjs gives each token its two colors as variables. */
+.post-code .shiki span {
+  color: var(--shiki-light);
+}
+
 [data-theme='dark'] .post-code .shiki span {
-  color: var(--shiki-dark) !important;
-}
-
-/* Two of Shiki's light-plus colors miss AA on --bg-code (3.98:1 and
-   4.46:1). These darker versions of the same hues pass (5.3:1, 5.4:1). */
-[data-theme='light'] .post-code span[style*='#267F99' i] {
-  color: #1f6a80 !important;
-}
-
-[data-theme='light'] .post-code span[style*='#008000' i] {
-  color: #076f49 !important;
+  color: var(--shiki-dark);
 }
 
 /* The ask and the way back, under a hairline like the one between home
