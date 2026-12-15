@@ -934,3 +934,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Also, from the review: at 1440 "Testcontainers" sat alone on the Backend row's second line. `text-wrap: pretty` fixed that but then split "JUnit / 5", so the list now joins items with non-breaking spaces inside each name (`Work.tsx`); lines break only between items. Checked at 1440, 390, and 320: no item splits, no lone last item at 1440 or 390, no horizontal scroll.
 - Verified: lint and build pass with no warnings (a first try with `replaceAll` failed the typecheck on the ES2020 lib and was replaced with a regex), all smoke checks and 33 unit tests pass, no console errors, screenshots of / at 1440 and 390 in both themes plus crops of the list. Dash check clean.
 - Review (fresh agent): copy 8, taste 7, keep; Playwright under Frontend holds up (it tests the browser, as JUnit 5 sits under Backend).
+
+## Cycle 113 · 2026-12-15 03:06 · critique pass
+
+- At 03:04 the deadline (03:22) hadn't passed. The next item, focus after Back onto a lazy page still loading (from the Cycle 106 review), turned out not to be reachable: Back and Forward inside the app only land on pages this document already rendered, so their chunks are already loaded, and a reload starts a new document. Removed from the backlog with no code change. The other unblocked items were low or conditional, so this cycle was a critique pass. Nothing pushed to `loop`.
+- Fresh agent, the Cycle 112 build (/ at 1440 and 390 in both themes, /writing, the Truckstop post): 10-second 9, depth 8, taste 7, copy 7, craft 8, accessibility 8, performance 9, code 8, reach-out 7.
+- Added to backlog, now at the top: the class year in the hero's lead, education sitting under the Work heading, the support assistant facts repeated in three places, the post's generic-stops aside as a caption, and consistent contact form labels.
+- Not taken: leading the Truckstop entry with the load board again and saying "start to finish" (Cycles 85 and 94 went back and forth on the order, and Cycle 94's reason, lead with what shipped, still stands; "from when it was introduced to done" is Mev's wording), and cutting "It was a full lifecycle thing." from the post (Mev's words).
+- Next: the class year in the hero's lead.
