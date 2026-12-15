@@ -50,6 +50,7 @@ function CopyButton({ text, what, copiedMessage, look = 'button' }: CopyButtonPr
       <button
         type="button"
         className={`${look === 'link' ? 'text-link' : 'button'} js-only`}
+        data-state={state}
         onClick={copy}
       >
         {label}
