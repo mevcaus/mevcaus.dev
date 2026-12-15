@@ -269,3 +269,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: `npm run lint` clean, build passes, no console errors, screenshots of / and the JavaDropbox post for the history entry. Dash check clean. No reviewer: nothing visible changed.
 - Next: backlog 3, the rest of the tooling cleanup (a Node tsconfig for `vite.config.ts`), or a small item if time is short.
 
+## Cycle 28 · 2026-12-14 18:19 · old links in an open tab
+
+- Item: the small `hashchange` fix from the load board depth item (the rest of that item waits on question 11). Commit `7da2e79` on `loop`. Behavior only; the site looks the same.
+- `useHashScroll` redirected old ids (`#about`, `#experience`, `#skills`) to `#work` only when the page first opened. It now also listens for `hashchange`, but only steps in for the old ids, since the browser already scrolls to ids that exist. The redirect uses `replaceState`, which doesn't fire another `hashchange`.
+- Verified in a browser: opening `/#skills` lands on Work with `#work` in the address bar, typing `#about` into the open tab does the same, typing `#projects` and clicking Contact still scroll normally, Back still works, and Work from /writing lands on Work. Lint and build pass, no console errors. No reviewer: nothing visible changed.
+- Next: backlog 3, the rest of the tooling cleanup, or the post page follow ups.
+

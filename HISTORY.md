@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 28 · Dec 14, 6:18 PM · `7da2e79`
+
+Old links like /#about now land on Work even when typed into a tab that already has the site open. The site looks the same.
+
+[Open this version live](https://6bef85e8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1818-7da2e79/desktop.jpg" width="480" alt="Cycle 28 desktop, full page"> <img src="history/2026-12-14-1818-7da2e79/mobile.jpg" width="195" alt="Cycle 28 mobile, top of page">
+
+
 ## Cycle 27 · Dec 14, 6:16 PM · `1657420`
 
 Tooling only: the Shiki script that highlights code for posts is now in the repo. The site looks the same.
