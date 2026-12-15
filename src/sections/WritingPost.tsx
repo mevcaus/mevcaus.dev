@@ -6,6 +6,7 @@ import type { PostBlock } from '../data/posts';
 import { formatDate } from '../utils/date';
 import { SITE_NAME, SITE_TITLE } from '../data/site';
 import RouteLine from '../components/RouteLine';
+import LinkTo from '../components/LinkTo';
 import './WritingPost.css';
 
 function WritingPost() {
@@ -90,8 +91,8 @@ function withInlineCode(text: string): ReactNode[] {
 }
 
 // [label](href) in the prose is a link. Code is split out first, so brackets
-// inside an identifier stay code. Site paths ("/writing", not "//host") go
-// through the router, like LinkTo. Hrefs can't contain ")" or spaces.
+// inside an identifier stay code. LinkTo picks the router or a plain link.
+// Hrefs can't contain ")" or spaces.
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
 function withLinks(text: string, keyPrefix: string): ReactNode[] {
@@ -101,18 +102,7 @@ function withLinks(text: string, keyPrefix: string): ReactNode[] {
     const [whole, label, href] = match;
     const at = match.index;
     if (at > last) nodes.push(text.slice(last, at));
-    const key = `${keyPrefix}-${at}`;
-    nodes.push(
-      href.startsWith('/') && !href.startsWith('//') ? (
-        <Link key={key} to={href}>
-          {label}
-        </Link>
-      ) : (
-        <a key={key} href={href}>
-          {label}
-        </a>
-      )
-    );
+    nodes.push(<LinkTo key={`${keyPrefix}-${at}`} link={{ label, href }} className="link" />);
     last = at + whole.length;
   }
   if (last < text.length) nodes.push(text.slice(last));

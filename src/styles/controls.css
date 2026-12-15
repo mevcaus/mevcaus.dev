@@ -30,11 +30,11 @@
   border-color: var(--accent-hover);
 }
 
+/* A link that looks like a link: the accent and a 1px underline, darker
+   on hover. Each use sets its own size, and its own underline offset if
+   4px doesn't suit that size. */
+.link,
 .text-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: var(--fs-small);
   color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -42,8 +42,18 @@
   transition: color var(--ease);
 }
 
+.link:hover,
 .text-link:hover {
   color: var(--accent-hover);
+}
+
+/* A link on its own line or in a row of links: small type in a 44px tall
+   target. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--fs-small);
 }
 
 /* Read by screen readers, not shown. */

@@ -11,7 +11,9 @@ function Contact() {
       <div className="log-row">
         <p className="log-meta">Email</p>
         <p className="contact-email">
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <a className="link" href={`mailto:${EMAIL}`}>
+            {EMAIL}
+          </a>
           <CopyButton text={EMAIL} copiedMessage="Email address copied" />
         </p>
         <p className="log-text">

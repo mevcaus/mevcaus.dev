@@ -16,15 +16,7 @@
   font-size: var(--fs-display);
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
   text-underline-offset: 6px;
-  transition: color var(--ease);
-}
-
-.contact-email a:hover {
-  color: var(--accent-hover);
 }
 
 /* Room for "Copied" so the button doesn't change width. */
