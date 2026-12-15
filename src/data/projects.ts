@@ -87,7 +87,9 @@ export const PROJECTS: Project[] = [
   {
     id: 'encore',
     name: 'encore',
-    source: { note: 'Private repo, running since Sep. 2026' },
+    // Non-breaking spaces keep "running since Sep. 2026" on one line, so the
+    // 200px left column breaks after the comma.
+    source: { note: 'Private repo, running\u00a0since\u00a0Sep.\u00a02026' },
     summary: 'A restock and price-drop alert service for Shopify stores, on Discord.',
     diagram: ENCORE_DIAGRAM,
     decisions: [
