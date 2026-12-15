@@ -344,3 +344,8 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - New `.link` in `controls.css` carries the ink (the accent, a 1px underline at 4px, a darker accent on hover); `.text-link` shares it and adds only its 44px target and small type. The Contact email and links inside post paragraphs use `.link` and set only their own size and underline offset (6px and 3px). About 20 lines of repeated CSS gone from `Contact.css` and `WritingPost.css`.
 - `LinkTo` takes an optional `className` (default `text-link`) and now treats `//host` as another site. Post paragraphs build their links with `LinkTo` instead of repeating the router or plain link choice.
 - Verified: lint and build pass with no warnings, no console errors, screenshots of /, /writing, and the Truckstop post at 1440 and 390 in both themes diffed against Cycle 36 (only the route dot differs), hover color and underline offsets checked on the Contact email and the post link. Dash check clean. No reviewer: nothing visible changed.
+
+## Cycle 38 · 2026-12-14 19:07 · hero to Work spacing, measured and not changed
+
+- Item: the hero to Work spacing (moved above the post copy button, since it's on the home page's first screen). Nothing pushed to `loop`, so there's no commit or history entry.
+- Measured at 1440 and 1200: the route's labels end at y=550 and the Work heading starts at y=710 (160px), while every other section break is 192px (Work's last line to the Projects heading). The rail's bare stretch from the route to the Work stop (about 200px) is also short next to the roughly 1,550px of bare rail between the Work and Projects stops. The first Truckstop line already sits at y=768, inside a 900px screen. Tightening the hero gap would make it the odd one out, so the item is closed.
