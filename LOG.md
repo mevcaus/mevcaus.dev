@@ -1428,3 +1428,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Item: found while looking for the next code item (backlog was down to items blocked on Mev or conditional). Commit `57a9a02` on `loop`.
 - `tsconfig.tsbuildinfo` sat in the repo root, last changed in an older cycle. No tsconfig sets `incremental` or `composite` and every one sets `noEmit`, so `npm run typecheck` never reads or writes it; it was a leftover from an earlier setup, and the first thing an engineer sees in the file list. Removed with `git rm`, and `.gitignore` now has `*.tsbuildinfo`. Nothing in the repo referenced it.
 - Verified: typecheck, lint, and build pass with no warnings, and the build doesn't recreate the file. No visible change, so no reviewer.
+
+## Cycle 178 · 2026-12-15 08:56 · critique pass (the code only)
+
+- Every backlog item left was blocked on Mev, conditional, or needs a host the sandbox can't reach, so this cycle was a second critique pass, on the code alone: a fresh agent read the repo as a hiring engineer, after cycles 170 to 177. Nothing pushed to `loop`.
+- Code quality 8 ("unusually careful work for a new grad"; held back by small leftovers and dense comments). It confirmed `tsc` and `eslint .` are clean, every dependency is used and in the right list, and CI has no gap that would let a broken build pass.
+- Added to backlog, at the top: a post's `project` is an untyped string (a typo drops the repo link silently; a `ProjectId` union would make it a type error); the safe-decode helper is written twice (`routes.ts`, `NotFound.tsx`); CopyButton's "Copied" resets 2s after the first click, not the latest; dead CSS (a `.post-body > p .link` rule and five repeats of the global `list-style: none`); the route's no-JS fallback uses `(scripting: none)`, which `controls.css` itself says misses JS blocked by an extension; two spacing tokens unused while their values are hard-coded.
+- Next: a post's project id gets a type.

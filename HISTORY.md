@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 177 · Dec 15, 8:52 AM · `57a9a02`
+
+A stale tsconfig.tsbuildinfo is no longer tracked in the repo, and .gitignore keeps it out (the page is unchanged).
+
+[Open this version live](https://6fc5f0a5.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0852-57a9a02/desktop.jpg" width="480" alt="Cycle 177 desktop, full page"> <img src="history/2026-12-15-0852-57a9a02/mobile.jpg" width="195" alt="Cycle 177 mobile, top of page">
+
+
 ## Cycle 176 · Dec 15, 8:51 AM · `6170626`
 
 The smoke test now fails if a page's title after hydrating differs from its prerendered title (the page is unchanged).
