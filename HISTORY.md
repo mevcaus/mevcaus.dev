@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 47 · Dec 14, 8:09 PM · `36bb7d5`
+
+The contact form reads its fields when it's sent, so a message typed before the page finished loading still goes out; it looks the same.
+
+[Open this version live](https://c957d95b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2009-36bb7d5/desktop.jpg" width="480" alt="Cycle 47 desktop, full page"> <img src="history/2026-12-14-2009-36bb7d5/mobile.jpg" width="195" alt="Cycle 47 mobile, top of page">
+
+
 ## Cycle 46 · Dec 14, 8:06 PM · `5ddcc00`
 
 Each prerendered page now names its canonical address, posts are tagged as articles for link previews, and shared chunks' CSS is linked too; nothing on the page changed.
