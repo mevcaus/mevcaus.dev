@@ -73,9 +73,8 @@
 }
 
 /* A 44px link target is taller than its line. Pull the box in by the
-   difference so the gaps around it match the paragraphs. */
+   difference (--link-pad) so the gaps around it match the paragraphs. */
 .log-link {
-  --link-pad: calc((44px - var(--fs-small) * 1.6) / 2);
   margin-top: calc(var(--space-16) - var(--link-pad));
   margin-bottom: calc(var(--link-pad) * -1);
 }
@@ -85,10 +84,15 @@
 }
 
 /* A section's closing link (More on GitHub, All writing) lines up with
-   the entries' text column. */
+   the entries' text column. It gets its own hairline like a row, so it
+   doesn't read as part of the last entry. Its text sits a row gap under the
+   line, and the section ends where its text does (see .log-link). */
 .section-more {
-  margin-top: var(--space-24);
+  margin-top: var(--space-32);
+  margin-bottom: calc(var(--link-pad) * -1);
+  padding-top: calc(var(--space-32) - var(--link-pad));
   padding-left: var(--log-indent);
+  border-top: 1px solid var(--rule);
 }
 
 @media (max-width: 860px) {

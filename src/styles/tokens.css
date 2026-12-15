@@ -63,6 +63,11 @@
   --radius: 4px;
   --ease: 120ms ease;
 
+  /* How much taller a .text-link's 44px target is than its line, on each
+     side. A block holding one pulls in by this so the gaps around the
+     text match the gaps around a paragraph. */
+  --link-pad: calc((44px - var(--fs-small) * 1.6) / 2);
+
   /* Hover for anything in --accent: a step toward --text keeps AA. */
   --accent-hover: color-mix(in srgb, var(--accent) 80%, var(--text));
 }

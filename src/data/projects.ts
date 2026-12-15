@@ -45,7 +45,7 @@ export interface Project {
 }
 
 export const GITHUB_PROFILE: SiteLink = {
-  label: 'More on GitHub, including the code for this site',
+  label: 'More on GitHub, including this site\'s code',
   href: GITHUB_URL,
 };
 
