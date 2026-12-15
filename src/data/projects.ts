@@ -37,9 +37,12 @@ export interface Figure {
   height: number;
 }
 
+/** Each project's anchor on the page, and how a post names its project. */
+export type ProjectId = 'javadropbox' | 'support-assistant' | 'encore' | 'goproxy';
+
 export interface Project {
   /** Anchor for links from elsewhere on the page. */
-  id: string;
+  id: ProjectId;
   name: string;
   /** Where the code lives: a public GitHub repo ("owner/name"), or a short note. */
   source: { repo: string } | { note: string };

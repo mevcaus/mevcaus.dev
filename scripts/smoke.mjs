@@ -415,9 +415,9 @@ try {
   });
 
   // A post names its project by id (postIndex.ts), and WritingPost links
-  // that project's public repo at the end. A renamed id fails silently, so
-  // check the JavaDropbox post has the link and the Truckstop post (whose
-  // code is internal) has none.
+  // that project's public repo at the end. A misspelled id is a type error
+  // (ProjectId), so this checks the link itself: the JavaDropbox post has it
+  // and the Truckstop post (whose code is internal) has none.
   await test('a post links its project repo only when it has one', async () => {
     const page = await context.newPage();
     const repoLinks = () => page.locator('.post-links a[href^="https://github.com/"]');

@@ -2,14 +2,16 @@
 // from the post bodies (posts.ts) so the home page can list the posts
 // without loading them.
 
+import type { ProjectId } from './projects';
+
 export interface PostMeta {
   slug: string;
   title: string;
   date: string;
   description: string;
-  /** The id of the project (projects.ts) the post is about. If it has a
-      public repo, the post links it at its end. */
-  project?: string;
+  /** The project (projects.ts) the post is about. If it has a public repo,
+      the post links it at its end. */
+  project?: ProjectId;
 }
 
 export const POST_INDEX = [
