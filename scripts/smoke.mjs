@@ -530,6 +530,9 @@ try {
 
     const typed = { name: 'Smoke Test', email: 'smoke@example.com', message: 'Typed early.' };
     await page.goto(origin, { waitUntil: 'commit' });
+    // The form starts closed. Opening it is native, so it works before
+    // the JS runs, and hydration must leave it open.
+    await page.locator('#contact summary').click();
     const form = page.getByRole('form', { name: 'Contact form' });
     await form.getByLabel('Your name').fill(typed.name);
     await form.getByLabel('Your email').fill(typed.email);

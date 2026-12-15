@@ -48,8 +48,13 @@ function Contact() {
       </div>
 
       <div className="log-row">
-        <p className="log-meta">Or use this form</p>
-        <ContactForm />
+        <p className="log-meta">Or from this page</p>
+        {/* Closed at first, so Contact ends on the email and links rather
+            than three empty fields. Native, so it opens with JS off too. */}
+        <details className="contact-form">
+          <summary className="button">Write a message</summary>
+          <ContactForm />
+        </details>
       </div>
     </section>
   );
