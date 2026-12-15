@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 16 · Dec 14, 5:16 PM · `5531037`
+
+Same look; the page title, search and link preview text, and structured data now say BS in Computer Science (Dec. 2026) and looking for a role starting early 2027, instead of CS senior.
+
+[Open this version live](https://d195e77c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1716-5531037/desktop.jpg" width="480" alt="Cycle 16 desktop, full page"> <img src="history/2026-12-14-1716-5531037/mobile.jpg" width="195" alt="Cycle 16 mobile, top of page">
+
+
 ## Cycle 15 · Dec 14, 5:13 PM · `1144fa5`
 
 The JavaDropbox post now reads like the rest of the site: no card or tag chips, the title and date in the site's type, wider code blocks, and code colors that pass AA.

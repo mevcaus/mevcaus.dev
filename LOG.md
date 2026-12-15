@@ -166,3 +166,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Fixed a phone overflow that was already there: a long identifier in one paragraph pushed the page 41px wide at 320px. Deleted all of the old writing CSS from App.css (about 200 lines) and a dead `.no-print` rule; the header and the post's closing links don't print.
 - Verified: build passes with no warnings, no console errors, screenshots of /, /writing, and the post at 1440 and 390 in both themes, no horizontal scroll at 320, 390, 861, or 1440. Post text unchanged. Dash and location checks clean.
 - Review (fresh agent, first draft): taste 7, copy 7, craft 6, accessibility 8, code 8 (page scores only). Fixed before commit: code cut off at 680px with empty frame beside it, no next step at the end of a post, case sensitive color overrides, and the header printing. Added to backlog: lining the post up with the log grid, and `<code>` for identifiers in the prose.
+
+## Cycle 16 · 2026-12-14 17:15 · title, description, JSON-LD
+
+- Item: backlog 3, SEO and sharing, split: this cycle did the text, the share image is next. The Truckstop write-up (backlog 2) was skipped for now because a good version needs question 11 answered and there were only 9 minutes left; it stays at the top. Commit `5531037` on `loop`.
+- The title is "Mevludin (Mev) Causevic | Software Engineer". The description, Open Graph, and Twitter text now say: intern at Truckstop, BS in CS from Boise State (Dec. 2026), looking for a new grad backend or full-stack role starting early 2027, anywhere in the US (it said "CS senior, graduating December 2026", which goes stale this month). JSON-LD adds the description, the email, and `knowsAbout` with his main stack. No location. Writing page titles now come from `src/data/site.ts` so they match.
+- Verified: build passes with no warnings, JSON-LD parses, titles checked on /, /writing, the post, and after navigating home, no console errors, screenshots of / and /writing. Dash and location checks clean.
+- Review (fresh agent, short, no visible change): ship it. Fixed before commit: the description dropped "anywhere in the US" and ended abruptly, and the stack keywords were gone from the head (now in `knowsAbout`).
+- Next: backlog 3, the share image (backlog 1 still needs WebFetch; backlog 2 is best after question 11).

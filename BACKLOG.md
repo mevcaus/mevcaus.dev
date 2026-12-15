@@ -3,8 +3,8 @@
 Ranked by impact on the goal in SITE_LOOP.md. The top unblocked item goes next. Each item should fit in one cycle; split anything bigger. DIRECTION.md (written in Cycle 2) has the details each item refers to.
 
 1. **Verify and link.** WebFetch needed approval in the Cycle 10 run and wasn't available. Next run: check javadropbox.mevcaus.dev loads and add a "Live demo" link to JavaDropbox (and "live demo" to its left column label), and check `GetNextBackend` in github.com/mevcaus/goproxy `serverpool.go` before adding GoProxy's "What I'd change" line (text in SITE_LOOP.md, Answers from Mev). If the fetch still isn't possible, skip this item.
-2. **Truckstop write-up.** A short `/writing` post on shipping a field end to end in a stack he learned on the job, with the route diagram (reuse `RouteLine`) and the load board decision. Follow the internal info rule strictly.
-3. **SEO and sharing.** New `og-image.png` in the new direction, updated title, description, and JSON-LD (no location).
+2. **Truckstop write-up.** Best after question 11 is answered (the load board numbers are the center of the post), but not blocked. A short `/writing` post on shipping a field end to end in a stack he learned on the job, with the route diagram (reuse `RouteLine`) and the load board decision. Follow the internal info rule strictly.
+3. **Share image.** Second piece of SEO and sharing (Cycle 16 did the title, description, and JSON-LD). New `og-image.png` (1200x630) in the new direction: name, the one line role, and the route line, ink on paper. Render it from HTML with Playwright so it can be regenerated. Keep it small.
 4. **404 page.** Plain copy and the new layout (today: a giant faded 404 and "Back to Safety").
 5. **Accessibility pass.** Keyboard, focus, contrast, landmarks, reduced motion, nav tap targets.
 6. **Performance pass.** Bundle size, fonts, image sizes, first paint. `shop-watch-alert.png` is a 157 KB RGBA PNG; a WebP at the displayed size would be much smaller (keep the PNG as the tap-to-enlarge target or make a large WebP too).
