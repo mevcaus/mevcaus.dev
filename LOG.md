@@ -1146,3 +1146,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Item: test the post to project link (low, from the Cycle 135 review). Commit `ee2a707` on `loop`. One check in `scripts/smoke.mjs`.
 - New smoke check: the JavaDropbox post's closing links include `https://github.com/mevcaus/JavaDropbox`, and the Truckstop post's include no GitHub link. A renamed project id used to drop the link without an error; the check fails on it (tried with a misspelled id, then restored).
 - Verified: typecheck, lint, and build pass with no warnings, all smoke checks pass. No page changed, so no reviewer, and the history entry reuses Cycle 138's screenshots.
+
+## Cycle 140 · 2026-12-15 05:19 · the Testing line links its proof
+
+- Item: link the Testing row (low, from the Cycle 126 review). Commit `16b13b3` on `loop`.
+- The stack list's Testing line now ends "(700+ tests in JavaDropbox)", a plain anchor to `#javadropbox`, where the entry's bullet names the same tools. `StackLine` has an optional `proof` link; only Testing uses it. Non-breaking spaces keep the link text whole, so at 320 it moves to its own line as one piece.
+- Verified: lint and build pass with no warnings, smoke checks pass, no console errors, screenshots of / and /writing at 1440 and 390 in both themes plus the list at 1440, 390, and 320; no horizontal scroll. Dash check clean.
+- Review (fresh agent): depth 7, taste 8, ship, not noisy. Added to backlog (low): "700+" is now written in both `experience.ts` and `projects.ts`; the anchor lands on the JavaDropbox title, and the tests bullet is a scroll below it on phones.

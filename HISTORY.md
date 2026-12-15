@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 140 · Dec 15, 5:19 AM · `16b13b3`
+
+The Testing line in the stack list now links to the 700+ tests in the JavaDropbox entry.
+
+[Open this version live](https://cbb9e50e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0519-16b13b3/desktop.jpg" width="480" alt="Cycle 140 desktop, full page"> <img src="history/2026-12-15-0519-16b13b3/mobile.jpg" width="195" alt="Cycle 140 mobile, top of page">
+
+
 ## Cycle 139 · Dec 15, 5:16 AM · `ee2a707`
 
 No visible change: a smoke check now fails if a post's project link breaks.
