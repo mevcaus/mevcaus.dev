@@ -60,6 +60,12 @@
   color: var(--accent);
 }
 
+.site-nav a[aria-current] {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 @media (max-width: 640px) {
   .site-mark-text,
   .site-nav-wide {

@@ -6,35 +6,31 @@ import { formatDate } from '../utils/date';
 function WritingList() {
   useEffect(() => {
     document.title = 'Writing | Mevludin Causevic';
-    return () => { document.title = 'Mevludin Causevic | Software Engineer'; };
+    return () => {
+      document.title = 'Mevludin Causevic | Software Engineer';
+    };
   }, []);
 
   return (
-    <div className="writing-page">
-      <div className="writing-toolbar no-print">
-        <Link to="/" className="writing-toolbar-back">&larr; Back to Portfolio</Link>
-      </div>
+    <section className="section" aria-labelledby="writing-title">
+      <h1 className="section-title" id="writing-title">
+        Writing
+      </h1>
 
-      <div className="writing-paper">
-        <header className="writing-header">
-          <h1 className="writing-page-title">Writing</h1>
-        </header>
-
-        <div className="writing-post-list">
-          {POSTS.map((post) => (
-            <Link
-              key={post.slug}
-              to={`/writing/${post.slug}`}
-              className="writing-post-card"
-            >
-              <time className="writing-post-date">{formatDate(post.date)}</time>
-              <h2 className="writing-post-title">{post.title}</h2>
-              <p className="writing-post-desc">{post.description}</p>
+      {POSTS.map((post) => (
+        <article key={post.slug} className="log-row">
+          <h2 className="log-title">
+            <Link className="log-title-link" to={`/writing/${post.slug}`}>
+              {post.title}
             </Link>
-          ))}
-        </div>
-      </div>
-    </div>
+          </h2>
+          <p className="log-meta">
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+          </p>
+          <p className="log-text">{post.description}</p>
+        </article>
+      ))}
+    </section>
   );
 }
 

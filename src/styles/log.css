@@ -34,6 +34,20 @@
   line-height: 1.4;
 }
 
+.log-title-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color var(--ease), text-decoration-color var(--ease);
+}
+
+.log-title-link:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
 .log-sub {
   font-size: var(--fs-small);
   color: var(--text-2);

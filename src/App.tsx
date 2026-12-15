@@ -1,5 +1,11 @@
-import React, { useEffect, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import React, { useEffect, useLayoutEffect, Suspense } from 'react';
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useLocation,
+  useNavigationType,
+} from 'react-router-dom';
 import './App.css';
 import { useTheme } from './hooks/useTheme';
 import type { Theme } from './hooks/useTheme';
@@ -15,24 +21,43 @@ import NotFound from './NotFound';
 const WritingList = React.lazy(() => import('./sections/WritingList'));
 const WritingPost = React.lazy(() => import('./sections/WritingPost'));
 
-interface HomePageProps {
+interface PageProps {
   theme: Theme;
   toggleTheme: () => void;
+  children: React.ReactNode;
 }
 
-function HomePage({ theme, toggleTheme }: HomePageProps) {
-  useHashScroll();
+// Every page gets the same header, main landmark, and footer.
+function Page({ theme, toggleTheme, children }: PageProps) {
+  const { pathname } = useLocation();
+  const navigationType = useNavigationType();
+
+  // A new page starts at the top, unless the link points at a section.
+  // Back and Forward (POP) leave the browser's own scroll restore alone.
+  // Jump before paint: the page's smooth scrolling would glide otherwise.
+  useLayoutEffect(() => {
+    if (navigationType === 'POP' || window.location.hash) return;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, navigationType]);
 
   return (
     <>
       <SiteHeader theme={theme} toggleTheme={toggleTheme} />
-      <main id="main">
-        <Hero />
-        <Work />
-        <Projects />
-        <Contact />
-      </main>
+      <main id="main">{children}</main>
       <Footer />
+    </>
+  );
+}
+
+function HomePage() {
+  useHashScroll();
+
+  return (
+    <>
+      <Hero />
+      <Work />
+      <Projects />
+      <Contact />
     </>
   );
 }
@@ -55,26 +80,41 @@ function App() {
       <Routes>
         <Route
           path="/"
-          element={<HomePage theme={theme} toggleTheme={toggleTheme} />}
+          element={
+            <Page theme={theme} toggleTheme={toggleTheme}>
+              <HomePage />
+            </Page>
+          }
         />
         <Route path="/resume" element={<ResumeRedirect />} />
         <Route
           path="/writing"
           element={
-            <Suspense fallback={<div className="loading-spinner"></div>}>
-              <WritingList />
-            </Suspense>
+            <Page theme={theme} toggleTheme={toggleTheme}>
+              <Suspense fallback={null}>
+                <WritingList />
+              </Suspense>
+            </Page>
           }
         />
         <Route
           path="/writing/:slug"
           element={
-            <Suspense fallback={<div className="loading-spinner"></div>}>
-              <WritingPost />
-            </Suspense>
+            <Page theme={theme} toggleTheme={toggleTheme}>
+              <Suspense fallback={null}>
+                <WritingPost />
+              </Suspense>
+            </Page>
           }
         />
-        <Route path="*" element={<NotFound />} />
+        <Route
+          path="*"
+          element={
+            <Page theme={theme} toggleTheme={toggleTheme}>
+              <NotFound />
+            </Page>
+          }
+        />
       </Routes>
     </BrowserRouter>
   );
