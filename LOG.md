@@ -828,3 +828,9 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Item: backlog 4, `next.text` through InlineText (low, from the Cycle 84 review). Skipped ahead of the diagram check item (backlog 1) because that one needs a design for which line a label belongs to and wouldn't fit the minutes left before the deadline. Commit `b2a68f6` on `loop`. The pages are unchanged.
 - The "What I'd change" paragraph rendered `next.text` as a plain `<p>`, so a backtick there would have shown literally while the decisions above it render code. It now goes through `InlineText`, and the component's comment names both uses. None of the four texts has a backtick today.
 - Verified: lint and build pass with no warnings, all 19 smoke checks pass; the prerendered home page differs from Cycle 98's only in the script's hash, so Cycle 98's screenshots were reused for the history entry. Dash check clean. No reviewer: nothing on the page changed.
+
+## Cycle 100 · 2026-12-15 01:17 · screenshots wait for the route dot
+
+- Item: backlog, screenshots catch the route dot mid-travel (low, tools, from the Cycle 84 critique). Change to `tools/shoot.py` on `loop-state`; nothing pushed to `loop`, so no history entry.
+- The dot runs for about 2.5 s after load (RouteLine.css: 300 ms delay, 2 s travel, 240 ms arrive) and the script waited 1.5 s, so HISTORY.md showed it mid-line and screenshot diffs between builds always flagged its box. The wait is now 2.8 s, with the timing in a comment.
+- Verified: two runs of / at 1440 and 390 in both themes are pixel identical to each other, and a crop shows the dot filled on Angular.

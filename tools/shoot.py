@@ -67,7 +67,10 @@ def main():
                     # Lazy images never load in a full-page capture; load them now.
                     page.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; })")
                     page.wait_for_load_state("networkidle")
-                    page.wait_for_timeout(1500)
+                    # The hero's route dot finishes about 2.5 s after load
+                    # (RouteLine.css: 300 ms delay, 2 s travel, 240 ms
+                    # arrive). Wait it out so every shot shows the end state.
+                    page.wait_for_timeout(2800)
                     slug = route.strip("/").replace("/", "_") or "home"
                     base = out / f"{slug}-{vp_name}-{theme}"
                     page.screenshot(path=f"{base}-top.png")
