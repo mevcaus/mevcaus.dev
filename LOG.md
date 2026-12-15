@@ -848,3 +848,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - At 01:20 the deadline (01:22) hadn't passed, so the run re-took the lock for one more short cycle. Item: the first piece of "smaller router" (optional, from the Cycle 84 critique), which says to measure first. Nothing pushed to `loop`.
 - A throwaway Vite config (not committed) put react-router and its dependencies, React, and the app in separate chunks. Gzipped with -9: router 13.4 KB, React 45.3 KB, app 10.8 KB. So the router is about a fifth of the 69.5 KB main JS, close to the critique's 15 KB guess. The backlog item now has the numbers and the list of what a replacement must cover.
 - Run ended at 01:21 after cycles 92 to 102. Next: the diagram check (label nearer its own line), then the router's next piece.
+
+## Cycle 103 · 2026-12-15 01:21 · diagram check catches a label between two lines
+
+- At 01:20 the deadline hadn't passed, so the run re-took the lock once more. Item: backlog 1, the diagram check can't tell which line a label belongs to (low, repo only, from the Cycle 82 review). Commit `4d908b9` on `loop`. The pages are unchanged; Cycle 101's screenshots were reused for the history entry.
+- Instead of tagging each label with its stop (the backlog's idea), `check-diagrams.mjs` works it out: for each label it measures the gap to every horizontal run the label sits over or under, and fails when the second nearest is less than 1.5 times as far as the nearest (`NEAREST_RATIO`). No data changes needed. The header comment and the README's lint line say so.
+- Verified: all four current diagrams pass. Run against `diagrams.ts` from before Cycle 82, it fails with exactly that bug ("20,000+ tickets" is 14.3px from one line and 16.3px from another) and nothing else. Lint, build, and all 19 smoke checks pass. Dash check clean. No reviewer: nothing on the page changed.
+- Run ended at 01:22 after cycles 92 to 103 (deadline 01:22). Next: the router's next piece (Cycle 102 measured it at 13.4 KB of 69.5 KB gzipped). The network items still need WebFetch approval or allowed hosts (question 16); the Truckstop depth items wait on 11 and 15, the Sonnet bullet on 17.

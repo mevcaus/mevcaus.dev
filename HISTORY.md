@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 103 · Dec 15, 1:22 AM · `4d908b9`
+
+Repo only: the diagram check now fails when a label sits about as near two lines; the pages are unchanged.
+
+[Open this version live](https://cd030ef9.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0122-4d908b9/desktop.jpg" width="480" alt="Cycle 103 desktop, full page"> <img src="history/2026-12-15-0122-4d908b9/mobile.jpg" width="195" alt="Cycle 103 mobile, top of page">
+
+
 ## Cycle 101 · Dec 15, 1:19 AM · `64ca788`
 
 A comma or period right after inline code now sits against it instead of a padding's width away.
