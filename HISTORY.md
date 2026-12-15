@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 203 · Dec 15, 11:08 AM · `1aa60cb`
+
+When the route line folds on narrower screens, its bottom row now has a small arrow pointing into Angular, so it reads the way the data flows.
+
+[Open this version live](https://64432a87.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1108-1aa60cb/desktop.jpg" width="480" alt="Cycle 203 desktop, full page"> <img src="history/2026-12-15-1108-1aa60cb/mobile.jpg" width="195" alt="Cycle 203 mobile, top of page">
+
+
 ## Cycle 202 · Dec 15, 11:00 AM · `007a0f0`
 
 Each post now says what role Mev is looking for beside its date, so someone who lands on a post from a shared link sees it on the first screen.
