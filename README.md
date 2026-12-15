@@ -1,27 +1,26 @@
 # mevcaus.dev
 
-Personal portfolio website for **Mevludin Causevic**, a Computer Science senior at Boise State University (graduating December 2026) focused on backend and full-stack software engineering.
+My personal site. I'm Mev Causevic, a software engineering intern at Truckstop (BS in Computer Science, Boise State University, December 2026), looking for a new grad backend or full-stack role starting early 2027.
 
-**Live site →** [mevcaus.dev](https://mevcaus.dev)
+Live site: [mevcaus.dev](https://mevcaus.dev)
 
 ---
 
 ## About
 
-This is the source code for my portfolio. It showcases my experience, projects, writing, skills, résumé, and a way to get in touch. I built it to have a single place that reflects what I'm working on and what I care about as an engineer: clean architecture, solid APIs, and code that actually ships.
+This repo is the code for the site: my work, projects, writing, resume, and a way to reach me. It reads like a log. The only drawings are thin lines with stops that show how data moves through things I've built.
 
-## Features
+## What's in it
 
-- **Dark / Light Theme**: System-preference-aware with manual toggle, persisted via `localStorage`
-- **Responsive Design**: One header that fits on a 320px phone without a hamburger menu, with 44px tap targets
-- **Code-Splitting & Performance**: Leverages `React.lazy()` and `<Suspense>` to load the `/writing` routes dynamically, reducing initial bundle size
-- **Strictly Typed**: Built entirely with TypeScript, utilizing strict typing for components, events, and hooks
-- **Route Line**: The hero draws one Truckstop feature's path from Salesforce to Angular as an ordered list styled in CSS, with one dot that travels once (static under `prefers-reduced-motion`)
-- **Résumé**: The header and hero link to `resume.pdf`, and `/resume` redirects to it
-- **Writing**: Blog posts at `/writing`, linked from the project cards
-- **Contact Form**: Submissions handled via [Formspree](https://formspree.io) (no backend required)
-- **SEO & Open Graph**: Structured data (JSON-LD), meta tags, OG images, and Twitter cards
-- **Accessibility**: ARIA labels, semantic HTML, focus management, and keyboard-accessible UI
+- **Route line**: the hero draws the path one Truckstop feature took, from Salesforce to Angular, as an ordered list styled in CSS. One dot travels it once, and it sits still under `prefers-reduced-motion`.
+- **Project diagrams**: each project has a small SVG of how it works, drawn by one component from typed specs in `src/data/diagrams.ts`.
+- **Writing**: posts at `/writing`, loaded with `React.lazy()` so the home page doesn't carry them.
+- **Themes**: light and dark, following the system setting until you pick one (saved in `localStorage`).
+- **Phones**: one header fits a 320px screen without a hamburger menu, with 44px tap targets.
+- **Accessibility**: semantic HTML, a skip link, visible focus, AA contrast in both themes, and the drawings still show in Windows High Contrast mode.
+- **Contact**: the email address with a copy button, plus a form handled by [Formspree](https://formspree.io), so there's no backend.
+- **Resume**: `/resume` redirects to `resume.pdf`.
+- **Sharing**: JSON-LD, Open Graph and Twitter tags, and a link preview image rendered from HTML (see `scripts/`).
 
 ## Tech Stack
 
@@ -130,10 +129,10 @@ Type checks with `tsc`, then writes the bundle to `build/`, which is what Cloudf
 
 | Project | Description | Stack |
 | ------- | ----------- | ----- |
-| Help Desk AI Support Agent (Boise State OIT, internal tool) | An AI support agent I built for Boise State's IT help desk, on my own, in about a month. I exported 20,000+ ServiceNow tickets, stripped personal info with a Python script, and set up a weekly refresh of the top 100 KB articles. It runs on Claude Sonnet 5, picked after testing other LLMs, and about 20 coworkers use it. | Python, RAG, ServiceNow, REST API |
-| encore (private repo, paid service) | A Go service I run that watches about 300 Shopify listings and sends restock and price-drop alerts to paying subscribers through Discord. It runs on a DigitalOcean droplet behind Caddy TLS with health checks, a dead-man switch, and scripted deploys and rollback. | Go, DigitalOcean, Linux (systemd), Caddy, Discord API |
-| [JavaDropbox](https://github.com/mevcaus/JavaDropbox) | Self-hosted file storage modeled on Dropbox. A Spring Boot REST API, PostgreSQL, and a React front end, with file versioning, signed share links, an audit log, and 700+ automated tests in CI. | Java, Spring Boot, Spring Security, PostgreSQL, React |
+| [JavaDropbox](https://github.com/mevcaus/JavaDropbox) | Self-hosted file storage modeled on Dropbox: a Spring Boot REST API, PostgreSQL, and a React front end, with file versioning, signed share links, and an audit log. 700+ automated tests run in GitHub Actions. | Java, Spring Boot, Spring Security, PostgreSQL, React |
 | [GoProxy](https://github.com/mevcaus/goproxy) | A Layer 7 HTTP load balancer in Go using only the standard library. Round-robin and least-connections routing, health checks, and lock-free counters with sync/atomic. | Go (standard library only) |
+| encore (private repo) | A Go service I wrote that watches about 300 Shopify listings and posts restock and price-drop alerts to Discord. It runs on a DigitalOcean droplet behind Caddy TLS with health checks, a dead-man switch, and scripted deploys and rollback. I'm rebuilding it as a self-serve product. | Go, DigitalOcean, Linux (systemd), Caddy, Discord API |
+| Support assistant (Boise State OIT, internal tool) | A RAG assistant I built for Boise State's IT help desk, on my own, in about a month. I exported 20,000+ ServiceNow tickets, stripped personal info with a Python script, and set up a weekly refresh of the top 100 KB articles. It runs on Claude Sonnet 5, and about 20 coworkers use it. | Python, RAG, Claude Sonnet 5, ServiceNow, REST API |
 
 ## Contact
 
