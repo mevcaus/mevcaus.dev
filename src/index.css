@@ -17,6 +17,7 @@
 
 #root > main {
   flex: 1 0 auto;
+  padding-bottom: var(--section-gap);
 }
 
 html {
