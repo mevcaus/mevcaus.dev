@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 221 · Dec 15, 1:13 PM · `a473829`
+
+The theme toggle's icon in the header now ends on the same right edge as the text, like the logo on the left.
+
+[Open this version live](https://8079ba51.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1313-a473829/desktop.jpg" width="480" alt="Cycle 221 desktop, full page"> <img src="history/2026-12-15-1313-a473829/mobile.jpg" width="195" alt="Cycle 221 mobile, top of page">
+
+
 ## Cycle 220 · Dec 15, 1:09 PM · `85ec766`
 
 From about 745 to 860px wide, text on the home page and /writing now stops at the same 680px width as on a laptop instead of running the full width.
