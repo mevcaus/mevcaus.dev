@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 74 · Dec 14, 10:59 PM · `84dec26`
+
+The theme and its toggle now work when a browser blocks site storage, with a smoke check for it; the pages look the same.
+
+[Open this version live](https://caa92ace.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2259-84dec26/desktop.jpg" width="480" alt="Cycle 74 desktop, full page"> <img src="history/2026-12-14-2259-84dec26/mobile.jpg" width="195" alt="Cycle 74 mobile, top of page">
+
+
 ## Cycle 73 · Dec 14, 10:57 PM · `6d5dd40`
 
 The closing links of Projects and Writing now sit on their own hairline, so More on GitHub no longer reads as a link to the support assistant's code.
