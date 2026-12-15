@@ -236,10 +236,18 @@
   }
 }
 
-/* Narrower than that, "Salesforce" and "database" would touch. */
+/* Narrower than that, "Salesforce" and "database" would touch. Each step
+   keeps them at least 10px apart: 12px labels down to 340px, 11px below
+   (at 12px a 320px screen leaves them under 5px apart). */
 @media (width < 360px) {
   .route {
     --fs-label: 12px;
+  }
+}
+
+@media (width < 340px) {
+  .route {
+    --fs-label: 11px;
   }
 }
 
