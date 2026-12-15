@@ -3,9 +3,9 @@
 // - every prerendered page renders, with its CSS, when JS is off, and every
 //   list on it says role="list"
 // - every prerendered page hydrates in light and dark with no console
-//   errors, keeps the h1 it was prerendered with, loads no stylesheet the
-//   prerendered HTML didn't already link, and names the theme toggle for
-//   the theme it's in
+//   errors, keeps the h1 and title it was prerendered with, loads no
+//   stylesheet the prerendered HTML didn't already link, and names the
+//   theme toggle for the theme it's in
 // - the theme still works when site storage is blocked
 // - unknown paths show the 404 page with its own title, unknown posts go
 //   to /writing, and links inside the site open pages without a reload
@@ -199,7 +199,7 @@ const browser = await chromium.launch();
 
 try {
   const { paths, entry } = await readBuild();
-  /** @type {Record<string, { h1: string, css: string[] }>} */
+  /** @type {Record<string, { h1: string, title: string, css: string[] }>} */
   const prerendered = {};
 
   // JS off first: what the build wrote is what a reader without JS gets.
@@ -216,7 +216,7 @@ try {
       // list as a list unless it says role="list".
       const bare = await page.locator('ul:not([role="list"]), ol:not([role="list"])').count();
       expect(bare === 0, `${bare} list(s) without role="list"`);
-      prerendered[path] = { h1, css: await stylesheets(page) };
+      prerendered[path] = { h1, title: await page.title(), css: await stylesheets(page) };
       await page.close();
     });
   }
@@ -246,6 +246,13 @@ try {
 
         const h1 = await onlyH1(page);
         expect(h1 === before.h1, `h1 is "${h1}", prerendered as "${before.h1}"`);
+        // Each page's title is written twice: in entry-server.tsx for the
+        // prerender and in its useDocumentTitle call, which runs in an effect
+        // after hydration. Wait out the effect, then they must agree.
+        const sameTitle = await page
+          .waitForFunction((want) => document.title === want, before.title, { timeout: 2000 })
+          .then(() => true, () => false);
+        expect(sameTitle, `title is "${await page.title()}", prerendered as "${before.title}"`);
         // A stylesheet that only shows up with JS means the prerendered page
         // painted without it.
         const added = (await stylesheets(page)).filter((href) => !before.css.includes(href));
