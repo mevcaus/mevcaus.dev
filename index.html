@@ -66,10 +66,14 @@
   <body>
     <div id="root"></div>
     <script>
-      // The build prerenders the home page into the root above, and this same
-      // file is the fallback for every other route. Empty it there before
-      // paint, so /writing never flashes the home page.
-      if (location.pathname !== '/') document.getElementById('root').replaceChildren();
+      // The build prerenders each page into the root and marks it with
+      // data-path. index.html is also the fallback for every other route, so
+      // if the HTML is for another path, empty it before paint and let the
+      // app render this one.
+      (function () {
+        var root = document.getElementById('root');
+        if (root.getAttribute('data-path') !== location.pathname) root.replaceChildren();
+      })();
     </script>
     <script type="module" src="/src/index.tsx"></script>
   </body>

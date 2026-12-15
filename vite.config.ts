@@ -6,5 +6,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     outDir: 'build',
+    // scripts/prerender.mjs reads it to link each lazy page's CSS, then deletes it.
+    manifest: true,
   },
 });

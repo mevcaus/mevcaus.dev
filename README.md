@@ -15,6 +15,7 @@ This repo is the code for the site: my work, projects, writing, resume, and a wa
 - **Route line**: the hero draws the path one Truckstop feature took, from Salesforce to Angular, as an ordered list styled in CSS. One dot travels it once, and it sits still under `prefers-reduced-motion`.
 - **Project diagrams**: each project has a small SVG of how it works, drawn by one component from typed specs in `src/data/diagrams.ts`.
 - **Writing**: posts at `/writing`, loaded with `React.lazy()` so the home page doesn't carry them.
+- **Prerendered**: the build renders the home page, `/writing`, and each post to static HTML with their own titles and link previews, then React hydrates it. Pages show before the JS loads and read fine with JS off.
 - **Themes**: light and dark, following the system setting until you pick one (saved in `localStorage`).
 - **Phones**: one header fits a 320px screen without a hamburger menu, with 44px tap targets.
 - **Accessibility**: semantic HTML, a skip link, visible focus, AA contrast in both themes, and the drawings still show in Windows High Contrast mode.
@@ -84,6 +85,7 @@ mevcaus.dev/
 │   │   ├── log.css             # The two column log layout
 │   │   └── rail.css            # The page rail on wide screens
 │   ├── App.tsx                 # Root component with Suspense routing
+│   ├── entry-server.tsx        # The pages to prerender, for the build
 │   ├── NotFound.tsx            # 404 page
 │   ├── App.css                 # Styles for parts not rebuilt yet
 │   └── index.css               # CSS reset and base styles
@@ -92,6 +94,7 @@ mevcaus.dev/
 │   ├── og_image.py             # Renders it to public/og-image.png
 │   ├── encore_alert.py         # Makes the encore WebPs from the PNG
 │   ├── highlight.mjs           # Highlights code for posts with Shiki
+│   ├── prerender.mjs           # Renders each page to HTML after vite build
 │   └── check-diagrams.mjs      # Checks the project diagrams' labels fit
 ├── tsconfig.json               # TypeScript for the site (browser)
 ├── tsconfig.node.json          # TypeScript for vite.config.ts and scripts (Node)

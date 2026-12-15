@@ -4,7 +4,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { POSTS } from '../data/posts';
 import type { PostBlock } from '../data/posts';
 import { formatDate } from '../utils/date';
-import { SITE_NAME, SITE_TITLE } from '../data/site';
+import { SITE_TITLE, pageTitle } from '../data/site';
 import RouteLine from '../components/RouteLine';
 import LinkTo from '../components/LinkTo';
 import './WritingPost.css';
@@ -15,7 +15,7 @@ function WritingPost() {
 
   useEffect(() => {
     if (post) {
-      document.title = `${post.title} | ${SITE_NAME}`;
+      document.title = pageTitle(post.title);
     }
     return () => {
       document.title = SITE_TITLE;

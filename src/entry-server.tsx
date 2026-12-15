@@ -1,12 +1,15 @@
 import { StrictMode } from 'react';
-import { renderToString } from 'react-dom/server';
+import type { ReactElement } from 'react';
 import { StaticRouter } from 'react-router-dom';
 import { AppRoutes } from './App';
+import { POST_INDEX } from './data/postIndex';
+import { SITE_TITLE, pageTitle } from './data/site';
 
-// Used only at build time (scripts/prerender.mjs): renders a route to the
-// HTML that goes inside <div id="root">, so the page shows before any JS runs.
-export function render(url: string): string {
-  return renderToString(
+// Used only at build time (scripts/prerender.mjs), which renders each page
+// below into its own HTML file, so it shows before any JS runs.
+
+export function app(url: string): ReactElement {
+  return (
     <StrictMode>
       <StaticRouter location={url}>
         <AppRoutes />
@@ -14,3 +17,31 @@ export function render(url: string): string {
     </StrictMode>
   );
 }
+
+export interface Page {
+  url: string;
+  // Under build/. Cloudflare Pages serves writing.html at /writing.
+  file: string;
+  title: string;
+  // Left out, the page keeps the site's description from index.html.
+  description?: string;
+  // The lazy route's source file, so its CSS can load with the page.
+  lazy?: string;
+}
+
+export const PAGES: readonly Page[] = [
+  { url: '/', file: 'index.html', title: SITE_TITLE },
+  {
+    url: '/writing',
+    file: 'writing.html',
+    title: pageTitle('Writing'),
+    lazy: 'src/sections/WritingList.tsx',
+  },
+  ...POST_INDEX.map((post) => ({
+    url: `/writing/${post.slug}`,
+    file: `writing/${post.slug}.html`,
+    title: pageTitle(post.title),
+    description: post.description,
+    lazy: 'src/sections/WritingPost.tsx',
+  })),
+];

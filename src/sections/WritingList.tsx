@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { POST_INDEX } from '../data/postIndex';
 import PostRow from '../components/PostRow';
-import { SITE_NAME, SITE_TITLE } from '../data/site';
+import { SITE_TITLE, pageTitle } from '../data/site';
 
 function WritingList() {
   useEffect(() => {
-    document.title = `Writing | ${SITE_NAME}`;
+    document.title = pageTitle('Writing');
     return () => {
       document.title = SITE_TITLE;
     };

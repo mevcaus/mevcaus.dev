@@ -17,8 +17,8 @@ const app = (
   </React.StrictMode>
 );
 
-// The home page arrives prerendered (scripts/prerender.mjs), so React takes
-// over the HTML that's there. Other routes start from an empty root.
+// Prerendered pages (scripts/prerender.mjs) arrive with their HTML, so React
+// takes it over. The SPA fallback for any other path starts from an empty root.
 if (container.hasChildNodes()) {
   ReactDOM.hydrateRoot(container, app);
 } else {
