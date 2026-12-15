@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 192 · Dec 15, 9:55 AM · `befe074`
+
+The Contact ask now names two things to ask about (the join we didn't ship at Truckstop, and what I'd change in JavaDropbox) instead of anything on this page.
+
+[Open this version live](https://f70f09e7.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0955-befe074/desktop.jpg" width="480" alt="Cycle 192 desktop, full page"> <img src="history/2026-12-15-0955-befe074/mobile.jpg" width="195" alt="Cycle 192 mobile, top of page">
+
+
 ## Cycle 190 · Dec 15, 9:43 AM · `76ab506`
 
 Removed a CSS rule that hid focus rings on mouse clicks, which browsers already do on their own; focus looks the same and every page is pixel-identical.
