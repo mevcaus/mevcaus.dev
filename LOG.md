@@ -572,3 +572,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint, typecheck, and build pass with no warnings, all 16 smoke checks pass (the rail one included), crops of the join at 1440 (one unbroken line with its corner) and of the route into Work on a phone. The cleanup after review is pixel identical to the first version. Dash check clean.
 - Review (fresh agent): taste 8, craft 8, ship ("the 160px gap made the route look stranded"). Adopted before commit: drop the now-constant token and fix the join's stale comment.
 - Next: the rail's end without `:last-child`.
+
+## Cycle 67 · 2026-12-14 22:18 · rail end without `:last-child`
+
+- Item: backlog 1, from the Cycle 62 review. Commit `f2e9330` on `loop`. CSS only; the pages look the same.
+- The rail stopped its line at the last heading with `main > .hero ~ .section:last-child::after`, so anything ever added after Contact inside `main` would make the line run past the last stop. It now targets `.hero ~ .section:not(:has(~ .section))::after`, the section with no section after it. `:has()` is in every current browser (Firefox since 121); without it the line would only run to the bottom of Contact.
+- Verified: lint, typecheck, and build pass with no warnings, all 16 smoke checks pass. In Chromium at 1440, Contact's line is 109px both normally and with an `<aside>` appended to `main` (the old selector would have given it the full section height). Screenshots of / and /writing pixel identical to Cycle 66 apart from the route's moving dot. Dash check clean. No reviewer: nothing visible changed.
+- Next: the stale image name.

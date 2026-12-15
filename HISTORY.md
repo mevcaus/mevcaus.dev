@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 67 · Dec 14, 10:18 PM · `f2e9330`
+
+The page rail now stops at the last section's heading even if something is ever added after Contact; the site looks the same.
+
+[Open this version live](https://95827961.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2218-f2e9330/desktop.jpg" width="480" alt="Cycle 67 desktop, full page"> <img src="history/2026-12-14-2218-f2e9330/mobile.jpg" width="195" alt="Cycle 67 mobile, top of page">
+
+
 ## Cycle 66 · Dec 14, 10:16 PM · `42faf11`
 
 The hero's route now ends one section gap above Work (96px desktop, 64px phones) like every other section break, instead of 160px.
