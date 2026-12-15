@@ -69,7 +69,9 @@ The favicon is two stops joined by a line, one filled.
 - Self-host with `@fontsource/ibm-plex-sans` and `@fontsource/ibm-plex-mono` (latin woff2 only). That drops the Google Fonts round trip, and the loop's screenshots will finally show the real fonts (Google Fonts is blocked in the loop's sandbox, so screenshots fall back to system fonts today).
 - Fixed steps (px, desktop / mobile). No giant fluid hero.
   - Name: 56 / 40, weight 600, line height 1.05, letter spacing -0.02em
-  - Section heading: 22 / 20, 600
+  - Section heading (Work, Projects, Writing, Contact): 30 / 24, 600 (was 22 / 20 until Cycle 130, too close to the 18 / 17 entry titles on a page over 6,000px tall)
+  - Contact email: 24 / 20, 600 (was 28 / 22, which nearly tied the larger heading)
+  - Heading inside a post: 22 / 20, 600
   - Item title (job, project, post): 18 / 17, 600
   - Body: 17 / 16, 400, line height 1.6, max 68ch
   - Small: 15 / 14

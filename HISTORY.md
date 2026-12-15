@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 130 · Dec 15, 4:38 AM · `476d920`
+
+Section headings are now 30px on desktop and 24px on phones, a clear step above the entry titles, and the contact email steps down to 24 and 20 so it doesn't tie the heading.
+
+[Open this version live](https://ca370d65.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0438-476d920/desktop.jpg" width="480" alt="Cycle 130 desktop, full page"> <img src="history/2026-12-15-0438-476d920/mobile.jpg" width="195" alt="Cycle 130 mobile, top of page">
+
+
 ## Cycle 129 · Dec 15, 4:22 AM · `72dff04`
 
 The hero's Truckstop proof paragraph reads in ink instead of the muted color; the support assistant paragraph stays muted.

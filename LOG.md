@@ -1069,3 +1069,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
 - Review (fresh agent): 10-second 8, taste 8, slightly better, no contrast problems in either theme. It noted that on desktop the lead and the proof now differ only by size (18 against 17) and the gap between them; added to backlog (low).
 - Run ended at 04:22 after cycles 120 to 129 (deadline 04:22). Next: section headings barely outrank entry titles. The network items still need allowed hosts (question 16); the Truckstop depth items wait on 11 and 15, the Sonnet bullet on 17.
+
+## Cycle 130 · 2026-12-15 04:38 · section headings a clear step up
+
+- Run started 04:32 (deadline 05:22). The add_repo tool wasn't in this session; the run used the clone already in the working directory. No new answers in QUESTIONS.md, no Mev's notes, `main` had nothing `loop` lacked.
+- Item: backlog 1, section headings barely outrank entry titles (from the Cycle 128 critique). Commit `476d920` on `loop`.
+- Work, Projects, Writing, and Contact use a new `--fs-section` token: 30px desktop, 24 phones (were 22 and 20 against 18 and 17 entry titles). Headings inside posts keep `--fs-heading` (22 and 20) under the 36px post title. The /writing h1 shares the class and grows with it (a comment in `section.css` says why). The rail line's end at the last heading now measures from the new token, so the line still stops at the Contact stop's center. The Contact email steps down from 28 and 22 to 24 and 20, so it no longer nearly ties the heading above it. DIRECTION.md's type scale updated.
+- Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of / and /writing at 1440 and 390 in both themes plus crops around each heading. Dash check clean.
+- Review (fresh agent, first version with the email at 28 and 22): 10-second 9, depth 8, taste 8, copy 9, craft 8, accessibility 8, performance 8, code 9, reach-out 8, better; stops centered within 1px, no overflow at 390. Adopted before commit: the email size step, tokens listed in size order, the comment's "a full step" wording. Not taken: giving the /writing h1 the 36px page title size (it is the home Writing section in full, so it matches that heading).
+- Next: lead and proof look alike on desktop (it waited on this type change).
