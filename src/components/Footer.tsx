@@ -1,14 +1,29 @@
-function Footer() {
-  const year = new Date().getFullYear();
+import { RESUME_URL } from '../data/contact';
+import { SOURCE_URL } from '../data/site';
+import './Footer.css';
 
+// One line on every page: who made it and how, plus the resume, since the
+// header drops its Resume link on phones.
+function Footer() {
   return (
-    <footer className="footer">
-      <p className="footer-text">
-        © {year} Mevludin Causevic
-      </p>
-      <div className="footer-status">
-        <span className="footer-status-dot"></span>
-        Open to opportunities
+    <footer className="site-footer">
+      <div className="site-footer-inner">
+        <p className="site-footer-text">
+          Built by Mev Causevic with React and TypeScript, hosted on
+          Cloudflare Pages.
+        </p>
+        <ul className="site-footer-links" role="list">
+          <li>
+            <a className="text-link" href={SOURCE_URL}>
+              Source on GitHub
+            </a>
+          </li>
+          <li>
+            <a className="text-link" href={RESUME_URL}>
+              Resume (PDF)
+            </a>
+          </li>
+        </ul>
       </div>
     </footer>
   );

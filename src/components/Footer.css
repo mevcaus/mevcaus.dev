@@ -1,0 +1,35 @@
+/* The hairline spans the text column, like the rules between log rows. */
+
+.site-footer {
+  max-width: var(--frame);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--space-32);
+}
+
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-24);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--rule);
+}
+
+.site-footer-text {
+  font-size: var(--fs-small);
+  color: var(--text-3);
+}
+
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-24);
+  list-style: none;
+}
+
+@media print {
+  .site-footer-links {
+    display: none;
+  }
+}

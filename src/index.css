@@ -13,31 +13,24 @@
   --color-bg-raised: var(--bg-code);
   --color-bg-card: var(--bg);
   --color-bg-card-hover: var(--bg-code);
-  --color-border: var(--rule);
-  --color-border-hover: var(--text-3);
 
   --color-text-primary: var(--text);
   --color-text-secondary: var(--text-2);
-  --color-text-tertiary: var(--text-3);
 
   --color-accent: var(--accent);
 
   --font-serif: var(--font-sans);
 
-  --text-xs: var(--fs-label);
   --text-sm: var(--fs-small);
   --text-base: var(--fs-body);
   --text-md: var(--fs-title);
   --text-lg: var(--fs-title);
   --text-section: var(--fs-heading);
 
-  --space-xs: var(--space-8);
   --space-sm: var(--space-12);
-  --space-md: var(--space-16);
   --space-lg: var(--space-24);
   --space-xl: var(--space-32);
   --space-2xl: var(--space-48);
-  --space-3xl: var(--space-64);
   --space-section: var(--section-gap);
 
   --radius-sm: var(--radius);
