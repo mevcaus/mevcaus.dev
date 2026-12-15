@@ -6,6 +6,42 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 220 · Dec 15, 1:09 PM · `85ec766`
+
+From about 745 to 860px wide, text on the home page and /writing now stops at the same 680px width as on a laptop instead of running the full width.
+
+[Open this version live](https://bf435852.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1309-85ec766/desktop.jpg" width="480" alt="Cycle 220 desktop, full page"> <img src="history/2026-12-15-1309-85ec766/mobile.jpg" width="195" alt="Cycle 220 mobile, top of page">
+
+
+## Cycle 219 · Dec 15, 1:05 PM · `deaf961`
+
+From 641 to 1199px the home page's section headings now start on the same edge as the text, with their small circle hanging in the margin.
+
+[Open this version live](https://73871fd6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1305-deaf961/desktop.jpg" width="480" alt="Cycle 219 desktop, full page"> <img src="history/2026-12-15-1305-deaf961/mobile.jpg" width="195" alt="Cycle 219 mobile, top of page">
+
+
+## Cycle 218 · Dec 15, 1:00 PM · `2203369`
+
+On tablets the folded route now runs as wide as the text instead of stopping at a phone's width, and on the Truckstop post from 861 to 960px it turns where the code boxes end.
+
+[Open this version live](https://aa4a1d66.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1300-2203369/desktop.jpg" width="480" alt="Cycle 218 desktop, full page"> <img src="history/2026-12-15-1300-2203369/mobile.jpg" width="195" alt="Cycle 218 mobile, top of page">
+
+
+## Cycle 217 · Dec 15, 12:54 PM · `d655b5f`
+
+On /writing at tablet widths (745 to 860px), the line above the closing hiring note now runs as wide as the lines between posts.
+
+[Open this version live](https://7191a339.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1254-d655b5f/desktop.jpg" width="480" alt="Cycle 217 desktop, full page"> <img src="history/2026-12-15-1254-d655b5f/mobile.jpg" width="195" alt="Cycle 217 mobile, top of page">
+
+
 ## Cycle 215 · Dec 15, 12:41 PM · `979b64a`
 
 Each post's first screen now shows the email as a link under the line about what role he wants, so a reader from a shared link can write without scrolling to the end.
