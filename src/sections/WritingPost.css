@@ -170,6 +170,14 @@
   margin-top: var(--space-12);
 }
 
+/* "Read next" takes two lines on small phones. Same fix as the project
+   links (Projects.css): padding keeps a one-line link's gaps, and
+   balancing keeps the title from splitting badly. */
+.post-links .text-link {
+  padding-block: var(--link-pad);
+  text-wrap: balance;
+}
+
 /* Wide screens: the post sits on the log grid, like /writing. The date
    takes the left column and the title the right, so a title stays at the
    same x when you open it from the list. Prose, headings, and the closing

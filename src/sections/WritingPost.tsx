@@ -15,7 +15,11 @@ import RepoLink from '../components/RepoLink';
 import './WritingPost.css';
 
 function WritingPost({ slug }: { slug: string }) {
-  const post = POSTS.find((p) => p.slug === slug);
+  const at = POSTS.findIndex((p) => p.slug === slug);
+  const post = at === -1 ? undefined : POSTS[at];
+  // The next older post, or the newest from the oldest, so a reader who
+  // finishes one is pointed at another instead of only the list.
+  const next = POSTS.length > 1 ? POSTS[(at + 1) % POSTS.length] : null;
 
   // Hooks run before the early return; an unknown slug redirects to
   // /writing, which sets its own title.
@@ -61,6 +65,11 @@ function WritingPost({ slug }: { slug: string }) {
             <a className="text-link" href={githubRepoUrl(repo)}>
               {project.name} on GitHub
             </a>
+          )}
+          {next && (
+            <Link className="text-link" to={`/writing/${next.slug}`}>
+              Read next: {next.title}
+            </Link>
           )}
           <Link className="text-link" to="/writing">
             All writing
