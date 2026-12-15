@@ -659,3 +659,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all 18 smoke checks pass, screenshots of / at 1440 and 390 in both themes, element shots of the entry at both widths. Dash check clean.
 - Review (fresh agent): copy 8, depth 7, "a small improvement". Adopted: "the help desk's past tickets" read stiff, so it's "past help desk tickets". Not taken: its rewrite "answers coworkers' questions from past help desk tickets", which would repeat the Work entry's new second sentence. Added to backlog: at 1440 the kind line wraps as "Internal tool at Boise / State".
 - Next: the diagram check covers stops (repo only), then link styles.
+
+## Cycle 78 · 2026-12-14 23:11 · diagram check covers stops and lines
+
+- Item: backlog 1, from the Cycle 76 review. Commit `45d32a4` on `loop`. Repo only; the pages look the same.
+- `scripts/check-diagrams.mjs` checked that labels fit and didn't overlap each other, but not stops or lines, so a label drawn over a stop passed. It now also fails when a label's box overlaps a stop (radius 6) or a line. Lines are read from the path data, which only uses absolute `M`, `H`, and `V` (a `lineBoxes` helper turns each run into a box with half the 1.5px stroke); any other command throws with the path in the message, so a diagonal line can't slip past unchecked. The header comment and the README's lint line say what it covers.
+- Verified: all four diagrams pass; moving GoProxy's "backends" onto its stop failed with both the stop and the line named, moving "GoProxy" onto the client line failed, and an `L` command threw "can't read". Typecheck (it's in the Node config), lint, build, and all 18 smoke checks pass. Dash check clean. No reviewer: nothing on the page changed.
+- Run ended at 23:12 after cycles 70 to 78 (deadline 23:22). Next: link styles in one place, then the kind line wrap. Questions 18 and 19 are new.

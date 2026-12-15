@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 78 · Dec 14, 11:13 PM · `45d32a4`
+
+The diagram check now also catches labels that cover a stop or a line; the pages look the same.
+
+[Open this version live](https://17f13eaf.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2313-45d32a4/desktop.jpg" width="480" alt="Cycle 78 desktop, full page"> <img src="history/2026-12-14-2313-45d32a4/mobile.jpg" width="195" alt="Cycle 78 mobile, top of page">
+
+
 ## Cycle 77 · Dec 14, 11:10 PM · `ff3f42b`
 
 The support assistant's Projects summary is now a short technical line instead of a third retelling of the hero.
