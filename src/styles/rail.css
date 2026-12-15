@@ -1,8 +1,9 @@
-/* The page rail: on wide screens one thin line runs down the left of every
-   section, with an open stop beside each heading, so the page reads like
-   the hero's route. It leaves the route's first stop, turns down, and ends
-   at the last heading. Static, no scroll effects. Hidden where there's no
-   room outside the text column. */
+/* The page rail: on wide screens one thin line runs down the left of the
+   home page, with an open stop beside each section heading, so the page
+   reads like the hero's route. It leaves the route's first stop, turns
+   down, and ends at the last heading. Only sections that follow the hero
+   draw it, since other pages have no route to leave from. Static, no
+   scroll effects. Hidden where there's no room outside the text column. */
 
 @media (min-width: 1200px) {
   .hero,
@@ -34,7 +35,7 @@
     border-top-left-radius: var(--space-8);
   }
 
-  .section::after {
+  .hero ~ .section::after {
     content: '';
     position: absolute;
     top: 0;
@@ -46,7 +47,7 @@
   }
 
   /* Stop the line at the last heading's center. */
-  main > .section:last-child::after {
+  main > .hero ~ .section:last-child::after {
     bottom: auto;
     height: calc(var(--section-gap) + var(--fs-heading) * 0.6);
   }
@@ -55,7 +56,7 @@
     position: relative;
   }
 
-  .section-title::before {
+  .hero ~ .section .section-title::before {
     content: '';
     position: absolute;
     z-index: 1;
@@ -78,7 +79,7 @@
     --rail-color: CanvasText;
   }
 
-  .section::after {
+  .hero ~ .section::after {
     forced-color-adjust: none;
     background: CanvasText;
   }

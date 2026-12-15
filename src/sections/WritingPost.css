@@ -170,8 +170,3 @@
     font-size: 13px;
   }
 }
-
-/* No section headings here, so no page rail (it would end at nothing). */
-main > article.section.post::after {
-  content: none;
-}

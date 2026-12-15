@@ -33,8 +33,3 @@
   margin-top: var(--space-16);
   list-style: none;
 }
-
-/* No section headings here, so no page rail. */
-main > .section.not-found::after {
-  content: none;
-}
