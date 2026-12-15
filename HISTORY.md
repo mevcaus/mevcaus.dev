@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 106 · Dec 15, 2:14 AM · `5ebbedc`
+
+After Back or Forward, focus returns to the link you left the page from, so a keyboard or screen reader user picks up where they were.
+
+[Open this version live](https://3f10b705.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0214-5ebbedc/desktop.jpg" width="480" alt="Cycle 106 desktop, full page"> <img src="history/2026-12-15-0214-5ebbedc/mobile.jpg" width="195" alt="Cycle 106 mobile, top of page">
+
+
 ## Cycle 105 · Dec 15, 2:04 AM · `ace727f`
 
 After a link inside the site, focus moves to the new page's heading, so a screen reader announces it and Tab continues from there.
