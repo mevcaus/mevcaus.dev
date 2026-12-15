@@ -87,7 +87,7 @@
   background: var(--bg-code);
   border-radius: var(--radius);
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--fs-code);
   line-height: 1.6;
 }
 
@@ -220,7 +220,6 @@
   .post-code pre {
     padding: var(--space-12) var(--gutter);
     border-radius: 0;
-    font-size: 13px;
   }
 
   .post-code .line-comment {

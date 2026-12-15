@@ -39,6 +39,7 @@
   --fs-body: 17px;
   --fs-small: 15px;
   --fs-label: 13px;
+  --fs-code: 14px;     /* code blocks in posts */
 
   /* 4px base */
   --space-4: 4px;
@@ -81,6 +82,7 @@
     --fs-title: 17px;
     --fs-body: 16px;
     --fs-small: 14px;
+    --fs-code: 13px;
     --gutter: 20px;
     --section-gap: var(--space-64);
   }
