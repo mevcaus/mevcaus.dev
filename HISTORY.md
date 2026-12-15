@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 234 · Dec 15, 2:35 PM · `ba5e4a3`
+
+Code in the JavaDropbox post fits its box on 390px phones in browsers that round letters to whole pixels, which fixes GitHub's failing check.
+
+[Open this version live](https://cf67243c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1435-ba5e4a3/desktop.jpg" width="480" alt="Cycle 234 desktop, full page"> <img src="history/2026-12-15-1435-ba5e4a3/mobile.jpg" width="195" alt="Cycle 234 mobile, top of page">
+
+
 ## Cycle 233 · Dec 15, 2:23 PM · `413efde`
 
 Code blocks in posts are Tab stops only while they scroll sideways, so keyboard users skip the four that never do.
