@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 207 · Dec 15, 11:21 AM · `98693cd`
+
+Stack lines no longer split 'REST API' or 'Discord API' across two lines; one small helper now joins every stack list.
+
+[Open this version live](https://e4f8676a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1121-98693cd/desktop.jpg" width="480" alt="Cycle 207 desktop, full page"> <img src="history/2026-12-15-1121-98693cd/mobile.jpg" width="195" alt="Cycle 207 mobile, top of page">
+
+
 ## Cycle 206 · Dec 15, 11:17 AM · `0212181`
 
 The support assistant now says 'the 100 most popular KB articles' instead of 'top 100 KB articles', which could read as kilobytes, and two phrases no longer split across lines.
