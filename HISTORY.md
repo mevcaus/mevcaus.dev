@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 33 · Dec 14, 6:51 PM · `d6d699a`
+
+The JavaDropbox diagram now shows files arriving over scp or a mounted drive straight into the filesystem, the reason it's the source of truth.
+
+[Open this version live](https://5c086a8a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1851-d6d699a/desktop.jpg" width="480" alt="Cycle 33 desktop, full page"> <img src="history/2026-12-14-1851-d6d699a/mobile.jpg" width="195" alt="Cycle 33 mobile, top of page">
+
+
 ## Cycle 32 · Dec 14, 6:48 PM · `2d3c655`
 
 On wide screens the page rail now leaves the hero route's first stop and turns down into Work, so the route and the rail are one line.
