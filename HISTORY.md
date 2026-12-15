@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 59 · Dec 14, 9:44 PM · `35df66b`
+
+The education entry now says how Mev got into CS: economics, a mentor, teaching himself, Hack Reactor, then a CS major, and that he's a first-generation college student.
+
+[Open this version live](https://c4a9f21d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2144-35df66b/desktop.jpg" width="480" alt="Cycle 59 desktop, full page"> <img src="history/2026-12-14-2144-35df66b/mobile.jpg" width="195" alt="Cycle 59 mobile, top of page">
+
+
 ## Cycle 58 · Dec 14, 9:15 PM · `6e8aad7`
 
 GoProxy's routing and health checks moved into its summary, so its bullet list holds only the design decision.
