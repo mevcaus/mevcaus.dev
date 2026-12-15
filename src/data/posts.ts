@@ -25,7 +25,7 @@ export interface PostHeading {
 export interface PostRoute {
   type: 'route';
   stops: readonly string[];
-  /** What a screen reader hears before the stops. */
+  /** The caption above the line, and what a screen reader hears first. */
   label: string;
 }
 
@@ -48,12 +48,12 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'route',
       stops: TRUCKSTOP_ROUTE,
-      label: 'The phone field\'s route, from Salesforce to the screen',
+      label: 'The phone field\'s eight stops, with Truckstop\'s internal names left out',
     },
     {
       type: 'paragraph',
       content:
-        'The field starts in Salesforce. From there it gets copied into the company database. A producer publishes a Kafka event, and a consumer reads that event and saves it to the database. On the other end, the Angular frontend reads the field through GraphQL queries. I also updated the SQL along the way. (The stops are generic on purpose, since the names behind them are Truckstop\'s.) The whole feature took about 6\u00a0weeks from when it was introduced to done.',
+        'The field starts in Salesforce. From there it gets copied into the company database. A producer publishes a Kafka event, and a consumer reads that event and saves it to the database. On the other end, the Angular frontend reads the field through GraphQL queries. I also updated the SQL along the way. The whole feature took about 6\u00a0weeks from when it was introduced to done.',
     },
     {
       type: 'heading',

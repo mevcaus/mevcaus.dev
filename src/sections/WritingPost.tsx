@@ -70,7 +70,7 @@ function renderBlock(block: PostBlock, index: number): ReactElement {
     case 'route':
       return (
         <div key={index} className="post-route">
-          <RouteLine stops={block.stops} label={block.label} />
+          <RouteLine stops={block.stops} label={block.label} showLabel />
         </div>
       );
     case 'code':
