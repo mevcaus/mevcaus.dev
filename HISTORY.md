@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 76 · Dec 14, 11:07 PM · `e23055b`
+
+The GoProxy diagram's labels now share a baseline and its round robin or least connections note sits under the hub instead of under the last backend.
+
+[Open this version live](https://b701ca7f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2307-e23055b/desktop.jpg" width="480" alt="Cycle 76 desktop, full page"> <img src="history/2026-12-14-2307-e23055b/mobile.jpg" width="195" alt="Cycle 76 mobile, top of page">
+
+
 ## Cycle 75 · Dec 14, 11:02 PM · `85d0f95`
 
 Deleted unused code (post tags, inline link parsing, the hero's id, an old print color); the pages look the same.
