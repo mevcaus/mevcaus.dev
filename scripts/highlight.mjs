@@ -8,8 +8,7 @@ import { codeToHtml } from 'shiki';
 
 // Where a code line may wrap, like an editor's soft wrap: after an open
 // paren that has arguments, after ", " and " = ", before " + ", before a
-// chained call, and before a method's name where it's declared. Never at
-// any other space.
+// chained call, and before a method's name where it's declared.
 const BREAKS = [
   /(?<=\()(?!\))/g,
   /(?<=, )/g,
@@ -18,10 +17,16 @@ const BREAKS = [
   /(?<=\))(?=\.)/g,
   /(?<=[\w>] )(?<!new )(?=\w+\()/g,
 ];
-// More places, used only on the narrowest phones: before a call on a name,
-// and at the spaces of a long string.
-const TIGHT_BREAKS = [/(?<=\w)(?=\.\w+\()/g];
+// More places, used only on phones narrower than 390px and only inside a
+// part too wide to fit there on its own: before a dot on a name (a call, a
+// field, `.class`), between a declared type and its variable, and at the
+// spaces of a long string.
+const TIGHT_BREAKS = [/(?<=\w)(?=\.[A-Za-z_])/g, /(?<=[\w>] )(?=\w+ = )/g];
 const LONG_STRING = 24;
+// Characters that fit a code box at 320px: 288px of 13px Plex Mono, 0.6em
+// each. A wrapped part starts HANG past the line's indent (WritingPost.css).
+const NARROW_COLUMNS = 36;
+const HANG = 6;
 
 /**
  * Finds the string literals in a line and where a trailing `//` comment
@@ -62,7 +67,7 @@ const WBR = { type: 'element', tagName: 'wbr', properties: {}, children: [] };
  * Regroups a code line's tokens so it wraps only at its break points. Each
  * stretch between two breaks is a span.part that doesn't wrap, with a
  * <wbr> between parts. Parts split only by tight breaks sit together in a
- * span.run, whose own <wbr>s count only on the narrowest phones
+ * span.run, whose own <wbr>s count only on phones under 390px
  * (WritingPost.css). A <wbr> adds no text, so copied code is unchanged.
  * @param {Element} node @param {string} text
  */
@@ -76,6 +81,14 @@ function addBreaks(node, text) {
   for (const [s, e] of strings) {
     if (e - s < LONG_STRING) continue;
     for (let i = s + 1; i < e - 1; i++) if (text[i - 1] === ' ') tight.add(i);
+  }
+  // A tight break counts only inside a part that runs past NARROW_COLUMNS
+  // on its own, so a part that fits never splits just because it can.
+  const edges = [0, ...[...breaks].sort((a, b) => a - b), text.length];
+  for (const i of tight) {
+    const k = edges.findIndex((edge) => edge > i);
+    const width = text.slice(edges[k - 1], edges[k]).trimEnd().length + (k === 1 ? 0 : indent + HANG);
+    if (breaks.has(i) || width <= NARROW_COLUMNS) tight.delete(i);
   }
   const cuts = [...new Set([...breaks, ...tight])].sort((a, b) => a - b);
 

@@ -165,7 +165,7 @@
    so it never lines up with a 4 space block, and past the "// " for a
    comment. scripts/highlight.mjs sets --indent and splits code into parts
    that don't wrap, with a break point between them. Parts in one run stay
-   together except on the narrowest phones. */
+   together except on phones narrower than 390px. */
 .post-code .line {
   --hang: calc(var(--indent) + 6ch);
   display: inline-block;
@@ -184,8 +184,9 @@
 }
 
 /* A <wbr> breaks even inside a span that doesn't wrap, so the run's own
-   break points are taken out above the narrowest phones. */
-@media (width > 374px) {
+   break points are taken out on wider screens. They stay up to 389px,
+   since the gutter grows from 16px to 20px at 375 (tokens.css). */
+@media (width >= 390px) {
   .post-code .run > wbr {
     display: none;
   }
