@@ -67,12 +67,6 @@
   margin-block: var(--space-48);
 }
 
-/* Links inside a sentence (.link) keep the line's own height; inline
-   links are exempt from the 44px target size. */
-.post-body > p .link {
-  text-underline-offset: 3px;
-}
-
 /* The file name sits inside the top of the code box, like an editor tab
    label, so it stays with the code it names at every width. */
 .post-code {
