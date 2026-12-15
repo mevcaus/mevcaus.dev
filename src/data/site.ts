@@ -2,6 +2,9 @@
 // page, and the smoke test checks pages put it back when you leave them.
 // Keep <title> in index.html the same for the dev server.
 export const SITE_NAME = 'Mevludin (Mev) Causevic';
+
+// The name the page shows: the hero, a post's byline, and the footer.
+export const NAME = 'Mev Causevic';
 export const SITE_TITLE = `${SITE_NAME} | Software Engineer`;
 
 /** The title for any page but home: "Writing | Mevludin (Mev) Causevic". */

@@ -186,6 +186,12 @@
   .post-body > :not(.post-code, .post-route) {
     margin-left: var(--log-indent);
   }
+
+  /* The rail has room for the date and one hanging line (the repo); a third
+     line would bring the repo's tap area down onto the body. */
+  .post-byline {
+    display: none;
+  }
 }
 
 /* Code gets the full frame width (prose stays at 680px), and on phones

@@ -2,13 +2,14 @@ import InlineText from '../components/InlineText';
 import RouteLine from '../components/RouteLine';
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, LOOKING_FOR, RESUME_URL } from '../data/contact';
 import { TRUCKSTOP_ROUTE } from '../data/route';
+import { NAME } from '../data/site';
 import './Hero.css';
 
 function Hero() {
   return (
     <section className="hero">
       <div className="hero-inner">
-        <h1 className="hero-name">Mev Causevic</h1>
+        <h1 className="hero-name">{NAME}</h1>
 
         <p className="hero-lead">
           I'm a software engineering intern at Truckstop, with a BS in computer
