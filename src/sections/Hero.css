@@ -17,9 +17,11 @@
   margin-bottom: var(--space-24);
 }
 
+/* The same measure as the log text below, so on tablets, where both start
+   at the text edge, they end on the same line too. */
 .hero-lead,
 .hero-proof {
-  max-width: 640px;
+  max-width: var(--log-body);
 }
 
 .hero-lead {
