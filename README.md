@@ -23,6 +23,15 @@ This repo is the code for the site: my work, projects, writing, resume, and a wa
 - **Resume**: `/resume` redirects to `resume.pdf`.
 - **Sharing**: JSON-LD, Open Graph and Twitter tags, and a link preview image rendered from HTML (see `scripts/`).
 
+## Decisions
+
+- **Prerender, then hydrate.** The build writes every page to plain HTML (`scripts/prerender.mjs`), and `src/index.tsx` hydrates it instead of rendering from scratch. The page shows before the JS loads and still reads with JS off. The smoke test checks both.
+- **The route is an `<ol>`.** The hero's route is an ordered list styled into a line, not an SVG, so a screen reader hears the eight stops in order.
+- **The contact form keeps no React state for its fields.** It reads them with `FormData` on submit, so text typed before the JS loads is still what gets sent.
+- **Post bodies are a `Record<PostSlug, PostBlock[]>`.** A post in the index with no body, or a body with no post, is a type error instead of a broken page.
+- **The drawings opt out of forced colors.** Windows High Contrast would erase the route's line and dot (they're backgrounds), so the route and the diagrams set `forced-color-adjust: none` and draw in the user's system colors.
+- **Every list says `role="list"`.** The reset turns off list markers, and Safari then stops announcing a list as a list without it.
+
 ## Tech Stack
 
 | Layer         | Technology                                             |
@@ -45,7 +54,7 @@ mevcaus.dev/
 ├── .github/workflows/check.yml # Lint, build, and smoke test on every push
 ├── public/
 │   ├── _redirects              # SPA fallback and /resume redirect to the PDF
-│   ├── resume.pdf              # Résumé (linked from the header and hero)
+│   ├── resume.pdf              # Resume (linked from the header and hero)
 │   ├── og-image.png            # Open Graph preview image
 │   ├── favicon.svg             # Site favicon
 │   ├── manifest.json           # Web app manifest
