@@ -120,7 +120,9 @@ function pageHtml(template, page, app, manifest) {
   const links = [`<link rel="canonical" href="${escapeHtml(url)}">`];
   // The body and heading fonts are only found once the CSS is parsed, so the
   // first screen could paint in a fallback font and then swap. Ask for them
-  // up front. Mono (dates and labels) waits for the CSS.
+  // up front. Mono (dates and labels) waits for the CSS: on a 1.6 Mbps link
+  // with 150 ms latency, preloading it too moved first paint from about 844
+  // to 904 ms, and its late swap shifts the layout by under 0.001 (CLS).
   for (const font of bodyFonts(manifest)) {
     links.push(`<link rel="preload" href="/${font}" as="font" type="font/woff2" crossorigin>`);
   }
