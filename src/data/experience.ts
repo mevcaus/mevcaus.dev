@@ -84,11 +84,16 @@ export const STACK: StackLine[] = [
   },
   {
     label: 'Backend',
-    items: ['Spring Boot', '.NET', 'Node.js', 'Express', 'PostgreSQL', 'Kafka', 'GraphQL', 'JUnit 5', 'Testcontainers'],
+    items: ['Spring Boot', '.NET', 'Node.js', 'Express', 'PostgreSQL', 'Kafka', 'GraphQL'],
   },
   {
     label: 'Frontend',
-    items: ['React', 'Angular', 'Playwright'],
+    items: ['React', 'Angular'],
+  },
+  {
+    // The tools behind JavaDropbox's 700+ tests (projects.ts).
+    label: 'Testing',
+    items: ['JUnit 5', 'MockMvc', 'Testcontainers', 'Vitest', 'Playwright'],
   },
   {
     label: 'Infra and tools',
