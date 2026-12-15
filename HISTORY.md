@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 89 · Dec 15, 12:18 AM · `fa1759e`
+
+The README has a Decisions section (prerendering, the route as a list, the form, post types, forced colors, list roles); the site itself is unchanged.
+
+[Open this version live](https://07079d18.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0018-fa1759e/desktop.jpg" width="480" alt="Cycle 89 desktop, full page"> <img src="history/2026-12-15-0018-fa1759e/mobile.jpg" width="195" alt="Cycle 89 mobile, top of page">
+
+
 ## Cycle 88 · Dec 15, 12:16 AM · `64de90d`
 
 App.css is gone: the section styles moved to their own file and the print rules to index.css; every page looks the same.

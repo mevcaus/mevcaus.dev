@@ -746,3 +746,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - `src/App.css` was the last of the old stylesheet (40 lines): `.section`, `.section-title`, and the print rules. The section rules are now `src/styles/section.css`, imported in `index.tsx` right after `log.css`, which is where App.css sat in the bundle (App.tsx imported it after index.tsx's style imports), so the cascade is unchanged; rail.css's `.section-title` still comes before it. The print rules moved to the end of `index.css`: they use `!important` or style `#root`, which nothing after index.css touches. App.tsx no longer imports CSS. The README's tree lists `section.css` and drops App.css.
 - Verified: lint and build pass with no warnings (the CSS bundle is the same size, 16.90 kB), all 18 smoke checks and 29 unit tests pass, the print rules are in the built CSS. Screenshots of /, /writing, the Truckstop post, and the 404 page at 1440 and 390 in both themes are pixel identical to the last build before this change apart from the route's moving dot. Dash check clean. No reviewer: nothing on the page changed.
 - Next: the README's decisions.
+
+## Cycle 89 · 2026-12-15 00:16 · README decisions
+
+- Item: backlog 1, from the Cycle 84 critique, first piece. Commit `fa1759e` on `loop`. README only; the site output is identical to Cycle 88, so its screenshots were reused for the history entry.
+- The README had a feature list and a 70 line file tree but no reasons. A new "Decisions" section has six lines, each checked against the code first: prerender then hydrate (`prerender.mjs`, `hydrateRoot` in `index.tsx`), the route as an `<ol>`, the form reading `FormData` on submit with no React state for its fields, `Record<PostSlug, PostBlock[]>` for post bodies, the route and diagrams opting out of forced colors (`forced-color-adjust: none` with system colors), and `role="list"` on every list (Cycle 87). "Résumé" in the tree is "Resume".
+- Verified: lint passes, dash check on the README clean. No reviewer: nothing on the page changed.
+- Moved the Truckstop link label item to the top (small and visible); the tree trim is the README item's second piece.
