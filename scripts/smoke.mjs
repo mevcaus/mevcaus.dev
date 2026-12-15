@@ -6,6 +6,7 @@
 //   prerendered HTML didn't already link, and names the theme toggle for
 //   the theme it's in
 // - unknown paths show the 404 page, and unknown posts go to /writing
+// - the page rail draws beside every home section and nowhere else
 // - text typed into the contact form before the JS loads is what gets sent
 //   (Formspree is stubbed, nothing leaves the machine)
 //
@@ -173,6 +174,23 @@ function stylesheets(page) {
   return page.evaluate(() => [...document.styleSheets].map((sheet) => sheet.href ?? 'inline'));
 }
 
+/**
+ * What the page rail (src/styles/rail.css) draws beside each section: its
+ * line (the section's ::after) and its stop (the heading's ::before). A
+ * pseudo-element that isn't drawn has content "none".
+ * @param {import('playwright').Page} page
+ */
+function railParts(page) {
+  return page.locator('main .section').evaluateAll((sections) =>
+    sections.map((section) => ({
+      line: getComputedStyle(section, '::after').content !== 'none',
+      stop:
+        getComputedStyle(section.querySelector('.section-title') ?? section, '::before').content !==
+        'none',
+    }))
+  );
+}
+
 const { server, origin } = await serve();
 const browser = await chromium.launch();
 
@@ -245,6 +263,21 @@ try {
     const { pathname } = new URL(page.url());
     expect(pathname === '/writing', `ended at ${pathname}`);
     expectNoErrors(errors);
+    await page.close();
+  });
+
+  // The rail is scoped to sections that follow the hero, so a wrapper
+  // around them would hide it without an error.
+  await test('the page rail draws on the home page only', async () => {
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(origin, { waitUntil: 'networkidle' });
+    const home = await railParts(page);
+    expect(home.length > 0, 'no sections on the home page');
+    expect(home.every((part) => part.line && part.stop), `home rail: ${JSON.stringify(home)}`);
+    await page.goto(`${origin}/writing`, { waitUntil: 'networkidle' });
+    const writing = await railParts(page);
+    expect(writing.every((part) => !part.line && !part.stop), `/writing rail: ${JSON.stringify(writing)}`);
     await page.close();
   });
 
