@@ -22,11 +22,15 @@ function withInlineCode(text: string): ReactNode[] {
 }
 
 // A single name with no dot or paren to wrap at (`X-XSRF-TOKEN`) stays on
-// one line instead of breaking at a hyphen. Longer identifiers keep their
-// breaks after dots, and code with spaces (SQL) wraps at the spaces.
+// one line instead of breaking at a hyphen, and so does a command up to
+// MAX_UNBROKEN characters (`go test -race`), about 200px, well inside a
+// phone's text column. Identifiers keep their breaks after dots, and longer
+// code with spaces (SQL) wraps at the spaces.
+const MAX_UNBROKEN = 24;
+
 function InlineCode({ code }: { code: string }) {
   const parts = breakAfterDots(code);
-  const whole = parts.length === 1 && !/\s/.test(code);
+  const whole = parts.length === 1 && (code.length <= MAX_UNBROKEN || !/\s/.test(code));
   return (
     <code className={whole ? 'inline-code inline-code--whole' : 'inline-code'}>{parts}</code>
   );

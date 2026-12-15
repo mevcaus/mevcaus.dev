@@ -80,7 +80,7 @@ export const PROJECTS: Project[] = [
       'A Layer 7 HTTP load balancer written with only Go\'s standard library. It routes with round robin or least connections and runs active health checks on the backends.',
     diagram: GOPROXY_DIAGRAM,
     decisions: [
-      'I kept the shared routing state in lock-free sync/atomic counters. 26 tests run under go test -race, including one that hits the counters from 1,000 goroutines and checks the exact totals.',
+      'I kept the shared routing state in lock-free `sync/atomic` counters. 26 tests run under `go test -race`, including one that hits the counters from 1,000 goroutines and checks the exact totals.',
     ],
     links: [{ label: 'Code on GitHub', href: 'https://github.com/mevcaus/goproxy' }],
     stack: ['Go', 'standard library only'],
@@ -93,8 +93,8 @@ export const PROJECTS: Project[] = [
     diagram: ENCORE_DIAGRAM,
     decisions: [
       'I wrote a Go service that watches about 300 Shopify listings, polling every 30 seconds with jitter, and posts restocks and price drops to Discord with one-tap cart links.',
-      'I run it on a DigitalOcean droplet under a hardened systemd unit behind Caddy TLS, with Bash and PowerShell scripts for go vet, cross-compiling, health checks, and rollback.',
-      'I added a 15-minute dead-man switch for failed polls and a /health endpoint that returns 503 when the service is degraded.',
+      'I run it on a DigitalOcean droplet under a hardened systemd unit behind Caddy TLS, with Bash and PowerShell scripts for `go vet`, cross-compiling, health checks, and rollback.',
+      'I added a 15-minute dead-man switch for failed polls and a `/health` endpoint that returns 503 when the service is degraded.',
     ],
     next: {
       label: 'What I\'m changing',
