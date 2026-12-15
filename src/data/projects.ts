@@ -60,7 +60,7 @@ export interface Project {
 export const JAVADROPBOX_TESTS = '700+';
 
 export const GITHUB_PROFILE: SiteLink = {
-  label: 'More on GitHub, including this site\'s code',
+  label: "More on GitHub, including this site's code",
   href: GITHUB_URL,
 };
 
@@ -74,11 +74,11 @@ export const PROJECTS: Project[] = [
     diagram: JAVADROPBOX_DIAGRAM,
     decisions: [
       'I kept the filesystem as the source of truth for files and PostgreSQL for ownership, versions, and audit history, so files added outside the app (scp, a mounted drive) still show up.',
-      'Every POST was failing with 403. I traced it to Spring Security\'s deferred CSRF token loading, which a JSON-only SPA never triggers. I turned off the deferred loading and added an Axios interceptor that sends the token in the `X-XSRF-TOKEN` header.',
+      "Every POST was failing with 403. I traced it to Spring Security's deferred CSRF token loading, which a JSON-only SPA never triggers. I turned off the deferred loading and added an Axios interceptor that sends the token in the `X-XSRF-TOKEN` header.",
       `It has ${JAVADROPBOX_TESTS} automated tests (JUnit 5, MockMvc, Vitest, Playwright) running in GitHub Actions, and every database test runs on real PostgreSQL 15 through Testcontainers.`,
     ],
     next: {
-      label: 'What I\'d change',
+      label: "What I'd change",
       text: 'The tree view runs one SELECT per file, so a folder of 200 files fires 200 queries. A batch lookup would make it one. Deleting a directory also leaves metadata rows behind for the files that were inside it, and nothing reconciles them yet. A light reconciliation on boot would close that gap.',
     },
     links: [
@@ -98,7 +98,7 @@ export const PROJECTS: Project[] = [
       'I automated a weekly refresh: a ServiceNow scheduled job pulls the 100 most popular KB articles and updates its knowledge base through a REST API.',
     ],
     next: {
-      label: 'What I\'d change',
+      label: "What I'd change",
       text: 'The tickets were a one-time export, so newer tickets never reach it. Only the top 100 KB articles refresh. It also has no usage metrics, so I know about 20 coworkers use it but not which answers helped.',
     },
     links: [],
@@ -118,8 +118,8 @@ export const PROJECTS: Project[] = [
       'I added a 15-minute dead-man switch for failed polls and a `/health` endpoint that returns 503 when the service is degraded.',
     ],
     next: {
-      label: 'What I\'m changing',
-      text: 'It was built for one Discord server. I\'m rebuilding it as a self-serve product: you add the bot to your own server, pay, and set up tracking yourself. The rebuild also adds automated deploys and encrypted nightly off-site database backups through GitHub Actions.',
+      label: "What I'm changing",
+      text: "It was built for one Discord server. I'm rebuilding it as a self-serve product: you add the bot to your own server, pay, and set up tracking yourself. The rebuild also adds automated deploys and encrypted nightly off-site database backups through GitHub Actions.",
     },
     figure: {
       // Made from the PNG by scripts/encore_alert.py.
@@ -142,7 +142,7 @@ export const PROJECTS: Project[] = [
     name: 'GoProxy',
     source: { repo: 'mevcaus/goproxy' },
     summary:
-      'A Layer 7 HTTP load balancer written with only Go\'s standard library. It routes with round robin or least connections and runs active health checks on the backends.',
+      "A Layer 7 HTTP load balancer written with only Go's standard library. It routes with round robin or least connections and runs active health checks on the backends.",
     diagram: GOPROXY_DIAGRAM,
     decisions: [
       'I kept the shared routing state in lock-free `sync/atomic` counters. 26 tests run under `go test -race`, including one that hits the counters from 1,000 goroutines and checks the exact totals.',

@@ -47,12 +47,12 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        'I started at Truckstop as a software engineering intern in November 2026, without knowing .NET or Angular. I learned both on the job. The feature I shipped end to end was one new field: a phone number on customer accounts. It\'s one field, but it passes through eight stops before anyone sees it on screen. It was a full lifecycle thing.',
+        "I started at Truckstop as a software engineering intern in November 2026, without knowing .NET or Angular. I learned both on the job. The feature I shipped end to end was one new field: a phone number on customer accounts. It's one field, but it passes through eight stops before anyone sees it on screen. It was a full lifecycle thing.",
     },
     {
       type: 'route',
       stops: TRUCKSTOP_ROUTE,
-      label: 'The phone field\'s eight stops, with Truckstop\'s internal names left out',
+      label: "The phone field's eight stops, with Truckstop's internal names left out",
     },
     {
       type: 'paragraph',
@@ -61,22 +61,22 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     },
     {
       type: 'heading',
-      content: 'The join we didn\'t ship',
+      content: "The join we didn't ship",
     },
     {
       type: 'paragraph',
       content:
-        'On the load board, Truckstop\'s public product, the team wanted to hide loads that had no contact method showing. I wrote the SQL. Testing showed the extra join made the page load about 200 ms slower.',
+        "On the load board, Truckstop's public product, the team wanted to hide loads that had no contact method showing. I wrote the SQL. Testing showed the extra join made the page load about 200 ms slower.",
     },
     {
       type: 'paragraph',
       content:
-        'Fewer than 20 active loads had the problem. So the team decided to keep showing them. That\'s not ideal for the people using the board, but slowing the page for everyone to hide fewer than 20 loads wasn\'t worth it.',
+        "Fewer than 20 active loads had the problem. So the team decided to keep showing them. That's not ideal for the people using the board, but slowing the page for everyone to hide fewer than 20 loads wasn't worth it.",
     },
     {
       type: 'paragraph',
       content:
-        'Besides those two, I\'ve fixed bugs in the Angular frontend and had about 5 merge requests merged.',
+        "Besides those two, I've fixed bugs in the Angular frontend and had about 5 merge requests merged.",
     },
   ],
   'two-sources-of-truth-zero-reconciliation': [
@@ -104,22 +104,22 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        'The opposite approach, staying filesystem-only, doesn\'t hold either. `BasicFileAttributes` gives you `creationTime` and `lastModifiedTime`, but these values aren\'t stable. Copy a file from one volume to another and the creation time resets to the copy timestamp. Move it within the same volume and it might preserve the original. The behavior varies by OS and filesystem. More importantly, there\'s no ownership field to read. Audit history is impossible.',
+        "The opposite approach, staying filesystem-only, doesn't hold either. `BasicFileAttributes` gives you `creationTime` and `lastModifiedTime`, but these values aren't stable. Copy a file from one volume to another and the creation time resets to the copy timestamp. Move it within the same volume and it might preserve the original. The behavior varies by OS and filesystem. More importantly, there's no ownership field to read. Audit history is impossible.",
     },
     {
       type: 'paragraph',
       content:
-        'I considered two structured alternatives before landing on what\'s in the codebase now.',
+        "I considered two structured alternatives before landing on what's in the codebase now.",
     },
     {
       type: 'paragraph',
       content:
-        'Startup reconciliation scan. Walk the entire directory tree when the application boots, compare it against `file_metadata`, create rows for anything missing. This handles pre-existing files, but it means the first request after boot blocks on a potentially slow scan. Worse, it doesn\'t handle files added while the app is running. You\'d need periodic re-scans, which is polling the filesystem and hoping nothing slips through between intervals. For a side project with one user, the complexity wasn\'t justified.',
+        "Startup reconciliation scan. Walk the entire directory tree when the application boots, compare it against `file_metadata`, create rows for anything missing. This handles pre-existing files, but it means the first request after boot blocks on a potentially slow scan. Worse, it doesn't handle files added while the app is running. You'd need periodic re-scans, which is polling the filesystem and hoping nothing slips through between intervals. For a side project with one user, the complexity wasn't justified.",
     },
     {
       type: 'paragraph',
       content:
-        'Java `WatchService` for real-time sync. Register a filesystem watcher on the serving directory, react to create/modify/delete events by updating the database. In theory this keeps the two systems in lockstep. In practice, `WatchService` on macOS uses polling under the hood, not native filesystem events. It\'s unreliable for large directory trees and has documented issues with overflow events where changes get dropped silently. I didn\'t want to build the core metadata system on a notification mechanism I couldn\'t trust to deliver every event.',
+        "Java `WatchService` for real-time sync. Register a filesystem watcher on the serving directory, react to create/modify/delete events by updating the database. In theory this keeps the two systems in lockstep. In practice, `WatchService` on macOS uses polling under the hood, not native filesystem events. It's unreliable for large directory trees and has documented issues with overflow events where changes get dropped silently. I didn't want to build the core metadata system on a notification mechanism I couldn't trust to deliver every event.",
     },
     {
       type: 'paragraph',
@@ -155,7 +155,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        'The part I\'m least satisfied with is what happens when the database write fails during upload. A file can be successfully copied to disk and then fail to get a metadata row. The user sees a successful upload. The file appears in the tree on the next refresh. But it has no owner, no history record, no version tracking. It just silently falls into the filesystem-only fallback path. The code catches the exception and continues:',
+        "The part I'm least satisfied with is what happens when the database write fails during upload. A file can be successfully copied to disk and then fail to get a metadata row. The user sees a successful upload. The file appears in the tree on the next refresh. But it has no owner, no history record, no version tracking. It just silently falls into the filesystem-only fallback path. The code catches the exception and continues:",
     },
     {
       type: 'code',
@@ -171,12 +171,12 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        'There are other gaps I know about. The `listFiles` method, which powers the older flat-listing endpoint, uses pure filesystem with zero metadata enrichment. The `getDirectoryTree` method, which powers the current tree view, uses the dual-source approach. Two listing paths in the same service class, two different metadata strategies. Directory deletion calls `recordDeletion` for the top-level directory but doesn\'t cascade to clean up `FileMetadata` rows for files that were inside it. Those orphaned rows accumulate in the database, pointing to paths that no longer exist on disk, and nothing ever cleans them up.',
+        "There are other gaps I know about. The `listFiles` method, which powers the older flat-listing endpoint, uses pure filesystem with zero metadata enrichment. The `getDirectoryTree` method, which powers the current tree view, uses the dual-source approach. Two listing paths in the same service class, two different metadata strategies. Directory deletion calls `recordDeletion` for the top-level directory but doesn't cascade to clean up `FileMetadata` rows for files that were inside it. Those orphaned rows accumulate in the database, pointing to paths that no longer exist on disk, and nothing ever cleans them up.",
     },
     {
       type: 'paragraph',
       content:
-        'There\'s also an N+1 query problem hiding in plain sight. `populateNodeMetadata` calls `fileMetadataRepository.findByPath(currentPath)` once per node. A directory with 200 files fires 200 individual SELECT queries during a single tree build. A batch query, something like `findByPathIn(Set<String> paths)`, would collapse that to one round trip. I haven\'t done it because the current query count hasn\'t caused visible latency at the scale I use the app. It will if the directory grows.',
+        "There's also an N+1 query problem hiding in plain sight. `populateNodeMetadata` calls `fileMetadataRepository.findByPath(currentPath)` once per node. A directory with 200 files fires 200 individual SELECT queries during a single tree build. A batch query, something like `findByPathIn(Set<String> paths)`, would collapse that to one round trip. I haven't done it because the current query count hasn't caused visible latency at the scale I use the app. It will if the directory grows.",
     },
     {
       type: 'paragraph',
