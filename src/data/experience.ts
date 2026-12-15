@@ -83,8 +83,13 @@ export interface StackLine {
 
 export const STACK: StackLine[] = [
   {
+    // Ordered by what the page shows each one doing: Java (JavaDropbox, with
+    // its code in the post), Go (encore and GoProxy), SQL (the load board join
+    // and JavaDropbox's per-file SELECT), C# and TypeScript (the Truckstop
+    // stack), Python (the support assistant), Bash (encore's scripts). Nothing
+    // on the page shows JavaScript or C yet.
     label: 'Languages',
-    items: ['Java', 'C#', 'Go', 'Python', 'TypeScript', 'JavaScript', 'SQL', 'C', 'Bash'],
+    items: ['Java', 'Go', 'SQL', 'C#', 'TypeScript', 'Python', 'Bash', 'JavaScript', 'C'],
   },
   {
     label: 'Backend',
