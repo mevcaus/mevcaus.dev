@@ -122,7 +122,9 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
     event.preventDefault();
     // A link to where you are replaces the entry, so Back doesn't need two clicks.
     const { pathname, search, hash } = window.location;
-    navigate(to, { replace: to === pathname + search + hash });
+    const replace = to === pathname + search + hash;
+    if (!replace) rememberLink(event.currentTarget);
+    navigate(to, { replace });
   }
 
   return (
@@ -130,6 +132,35 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
       {children}
     </a>
   );
+}
+
+// The page's links with this href, in document order. The same page
+// renders the same links, so an index here finds the link again later.
+function linksTo(href: string): HTMLAnchorElement[] {
+  return Array.from(document.querySelectorAll('a[href]')).filter(
+    (a): a is HTMLAnchorElement => a.getAttribute('href') === href,
+  );
+}
+
+interface LinkMemory {
+  href: string;
+  index: number;
+}
+
+// Saved on the history entry being left, so Back can find the link again.
+function rememberLink(link: HTMLAnchorElement) {
+  const href = link.getAttribute('href') ?? '';
+  const memory: LinkMemory = { href, index: linksTo(href).indexOf(link) };
+  window.history.replaceState({ ...(window.history.state as object | null), link: memory }, '');
+}
+
+/**
+ * After Back or Forward, the link that was clicked to leave this entry, if
+ * one was. The page has just re-rendered it.
+ */
+export function linkLeftFrom(): HTMLAnchorElement | null {
+  const memory = (window.history.state as { link?: LinkMemory } | null)?.link;
+  return memory ? (linksTo(memory.href)[memory.index] ?? null) : null;
 }
 
 export function Redirect({ to }: { to: string }) {

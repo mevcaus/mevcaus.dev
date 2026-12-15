@@ -1,5 +1,5 @@
-import React, { useEffect, useLayoutEffect, Suspense } from 'react';
-import { BrowserRouter, usePathname, useNavigationType } from './router';
+import React, { useEffect, useLayoutEffect, useRef, Suspense } from 'react';
+import { BrowserRouter, usePathname, useNavigationType, linkLeftFrom } from './router';
 import { matchRoute } from './routes';
 import type { Route } from './routes';
 import { useHashScroll, hashTarget } from './hooks/useHashScroll';
@@ -36,17 +36,36 @@ function focusLanding(hash: string) {
   heading.focus({ preventScroll: true });
 }
 
+/**
+ * After Back or Forward, focus goes back to the link the reader left this
+ * page from, so a reader back from a post is on the link they opened it
+ * with. When the page was left some other way (Back, Forward, or a plain
+ * #anchor), or the link can't take focus, it goes where a link would land.
+ */
+function focusReturn(hash: string) {
+  const link = linkLeftFrom();
+  link?.focus({ preventScroll: true });
+  if (!link || document.activeElement !== link) focusLanding(hash);
+}
+
 // Every page gets the same header, main landmark, and footer.
 function Page({ children }: PageProps) {
   const pathname = usePathname();
   const navigationType = useNavigationType();
+  const previous = useRef(pathname);
 
   // A new page starts at the top, unless the link points at a section.
   // Back and Forward (POP) leave the browser's own scroll restore alone.
   // Jump before paint: the page's smooth scrolling would glide otherwise.
   useLayoutEffect(() => {
-    if (navigationType === 'POP') return;
+    const left = previous.current;
+    previous.current = pathname;
     const { hash } = window.location;
+    if (navigationType === 'POP') {
+      // The first load and #anchor jumps keep the path, and their focus.
+      if (left !== pathname) focusReturn(hash);
+      return;
+    }
     if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
     if (navigationType === 'PUSH') focusLanding(hash);
   }, [pathname, navigationType]);

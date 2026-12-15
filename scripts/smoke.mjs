@@ -312,7 +312,8 @@ try {
 
   // src/router.tsx: a link inside the site opens the page without a reload,
   // at the top with focus on its h1, and Back returns without a reload to
-  // where the reader was (the browser restores it, since Back is a POP).
+  // where the reader was (the browser restores it, since Back is a POP),
+  // with focus on the link they left from.
   await test('links inside the site open pages without a reload', async () => {
     const page = await context.newPage();
     const errors = watchErrors(page);
@@ -331,6 +332,7 @@ try {
     expect(left > 0, 'the Writing list is in the first screen, so nothing checks the scroll');
     await link.click();
     await page.waitForURL(/\/writing\/[^/]+$/);
+    const postPath = new URL(page.url()).pathname;
     await page.locator('h1.post-title').waitFor();
     expect(await kept(), 'opening a post reloaded the page');
     const top = await page.evaluate(() => window.scrollY);
@@ -343,6 +345,15 @@ try {
     await page.waitForURL(`${origin}/`);
     await page.locator('#work').waitFor();
     expect(await kept(), 'Back reloaded the page');
+    // focusReturn in App.tsx: back on the link the post was opened from.
+    const onLink = await page
+      .waitForFunction(
+        (href) => document.activeElement?.matches(`#writing .log-title-link[href="${href}"]`),
+        postPath,
+        { timeout: 2000 },
+      )
+      .then(() => true, () => false);
+    expect(onLink, "after Back, focus isn't on the link the post was opened from");
     const restored = await page
       .waitForFunction((y) => Math.abs(window.scrollY - y) < 2, left, { timeout: 2000 })
       .then(() => true, () => false);
