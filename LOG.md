@@ -495,3 +495,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - `scripts/smoke.mjs` has a 16th check: at 1440x900, every section on `/` draws the rail's line (`::after`) and its heading's stop (`::before`), and no section on /writing draws either. A small `railParts` helper reads both through `getComputedStyle`. README lists it.
 - Verified: typecheck, lint, and all 16 smoke checks pass. Renaming `.hero~.section` in the built CSS made the new check fail with all four home sections reported undrawn, then it passed again on the real build. GitHub Actions passed on `86f028f` and on every other commit from this run (`56e3cd1` through `5dcb1a7`), and so did the Cloudflare previews. Dash check clean. No reviewer: nothing on the page changed.
 - Next: bullets without a decision.
+
+## Cycle 58 · 2026-12-14 21:15 · GoProxy bullets are decisions
+
+- Item: backlog 1, bullets without a decision (from the Cycle 53 critique), first piece. Commit `6e8aad7` on `loop`.
+- GoProxy's first bullet ("It routes with round robin or least connections, with active health checks on the backends") repeated its diagram's labels. It moved into the summary ("A Layer 7 HTTP load balancer written with only Go's standard library. It routes with round robin or least connections and runs active health checks on the backends."), dropping the summary's redundant "no external dependencies". The one bullet left is the real decision: sync/atomic counters checked by 26 race tests.
+- Not touched: the support assistant's "I built it on Claude Sonnet 5, which I picked after testing other LLMs". It's Mev's fact and the reason is missing, so it's question 17.
+- Verified: lint and build pass with no warnings, all 16 smoke checks pass, screenshots of / at 1440 and 390 in both themes (crops of the GoProxy entry checked). Dash check clean.
+- Review (fresh agent, short): copy 6 to 7.5, depth 6 to 6, ship. A single bullet reads as one deliberate decision, not broken. Fixed before commit: "with" twice in one sentence. Its other point (why atomics over a mutex) is already question 13.
+- Run ended at 21:16 after cycles 51 to 58 (deadline 21:22). The unblocked items left (his story, a no-JS dark theme) need more than the 6 minutes that remained. Next: his story (backlog 5, the top unblocked item, low priority) or a critique pass; the Sonnet 5 bullet waits on question 17, the demo link on question 16, and the Truckstop depth items on questions 11 and 15.

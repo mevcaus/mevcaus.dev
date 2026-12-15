@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 58 · Dec 14, 9:15 PM · `6e8aad7`
+
+GoProxy's routing and health checks moved into its summary, so its bullet list holds only the design decision.
+
+[Open this version live](https://4f452f3d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2115-6e8aad7/desktop.jpg" width="480" alt="Cycle 58 desktop, full page"> <img src="history/2026-12-14-2115-6e8aad7/mobile.jpg" width="195" alt="Cycle 58 mobile, top of page">
+
+
 ## Cycle 57 · Dec 14, 9:12 PM · `86f028f`
 
 The smoke test now checks that the page rail draws on the home page and nowhere else; the site looks the same.

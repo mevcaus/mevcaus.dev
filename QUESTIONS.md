@@ -19,7 +19,10 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 15. **The Truckstop post.** Cycle 19 added a post, "One Field, Eight Stops" (`/writing/one-field-eight-stops`, preview link in HISTORY.md), written in your voice from the facts you gave. Please read it before merging. Right now it mostly repeats the home page, because that's all the loop knows. One or two of these would give it real depth, in general terms only: how did you test the phone field across all the stops? What broke or surprised you along the way? What was hardest about picking up .NET and Angular, and what helped? Skip anything you'd rather not share.
    Answer:
 
-16. **JavaDropbox demo and GoProxy repo (backlog 2).** The loop can't check either one: this sandbox's network settings block javadropbox.mevcaus.dev, and its GitHub access only covers the mevcaus.dev repo, so it can't read github.com/mevcaus/goproxy. Two quick answers would unblock it: is javadropbox.mevcaus.dev up and fine to link as a live demo? And does `GetNextBackend` in GoProxy's `serverpool.go` still hand a down backend's whole share to the next one in line (the "What I'd change" line in SITE_LOOP.md)? Or allow those hosts for the loop and it will check itself.
+16. **JavaDropbox demo and GoProxy repo (backlog 1).** The loop can't check either one: this sandbox's network settings block javadropbox.mevcaus.dev, and its GitHub access only covers the mevcaus.dev repo, so it can't read github.com/mevcaus/goproxy. Two quick answers would unblock it: is javadropbox.mevcaus.dev up and fine to link as a live demo? And does `GetNextBackend` in GoProxy's `serverpool.go` still hand a down backend's whole share to the next one in line (the "What I'd change" line in SITE_LOOP.md)? Or allow those hosts for the loop and it will check itself.
+   Answer:
+
+17. **Why Sonnet 5 for the support assistant?** The Projects entry says "I built it on Claude Sonnet 5, which I picked after testing other LLMs." Engineers will ask what made it win: answer quality on your tickets, cost, speed, context size, something else? One line is plenty. If there was no real reason beyond "it worked best", say so and the loop will cut the line (the model is already named in the diagram and stack).
    Answer:
 
 ## Answered
