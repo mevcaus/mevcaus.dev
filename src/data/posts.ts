@@ -66,7 +66,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "On the load board, Truckstop's public product, the team wanted to hide loads that had no contact method showing. I wrote the SQL. Testing showed the extra join made the page load about 200 ms slower.",
+        "On the load board, Truckstop's public product, the team wanted to hide loads that had no contact method showing. I wrote the SQL. Testing showed the extra join made the page load about 200\u00a0ms slower.",
     },
     {
       type: 'paragraph',
