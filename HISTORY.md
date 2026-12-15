@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 164 · Dec 15, 7:58 AM · `5ccf9a2`
+
+GoProxy no longer repeats its repo as Code on GitHub; that link now appears only beside a project's write-up.
+
+[Open this version live](https://493626cb.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0758-5ccf9a2/desktop.jpg" width="480" alt="Cycle 164 desktop, full page"> <img src="history/2026-12-15-0758-5ccf9a2/mobile.jpg" width="195" alt="Cycle 164 mobile, top of page">
+
+
 ## Cycle 163 · Dec 15, 7:53 AM · `2649303`
 
 Code blocks in posts now have a name for keyboard and screen reader users (their file name); nothing visible changed.
