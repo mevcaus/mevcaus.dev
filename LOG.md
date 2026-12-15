@@ -1623,3 +1623,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 
 - Item: backlog 1, post paragraphs run long at 1440 (from the Cycle 199 critique). Nothing pushed to `loop`.
 - `.post-body > p` is capped at `--log-body` (680px), the same column as the home page's Work and Projects text, so a post's title and prose line up with /writing. DIRECTION.md says body max 68ch, and at 17px Plex Sans 68ch measures 694px, so the cap already meets that rule in CSS units. But `ch` is the width of "0", wider than Plex Sans's average letter, so measured in the browser the posts' full lines run a median of 83 (JavaDropbox) and 86 (Truckstop) characters, up to 93. About 70 characters would need roughly 570px. That changes how posts sit on the log grid (prose narrower than the title column and the full-width code), so it needs a design pass with screenshots and a review rather than a quick cap. Rewrote the backlog item with these numbers.
+
+## Cycle 206 · 2026-12-15 11:17 · "100 most popular KB articles" can't read as kilobytes
+
+- Item: the `projects.ts` copy leftovers from the Cycle 204 review, moved above the line length item (that one needs a design pass; these are reader-facing fixes). Commit `0212181` on `loop`. Started at 11:15, before the deadline.
+- The support assistant's "What I'd change" said "Only the top 100 KB articles refresh", where "100 KB" can read as 100 kilobytes. It now says "Only the 100 most popular KB articles refresh", the same words as the refresh bullet above it, so no new facts. encore's "every 30 seconds" and the support assistant's "Claude Sonnet 5" bullet now use no-break spaces, like the other number and unit pairs and the Work entry.
+- Review (fresh agent): copy 9, craft 9, "better, but only a little, ship it". Noted: the stack line's "Claude Sonnet 5" still has plain spaces (added to the backlog); the diagram's "top 100, weekly" label is clear beside "KB articles".
+- Verified: lint, typecheck, build, unit tests (46) and smoke pass with no warnings, no console errors; screenshots of / and /writing at 1440 and 390 in both themes, plus crops of the three lines at 390 and 320 (each wraps cleanly). Dash check clean.

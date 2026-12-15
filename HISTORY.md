@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 206 · Dec 15, 11:17 AM · `0212181`
+
+The support assistant now says 'the 100 most popular KB articles' instead of 'top 100 KB articles', which could read as kilobytes, and two phrases no longer split across lines.
+
+[Open this version live](https://e7b22a1b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1117-0212181/desktop.jpg" width="480" alt="Cycle 206 desktop, full page"> <img src="history/2026-12-15-1117-0212181/mobile.jpg" width="195" alt="Cycle 206 mobile, top of page">
+
+
 ## Cycle 204 · Dec 15, 11:14 AM · `908c559`
 
 The Truckstop post keeps 'about 200 ms' on one line, as the Work entry and the post description already did.
