@@ -1169,3 +1169,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Three of its top five were in Mev's JavaDropbox post (the `WatchService` "dropped silently" claim, the rejected boot scan against the recommended boot reconciliation, no headings). It's his writing, so they went to question 24, next to question 19.
 - Not taken: cutting the Sonnet 5 bullet (backlog item, waits on question 17); Title Case post titles (they're the posts' real titles).
 - Next: the code snippets out of `posts.ts`.
+
+## Cycle 143 · 2026-12-15 05:43 · post code as plain files
+
+- Item: backlog 1, generated shiki HTML filling `posts.ts` (from the Cycle 142 critique), plus backlog 4 (the README's router line count) since the README changed anyway. Commit `5e4a165` on `loop`.
+- The four Java snippets in the JavaDropbox post are now plain files in `src/data/snippets/`, imported with `?highlight`. A small Vite plugin in `vite.config.ts` (`enforce: 'pre'`, a `load` hook) reads the file, runs `scripts/highlight.mjs` on it, and exports the HTML string; the extension is the language. The prerender's SSR build uses the same config. `posts.ts` went from 241 lines of mostly span markup to 190 of prose. `highlight.mjs` lost its command line mode (nothing calls it now). `vite-env.d.ts` types `*?highlight` as a string. README: a Decisions line on it, `snippets/` in the layout, and "Its own, one file" for the router (it said about 140 lines; it's 170).
+- Before moving anything, stripped each stored block to text and re-highlighted it: all four matched byte for byte. After: every prerendered page is identical apart from asset hashes, the post chunk went from 5.92 to 5.81 kB gzipped, and no shiki code is in the client bundle.
+- Caught before commit: the dev server imports the file as `?import&highlight`, so the first version's `endsWith('?highlight')` missed it in dev. The plugin now checks the query's params; checked with `vite` and curl.
+- Verified: typecheck, lint, and build pass with no warnings, smoke checks and 39 unit tests pass. Dash check clean (with a UTF-8 locale; without one, grep -P rejects the pattern and prints an error, not a pass). No page changed, so no reviewer; the history entry reuses the Cycle 142 screenshots.
+- Next: a scroll cue on code blocks on phones.

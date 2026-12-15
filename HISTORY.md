@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 143 · Dec 15, 5:43 AM · `5e4a165`
+
+The code in the JavaDropbox post now lives in plain .java files highlighted at build time; the pages look the same.
+
+[Open this version live](https://d8e4fe29.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0543-5e4a165/desktop.jpg" width="480" alt="Cycle 143 desktop, full page"> <img src="history/2026-12-15-0543-5e4a165/mobile.jpg" width="195" alt="Cycle 143 mobile, top of page">
+
+
 ## Cycle 141 · Dec 15, 5:21 AM · `48ce73c`
 
 No visible change: JavaDropbox's test count is written once and used by both the project entry and the stack list.
