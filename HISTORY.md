@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 37 · Dec 14, 7:04 PM · `c1491e9`
+
+Code only: one shared link style, and posts reuse LinkTo; the pages look the same.
+
+[Open this version live](https://8236d1fb.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1904-c1491e9/desktop.jpg" width="480" alt="Cycle 37 desktop, full page"> <img src="history/2026-12-14-1904-c1491e9/mobile.jpg" width="195" alt="Cycle 37 mobile, top of page">
+
+
 ## Cycle 36 · Dec 14, 7:02 PM · `b803916`
 
 On wide screens a post's date sits in the left column and its title and prose in the right, so titles stay put when opened from /writing.
