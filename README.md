@@ -90,7 +90,8 @@ mevcaus.dev/
 ├── scripts/
 │   ├── og-image.html           # The link preview image, as a page
 │   ├── og_image.py             # Renders it to public/og-image.png
-│   └── encore_alert.py         # Makes the encore WebPs from the PNG
+│   ├── encore_alert.py         # Makes the encore WebPs from the PNG
+│   └── highlight.mjs           # Highlights code for posts with Shiki
 ├── tsconfig.json               # TypeScript configuration
 └── package.json
 ```

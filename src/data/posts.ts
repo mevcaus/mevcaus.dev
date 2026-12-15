@@ -4,6 +4,7 @@ export interface PostCodeBlock {
   type: 'code';
   language: string;
   filename?: string;
+  /** Highlighted HTML from scripts/highlight.mjs. */
   content: string;
 }
 
