@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 202 · Dec 15, 11:00 AM · `007a0f0`
+
+Each post now says what role Mev is looking for beside its date, so someone who lands on a post from a shared link sees it on the first screen.
+
+[Open this version live](https://15e370d1.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1100-007a0f0/desktop.jpg" width="480" alt="Cycle 202 desktop, full page"> <img src="history/2026-12-15-1100-007a0f0/mobile.jpg" width="195" alt="Cycle 202 mobile, top of page">
+
+
 ## Cycle 201 · Dec 15, 10:51 AM · `cd5c6bf`
 
 Long code lines in the JavaDropbox post now wrap with a hanging indent instead of scrolling, so on phones the quoted findByPath call shows in full.
