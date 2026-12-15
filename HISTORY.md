@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 150 · Dec 15, 6:18 AM · `8227125`
+
+On desktop the JavaDropbox post's body now starts at the same height as the Truckstop post's; the repo line hangs into the gap.
+
+[Open this version live](https://244b5a23.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0618-8227125/desktop.jpg" width="480" alt="Cycle 150 desktop, full page"> <img src="history/2026-12-15-0618-8227125/mobile.jpg" width="195" alt="Cycle 150 mobile, top of page">
+
+
 ## Cycle 149 · Dec 15, 6:13 AM · `47571a6`
 
 On 320px phones the route's labels drop to 11px, so Salesforce and database no longer run together.
