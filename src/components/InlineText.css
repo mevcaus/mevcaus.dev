@@ -1,0 +1,15 @@
+/* Identifiers in the prose, in the code font on the code background. */
+.inline-code {
+  padding: 0.1em 0.3em;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--bg-code);
+  border-radius: var(--radius);
+  /* A wrapped identifier keeps its padding and corners on each line. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.inline-code--whole {
+  white-space: nowrap;
+}

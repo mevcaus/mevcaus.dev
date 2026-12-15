@@ -53,18 +53,6 @@
   margin-block: var(--space-48);
 }
 
-/* Identifiers in the prose, in the code font on the code background. */
-.post-body > p code {
-  padding: 0.1em 0.3em;
-  font-family: var(--font-mono);
-  font-size: 0.88em;
-  background: var(--bg-code);
-  border-radius: var(--radius);
-  /* A wrapped identifier keeps its padding and corners on each line. */
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
 /* Links inside a sentence (.link) keep the line's own height; inline
    links are exempt from the 44px target size. */
 .post-body > p .link {

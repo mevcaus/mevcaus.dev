@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { POSTS } from '../data/posts';
 import type { PostBlock } from '../data/posts';
 import { formatDate } from '../utils/date';
 import { SITE_TITLE, pageTitle } from '../data/site';
 import RouteLine from '../components/RouteLine';
-import LinkTo from '../components/LinkTo';
+import InlineText from '../components/InlineText';
 import './WritingPost.css';
 
 function WritingPost() {
@@ -54,7 +54,11 @@ function WritingPost() {
 function renderBlock(block: PostBlock, index: number): ReactElement {
   switch (block.type) {
     case 'paragraph':
-      return <p key={index}>{withInlineCode(block.content)}</p>;
+      return (
+        <p key={index}>
+          <InlineText text={block.content} />
+        </p>
+      );
     case 'heading':
       return (
         <h2 key={index} className="post-heading">
@@ -77,44 +81,6 @@ function renderBlock(block: PostBlock, index: number): ReactElement {
         </figure>
       );
   }
-}
-
-// Text between backticks is code: `findAll` reads as an identifier, not a
-// word. Even pieces are prose, odd pieces are code. An unmatched backtick
-// leaves the paragraph as plain text rather than turning the rest into code.
-function withInlineCode(text: string): ReactNode[] {
-  const pieces = text.split('`');
-  if (pieces.length % 2 === 0) return withLinks(text, 'p');
-  return pieces.flatMap<ReactNode>((piece, i) =>
-    i % 2 === 1 ? [<code key={i}>{breakAfterDots(piece)}</code>] : withLinks(piece, `p${i}`)
-  );
-}
-
-// [label](href) in the prose is a link. Code is split out first, so brackets
-// inside an identifier stay code. LinkTo picks the router or a plain link.
-// Hrefs can't contain ")" or spaces.
-const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
-
-function withLinks(text: string, keyPrefix: string): ReactNode[] {
-  const nodes: ReactNode[] = [];
-  let last = 0;
-  for (const match of text.matchAll(LINK)) {
-    const [whole, label, href] = match;
-    const at = match.index;
-    if (at > last) nodes.push(text.slice(last, at));
-    nodes.push(<LinkTo key={`${keyPrefix}-${at}`} link={{ label, href }} className="link" />);
-    last = at + whole.length;
-  }
-  if (last < text.length) nodes.push(text.slice(last));
-  return nodes;
-}
-
-// Long identifiers like repository.findByPath(path) may wrap after a dot or
-// an opening paren, instead of in the middle of a word.
-function breakAfterDots(code: string): ReactNode[] {
-  return code
-    .split(/(?<=[.(])/)
-    .flatMap((part, i) => (i === 0 ? [part] : [<wbr key={i} />, part]));
 }
 
 export default WritingPost;

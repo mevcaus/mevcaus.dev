@@ -2,6 +2,7 @@ import { GITHUB_PROFILE, PROJECTS } from '../data/projects';
 import type { Project } from '../data/projects';
 import Diagram from '../components/marks/Diagram';
 import LinkTo from '../components/LinkTo';
+import InlineText from '../components/InlineText';
 import './Projects.css';
 
 // The figure is at most 560px wide (Projects.css). On phones it's the full
@@ -24,7 +25,9 @@ function ProjectEntry({ project }: { project: Project }) {
 
       <ul className="project-decisions">
         {project.decisions.map((text) => (
-          <li key={text}>{text}</li>
+          <li key={text}>
+            <InlineText text={text} />
+          </li>
         ))}
       </ul>
 
