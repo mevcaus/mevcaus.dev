@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 35 · Dec 14, 6:57 PM · `e03f7f1`
+
+Tooling only: a lint step checks every project diagram fits a phone and its labels don't overlap.
+
+[Open this version live](https://acf955a8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1857-e03f7f1/desktop.jpg" width="480" alt="Cycle 35 desktop, full page"> <img src="history/2026-12-14-1857-e03f7f1/mobile.jpg" width="195" alt="Cycle 35 mobile, top of page">
+
+
 ## Cycle 34 · Dec 14, 6:55 PM · `bf270f4`
 
 The support assistant diagram now shows the question and Claude Sonnet 5 between the index and the answers.
