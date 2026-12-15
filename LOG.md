@@ -514,3 +514,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent): copy 7, taste 7, craft 9, code 9, reach-out 7. Adopted before commit: its rewrite. The first draft said "came back to school as a CS major", which a recruiter could read as a gap, and four short sentences read choppy. Not done: "stayed on as a resident" after Hack Reactor (the reviewer's guess about timing, not a fact).
 - Critique pass (fresh agent, on this build, all four routes): 10-second 9, depth 8, taste 8, copy 8, craft 7, accessibility 9, performance 8, code 8, reach-out 7. Added backlog 1 to 7 from it. Not taken: cutting "It was a full lifecycle thing." from the Truckstop post (Mev's own phrase, kept on purpose in Cycle 54).
 - Next: the CSRF bullet wording.
+
+## Cycle 60 · 2026-12-14 21:53 · CSRF bullet says what was turned off
+
+- Item: backlog 1, the CSRF bullet wording (from the Cycle 59 critique). Commit `d67d8d4` on `loop`.
+- JavaDropbox's bullet said "I turned it off", which could read as "I disabled CSRF". It now says "I turned off the deferred loading and added an Axios interceptor that sends the token in the `X-XSRF-TOKEN` header." Same facts as `main`.
+- The backtick and link helpers moved out of `WritingPost.tsx` into a shared `InlineText` component (its CSS is now `.inline-code` in `InlineText.css`), and project bullets use it, so the header name shows as code. A code span that is one name with no dot or paren to wrap at gets `white-space: nowrap`, so `X-XSRF-TOKEN` no longer splits at a hyphen on phones. IBM Plex has no U+2011 glyph, so non-breaking hyphens would have fallen back to another font.
+- Verified: lint, typecheck, and build pass with no warnings, all 16 smoke checks pass, no sideways scroll at 320. Both posts are pixel identical to Cycle 59 at 1440 and 390 in both themes (apart from the route's moving dot). The first try also held `SELECT * FROM file_metadata` on one line, which pushed a line down in the JavaDropbox post on phones; code with spaces now wraps as before. Dash check clean.
+- Review (fresh agent): copy 8, depth 7, craft 8, code 8, ship. Adopted before commit: the nowrap rule no longer assumes every bullet's code is short (it now applies only to single names without break points), and the component comment says "a run of prose". Not done: naming the exact Spring setting and why Axios's default header wasn't enough (needs the JavaDropbox repo, which this sandbox can't read).
+- Next: the reach-out line at the end of posts.

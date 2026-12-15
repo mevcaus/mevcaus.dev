@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 60 · Dec 14, 9:53 PM · `d67d8d4`
+
+JavaDropbox's CSRF bullet now says it was the deferred token loading that got turned off, and the header name shows as code that doesn't split on phones.
+
+[Open this version live](https://a28c5a97.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2153-d67d8d4/desktop.jpg" width="480" alt="Cycle 60 desktop, full page"> <img src="history/2026-12-14-2153-d67d8d4/mobile.jpg" width="195" alt="Cycle 60 mobile, top of page">
+
+
 ## Cycle 59 · Dec 14, 9:44 PM · `35df66b`
 
 The education entry now says how Mev got into CS: economics, a mentor, teaching himself, Hack Reactor, then a CS major, and that he's a first-generation college student.
