@@ -1,10 +1,10 @@
 /* The page rail: on wide screens one thin line runs down the left of the
    home page, with an open stop beside each section heading, so the page
    reads like the hero's route. It leaves the route's first stop, turns
-   down, and ends at the last heading. Only sections that follow the hero
-   draw it, since other pages have no route to leave from. Static, no
-   scroll effects. Where there's no room outside the text column, only
-   the stops remain, inline before each heading. */
+   down, and ends at the last heading, whose stop is filled. Only sections
+   that follow the hero draw it, since other pages have no route to leave
+   from. Static, no scroll effects. Where there's no room outside the text
+   column, only the stops remain, inline before each heading. */
 
 .hero,
 .section {
@@ -71,6 +71,15 @@
     border-radius: 50%;
     background: var(--bg);
   }
+
+  /* The line ends at the last heading (Contact), so that stop is filled
+     in the line's own gray, the way the hero route fills Angular where it
+     ends. Not the accent: nothing here moves or links. Only beside the
+     line: below 1200px there's no line to end, and one filled stop would
+     read as a bullet or a stuck highlight. */
+  .hero ~ .section:not(:has(~ .section)) .section-title::before {
+    background: var(--rail-color);
+  }
 }
 
 /* Narrower screens have no room for the line, so only the stops remain,
@@ -108,14 +117,21 @@
 }
 
 /* The line is a background, so forced colors would erase it. Draw it in
-   the user's system text color instead. (The stops are borders, which the
-   browser already keeps.) */
+   the user's system text color instead, and the last stop's fill too.
+   (The open stops are borders, which the browser already keeps.) */
 @media (min-width: 1200px) and (forced-colors: active) {
   .hero .route {
     --rail-color: CanvasText;
   }
 
   .hero ~ .section::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  /* Its own rule: a browser without :has() drops the whole rule, and the
+     line above must not go with it. */
+  .hero ~ .section:not(:has(~ .section)) .section-title::before {
     forced-color-adjust: none;
     background: CanvasText;
   }
