@@ -1,5 +1,7 @@
 import { Link, usePathname } from './router';
 import { EMAIL } from './data/contact';
+import { pageTitle } from './data/site';
+import { useDocumentTitle } from './hooks/useDocumentTitle';
 import './NotFound.css';
 
 // Show /café, not /caf%C3%A9. React still escapes it as text.
@@ -13,6 +15,7 @@ function readablePath(path: string): string {
 
 function NotFound() {
   const pathname = readablePath(usePathname());
+  useDocumentTitle(pageTitle('Not found'));
 
   return (
     <section className="section not-found" aria-labelledby="not-found-title">

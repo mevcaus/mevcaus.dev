@@ -54,7 +54,7 @@ mevcaus.dev/
 │   │   └── snippets/    # The code shown in posts, as plain files
 │   ├── sections/        # One component per page section, each with its CSS
 │   ├── components/      # Shared pieces: header, route line, diagrams, contact form
-│   ├── hooks/           # The theme, and landing on a #section after the page renders
+│   ├── hooks/           # The theme, the tab title, and landing on a #section
 │   ├── utils/           # Small pure helpers, each with its own tests
 │   ├── styles/          # Tokens, shared controls, the log layout, the page rail
 │   └── entry-server.tsx # The pages to prerender
@@ -110,7 +110,7 @@ Runs the unit tests (`src/**/*.test.ts`) with Node's built-in test runner. Node 
 npm run build && npm run smoke
 ```
 
-Serves `build/` the way Cloudflare Pages does and loads it in Chromium with Playwright. It checks that every prerendered page hydrates in light and dark with no console errors and keeps its h1, that the theme toggle still works when site storage is blocked, that each one renders with its CSS when JS is off, that unknown paths get the 404 page, that the page rail only draws on the home page, that leaving a post restores the home title, and that text typed into the contact form before the JS loads is what gets sent (Formspree is stubbed). The first run needs `npx playwright install chromium`. It isn't part of the build, so Cloudflare never needs a browser. GitHub Actions runs lint, the unit tests, the build, and this test on every push and pull request (`.github/workflows/check.yml`).
+Serves `build/` the way Cloudflare Pages does and loads it in Chromium with Playwright. It checks that every prerendered page hydrates in light and dark with no console errors and keeps its h1, that the theme toggle still works when site storage is blocked, that each one renders with its CSS when JS is off, that unknown paths get the 404 page with its own title, that the page rail only draws on the home page, that leaving a post restores the home title, and that text typed into the contact form before the JS loads is what gets sent (Formspree is stubbed). The first run needs `npx playwright install chromium`. It isn't part of the build, so Cloudflare never needs a browser. GitHub Actions runs lint, the unit tests, the build, and this test on every push and pull request (`.github/workflows/check.yml`).
 
 ## Featured Projects
 

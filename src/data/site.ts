@@ -1,5 +1,6 @@
 // Names for document titles. The prerender writes SITE_TITLE into the home
-// page, and the smoke test checks pages put it back when you leave them.
+// page, useDocumentTitle puts it back when you leave another page, and the
+// smoke test checks that.
 // Keep <title> in index.html the same for the dev server.
 export const SITE_NAME = 'Mevludin (Mev) Causevic';
 

@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import type { ReactElement } from 'react';
 import { Link, Redirect } from '../router';
 import { POSTS } from '../data/posts';
@@ -8,6 +7,7 @@ import { formatDate } from '../utils/date';
 import { labelCodeBlock } from '../utils/codeBlock';
 import { githubRepoUrl } from '../data/contact';
 import { NAME, SITE_TITLE, pageTitle } from '../data/site';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import RouteLine from '../components/RouteLine';
 import InlineText from '../components/InlineText';
 import HiringAsk from '../components/HiringAsk';
@@ -17,14 +17,9 @@ import './WritingPost.css';
 function WritingPost({ slug }: { slug: string }) {
   const post = POSTS.find((p) => p.slug === slug);
 
-  useEffect(() => {
-    if (post) {
-      document.title = pageTitle(post.title);
-    }
-    return () => {
-      document.title = SITE_TITLE;
-    };
-  }, [post]);
+  // Hooks run before the early return; an unknown slug redirects to
+  // /writing, which sets its own title.
+  useDocumentTitle(post ? pageTitle(post.title) : SITE_TITLE);
 
   if (!post) {
     return <Redirect to="/writing" />;

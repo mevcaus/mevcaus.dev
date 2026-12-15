@@ -1,16 +1,11 @@
-import { useEffect } from 'react';
 import { POST_INDEX } from '../data/postIndex';
 import PostRow from '../components/PostRow';
 import HiringAsk from '../components/HiringAsk';
-import { SITE_TITLE, pageTitle } from '../data/site';
+import { pageTitle } from '../data/site';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 function WritingList() {
-  useEffect(() => {
-    document.title = pageTitle('Writing');
-    return () => {
-      document.title = SITE_TITLE;
-    };
-  }, []);
+  useDocumentTitle(pageTitle('Writing'));
 
   return (
     <section className="section" aria-labelledby="writing-title">

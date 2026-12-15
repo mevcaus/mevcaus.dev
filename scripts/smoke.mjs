@@ -7,8 +7,8 @@
 //   prerendered HTML didn't already link, and names the theme toggle for
 //   the theme it's in
 // - the theme still works when site storage is blocked
-// - unknown paths show the 404 page, unknown posts go to /writing, and
-//   links inside the site open pages without a reload
+// - unknown paths show the 404 page with its own title, unknown posts go
+//   to /writing, and links inside the site open pages without a reload
 // - the page rail draws beside every home section and nowhere else
 // - text typed into the contact form before the JS loads is what gets sent
 //   (Formspree is stubbed, nothing leaves the machine)
@@ -295,6 +295,17 @@ try {
     await waitForReact(page);
     await onlyH1(page);
     expect((await page.locator('#not-found-title').count()) === 1, 'no 404 heading');
+    // Unknown paths are served the home page's HTML, so the 404 sets its
+    // title in an effect after hydration. Its title has the same shape as
+    // the prerendered /writing title. Wait for it rather than read once.
+    const writing = await readFile(join(BUILD, 'writing.html'), 'utf8');
+    const writingTitle = writing.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+    const want = writingTitle.replace(/^Writing \| /, 'Not found | ');
+    expect(want !== writingTitle, `build/writing.html's title is "${writingTitle}"`);
+    const titled = await page
+      .waitForFunction((title) => document.title === title, want, { timeout: 2000 })
+      .then(() => true, () => false);
+    expect(titled, `the 404 tab reads "${await page.title()}", not "${want}"`);
     expectNoErrors(errors);
     await page.close();
   });
@@ -363,9 +374,9 @@ try {
     await page.close();
   });
 
-  // Posts and /writing set their own title and put the site title back when
-  // they unmount, so leaving one in the app must land on the same title the
-  // home page was prerendered with.
+  // Every page but home sets its title with useDocumentTitle, which puts the
+  // site title back when the page unmounts, so leaving a post in the app must
+  // land on the same title the home page was prerendered with.
   await test('leaving a post restores the home title', async () => {
     const index = await readFile(join(BUILD, 'index.html'), 'utf8');
     const homeTitle = index.match(/<title>([^<]*)<\/title>/)?.[1];
