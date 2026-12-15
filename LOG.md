@@ -1871,3 +1871,17 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent): depth 6, copy 7, craft 8, reach-out 6, "fix first". Adopted before commit: the first version's summary stated a flat "About 20 coworkers use it" while the gap said "no usage metrics", so an engineer would ask where 20 came from (the gap line now answers that); the summary said what it's built from, not what it does; "helped." ended a line alone at 1440 (gone after the rewording). Noted (backlog): it's the only project with no link or write-up.
 - Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; last lines measured at five widths; crops of the entry at 1440 and 390 in both themes; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
 - Next: the Truckstop write-up link's label promises a walkthrough.
+
+## Cycle 238 · 2026-12-15 15:01 · the Truckstop write-up link's label (no change)
+
+- Item: backlog 1, "Write-up: the phone field, stop by stop" (`experience.ts`) promises a walkthrough the post doesn't have (from the Cycle 235 critique). Closed without a change; nothing pushed to `loop`.
+- The post does trace the field through every stop: the route figure, then one paragraph from Salesforce to the Angular screen. So the label is accurate, just thin. The real problem is that the post mostly repeats the home page, which already waits on Mev (questions 11, 15, and 26), and a label naming the join would advertise the story told right above the link.
+- Next: the JavaDropbox post's description is vague.
+
+## Cycle 239 · 2026-12-15 15:03 · the JavaDropbox post's description says what it weighs and builds
+
+- Item: the JavaDropbox post's description was the vaguest line in Writing (from the Cycle 235 critique). Commit `ea2ea79` on `loop`.
+- `postIndex.ts`: "How JavaDropbox handles file metadata when the filesystem and the database disagree." is now "Files can land on disk with no database row. I weighed four designs and built one: the filesystem decides what exists, and PostgreSQL adds owners and history." It shows in the Writing list on / and /writing and is the post's meta, og, and twitter description (checked in the built HTML). The post weighs database only, filesystem only, a startup scan, and `WatchService`, and calls what it built "filesystem for existence, database for enrichment". A non-breaking space keeps "and history." together at 320 (like "200 ms" in the other description); no line ends on one word at 320, 390, 768, 1024, or 1440.
+- Review (fresh agent): depth 6, copy 5, craft 9 for the first draft, "fix first". Adopted before commit: the first draft said "Four designs I ruled out", but the post ends calling a boot reconciliation "the right next step", so "weighed" (which also matches the project's link label); and "keeping files and metadata in sync" misdescribed a design that tolerates drift under a "Zero Reconciliation" title, so it now opens on the problem. Not taken: a third sentence on the failed-write gap, since Cycle 236 put that in the JavaDropbox entry on the same page.
+- Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; last lines at five widths on / and /writing; /writing first screens at 1440 and 390 in both themes; full-page screenshots of /, /writing, and the JavaDropbox post at 1440 and 390 in both themes. Dash check clean.
+- Next: the hero aside reads as secondary (low).

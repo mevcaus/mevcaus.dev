@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 239 · Dec 15, 3:08 PM · `ea2ea79`
+
+The JavaDropbox post's description in the Writing lists and link previews now says the problem, that it weighs four designs, and what it built.
+
+[Open this version live](https://47b3cc42.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1508-ea2ea79/desktop.jpg" width="480" alt="Cycle 239 desktop, full page"> <img src="history/2026-12-15-1508-ea2ea79/mobile.jpg" width="195" alt="Cycle 239 mobile, top of page">
+
+
 ## Cycle 237 · Dec 15, 3:00 PM · `162689e`
 
 The support assistant's summary now says what it does and that about 20 coworkers use it, and its gap line says where that number comes from.
