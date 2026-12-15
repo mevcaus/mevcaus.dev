@@ -96,6 +96,8 @@
     --fs-body: 16px;
     --fs-small: 14px;
     --fs-code: 13px;
+    /* Too narrow for a section heading's stop to hang in, so rail.css
+       keeps it inline at this same 640px breakpoint. */
     --gutter: 20px;
     --section-gap: var(--space-64);
   }

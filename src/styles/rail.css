@@ -74,8 +74,9 @@
 }
 
 /* Narrower screens have no room for the line, so only the stops remain,
-   inline before each home section heading, laid out like the phone route's
-   stops. Sections then outrank the hairlines between their entries. */
+   before each home section heading: inline on phones, and from 641px
+   hanging in the gutter (below). Sections then outrank the hairlines
+   between their entries. */
 @media (width < 1200px) {
   .hero ~ .section .section-title {
     display: flex;
@@ -90,6 +91,19 @@
     height: var(--stop);
     border: var(--stroke) solid var(--rail-color);
     border-radius: 50%;
+  }
+}
+
+/* Above phone widths the side gutter is 32px, so the stop hangs in it
+   (13px from the screen edge, 8px from the heading) and the heading starts
+   on the text edge like the name, dates, and labels, as it does beside the
+   rail at 1200px and up. Phones keep it inline: a 16 or 20px gutter
+   (tokens.css, at 640px and below) is too narrow, so the two breakpoints
+   move together. */
+@media (640px < width < 1200px) {
+  .hero ~ .section .section-title {
+    gap: var(--space-8);
+    margin-left: calc(-1 * (var(--stop) + var(--space-8)));
   }
 }
 
