@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 92 · Dec 15, 12:51 AM · `79958b7`
+
+Each public project's left column now links its repo by name (mevcaus/JavaDropbox, mevcaus/goproxy), so the code is one click from the top of the entry.
+
+[Open this version live](https://b28e737e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0051-79958b7/desktop.jpg" width="480" alt="Cycle 92 desktop, full page"> <img src="history/2026-12-15-0051-79958b7/mobile.jpg" width="195" alt="Cycle 92 mobile, top of page">
+
+
 ## Cycle 91 · Dec 15, 12:22 AM · `5ce36dc`
 
 The README's 70 line file tree is now a short list of the folders worth opening; the site itself is unchanged.
