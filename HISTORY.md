@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 93 · Dec 15, 12:55 AM · `cab00e6`
+
+The Truckstop entry now says I shipped the phone field from Salesforce to Angular in about 6 weeks, instead of pointing at the route drawing above.
+
+[Open this version live](https://e9675513.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0055-cab00e6/desktop.jpg" width="480" alt="Cycle 93 desktop, full page"> <img src="history/2026-12-15-0055-cab00e6/mobile.jpg" width="195" alt="Cycle 93 mobile, top of page">
+
+
 ## Cycle 92 · Dec 15, 12:51 AM · `79958b7`
 
 Each public project's left column now links its repo by name (mevcaus/JavaDropbox, mevcaus/goproxy), so the code is one click from the top of the entry.
