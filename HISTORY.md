@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 129 · Dec 15, 4:22 AM · `72dff04`
+
+The hero's Truckstop proof paragraph reads in ink instead of the muted color; the support assistant paragraph stays muted.
+
+[Open this version live](https://0872707e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0422-72dff04/desktop.jpg" width="480" alt="Cycle 129 desktop, full page"> <img src="history/2026-12-15-0422-72dff04/mobile.jpg" width="195" alt="Cycle 129 mobile, top of page">
+
+
 ## Cycle 127 · Dec 15, 4:18 AM · `07902ba`
 
 The hero's second proof paragraph now opens At Boise State's IT help desk, I also built a support assistant on my own.

@@ -1054,3 +1054,18 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
 - Review (fresh agent): copy 8, better; "also" still reads right after the Truckstop paragraph; no alternative clearly better.
 - Next: the top items left are low or conditional, so a critique pass.
+
+## Cycle 128 · 2026-12-15 04:20 · critique pass
+
+- At 04:18 the deadline (04:22) hadn't passed, and the top unblocked items were low or conditional, so this cycle was a critique pass. Nothing pushed to `loop`.
+- Fresh agent, the Cycle 127 build: 10-second 9, depth 8, taste 7, copy 8, craft 8, accessibility 8, performance 8, code 8, reach-out 7.
+- Added to backlog, now at the top: the hero's Truckstop proof paragraph in the muted color, section headings barely bigger than entry titles, the Truckstop Work entry's opening sentence (the second critique in a row to flag it), the repo linked twice in the Projects rail, and the encore screenshot unreadable at 390.
+- Next: the hero's Truckstop proof in ink.
+
+## Cycle 129 · 2026-12-15 04:22 · the hero's shipped work reads in ink
+
+- Item: backlog 1, the hero's production proof is muted (from the Cycle 128 critique). Commit `72dff04` on `loop`. Started at 04:20, before the deadline.
+- "I shipped a new phone field on customer accounts to production, end to end. ..." now uses `--text` (a `hero-proof--main` modifier in `Hero.css`); the support assistant paragraph stays `--text-2`. The hero reads in three steps: the larger lead, the shipped work in ink, the side project muted, then the buttons.
+- Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
+- Review (fresh agent): 10-second 8, taste 8, slightly better, no contrast problems in either theme. It noted that on desktop the lead and the proof now differ only by size (18 against 17) and the gap between them; added to backlog (low).
+- Run ended at 04:22 after cycles 120 to 129 (deadline 04:22). Next: section headings barely outrank entry titles. The network items still need allowed hosts (question 16); the Truckstop depth items wait on 11 and 15, the Sonnet bullet on 17.
