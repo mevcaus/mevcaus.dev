@@ -472,6 +472,45 @@ try {
     await page.close();
   });
 
+  // Code lines wrap only at the break points scripts/highlight.mjs picks,
+  // and which ones count depends on the width (WritingPost.css). A few deep
+  // lines still run past the box on the narrowest phones, but from 346px up
+  // none should. Scan every even width to 860px (wider screens give the
+  // box more room) and name the first character past the box's content
+  // edge. Spaces don't count: a soft wrap hangs them past the edge.
+  await test('code lines fit their box from 346px up', async () => {
+    const page = await context.newPage();
+    for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
+      await page.goto(`${origin}${post}`);
+      for (let width = 346; width <= 860; width += 2) {
+        await page.setViewportSize({ width, height: 900 });
+        const cut = await page.evaluate(() => {
+          const range = document.createRange();
+          for (const pre of document.querySelectorAll('.post-code pre')) {
+            const edge =
+              pre.getBoundingClientRect().left + pre.clientWidth - parseFloat(getComputedStyle(pre).paddingRight);
+            const walker = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT);
+            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+              const text = /** @type {Text} */ (node).data;
+              for (let i = 0; i < text.length; i++) {
+                if (/\s/.test(text[i])) continue;
+                range.setStart(node, i);
+                range.setEnd(node, i + 1);
+                const right = Math.max(...[...range.getClientRects()].map((rect) => rect.right));
+                if (right <= edge + 0.5) continue;
+                const line = node.parentElement?.closest('.line')?.textContent?.trim() ?? text;
+                return `"${text[i]}" in "${line}" ends ${Math.round(right - edge)}px past the box`;
+              }
+            }
+          }
+          return null;
+        });
+        expect(cut === null, `${post} at ${width}px: ${cut}`);
+      }
+    }
+    await page.close();
+  });
+
   // The copy button says "Copied" for 2 seconds after the latest click, so
   // a second click doesn't flip it back while someone is still reading it.
   // Its status text changes on every copy, since a live region is only
