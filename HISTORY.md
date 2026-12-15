@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 23 · Dec 14, 6:06 PM · `4ebb4eb`
+
+README only: new intro, a plain features list, and a project table that matches the site (no paid service or subscriber wording for encore). The site looks the same.
+
+[Open this version live](https://2abaf6f8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1806-4ebb4eb/desktop.jpg" width="480" alt="Cycle 23 desktop, full page"> <img src="history/2026-12-14-1806-4ebb4eb/mobile.jpg" width="195" alt="Cycle 23 mobile, top of page">
+
+
 ## Cycle 22 · Dec 14, 6:04 PM · `3d02b66`
 
 The footer is one line (built by Mev with React and TypeScript, hosted on Cloudflare Pages) with Source on GitHub and Resume (PDF) links, and the Open to opportunities dot is gone.

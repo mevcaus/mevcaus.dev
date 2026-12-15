@@ -228,3 +228,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - README refresh moved up to backlog 2: its project table still says encore is a "paid service" with "paying subscribers".
 - Next: backlog 2, README refresh.
 
+## Cycle 23 · 2026-12-14 18:07 · README
+
+- Item: backlog 2, README refresh. Commit `4ebb4eb` on `loop`. README only; the site is unchanged.
+- New intro in first person (intern at Truckstop, the degree, the role he wants and when), a short About, and "What's in it": the route line, the project diagrams, lazy loaded writing, themes, the 320px header, accessibility (including High Contrast), contact, the resume redirect, and sharing tags. Dropped "showcases", "Leverages", "utilizing", and the "senior, graduating" line that went stale this month.
+- The Featured Projects table now matches the site's order and names: JavaDropbox, GoProxy, encore (no "paid service" or "paying subscribers"; says he's rebuilding it as a self-serve product), and the Support assistant (not "Help Desk AI Support Agent"). Every fact is from `src/data/projects.ts`.
+- Verified: build passes, dash, buzzword, and location checks clean on the README, screenshots of / for the history entry. No reviewer: nothing visible changed. Narrowed one claim before commit ("every tap target is at least 44px" to the header's 44px targets, which is what was measured).
+- Re-ranked: the footer on short pages (visible on /writing and the 404) moved above the font preload idea, which may not help.
+- Next: backlog 2, footer at the bottom of short pages.
+
