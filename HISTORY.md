@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 243 · Dec 15, 3:42 PM · `66718f7`
+
+The hero's Copy is now a text link set right after the email, so the row reads as the email and its Copy, then Resume, GitHub, and LinkedIn.
+
+[Open this version live](https://64bbf591.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1542-66718f7/desktop.jpg" width="480" alt="Cycle 243 desktop, full page"> <img src="history/2026-12-15-1542-66718f7/mobile.jpg" width="195" alt="Cycle 243 mobile, top of page">
+
+
 ## Cycle 242 · Dec 15, 3:20 PM · `f8e526f`
 
 No visible change: screen readers now hear both Copy buttons as Copy email address.
