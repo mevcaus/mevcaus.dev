@@ -91,7 +91,8 @@ mevcaus.dev/
 │   ├── og-image.html           # The link preview image, as a page
 │   ├── og_image.py             # Renders it to public/og-image.png
 │   ├── encore_alert.py         # Makes the encore WebPs from the PNG
-│   └── highlight.mjs           # Highlights code for posts with Shiki
+│   ├── highlight.mjs           # Highlights code for posts with Shiki
+│   └── check-diagrams.mjs      # Checks the project diagrams' labels fit
 ├── tsconfig.json               # TypeScript for the site (browser)
 ├── tsconfig.node.json          # TypeScript for vite.config.ts and scripts (Node)
 └── package.json
@@ -132,7 +133,7 @@ Type checks the site and the Node files (`npm run typecheck`), then writes the b
 npm run lint
 ```
 
-Runs ESLint with the TypeScript, React hooks, and jsx-a11y rules.
+Runs ESLint with the TypeScript, React hooks, and jsx-a11y rules, then checks that every project diagram fits a 320px phone and no two of its labels overlap.
 
 ## Featured Projects
 
