@@ -47,71 +47,15 @@ This repo is the code for the site: my work, projects, writing, resume, and a wa
 
 ```
 mevcaus.dev/
-├── index.html                  # HTML shell with SEO, OG, and JSON-LD
-├── vite.config.ts              # Vite config (builds to build/ for Cloudflare Pages)
-├── eslint.config.js            # ESLint: TypeScript, React hooks, and jsx-a11y rules
-├── .node-version               # Node version Cloudflare builds with
-├── .github/workflows/check.yml # Lint, build, and smoke test on every push
-├── public/
-│   ├── _redirects              # SPA fallback and /resume redirect to the PDF
-│   ├── resume.pdf              # Resume (linked from the header and hero)
-│   ├── og-image.png            # Open Graph preview image
-│   ├── favicon.svg             # Site favicon
-│   ├── manifest.json           # Web app manifest
-│   ├── robots.txt              # Crawler rules
-│   ├── encore-alert-*.webp     # encore alert screenshot at 1x and 2x
-│   └── encore-alert.png        # The same screenshot, full size
-├── src/                        # Each component or section keeps its CSS next to it
-│   ├── components/
-│   │   ├── SiteHeader.tsx      # Header with the route glyph and nav
-│   │   ├── RouteLine.tsx       # The hero's route line
-│   │   ├── marks/              # Small SVG drawings (route glyph, project diagrams)
-│   │   ├── ContactForm.tsx     # Formspree contact form
-│   │   ├── CopyButton.tsx      # Copies the email address
-│   │   ├── ThemeToggle.tsx     # Dark/light mode switch
-│   │   └── Footer.tsx          # Site footer
-│   ├── sections/
-│   │   ├── Hero.tsx            # Name, role, Truckstop proof, contact
-│   │   ├── Work.tsx            # Jobs, education, and stack as a log
-│   │   ├── Projects.tsx        # Projects with diagrams and decisions
-│   │   ├── Contact.tsx         # Email, links, and the form
-│   │   ├── WritingList.tsx     # /writing post list
-│   │   └── WritingPost.tsx     # /writing/:slug post page
-│   ├── hooks/
-│   │   ├── useTheme.ts         # Theme state + system preference sync
-│   │   └── useHashScroll.ts    # Lands /#section links after the first render
-│   ├── data/
-│   │   ├── contact.ts          # Email, resume, GitHub, and LinkedIn links
-│   │   ├── experience.ts       # Jobs, education, and stack
-│   │   ├── projects.ts         # Projects
-│   │   ├── diagrams.ts         # Project diagram specs
-│   │   ├── posts.ts            # Blog posts
-│   │   └── route.ts            # The route line's stops
-│   ├── utils/
-│   │   ├── date.ts             # Date formatting
-│   │   └── date.test.ts        # Its unit tests (npm test)
-│   ├── styles/
-│   │   ├── tokens.css          # Colors, type steps, spacing
-│   │   ├── controls.css        # Shared buttons and links
-│   │   ├── log.css             # The two column log layout
-│   │   ├── rail.css            # The page rail (its stops alone below 1200px)
-│   │   └── section.css         # Home sections and their headings
-│   ├── App.tsx                 # Root component with Suspense routing
-│   ├── entry-server.tsx        # The pages to prerender, for the build
-│   ├── NotFound.tsx            # 404 page
-│   └── index.css               # CSS reset, base, and print styles
-├── scripts/
-│   ├── og-image.html           # The link preview image, as a page
-│   ├── og_image.py             # Renders it to public/og-image.png
-│   ├── encore_alert.py         # Makes the encore WebPs from the PNG
-│   ├── highlight.mjs           # Highlights code for posts with Shiki
-│   ├── prerender.mjs           # Renders each page to HTML after vite build
-│   ├── smoke.mjs               # Checks the built site in a real browser
-│   └── check-diagrams.mjs      # Checks the project diagrams' labels fit
-├── tsconfig.json               # TypeScript for the site (browser)
-├── tsconfig.node.json          # TypeScript for vite.config.ts and scripts (Node)
-├── tsconfig.test.json          # TypeScript for the unit tests (Node)
-└── package.json
+├── src/
+│   ├── data/            # Everything the site says, as typed data (jobs, projects, diagrams, posts)
+│   ├── sections/        # One component per page section, each with its CSS
+│   ├── components/      # Shared pieces: header, route line, diagrams, contact form
+│   ├── styles/          # Tokens, shared controls, the log layout, the page rail
+│   └── entry-server.tsx # The pages to prerender
+├── scripts/             # Prerender, smoke test, diagram check, and the image makers
+├── public/              # _redirects, resume.pdf, and images
+└── .github/workflows/   # Lint, unit tests, build, and smoke test on every push
 ```
 
 ## Getting Started
