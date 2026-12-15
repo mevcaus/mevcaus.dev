@@ -1,4 +1,6 @@
-// Names for document titles. SITE_TITLE must match <title> in index.html.
+// Names for document titles. The prerender writes SITE_TITLE into the home
+// page, and the smoke test checks pages put it back when you leave them.
+// Keep <title> in index.html the same for the dev server.
 export const SITE_NAME = 'Mevludin (Mev) Causevic';
 export const SITE_TITLE = `${SITE_NAME} | Software Engineer`;
 

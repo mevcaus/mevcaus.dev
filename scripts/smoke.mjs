@@ -266,6 +266,34 @@ try {
     await page.close();
   });
 
+  // Posts and /writing set their own title and put the site title back when
+  // they unmount, so leaving one in the app must land on the same title the
+  // home page was prerendered with.
+  await test('leaving a post restores the home title', async () => {
+    const index = await readFile(join(BUILD, 'index.html'), 'utf8');
+    const homeTitle = index.match(/<title>([^<]*)<\/title>/)?.[1];
+    expect(Boolean(homeTitle), 'build/index.html has no title');
+    const post = paths.find((path) => path.startsWith('/writing/'));
+    expect(post !== undefined, 'no prerendered post');
+    const page = await context.newPage();
+    const errors = watchErrors(page);
+    await page.goto(`${origin}${post}`, { waitUntil: 'networkidle' });
+    await waitForReact(page);
+    const postTitle = await page.title();
+    expect(postTitle !== homeTitle, `the post kept the home title "${postTitle}"`);
+    await page.locator('.post-links a[href="/#contact"]').click();
+    await page.waitForURL(`${origin}/#contact`);
+    // The title is put back in an effect cleanup, which can run just after
+    // the home page appears, so wait for it rather than read it once.
+    const restored = await page
+      .waitForFunction((want) => document.title === want, homeTitle, { timeout: 2000 })
+      .then(() => true, () => false);
+    const title = await page.title();
+    expect(restored, `title is "${title}", home was prerendered as "${homeTitle}"`);
+    expectNoErrors(errors);
+    await page.close();
+  });
+
   // The rail is scoped to sections that follow the hero, so a wrapper
   // around them would hide it without an error.
   await test('the page rail draws on the home page only', async () => {
