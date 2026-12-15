@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 85 · Dec 15, 12:06 AM · `60b22fc`
+
+The Truckstop entry now opens with the load board call (about 200 ms, fewer than 20 loads), and the phone field gets one sentence instead of retelling the route above it.
+
+[Open this version live](https://77549a1f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0006-60b22fc/desktop.jpg" width="480" alt="Cycle 85 desktop, full page"> <img src="history/2026-12-15-0006-60b22fc/mobile.jpg" width="195" alt="Cycle 85 mobile, top of page">
+
+
 ## Cycle 84 · Dec 15, 12:01 AM · `3691ada`
 
 The GoProxy and encore bullets now show sync/atomic, go test -race, go vet, and /health as code, like X-XSRF-TOKEN in JavaDropbox.
