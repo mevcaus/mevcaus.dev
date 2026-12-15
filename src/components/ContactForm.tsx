@@ -97,6 +97,9 @@ function ContactForm() {
           required
         />
       </label>
+      {/* A honeypot. People never see it, but bots that fill every field
+          fill this one, and Formspree drops any message where it isn't empty. */}
+      <input type="text" name="_gotcha" hidden autoComplete="off" />
       {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
       <button
         type="submit"

@@ -468,7 +468,9 @@ try {
     await form.getByRole('button', { name: 'Send message' }).click();
     await page.getByRole('status').filter({ hasText: 'Sent' }).waitFor({ timeout: 5000 });
 
-    expect(JSON.stringify(sent) === JSON.stringify(typed), `sent ${JSON.stringify(sent)}`);
+    // The empty honeypot (_gotcha) goes out too; Formspree only drops it filled.
+    const expected = { ...typed, _gotcha: '' };
+    expect(JSON.stringify(sent) === JSON.stringify(expected), `sent ${JSON.stringify(sent)}`);
     expectNoErrors(errors);
     await page.close();
   });
