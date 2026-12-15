@@ -1,20 +1,12 @@
 import { EDUCATION, JOBS, STACK } from '../data/experience';
 import type { Job, Month } from '../data/experience';
 import { formatMonth } from '../utils/date';
+import InlineText from '../components/InlineText';
 import LinkTo from '../components/LinkTo';
 import './Work.css';
 
 function MonthTime({ value }: { value: Month }) {
   return <time dateTime={value}>{formatMonth(value)}</time>;
-}
-
-// Each hyphenated word ("first-generation", "one-on-one") is kept whole, so
-// a line never breaks at its hyphen. The split keeps the words at odd
-// indexes.
-function keepCompounds(text: string) {
-  return text
-    .split(/(\w+(?:-\w+)+)/)
-    .map((piece, i) => (i % 2 === 1 ? <span key={i} className="nowrap">{piece}</span> : piece));
 }
 
 // A fragment, not a wrapper: each paragraph is its own item in the row's
@@ -24,7 +16,7 @@ function LogText({ paragraphs }: { paragraphs: string[] }) {
     <>
       {paragraphs.map((text) => (
         <p key={text} className="log-text">
-          {keepCompounds(text)}
+          <InlineText text={text} />
         </p>
       ))}
     </>

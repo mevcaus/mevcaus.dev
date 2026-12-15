@@ -39,7 +39,9 @@ function ProjectEntry({ project }: { project: Project }) {
       <p className="log-meta">
         <Source source={source} />
       </p>
-      <p className="log-text project-summary">{project.summary}</p>
+      <p className="log-text project-summary">
+        <InlineText text={project.summary} />
+      </p>
 
       <div className="project-diagram">
         <Diagram spec={project.diagram} />
