@@ -540,3 +540,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint, typecheck, and build pass with no warnings, all 16 smoke checks pass (the rail one included), full-res crops of the Stack to Projects and Writing to Contact joins: the rail line is continuous and each stop sits on its heading. Dash check clean.
 - Review (fresh agent): taste 8, craft 7, "the new rhythm is better". Fixed before commit: the first version put the page's bottom padding on `.section:last-child`, which anything added after Contact would break; it now lives on `main`, and the result is pixel identical. Added to backlog: a section hairline on phones, the 160px hero to Work gap, and the rail's own `:last-child` end.
 - Next: one date format.
+
+## Cycle 63 · 2026-12-14 22:06 · one date format
+
+- Item: backlog 1, one date format (from the Cycle 59 critique). Commit `3da482a` on `loop`.
+- Post dates used `toLocaleDateString` ("December 14, 2026") while Work dates used a month table ("Nov. 2026"), in the same mono column. `formatDate` now uses the same table ("Dec. 14, 2026", "July 1, 2026"), so the prerendered HTML can't depend on the build machine's locale. Both functions now accept only exact `YYYY-MM-DD` and `YYYY-MM` strings and real days (Feb. 31 throws), so a bad date fails the build instead of shipping a bad `<time dateTime>`.
+- Verified: lint, typecheck, and build pass with no warnings, all 16 smoke checks pass, a table check of 15 inputs (good dates, a leap day, and 11 that must throw) behaves as intended, crops of the home Writing list and a post header at 1440 and 390 in both themes. Dash check clean.
+- Review (fresh agent): craft 9, code 8, ship. Adopted before commit: the strict format and day checks. Added to backlog: unit tests for the small helpers.
+- Next: preload the body font.

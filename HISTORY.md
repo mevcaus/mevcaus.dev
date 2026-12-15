@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 63 · Dec 14, 10:07 PM · `3da482a`
+
+Post dates now read like the Work dates (Dec. 14, 2026 instead of December 14, 2026), from one month table.
+
+[Open this version live](https://e2ced135.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2207-3da482a/desktop.jpg" width="480" alt="Cycle 63 desktop, full page"> <img src="history/2026-12-14-2207-3da482a/mobile.jpg" width="195" alt="Cycle 63 mobile, top of page">
+
+
 ## Cycle 62 · Dec 14, 10:03 PM · `ad71cfb`
 
 Home page sections now sit one gap apart (96px desktop, 64px phones) instead of two, so the page is about 290px shorter on desktop.
