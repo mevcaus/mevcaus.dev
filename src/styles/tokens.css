@@ -56,6 +56,11 @@
   --gutter: 32px;
   --log-rail: 200px;  /* dates and labels beside each entry */
   --log-body: 680px;
+  /* A post's prose width: 34em, about 72 characters a line. Not 68ch:
+     ch is the width of "0", wider than Plex Sans's average letter, so
+     68ch (or the 680px column) gave about 85. In em, so it follows the
+     body size on phones. */
+  --measure: 34em;
   --log-gap: var(--space-48); /* between the two columns */
   --log-indent: calc(var(--log-rail) + var(--log-gap)); /* to the body column */
   --section-gap: var(--space-96);

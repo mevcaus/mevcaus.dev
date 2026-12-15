@@ -2,8 +2,7 @@
    the log grid (see below); on phones it's one column. Code sits on
    --bg-code with its file name above it. */
 
-.post-header,
-.post-body > p {
+.post-header {
   max-width: var(--log-body);
 }
 
@@ -50,10 +49,14 @@
   margin-top: var(--space-48);
 }
 
+/* Prose stops short of the title's column (tokens.css says why), and
+   the last lines are balanced so a paragraph doesn't end on one word. */
 .post-body > p {
+  max-width: var(--measure);
   color: var(--text);
   line-height: 1.7;
   overflow-wrap: break-word; /* long identifiers like fileMetadataRepository.findByPath(...) */
+  text-wrap: pretty;
 }
 
 .post-body > * + * {
@@ -193,6 +196,12 @@
   color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
+/* The ask that ends a post, hairline included, ends where the prose
+   above it does. (On /writing it keeps the list's width.) */
+.post .hiring-ask {
+  max-width: var(--measure);
+}
+
 /* The way back, under the ask (components/HiringAsk). */
 .post-links {
   display: flex;
@@ -245,7 +254,7 @@
   }
 }
 
-/* Code gets the full frame width (prose stays at 680px), and on phones
+/* Code gets the full frame width (prose stops at --measure), and on phones
    it runs to the screen edges so fewer lines need to wrap. */
 @media (max-width: 640px) {
   .post-code {
