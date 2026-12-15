@@ -1282,3 +1282,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, the built `og-image.png` matches the source, all prerendered pages carry `?v=3`, the card at full size and at 500px, page screenshots unchanged. Dash check clean.
 - Review (fresh agent, the version with only the labels at 26px): taste 7, craft 8, code 9, "better at 500px, neutral to slightly better at full size". Adopted before commit: the mark at the labels' size (24 against 26 looked accidental) and the bottom margin (the card sat bottom heavy). Not taken: Plex Mono 500 for the labels (another font file for one image) or 28px (labels would start to rival the lead).
 - Next: no unblocked item is left above "low and conditional", so the next cycle is a critique pass.
+
+## Cycle 157 · 2026-12-15 07:04 · critique pass (Projects and the posts)
+
+- Every unblocked item left was low and conditional, so this cycle was a critique pass on the parts recent critiques covered less: Projects and both posts at 390 and 1440, both themes, plus the 404. Nothing pushed to `loop`.
+- Fresh agent, the Cycle 156 build: 10-second 8, depth 8, taste 8.5, copy 7.5, craft 8, accessibility 8.5, performance 8.5, code 8.5, reach-out 7.5. Posts are the weak spot for reach-out. No rule breaks found.
+- Added to backlog, now at the top: posts never name Mev above the fold on phones; posts give no resume path at the end; on phones the catch block clips the comment the prose quotes; JavaDropbox lists its repo link before its write-up; code blocks are unnamed tab stops (low). It also raised the encore phone crop again (backlog item already there; now marked as worth doing).
+- Next: posts never name Mev on phones.
