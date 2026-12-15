@@ -1572,3 +1572,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 
 - Item: backlog 1, GitHub and LinkedIn alone on a third hero row at 390 (from the Cycle 191 critique). Nothing pushed to `loop`.
 - Looked at the Cycle 197 first screen at 390 in both themes: under the email and Resume buttons, GitHub and LinkedIn sit on their own row in the smaller text-link style, at 44px targets, and the route caption still starts above the fold. They read as a deliberate second row, and LinkedIn on the first screen is often the first thing a recruiter taps. Dropping them on phones would leave only the email and resume above the fold, which the item's own condition ruled out. Closed without a change.
+
+## Cycle 199 · 2026-12-15 10:17 · critique pass (the posts and /writing on phones)
+
+- Everything left in the backlog was blocked on Mev or conditional, so a short critique pass on the parts Cycle 191 didn't weight: /writing and both posts, mostly at 390 (last looked at closely in Cycle 157). Fresh agent, the Cycle 190 shots (those pages haven't changed since). Nothing pushed to `loop`.
+- Scores for these pages: 10-second 7 (at 390, /writing never shows his name above the fold), depth 8, taste 8, copy 7, craft 7, accessibility 8, performance 9, code 8, reach-out 7. No rule breaks.
+- Added to backlog, at the top: each post ends at "All writing", so a reader of the Truckstop post (newest, shallower) is never pointed at the JavaDropbox post (a "Next" link to the other post); on phones the code line the N+1 paragraph quotes (`fileMetadataRepository.findByPath(currentPath)`) is cut at the box edge (Cycle 160 chose to wrap only comment lines and let code scroll, so this needs a call on wrapping code too, or a narrower fix); on phones the route's bottom row reads right to left with the only arrow at the turn; "about 200 ms" in the post body has a plain space (low); post paragraphs run about 85 characters at 1440 (check against DIRECTION.md's 68ch, low).
+- Not taken: "It was a full lifecycle thing." (Mev's phrase, kept in Cycles 165 and 169), and replacing the post's Contact link (the email above it is in the ask; the Contact link leads to the full section with the form and profiles).
+- Next: each post points to the other.
