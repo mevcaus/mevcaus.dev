@@ -17,7 +17,7 @@ export interface FigureSource {
 export interface Figure {
   /** Display sizes, smallest first. At least one. */
   sources: [FigureSource, ...FigureSource[]];
-  /** The full size image the figure links to. */
+  /** The full size image, linked from the caption. */
   full: string;
   alt: string;
   caption: string;

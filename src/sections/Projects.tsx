@@ -33,21 +33,27 @@ function ProjectEntry({ project }: { project: Project }) {
 
       {figure && (
         <figure className="project-figure">
-          <a href={figure.full} className="project-figure-link">
-            <img
-              src={figure.sources[0].src}
-              srcSet={figure.sources
-                .map((source) => `${source.src} ${source.width}w`)
-                .join(', ')}
-              sizes={FIGURE_SIZES}
-              alt={figure.alt}
-              width={figure.width}
-              height={figure.height}
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
-          <figcaption>{figure.caption}</figcaption>
+          <img
+            src={figure.sources[0].src}
+            srcSet={figure.sources
+              .map((source) => `${source.src} ${source.width}w`)
+              .join(', ')}
+            sizes={FIGURE_SIZES}
+            alt={figure.alt}
+            width={figure.width}
+            height={figure.height}
+            loading="lazy"
+            decoding="async"
+          />
+          {/* A visible link, not a link around the image: on a phone the
+              image's text is too small to read, and a wrapped image says
+              nothing about opening a bigger one. */}
+          <figcaption>
+            {figure.caption}{' '}
+            <a className="link" href={figure.full}>
+              Full size<span className="visually-hidden"> image</span>
+            </a>
+          </figcaption>
         </figure>
       )}
 
