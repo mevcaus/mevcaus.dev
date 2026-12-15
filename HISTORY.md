@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 56 · Dec 14, 9:10 PM · `5dcb1a7`
+
+The writing page no longer shows a stray rail line above its heading; the rail now belongs to the home page only.
+
+[Open this version live](https://9fd0fa8b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2110-5dcb1a7/desktop.jpg" width="480" alt="Cycle 56 desktop, full page"> <img src="history/2026-12-14-2110-5dcb1a7/mobile.jpg" width="195" alt="Cycle 56 mobile, top of page">
+
+
 ## Cycle 55 · Dec 14, 9:05 PM · `d1b66bc`
 
 The last old CSS token names are gone, so every style reads from tokens.css; the pages look the same.
