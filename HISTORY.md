@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 244 · Dec 15, 3:48 PM · `d3f884a`
+
+After a click, the hero's Copy link shows "Copied" in grey with no underline, so it reads as a status instead of a link.
+
+[Open this version live](https://d87d3412.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1548-d3f884a/desktop.jpg" width="480" alt="Cycle 244 desktop, full page"> <img src="history/2026-12-15-1548-d3f884a/mobile.jpg" width="195" alt="Cycle 244 mobile, top of page">
+
+
 ## Cycle 243 · Dec 15, 3:42 PM · `66718f7`
 
 The hero's Copy is now a text link set right after the email, so the row reads as the email and its Copy, then Resume, GitHub, and LinkedIn.
