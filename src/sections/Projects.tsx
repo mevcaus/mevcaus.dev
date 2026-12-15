@@ -1,5 +1,7 @@
+import { githubRepoUrl } from '../data/contact';
 import { GITHUB_PROFILE, PROJECTS } from '../data/projects';
 import type { Project } from '../data/projects';
+import type { SiteLink } from '../data/link';
 import Diagram from '../components/marks/Diagram';
 import LinkTo from '../components/LinkTo';
 import InlineText from '../components/InlineText';
@@ -10,13 +12,33 @@ import './Projects.css';
 const FIGURE_SIZES =
   '(max-width: 374px) calc(100vw - 32px), (max-width: 600px) calc(100vw - 40px), 560px';
 
+// The left column names a public repo and links it, so the code is one click
+// from the top of the entry. The visible text starts the link's name, so
+// voice control users can say what they see. The bottom row links it again
+// as "Code on GitHub" (links), for a reader who got to the end.
+function Source({ source }: { source: Project['source'] }) {
+  if ('note' in source) return <>{source.note}</>;
+  return (
+    <a className="link meta-link" href={githubRepoUrl(source.repo)}>
+      {source.repo}
+      <span className="visually-hidden"> on GitHub</span>
+    </a>
+  );
+}
+
 function ProjectEntry({ project }: { project: Project }) {
-  const { figure, next } = project;
+  const { figure, next, source } = project;
+  const links: SiteLink[] =
+    'repo' in source
+      ? [{ label: 'Code on GitHub', href: githubRepoUrl(source.repo) }, ...project.links]
+      : project.links;
 
   return (
     <article className="log-row" id={project.id}>
       <h3 className="log-title">{project.name}</h3>
-      <p className="log-meta">{project.kind}</p>
+      <p className="log-meta">
+        <Source source={source} />
+      </p>
       <p className="log-text project-summary">{project.summary}</p>
 
       <div className="project-diagram">
@@ -36,7 +58,7 @@ function ProjectEntry({ project }: { project: Project }) {
           <img
             src={figure.sources[0].src}
             srcSet={figure.sources
-              .map((source) => `${source.src} ${source.width}w`)
+              .map((img) => `${img.src} ${img.width}w`)
               .join(', ')}
             sizes={FIGURE_SIZES}
             alt={figure.alt}
@@ -64,9 +86,9 @@ function ProjectEntry({ project }: { project: Project }) {
         </div>
       )}
 
-      {project.links.length > 0 && (
+      {links.length > 0 && (
         <ul className="log-link project-links" role="list">
-          {project.links.map((link) => (
+          {links.map((link) => (
             <li key={link.href}>
               <LinkTo link={link} />
             </li>

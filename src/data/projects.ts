@@ -30,8 +30,8 @@ export interface Project {
   /** Anchor for links from elsewhere on the page. */
   id: string;
   name: string;
-  /** Short line in the left column: where the code lives. */
-  kind: string;
+  /** Where the code lives: a public GitHub repo ("owner/name"), or a short note. */
+  source: { repo: string } | { note: string };
   summary: string;
   /** How it's put together, drawn like the hero's route. */
   diagram: DiagramSpec;
@@ -53,7 +53,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'javadropbox',
     name: 'JavaDropbox',
-    kind: 'Public repo',
+    source: { repo: 'mevcaus/JavaDropbox' },
     summary:
       'Self-hosted file storage modeled on Dropbox: a Spring Boot REST API, PostgreSQL, and a React front end, with file versioning, signed share links, and an audit log.',
     diagram: JAVADROPBOX_DIAGRAM,
@@ -67,7 +67,6 @@ export const PROJECTS: Project[] = [
       text: 'The tree view runs one SELECT per file, so a folder of 200 files fires 200 queries. A batch lookup would make it one. Deleting a directory also leaves metadata rows behind for the files that were inside it, and nothing reconciles them yet. A light reconciliation on boot would close that gap.',
     },
     links: [
-      { label: 'Code on GitHub', href: 'https://github.com/mevcaus/JavaDropbox' },
       { label: 'How the metadata works', href: '/writing/two-sources-of-truth-zero-reconciliation' },
     ],
     stack: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'React'],
@@ -75,20 +74,20 @@ export const PROJECTS: Project[] = [
   {
     id: 'goproxy',
     name: 'GoProxy',
-    kind: 'Public repo',
+    source: { repo: 'mevcaus/goproxy' },
     summary:
       'A Layer 7 HTTP load balancer written with only Go\'s standard library. It routes with round robin or least connections and runs active health checks on the backends.',
     diagram: GOPROXY_DIAGRAM,
     decisions: [
       'I kept the shared routing state in lock-free `sync/atomic` counters. 26 tests run under `go test -race`, including one that hits the counters from 1,000 goroutines and checks the exact totals.',
     ],
-    links: [{ label: 'Code on GitHub', href: 'https://github.com/mevcaus/goproxy' }],
+    links: [],
     stack: ['Go', 'standard library only'],
   },
   {
     id: 'encore',
     name: 'encore',
-    kind: 'Private repo, running since Sep. 2026',
+    source: { note: 'Private repo, running since Sep. 2026' },
     summary: 'A restock and price-drop alert service for Shopify stores, on Discord.',
     diagram: ENCORE_DIAGRAM,
     decisions: [
@@ -118,7 +117,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'support-assistant',
     name: 'Support assistant',
-    kind: 'Internal tool at Boise State',
+    source: { note: 'Internal tool at Boise State' },
     summary: 'A RAG assistant over past help desk tickets and KB articles.',
     diagram: SUPPORT_ASSISTANT_DIAGRAM,
     decisions: [
