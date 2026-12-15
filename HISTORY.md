@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 65 · Dec 14, 10:13 PM · `a1ee05d`
+
+Below 1200px each home section heading now starts with an open stop, lined up with the phone route's stops, so sections stand out from the entries inside them.
+
+[Open this version live](https://8a346f1b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2213-a1ee05d/desktop.jpg" width="480" alt="Cycle 65 desktop, full page"> <img src="history/2026-12-14-2213-a1ee05d/mobile.jpg" width="195" alt="Cycle 65 mobile, top of page">
+
+
 ## Cycle 64 · Dec 14, 10:09 PM · `fcbf400`
 
 Prerendered pages now preload the two IBM Plex Sans files, so on a slow connection the text fonts arrive about 350 ms sooner; the pages look the same.

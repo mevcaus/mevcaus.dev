@@ -556,3 +556,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Measured in Chromium with 150 ms latency and about 200 kB/s: both font files start at about 175 ms instead of 510 ms and finish at about 775 ms instead of 1,140 ms, three runs each way. Three font requests either way (no duplicates, so the `crossorigin` matches), and no "preloaded but not used" warnings.
 - Verified: lint, typecheck, and build pass with no warnings, all 16 smoke checks pass, screenshots of / and /writing unchanged. Dash check clean. No reviewer: nothing visible changed, and the measurement is the check.
 - Next: section breaks on phones.
+
+## Cycle 65 · 2026-12-14 22:12 · section stops on narrower screens
+
+- Item: backlog 1, section breaks on phones (from the Cycle 62 review). Commit `a1ee05d` on `loop`. CSS only.
+- DIRECTION.md says that on mobile "the rail line is dropped and only the section stops remain, inline with the headings", and that was never built: below 1200px a section break was only whitespace while entries inside a section had hairlines. Now, below 1200px, each home section heading (Work, Projects, Writing, Contact) starts with an open stop, 16px before the text. On a phone the stop lines up with the route's stops (x 20 to 31) and the heading text with the route's labels (x 47), so the page reads as the route continuing. Desktop and the other pages are pixel identical to Cycle 64. The rail's variables moved out of the desktop query so both kinds of stop share `--rail-stop` and `--rail-color`.
+- Verified: lint, typecheck, and build pass with no warnings, all 16 smoke checks pass, screenshots of / and /writing at 1440 and 390 in both themes, crops at 1199, 1000, 800, and 390, no sideways scroll at any of them. Dash check clean.
+- Review (fresh agent): taste 7, craft 7, ship ("better than plain headings"; no screen reader or forced colors issue). Adopted before commit: `width < 1200px` instead of `max-width: 1199px` (fractional widths fell between the two queries) and the shared variables. Not done: nudging the stop up about 1.5px to center it on the capitals rather than the line box (needs measuring at each size).
+- Next: hero to Work gap.
