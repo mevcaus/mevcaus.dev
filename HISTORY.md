@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 34 · Dec 14, 6:55 PM · `bf270f4`
+
+The support assistant diagram now shows the question and Claude Sonnet 5 between the index and the answers.
+
+[Open this version live](https://8381c56c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1855-bf270f4/desktop.jpg" width="480" alt="Cycle 34 desktop, full page"> <img src="history/2026-12-14-1855-bf270f4/mobile.jpg" width="195" alt="Cycle 34 mobile, top of page">
+
+
 ## Cycle 33 · Dec 14, 6:51 PM · `d6d699a`
 
 The JavaDropbox diagram now shows files arriving over scp or a mounted drive straight into the filesystem, the reason it's the source of truth.
