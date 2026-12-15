@@ -554,6 +554,36 @@ try {
     await page.close();
   });
 
+  // Code blocks are tab stops only while they scroll (useScrollStops): none
+  // at default text settings, and each one that scrolls once the code is
+  // forced larger, as a minimum font size would.
+  await test('code blocks are tab stops only when they scroll', async () => {
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 320, height: 800 });
+    for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
+      await page.goto(`${origin}${post}`, { waitUntil: 'networkidle' });
+      await waitForReact(page);
+      const stops = () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll('.post-code pre')].map((pre) => ({
+            scrolls: pre.scrollWidth > pre.clientWidth,
+            stop: pre.getAttribute('tabindex') === '0',
+          }))
+        );
+      const plain = await stops();
+      expect(plain.every((b) => !b.scrolls && !b.stop), `${post} at default size: ${JSON.stringify(plain)}`);
+      if (plain.length === 0) continue;
+      await page.addStyleTag({ content: '.post-code pre { font-size: 20px !important; }' });
+      await page
+        .waitForFunction(() => document.querySelector('.post-code pre[tabindex="0"]') !== null, null, { timeout: 2000 })
+        .catch(() => {});
+      const large = await stops();
+      expect(large.some((b) => b.scrolls), `${post}: no block scrolls at 20px, so this check proves nothing`);
+      expect(large.every((b) => b.scrolls === b.stop), `${post} at 20px: ${JSON.stringify(large)}`);
+    }
+    await page.close();
+  });
+
   // The copy button says "Copied" for 2 seconds after the latest click, so
   // a second click doesn't flip it back while someone is still reading it.
   // Its status text changes on every copy, since a live region is only
