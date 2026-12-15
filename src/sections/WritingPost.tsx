@@ -89,7 +89,7 @@ function renderBlock(block: PostBlock, index: number): ReactElement {
       return (
         <figure key={index} className="post-code">
           <figcaption>{block.filename || block.language}</figcaption>
-          <div dangerouslySetInnerHTML={{ __html: block.content }} />
+          <div className="post-code-frame" dangerouslySetInnerHTML={{ __html: block.content }} />
         </figure>
       );
   }

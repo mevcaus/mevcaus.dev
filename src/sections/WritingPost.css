@@ -86,6 +86,54 @@
   font-family: inherit;
 }
 
+/* A line that runs past the edge gets a fade there, so the block reads as
+   one that scrolls. The pre's own sideways scroll drives it: the fade clears
+   at the end, and a block with nothing to scroll has an inactive timeline,
+   so no fade. Browsers without scroll timelines show the plain block. */
+@supports (animation-timeline: scroll()) {
+  .post-code-frame {
+    position: relative;
+    timeline-scope: --code-x;
+  }
+
+  .post-code-frame pre {
+    scroll-timeline: --code-x x;
+  }
+
+  .post-code-frame::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    width: var(--space-48);
+    background: linear-gradient(to right, transparent, var(--bg-code));
+    pointer-events: none;
+    border-end-end-radius: var(--radius);
+    opacity: 0;
+    animation: code-more linear both;
+    animation-timeline: --code-x;
+    /* Clears over the fade's own width, however far the block scrolls. */
+    animation-range: calc(100% - var(--space-48)) 100%;
+  }
+}
+
+@keyframes code-more {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* System colors would paint the fade as a solid bar. */
+@media (forced-colors: active) {
+  .post-code-frame::after {
+    display: none;
+  }
+}
+
 /* scripts/highlight.mjs gives each token its two colors as variables. */
 .post-code .shiki span {
   color: light-dark(var(--shiki-light), var(--shiki-dark));
@@ -146,5 +194,9 @@
     padding: var(--space-12) var(--gutter);
     border-radius: 0;
     font-size: 13px;
+  }
+
+  .post-code-frame::after {
+    border-radius: 0;
   }
 }
