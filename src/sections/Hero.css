@@ -23,13 +23,19 @@
 }
 
 .hero-lead {
-  font-size: var(--fs-title);
+  font-size: var(--fs-lead);
   line-height: 1.5;
 }
 
 .hero-proof {
   margin-top: var(--space-16);
   color: var(--text-2);
+}
+
+/* With the step down in size, a little more space sets the lead (who I am,
+   what I want) apart from the proof under it. */
+.hero-lead + .hero-proof {
+  margin-top: var(--space-24);
 }
 
 /* The production proof reads in ink, a step below the lead and above the
@@ -53,5 +59,11 @@
 
   .hero-name {
     margin-bottom: var(--space-16);
+  }
+
+  /* On phones the size step is enough, and the buttons need the room to
+     stay on the first screen. */
+  .hero-lead + .hero-proof {
+    margin-top: var(--space-16);
   }
 }
