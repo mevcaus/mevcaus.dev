@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 153 · Dec 15, 6:43 AM · `24018c3`
+
+Contact now says what role Mev wants, when, and where, right under the email.
+
+[Open this version live](https://6b2d5695.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0643-24018c3/desktop.jpg" width="480" alt="Cycle 153 desktop, full page"> <img src="history/2026-12-15-0643-24018c3/mobile.jpg" width="195" alt="Cycle 153 mobile, top of page">
+
+
 ## Cycle 152 · Dec 15, 6:25 AM · `1dac13b`
 
 The Boise State Work entry now says what the support assistant answers from, who uses it, and its stack.
