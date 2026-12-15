@@ -57,6 +57,8 @@
   --gutter: 32px;
   --log-rail: 200px;  /* dates and labels beside each entry */
   --log-body: 680px;
+  --log-gap: var(--space-48); /* between the two columns */
+  --log-indent: calc(var(--log-rail) + var(--log-gap)); /* to the body column */
   --section-gap: 96px;
   --radius: 4px;
   --ease: 120ms ease;

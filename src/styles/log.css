@@ -6,7 +6,7 @@
 .log-row {
   display: grid;
   grid-template-columns: var(--log-rail) minmax(0, var(--log-body));
-  column-gap: var(--space-48);
+  column-gap: var(--log-gap);
   align-items: baseline;
 }
 

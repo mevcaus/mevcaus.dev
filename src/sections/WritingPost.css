@@ -1,5 +1,6 @@
-/* A post reads as one column on the page frame, in the same type as the
-   home page. Code sits on --bg-code with its file name above it. */
+/* A post uses the same type as the home page. On wide screens it sits on
+   the log grid (see below); on phones it's one column. Code sits on
+   --bg-code with its file name above it. */
 
 .post-header,
 .post-body > p,
@@ -118,6 +119,38 @@
   flex-wrap: wrap;
   column-gap: var(--space-24);
   margin-top: var(--space-48);
+}
+
+/* Wide screens: the post sits on the log grid, like /writing. The date
+   takes the left column and the title the right, so a title stays at the
+   same x when you open it from the list. Prose, headings, and the closing
+   links indent to the same column. Code and the route keep the full frame
+   width. The body stays in block flow (an indent, not a grid) so its
+   margins still collapse and the spacing doesn't change. */
+@media (width > 860px) {
+  .post-header {
+    display: grid;
+    grid-template-columns: var(--log-rail) minmax(0, var(--log-body));
+    column-gap: var(--log-gap);
+    align-items: baseline;
+    max-width: none;
+  }
+
+  .post-title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .post-meta {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .post-body > :not(.post-code, .post-route),
+  .post-footer {
+    margin-left: var(--log-indent);
+  }
 }
 
 /* Code gets the full frame width (prose stays at 680px), and on phones

@@ -84,7 +84,7 @@
 /* The closing link lines up with the entries' text column. */
 .projects-more {
   margin-top: var(--space-24);
-  padding-left: calc(var(--log-rail) + var(--space-48));
+  padding-left: var(--log-indent);
 }
 
 @media (max-width: 860px) {
