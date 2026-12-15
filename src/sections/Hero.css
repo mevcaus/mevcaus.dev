@@ -40,8 +40,8 @@
   margin-top: var(--space-24);
 }
 
-/* The production proof reads in ink, a step below the lead and above the
-   side project. */
+/* The Truckstop proof reads in ink, a step below the lead and above the
+   Boise State support assistant, so the strongest work leads. */
 .hero-proof--main {
   color: var(--text);
 }
