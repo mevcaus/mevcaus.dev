@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 26 · Dec 14, 6:14 PM · `4b89e39`
+
+Tooling only: ESLint with TypeScript, React hooks, and jsx-a11y rules, and an npm run lint script. The site looks the same.
+
+[Open this version live](https://21c5bcf2.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1814-4b89e39/desktop.jpg" width="480" alt="Cycle 26 desktop, full page"> <img src="history/2026-12-14-1814-4b89e39/mobile.jpg" width="195" alt="Cycle 26 mobile, top of page">
+
+
 ## Cycle 24 · Dec 14, 6:10 PM · `7315e3a`
 
 On short pages like /writing and the 404, the footer now sits at the bottom of the screen instead of halfway down.

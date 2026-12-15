@@ -253,3 +253,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - So preloading trades about 290 ms of first paint for no font swap. Not a clear win, so it's reverted and the item is closed. If the swap ever looks bad, preloading only Plex Sans 400 is the smaller version to test.
 - Next: backlog 3, lint and tooling cleanup.
 
+## Cycle 26 · 2026-12-14 18:15 · ESLint
+
+- The lock was released at 18:12 by mistake (the deadline is 18:22) and retaken at 18:13; no other run took it in between.
+- Item: backlog 3, lint and tooling cleanup, split: this cycle added the linter. Commit `4b89e39` on `loop`. Tooling only; the site is unchanged.
+- ESLint 9 flat config (`eslint.config.js`) with `@eslint/js` and `typescript-eslint` recommended rules, `eslint-plugin-react-hooks`, and `eslint-plugin-jsx-a11y` for `src`, and Node globals for the config files. New `npm run lint` script. All dev dependencies, pinned.
+- The first run found two errors, both deliberate: `role="list"` on the route line's `ol` and the footer's `ul`, which Safari stops announcing as lists once `list-style` is none. The rule now allows exactly that, with the reason in a comment. Everything else passed as written.
+- Verified: `npm ci`, `npm run lint` (clean), and `npm run build` pass, no console errors, screenshot of / for the history entry. README documents the lint script and the config file. Dash check clean. No reviewer: nothing visible changed.
+- Next: backlog 3, the rest of the tooling cleanup (shiki).
+
