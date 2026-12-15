@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 80 · Dec 14, 11:38 PM · `d9db8ae`
+
+Two line labels in the left column now split evenly, so the support assistant's reads "Internal tool / at Boise State" instead of leaving "State" alone.
+
+[Open this version live](https://c068d5d7.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2338-d9db8ae/desktop.jpg" width="480" alt="Cycle 80 desktop, full page"> <img src="history/2026-12-14-2338-d9db8ae/mobile.jpg" width="195" alt="Cycle 80 mobile, top of page">
+
+
 ## Cycle 79 · Dec 14, 11:15 PM · `dfdb06c`
 
 The header's current page link now has the same 1px underline as every other link, and the CSS documents all three link styles in one place.
