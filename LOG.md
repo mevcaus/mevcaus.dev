@@ -753,3 +753,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - The README had a feature list and a 70 line file tree but no reasons. A new "Decisions" section has six lines, each checked against the code first: prerender then hydrate (`prerender.mjs`, `hydrateRoot` in `index.tsx`), the route as an `<ol>`, the form reading `FormData` on submit with no React state for its fields, `Record<PostSlug, PostBlock[]>` for post bodies, the route and diagrams opting out of forced colors (`forced-color-adjust: none` with system colors), and `role="list"` on every list (Cycle 87). "Résumé" in the tree is "Resume".
 - Verified: lint passes, dash check on the README clean. No reviewer: nothing on the page changed.
 - Moved the Truckstop link label item to the top (small and visible); the tree trim is the README item's second piece.
+
+## Cycle 90 · 2026-12-15 00:18 · Truckstop link says what it is
+
+- Item: backlog 1, from the Cycle 84 critique. Commit `2280fef` on `loop`. Copy in `src/data/experience.ts`.
+- The Truckstop entry's link to "One Field, Eight Stops" said "The write-up", which only says a document exists. It's now "How I shipped it", parallel to the Boise State entry's "How I built it". Also fixed a flaw from Cycle 86: at 390, "about 6 / weeks" split across lines, so "6 weeks" and "200 ms" in the entry use a non-breaking space, the way the GPA line already does.
+- Verified: lint and build pass with no warnings, all 18 smoke checks and 29 unit tests pass, no console errors, screenshots of / at 1440 and 390 in both themes, crops of the Truckstop entry (both numbers stay with their units at 390). Dash check clean.
+- Review (fresh agent): copy 8, ship ("says what you'll learn"). Its caveats, not changed: the label doesn't hint at the join story in the post, and the two parallel labels lead to different kinds of place (a project entry and a post).
+- Run ended at 00:22 after cycles 80 to 90 (deadline 00:22). Next: trim the README's file tree, then the low items. Questions 20 to 22 are new; the Truckstop depth items still wait on 11 and 15, the demo link on 16, and the Sonnet 5 bullet on 17.

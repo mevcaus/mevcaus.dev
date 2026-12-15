@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 90 · Dec 15, 12:21 AM · `2280fef`
+
+The Truckstop entry's link now says How I shipped it instead of The write-up, and 6 weeks and 200 ms no longer split across lines.
+
+[Open this version live](https://8c7fc070.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0021-2280fef/desktop.jpg" width="480" alt="Cycle 90 desktop, full page"> <img src="history/2026-12-15-0021-2280fef/mobile.jpg" width="195" alt="Cycle 90 mobile, top of page">
+
+
 ## Cycle 89 · Dec 15, 12:18 AM · `fa1759e`
 
 The README has a Decisions section (prerendering, the route as a list, the form, post types, forced colors, list roles); the site itself is unchanged.
