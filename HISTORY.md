@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 18 · Dec 14, 5:21 PM · `ecd7a11`
+
+Same home page; the 404 page now uses the site header and layout, shows the missing path, and links home, to writing, and to email.
+
+[Open this version live](https://1c84226d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1721-ecd7a11/desktop.jpg" width="480" alt="Cycle 18 desktop, full page"> <img src="history/2026-12-14-1721-ecd7a11/mobile.jpg" width="195" alt="Cycle 18 mobile, top of page">
+
+
 ## Cycle 17 · Dec 14, 5:18 PM · `666dba5`
 
 Same page; the link preview image is new: name, the one line role, and the route line, ink on paper, 22 KB instead of 528 KB.

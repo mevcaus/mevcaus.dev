@@ -180,4 +180,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - New `public/og-image.png` (1200x630): the route glyph and mevcaus.dev, "Mev Causevic", the one line role (intern at Truckstop, new grad backend or full-stack role starting early 2027), and the route line with labels alternating above and below, Angular filled in the accent. 22 KB, was 528 KB. It's rendered from `scripts/og-image.html` with the site's own fonts by `scripts/og_image.py` (Playwright, then a 64 color palette), so it can be regenerated when the copy changes. README lists the two scripts.
 - Verified: build passes, no console errors, dash and location checks clean, the image checked at full size.
 - Review (fresh agent, short): ship after small fixes. Fixed before commit: route labels were unreadable at preview size (now 22px and darker), the route was indented from the text edge (now edge to edge), and too much empty space above the route (bigger name and lead).
-- Run ended after cycles 9 to 17 (deadline 17:22). Next: backlog 1 if WebFetch is available, otherwise backlog 2, the Truckstop write-up.
+
+## Cycle 18 · 2026-12-14 17:20 · 404 page
+
+- Item: backlog 4, the 404 page (backlog 1 still needs WebFetch; backlog 2, the Truckstop write-up, is best after question 11 and didn't fit the 3 minutes left before the deadline). The lock was briefly released at 17:18 and retaken at 17:19; no other run took it in between. Commit `ecd7a11` on `loop`.
+- The 404 sits on the page frame under the site header: a mono line with "404" and the missing path (decoded, still escaped as text), "Nothing here.", Mev's existing line "This page doesn't exist. Maybe it's on a branch I forgot to merge.", and links to Home, Writing, and his email. Gone: the giant faded 404, "Well, this is awkward.", "Back to Safety", and about 70 lines of App.css.
+- Verified: build passes, no console errors, screenshots of / and /nope at 1440 and 390 in both themes. Dash and location checks clean.
+- Review (fresh agent, short): ship. Fixed before commit: encoded paths like `/caf%C3%A9` now show decoded.
+- Run ended at 17:21 after cycles 9 to 18 (deadline 17:22). Next: backlog 1 if WebFetch is available, otherwise backlog 2, the Truckstop write-up.
