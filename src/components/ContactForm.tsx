@@ -60,7 +60,15 @@ function ContactForm() {
   }
 
   return (
-    <form className="form" onSubmit={handleSubmit} aria-label="Contact form">
+    // action and method make it a plain POST to Formspree when JS hasn't run
+    // (the home page is prerendered); handleSubmit sends it with fetch.
+    <form
+      className="form"
+      action={FORMSPREE_ENDPOINT}
+      method="POST"
+      onSubmit={handleSubmit}
+      aria-label="Contact form"
+    >
       <div className="form-row">
         <label className="form-field">
           <span className="form-label">Name</span>

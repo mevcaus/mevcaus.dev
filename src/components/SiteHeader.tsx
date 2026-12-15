@@ -2,13 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import RouteGlyph from './marks/RouteGlyph';
 import ThemeToggle from './ThemeToggle';
 import { RESUME_URL } from '../data/contact';
-import type { Theme } from '../hooks/useTheme';
 import './SiteHeader.css';
-
-interface SiteHeaderProps {
-  theme: Theme;
-  toggleTheme: () => void;
-}
 
 interface NavLink {
   label: string;
@@ -46,7 +40,7 @@ function NavItem({ link, pathname }: { link: NavLink; pathname: string }) {
   return <a href={link.href}>{link.label}</a>;
 }
 
-function SiteHeader({ theme, toggleTheme }: SiteHeaderProps) {
+function SiteHeader() {
   const { pathname } = useLocation();
   const onHome = pathname === '/';
 
@@ -78,7 +72,7 @@ function SiteHeader({ theme, toggleTheme }: SiteHeaderProps) {
           </ul>
         </nav>
 
-        <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+        <ThemeToggle />
       </div>
     </header>
   );

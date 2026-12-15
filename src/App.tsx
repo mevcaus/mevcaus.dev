@@ -7,8 +7,6 @@ import {
   useNavigationType,
 } from 'react-router-dom';
 import './App.css';
-import { useTheme } from './hooks/useTheme';
-import type { Theme } from './hooks/useTheme';
 import { useHashScroll } from './hooks/useHashScroll';
 import SiteHeader from './components/SiteHeader';
 import Hero from './sections/Hero';
@@ -23,13 +21,11 @@ const WritingList = React.lazy(() => import('./sections/WritingList'));
 const WritingPost = React.lazy(() => import('./sections/WritingPost'));
 
 interface PageProps {
-  theme: Theme;
-  toggleTheme: () => void;
   children: React.ReactNode;
 }
 
 // Every page gets the same header, main landmark, and footer.
-function Page({ theme, toggleTheme, children }: PageProps) {
+function Page({ children }: PageProps) {
   const { pathname } = useLocation();
   const navigationType = useNavigationType();
 
@@ -43,7 +39,7 @@ function Page({ theme, toggleTheme, children }: PageProps) {
 
   return (
     <>
-      <SiteHeader theme={theme} toggleTheme={toggleTheme} />
+      <SiteHeader />
       <main id="main">{children}</main>
       <Footer />
     </>
@@ -74,50 +70,57 @@ function ResumeRedirect() {
   return null;
 }
 
-function App() {
-  const { theme, toggleTheme } = useTheme();
+// The routes without a router, so the build can prerender them with a
+// StaticRouter (src/entry-server.tsx) and the browser can run them with
+// BrowserRouter.
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <Page>
+            <HomePage />
+          </Page>
+        }
+      />
+      <Route path="/resume" element={<ResumeRedirect />} />
+      <Route
+        path="/writing"
+        element={
+          <Page>
+            <Suspense fallback={null}>
+              <WritingList />
+            </Suspense>
+          </Page>
+        }
+      />
+      <Route
+        path="/writing/:slug"
+        element={
+          <Page>
+            <Suspense fallback={null}>
+              <WritingPost />
+            </Suspense>
+          </Page>
+        }
+      />
+      <Route
+        path="*"
+        element={
+          <Page>
+            <NotFound />
+          </Page>
+        }
+      />
+    </Routes>
+  );
+}
 
+function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <Page theme={theme} toggleTheme={toggleTheme}>
-              <HomePage />
-            </Page>
-          }
-        />
-        <Route path="/resume" element={<ResumeRedirect />} />
-        <Route
-          path="/writing"
-          element={
-            <Page theme={theme} toggleTheme={toggleTheme}>
-              <Suspense fallback={null}>
-                <WritingList />
-              </Suspense>
-            </Page>
-          }
-        />
-        <Route
-          path="/writing/:slug"
-          element={
-            <Page theme={theme} toggleTheme={toggleTheme}>
-              <Suspense fallback={null}>
-                <WritingPost />
-              </Suspense>
-            </Page>
-          }
-        />
-        <Route
-          path="*"
-          element={
-            <Page theme={theme} toggleTheme={toggleTheme}>
-              <NotFound />
-            </Page>
-          }
-        />
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

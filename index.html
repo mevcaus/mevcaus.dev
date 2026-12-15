@@ -64,8 +64,13 @@
     </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
+    <script>
+      // The build prerenders the home page into the root above, and this same
+      // file is the fallback for every other route. Empty it there before
+      // paint, so /writing never flashes the home page.
+      if (location.pathname !== '/') document.getElementById('root').replaceChildren();
+    </script>
     <script type="module" src="/src/index.tsx"></script>
   </body>
 </html>

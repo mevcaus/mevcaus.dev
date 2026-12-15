@@ -10,10 +10,17 @@ import './styles/rail.css';
 import './styles/log.css';
 import App from './App';
 
-const root = ReactDOM.createRoot(document.getElementById('root')!);
-root.render(
+const container = document.getElementById('root')!;
+const app = (
   <React.StrictMode>
     <App />
   </React.StrictMode>
 );
 
+// The home page arrives prerendered (scripts/prerender.mjs), so React takes
+// over the HTML that's there. Other routes start from an empty root.
+if (container.hasChildNodes()) {
+  ReactDOM.hydrateRoot(container, app);
+} else {
+  ReactDOM.createRoot(container).render(app);
+}

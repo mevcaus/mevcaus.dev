@@ -142,8 +142,9 @@
   }
 }
 
-/* No travel: the dot already sits on the last stop, which is filled. */
-@media (prefers-reduced-motion: reduce) {
+/* No travel: the dot already sits on the last stop, which is filled. Also
+   without JS (the prerendered home page), where nothing would start it. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
   .route-dot {
     animation: none;
     left: var(--dot-x1);

@@ -1,12 +1,11 @@
-import type { Theme } from '../hooks/useTheme';
+import { useTheme } from '../hooks/useTheme';
 import './ThemeToggle.css';
 
-interface ThemeToggleProps {
-  theme: Theme;
-  toggleTheme: () => void;
-}
+// The theme is read here, not passed down, so only this button re-renders
+// when it changes (including once right after hydration).
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
 
-function ThemeToggle({ theme, toggleTheme }: ThemeToggleProps) {
   return (
     <button
       type="button"
