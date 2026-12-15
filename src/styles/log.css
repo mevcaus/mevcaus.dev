@@ -63,6 +63,13 @@
   color: var(--text-3);
 }
 
+/* A label that wraps in the narrow column splits into even lines, so its
+   last word doesn't sit alone on the second line. One line labels are
+   unchanged. */
+.log-meta {
+  text-wrap: balance;
+}
+
 .log-text {
   margin-top: var(--space-16);
   color: var(--text-2);
