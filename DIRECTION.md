@@ -61,6 +61,8 @@ No abstract icon set. Each project gets a small labeled diagram of how it actual
 - **encore:** a poller hitting Shopify listings every 30 seconds with jitter, a change becoming a Discord alert, and the /health endpoint beside it.
 - **Support assistant:** 20,000+ tickets and KB articles, a regex scrub step for personal info, an index, answers. A weekly refresh of the 100 most popular KB articles joins at the index.
 
+Since Cycle 251 the same language draws one decision: under "The join we didn't ship" in the Truckstop entry, loads with no contact method fork into a dashed branch (hide them, the join, about 200 ms slower) and a solid one ending on the filled dot (kept showing them, fewer than 20 active loads). A dashed line means a path weighed and not taken; a decision fills the outcome chosen, the way the route fills its last stop, while a project's structure fills its hub. It has no screen reader description, since the paragraph under it says the same.
+
 The favicon is two stops joined by a line, one filled.
 
 ### Type

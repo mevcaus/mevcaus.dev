@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 251 · Dec 15, 4:42 PM · `4899bc0`
+
+The Truckstop entry's load board story gets a small drawing: a dashed branch to hiding the loads (the join, about 200 ms slower) and a solid one to what the team did, kept showing them (fewer than 20 active loads).
+
+[Open this version live](https://c1fbeef7.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1642-4899bc0/desktop.jpg" width="480" alt="Cycle 251 desktop, full page"> <img src="history/2026-12-15-1642-4899bc0/mobile.jpg" width="195" alt="Cycle 251 mobile, top of page">
+
+
 ## Cycle 250 · Dec 15, 4:21 PM · `1298ff7`
 
 The email is now the hero's only button; Resume (PDF) is a link beside GitHub and LinkedIn, and on phones those three share the second row.
