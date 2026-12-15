@@ -77,10 +77,9 @@ export const PROJECTS: Project[] = [
     name: 'GoProxy',
     kind: 'Public repo',
     summary:
-      'A Layer 7 HTTP load balancer written with only Go\'s standard library, no external dependencies.',
+      'A Layer 7 HTTP load balancer written with only Go\'s standard library. It routes with round robin or least connections and runs active health checks on the backends.',
     diagram: GOPROXY_DIAGRAM,
     decisions: [
-      'It routes with round robin or least connections, with active health checks on the backends.',
       'I kept the shared routing state in lock-free sync/atomic counters. 26 tests run under go test -race, including one that hits the counters from 1,000 goroutines and checks the exact totals.',
     ],
     links: [{ label: 'Code on GitHub', href: 'https://github.com/mevcaus/goproxy' }],
