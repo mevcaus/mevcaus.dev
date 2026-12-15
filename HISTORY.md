@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 208 · Dec 15, 11:44 AM · `991e280`
+
+Post paragraphs and the closing ask now stop at about 72 characters a line instead of 86, and the last lines of a paragraph are balanced.
+
+[Open this version live](https://439c6b6f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1144-991e280/desktop.jpg" width="480" alt="Cycle 208 desktop, full page"> <img src="history/2026-12-15-1144-991e280/mobile.jpg" width="195" alt="Cycle 208 mobile, top of page">
+
+
 ## Cycle 207 · Dec 15, 11:21 AM · `98693cd`
 
 Stack lines no longer split 'REST API' or 'Discord API' across two lines; one small helper now joins every stack list.

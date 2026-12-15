@@ -74,7 +74,7 @@ The favicon is two stops joined by a line, one filled.
   - Heading inside a post: 22 / 20, 600
   - Hero lead (the first paragraph under the name): 20 / 18, 400 (from Cycle 133; it was the item title size, only 1px above the proof under it)
   - Item title (job, project, post): 18 / 17, 600
-  - Body: 17 / 16, 400, line height 1.6, max 68ch
+  - Body: 17 / 16, 400, line height 1.6, max 68ch (a post's prose uses `--measure`, 34em, from Cycle 208: 68ch measured about 85 real characters a line, since ch is the width of "0"; 34em gives about 72)
   - Small: 15 / 14
   - Mono label: 13, 400, no uppercase, no letter spacing
 - Sentence case everywhere. No spaced uppercase eyebrows.
