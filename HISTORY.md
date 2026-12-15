@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 68 · Dec 14, 10:20 PM · `34c7bec`
+
+The full-size encore screenshot is now /encore-alert.png, and the old shop-watch address redirects to it; the page looks the same.
+
+[Open this version live](https://4211ea76.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2220-34c7bec/desktop.jpg" width="480" alt="Cycle 68 desktop, full page"> <img src="history/2026-12-14-2220-34c7bec/mobile.jpg" width="195" alt="Cycle 68 mobile, top of page">
+
+
 ## Cycle 67 · Dec 14, 10:18 PM · `f2e9330`
 
 The page rail now stops at the last section's heading even if something is ever added after Contact; the site looks the same.
