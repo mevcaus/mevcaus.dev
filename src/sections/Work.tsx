@@ -69,7 +69,9 @@ function Work() {
           {STACK.map((line) => (
             <div key={line.label} className="stack-line">
               <dt>{line.label}</dt>
-              <dd>{line.items.join(', ')}</dd>
+              {/* Lines break only between items, never inside one
+                  ("JUnit 5", "Linux (systemd)"). */}
+              <dd>{line.items.map((item) => item.replace(/ /g, '\u00a0')).join(', ')}</dd>
             </div>
           ))}
         </dl>

@@ -80,7 +80,11 @@ export const STACK: StackLine[] = [
     items: ['Spring Boot', '.NET', 'Node.js', 'Express', 'PostgreSQL', 'Kafka', 'GraphQL', 'JUnit 5', 'Testcontainers'],
   },
   {
-    label: 'Frontend and infra',
-    items: ['React', 'Angular', 'Playwright', 'Docker', 'GitHub Actions', 'Linux (systemd)', 'DigitalOcean', 'Git', 'Claude Code'],
+    label: 'Frontend',
+    items: ['React', 'Angular', 'Playwright'],
+  },
+  {
+    label: 'Infra and tools',
+    items: ['Docker', 'GitHub Actions', 'Linux (systemd)', 'DigitalOcean', 'Git', 'Claude Code'],
   },
 ];

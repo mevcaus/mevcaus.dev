@@ -21,6 +21,8 @@
 
 .stack dd {
   color: var(--text-2);
+  /* No lone last item on a line of its own. */
+  text-wrap: pretty;
 }
 
 @media (max-width: 860px) {
