@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 95 · Dec 15, 1:02 AM · `be485cd`
+
+Repo only: measured preloading the mono font (first paint 60 ms later, no layout gain), kept it out, and wrote the numbers into prerender.mjs.
+
+[Open this version live](https://1d42477e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0102-be485cd/desktop.jpg" width="480" alt="Cycle 95 desktop, full page"> <img src="history/2026-12-15-0102-be485cd/mobile.jpg" width="195" alt="Cycle 95 mobile, top of page">
+
+
 ## Cycle 94 · Dec 15, 12:59 AM · `96e53e9`
 
 The Truckstop entry now opens with the shipped phone field, the load board decision follows, and the post link names both.
