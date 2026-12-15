@@ -75,6 +75,8 @@ export const EDUCATION: Degree = {
 export interface StackLine {
   label: string;
   items: string[];
+  /** Where the page shows this line's tools in use, linked after them. */
+  proof?: SiteLink;
 }
 
 export const STACK: StackLine[] = [
@@ -94,6 +96,7 @@ export const STACK: StackLine[] = [
     // The tools behind JavaDropbox's 700+ tests (projects.ts).
     label: 'Testing',
     items: ['JUnit 5', 'MockMvc', 'Testcontainers', 'Vitest', 'Playwright'],
+    proof: { href: '#javadropbox', label: '700+ tests in JavaDropbox' },
   },
   {
     label: 'Infra and tools',

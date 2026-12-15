@@ -87,7 +87,18 @@ function Work() {
               <dt>{line.label}</dt>
               {/* Lines break only between items, never inside one
                   ("JUnit 5", "Linux (systemd)"). */}
-              <dd>{line.items.map((item) => item.replace(/ /g, '\u00a0')).join(', ')}</dd>
+              <dd>
+                {line.items.map((item) => item.replace(/ /g, '\u00a0')).join(', ')}
+                {line.proof && (
+                  <>
+                    {' ('}
+                    <a className="link" href={line.proof.href}>
+                      {line.proof.label.replace(/ /g, '\u00a0')}
+                    </a>
+                    )
+                  </>
+                )}
+              </dd>
             </div>
           ))}
         </dl>
