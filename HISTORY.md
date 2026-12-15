@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 190 · Dec 15, 9:43 AM · `76ab506`
+
+Removed a CSS rule that hid focus rings on mouse clicks, which browsers already do on their own; focus looks the same and every page is pixel-identical.
+
+[Open this version live](https://09455e74.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0943-76ab506/desktop.jpg" width="480" alt="Cycle 190 desktop, full page"> <img src="history/2026-12-15-0943-76ab506/mobile.jpg" width="195" alt="Cycle 190 mobile, top of page">
+
+
 ## Cycle 189 · Dec 15, 9:38 AM · `e2263f4`
 
 The route's stop size and line width are now shared tokens that the page rail and project lists read too; every page is pixel-identical.
