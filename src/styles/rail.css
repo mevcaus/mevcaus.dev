@@ -1,14 +1,37 @@
 /* The page rail: on wide screens one thin line runs down the left of every
    section, with an open stop beside each heading, so the page reads like
-   the hero's route. It ends at the last heading. Static, no scroll effects.
-   Hidden where there's no room outside the text column. */
+   the hero's route. It leaves the route's first stop, turns down, and ends
+   at the last heading. Static, no scroll effects. Hidden where there's no
+   room outside the text column. */
 
 @media (min-width: 1200px) {
+  .hero,
   .section {
     --rail-offset: 40px; /* from the text edge to the rail */
     --rail-line: 1px;
     --rail-stop: 11px;
+    --rail-color: var(--text-3);
+  }
+
+  .section {
     position: relative;
+  }
+
+  /* The join: from the hero route's first stop, left to the rail, then
+     down through the hero's bottom padding to the first section's line.
+     It starts at the stop's center, under the circle, so no gap shows at
+     any zoom. The route sits half a stop in from the text edge. Assumes
+     the route is the hero's last child. */
+  .hero .route::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--stop) / 2 - var(--rail-line) / 2);
+    bottom: calc(var(--hero-pad-bottom) * -1);
+    left: calc(var(--stop) / -2 - var(--rail-offset));
+    width: calc(var(--rail-offset) + var(--stop) / 2);
+    border-top: var(--rail-line) solid var(--rail-color);
+    border-left: var(--rail-line) solid var(--rail-color);
+    border-top-left-radius: var(--space-8);
   }
 
   .section::after {
@@ -19,7 +42,7 @@
     /* Sections pad their text by --space-xl, so measure from there. */
     left: calc(var(--space-xl) - var(--rail-offset));
     width: var(--rail-line);
-    background: var(--text-3);
+    background: var(--rail-color);
   }
 
   /* Stop the line at the last heading's center. */
@@ -41,7 +64,7 @@
     width: var(--rail-stop);
     height: var(--rail-stop);
     margin-top: calc(var(--rail-stop) / -2);
-    border: 1.5px solid var(--text-3);
+    border: 1.5px solid var(--rail-color);
     border-radius: 50%;
     background: var(--bg);
   }
@@ -51,6 +74,10 @@
    the user's system text color instead. (The stops are borders, which the
    browser already keeps.) */
 @media (min-width: 1200px) and (forced-colors: active) {
+  .hero .route {
+    --rail-color: CanvasText;
+  }
+
   .section::after {
     forced-color-adjust: none;
     background: CanvasText;
