@@ -50,10 +50,12 @@ This repo is the code for the site: my work, projects, writing, resume, and a wa
 ```
 mevcaus.dev/
 ├── src/
-│   ├── data/            # Everything the site says, as typed data (jobs, projects, diagrams, posts)
+│   ├── data/            # Jobs, projects, diagrams, and posts as typed data
 │   │   └── snippets/    # The code shown in posts, as plain files
 │   ├── sections/        # One component per page section, each with its CSS
 │   ├── components/      # Shared pieces: header, route line, diagrams, contact form
+│   ├── hooks/           # The theme, and landing on a #section after the page renders
+│   ├── utils/           # Small pure helpers, each with its own tests
 │   ├── styles/          # Tokens, shared controls, the log layout, the page rail
 │   └── entry-server.tsx # The pages to prerender
 ├── scripts/             # Prerender, smoke test, diagram check, and the image makers
@@ -96,13 +98,13 @@ Type checks the site and the Node files (`npm run typecheck`), then writes the b
 npm run lint
 ```
 
-Runs ESLint with the TypeScript, React hooks, and jsx-a11y rules, then checks that every project diagram fits a 320px phone, no label overlaps another label, a stop, or a line, and no label sits about as near two lines.
+Runs ESLint with the TypeScript, React hooks, and jsx-a11y rules, then checks the project diagrams (`scripts/check-diagrams.mjs`): each one fits a 320px phone, no label overlaps another label, a stop, or a line, and each label sits clearly nearer one line than any other, so it can't be read as the wrong line's.
 
 ```bash
 npm test
 ```
 
-Runs the unit tests (`src/**/*.test.ts`) with Node's built-in test runner. Node 22.18 and later run TypeScript directly, so the tests need no extra packages or build step. Right now they cover the date helpers: every format the site prints, plus malformed dates and days that don't exist (like Feb. 29, 2026), which must throw.
+Runs the unit tests (`src/**/*.test.ts`) with Node's built-in test runner. Node 22.18 and later run TypeScript directly, so the tests need no extra packages or build step. They cover the path matcher in `src/routes.ts` (each page, trailing slashes, bad slug encoding, unknown paths), the date helpers (every format the site prints, plus malformed dates and days that don't exist, like Feb. 29, 2026, which must throw), and the small helpers in `src/utils/`: keeping hyphenated words on one line, the links that close a project entry, and naming code blocks for screen readers.
 
 ```bash
 npm run build && npm run smoke
