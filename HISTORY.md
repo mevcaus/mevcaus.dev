@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 101 · Dec 15, 1:19 AM · `64ca788`
+
+A comma or period right after inline code now sits against it instead of a padding's width away.
+
+[Open this version live](https://730e44a6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0119-64ca788/desktop.jpg" width="480" alt="Cycle 101 desktop, full page"> <img src="history/2026-12-15-0119-64ca788/mobile.jpg" width="195" alt="Cycle 101 mobile, top of page">
+
+
 ## Cycle 99 · Dec 15, 1:15 AM · `b2a68f6`
 
 Repo only: the What I'd change lines go through InlineText like the decisions, so backticks there would show as code; the page is unchanged.

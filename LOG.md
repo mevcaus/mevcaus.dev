@@ -834,3 +834,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Item: backlog, screenshots catch the route dot mid-travel (low, tools, from the Cycle 84 critique). Change to `tools/shoot.py` on `loop-state`; nothing pushed to `loop`, so no history entry.
 - The dot runs for about 2.5 s after load (RouteLine.css: 300 ms delay, 2 s travel, 240 ms arrive) and the script waited 1.5 s, so HISTORY.md showed it mid-line and screenshot diffs between builds always flagged its box. The wait is now 2.8 s, with the timing in a comment.
 - Verified: two runs of / at 1440 and 390 in both themes are pixel identical to each other, and a crop shows the dot filled on Angular.
+
+## Cycle 101 · 2026-12-15 01:19 · punctuation sits against inline code
+
+- Item: backlog, inline code before punctuation (low, from the Cycle 84 review). Skipped the diagram check and router items for the same reason as Cycle 99 (too big for the minutes left). Commit `64ca788` on `loop`.
+- Inline code's 0.3em side padding left a comma after it looking like a stray space ("`go test -race` ,"). `InlineText` now marks code followed by `. , ; : ) ! ?` with `inline-code--tight`, which gives back half the right padding (`margin-right: -0.15em`). Six spots in Projects and the posts have it.
+- Verified: lint and build pass with no warnings, all 19 smoke checks and 29 unit tests pass, no console errors, screenshots of / and the JavaDropbox post at 1440 and 390 in both themes, a 2x before and after crop of the GoProxy bullet. Dash check clean.
+- Review (fresh agent): craft 8, ship. Added to backlog: the left side ("(`foo`)") and closing quotes aren't covered; nothing uses them yet.
+- Run ended at 01:20 after cycles 92 to 101 (deadline 01:22). Next: the diagram check (label nearer its own line), then the optional router split. The network items still need WebFetch approval or allowed hosts (question 16); the Truckstop depth items wait on 11 and 15, the Sonnet bullet on 17. Question 11 now also asks who ran the load board test.
