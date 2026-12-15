@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 125 · Dec 15, 4:12 AM · `13cc946`
+
+The JavaDropbox entry's link to its post now reads Write-up: the designs I weighed and the gaps I left.
+
+[Open this version live](https://3d1fd255.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0412-13cc946/desktop.jpg" width="480" alt="Cycle 125 desktop, full page"> <img src="history/2026-12-15-0412-13cc946/mobile.jpg" width="195" alt="Cycle 125 mobile, top of page">
+
+
 ## Cycle 124 · Dec 15, 4:09 AM · `6b3805d`
 
 The Truckstop entry's load board paragraph has a small label, The join we didn't ship, like each project's What I'd change.

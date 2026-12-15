@@ -1030,3 +1030,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of / and /writing at 1440 and 390 in both themes plus crops of the entry; no horizontal scroll; the paragraph breaks exactly as before. Dash check clean.
 - Review (fresh agent): 10-second 9, depth 8, taste 8, copy 7, craft 9, accessibility 9, performance 9, code 7, reach-out 8, slightly better, no regressions (h2, h3, h4 in order). Fixed before commit: the projects' `next` field wrote the same shape inline. Not taken: importing the heading from `posts.ts` to keep the two in step (that would pull the posts' highlighted code into the home page bundle; the comment in `experience.ts` points at the post). Added to backlog (low): only the unshipped story has a label.
 - Next: name what the JavaDropbox write-up holds.
+
+## Cycle 125 · 2026-12-15 04:12 · the JavaDropbox write-up link says what's in it
+
+- Item: backlog 1, name what the JavaDropbox write-up holds (from the Cycle 123 critique). Commit `13cc946` on `loop`. One string in `projects.ts`.
+- The link read "How the metadata works", like a docs link. It now reads "Write-up: the designs I weighed and the gaps I left", in the pattern of the Truckstop entry's "Write-up: the phone field and the 200 ms join". Both halves come from the post: "I considered two structured alternatives before landing on what's in the codebase now" (after database-only and filesystem-only), and "There are other gaps I know about." The post itself is untouched.
+- Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of / and /writing at 1440 and 390 in both themes plus crops of the link row (one line at 390). Dash check clean.
+- Review (fresh agent): depth 8, copy 7, reach-out 7, better; every word checked against the post. Not taken: its alternative "Write-up: why not WatchService, and the gaps I left", which names one of the four designs the post weighs.
+- Next: a Testing line in the stack list.
