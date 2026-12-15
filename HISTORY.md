@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 110 · Dec 15, 2:55 AM · `6d8b71b`
+
+The Truckstop Work entry now names Kafka and GraphQL and gives the 6 weeks in Mev's own words, instead of repeating the hero's Salesforce to Angular line.
+
+[Open this version live](https://5399aad8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0255-6d8b71b/desktop.jpg" width="480" alt="Cycle 110 desktop, full page"> <img src="history/2026-12-15-0255-6d8b71b/mobile.jpg" width="195" alt="Cycle 110 mobile, top of page">
+
+
 ## Cycle 109 · Dec 15, 2:51 AM · `ceeb77f`
 
 On phones the route line folds into two rows that turn at the right edge, and a caption names it at every width.
