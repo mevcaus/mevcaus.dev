@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 45 · Dec 14, 8:04 PM · `4537d31`
+
+Without JS, the theme toggle and the Copy button are hidden, since they would do nothing; with JS the page looks the same.
+
+[Open this version live](https://2ced6d9c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2004-4537d31/desktop.jpg" width="480" alt="Cycle 45 desktop, full page"> <img src="history/2026-12-14-2004-4537d31/mobile.jpg" width="195" alt="Cycle 45 mobile, top of page">
+
+
 ## Cycle 44 · Dec 14, 8:00 PM · `fa14580`
 
 Writing and each post are now prerendered too, with their own page titles and link preview tags, so they show before the JS loads.
