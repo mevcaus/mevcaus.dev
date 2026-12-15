@@ -1379,3 +1379,27 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Added to backlog, now at the top (all code, no new facts needed): the README is stale (tests "cover the date helpers", a garbled lint line, the tree misses `hooks/` and `utils/`); RouteLine's `showLabel` prop is dead; editing notes left as comments in `experience.ts`; `NavLink` typed loosely; the 404 tab keeps the home title (one title hook for three pages); escaped apostrophes in the data files (low).
 - Not taken: cutting "It was a full lifecycle thing." (Mev's own phrase, kept in Cycle 165 too) and rewording "from when it was introduced to done" (how Mev put the 6 weeks). The soft 404 is question 18; the commit history is question 27.
 - Next: the README is stale.
+
+## Cycle 170 · 2026-12-15 08:41 · the README says what the tests cover
+
+- Item: backlog 1, the README is stale (from the Cycle 169 critique). Commit `c68f906` on `loop`.
+- "Right now they cover the date helpers" now lists all five test files in plain words: the path matcher (each page, trailing slashes, bad slug encoding, unknown paths), the date helpers, and the `utils/` helpers (hyphenated words, a project's closing links, naming code blocks). The lint paragraph's garbled end ("no label sits about as near two lines") now says each label sits clearly nearer one line than any other, and names `scripts/check-diagrams.mjs`. The tree adds `hooks/` and `utils/`, and `data/` is "Jobs, projects, diagrams, and posts as typed data" (it said "Everything the site says", but the hero, contact, and footer copy is in JSX).
+- Verified: dash check clean. README only, so no build change and no reviewer.
+
+## Cycle 171 · 2026-12-15 08:41 · the route line loses a dead prop
+
+- Item: backlog 2, RouteLine's `showLabel` prop is dead (from the Cycle 169 critique). Commit `0128cfd` on `loop`.
+- Both callers (the hero and the Truckstop post) passed `showLabel`, so its `false` default and the `aria-label` branch never ran. The prop is gone: the label always renders as the `<p>` that names the list through `aria-labelledby`, and the `label` prop's doc comment says so. The fold comment said "both routes on the site have eight"; it is one route used twice, so it now says "the site's one route has eight".
+- Verified: typecheck, lint, and build pass with no warnings, smoke checks and 44 unit tests pass. The prerendered HTML of `/` and the Truckstop post is identical to Cycle 168's apart from asset hashes, so no new screenshots and no reviewer.
+
+## Cycle 172 · 2026-12-15 08:41 · the Work data keeps rules, not edit notes
+
+- Item: backlog 3, editing notes in `experience.ts` (from the Cycle 169 critique). Commit `50a2b27` on `loop`.
+- Removed the comment explaining that the Truckstop paragraph avoids repeating the route, and the first half of the Boise State one (which section has the counts); the no-break space note stays. The Languages ordering note was a five-line list ending "Nothing on the page shows JavaScript or C yet", which told a reader part of the list was padding; it is now one line: "Ordered by how much of the page shows each one in use, most first." The "same heading as this story's section in the post" note stays, since it ties two files that must change together. Why each copy choice was made lives here in LOG.md.
+- Verified: typecheck, lint, and build pass with no warnings, 44 unit tests pass, prerendered `/` identical to Cycle 168's apart from asset hashes. No visible change, so no reviewer.
+
+## Cycle 173 · 2026-12-15 08:43 · header links can't be built without a target
+
+- Item: backlog 4, `NavLink` is typed loosely (from the Cycle 169 critique). Commit `f204765` on `loop`.
+- In `SiteHeader.tsx`, `section`, `page`, and `href` were all optional, so `{ label: 'X' }` compiled and rendered an `<a>` with no href. `NavLink` is now a shared base (`label`, `wideOnly`) joined with a union: a home section (`` `#${string}` ``, with an optional `` `/${string}` `` page) or a plain `href`, each side marking the other's fields `never`. `NavItem` narrows on `href` first, and its last fallthrough (the untyped `<a href={link.href}>`) is gone. Checked with a throwaway file of `@ts-expect-error` lines: no target, both a section and an href, and a section without `#` all fail to compile; a section with a page compiles.
+- Verified: typecheck, lint, and build pass with no warnings, smoke checks pass, and the prerendered HTML of all four pages is identical to Cycle 168's apart from asset hashes. No visible change, so no reviewer.

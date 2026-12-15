@@ -6,6 +6,42 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 173 · Dec 15, 8:43 AM · `f204765`
+
+Header links are now a union type, so a link with no target, or two kinds of target, fails to compile (the page is unchanged).
+
+[Open this version live](https://3a1827b9.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0843-f204765/desktop.jpg" width="480" alt="Cycle 173 desktop, full page"> <img src="history/2026-12-15-0843-f204765/mobile.jpg" width="195" alt="Cycle 173 mobile, top of page">
+
+
+## Cycle 172 · Dec 15, 8:42 AM · `50a2b27`
+
+Comments in the Work data that described past edits are gone, and the Languages order rule is one line (the page is unchanged).
+
+[Open this version live](https://67050981.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0842-50a2b27/desktop.jpg" width="480" alt="Cycle 172 desktop, full page"> <img src="history/2026-12-15-0842-50a2b27/mobile.jpg" width="195" alt="Cycle 172 mobile, top of page">
+
+
+## Cycle 171 · Dec 15, 8:42 AM · `0128cfd`
+
+The route line component drops a prop both callers always set, so its label always shows (the page is unchanged).
+
+[Open this version live](https://e0b09673.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0842-0128cfd/desktop.jpg" width="480" alt="Cycle 171 desktop, full page"> <img src="history/2026-12-15-0842-0128cfd/mobile.jpg" width="195" alt="Cycle 171 mobile, top of page">
+
+
+## Cycle 170 · Dec 15, 8:41 AM · `c68f906`
+
+The README now says what the unit tests cover, describes the diagram check in plain words, and lists the hooks and utils folders (no change to the page).
+
+[Open this version live](https://f40106e6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0841-c68f906/desktop.jpg" width="480" alt="Cycle 170 desktop, full page"> <img src="history/2026-12-15-0841-c68f906/mobile.jpg" width="195" alt="Cycle 170 mobile, top of page">
+
+
 ## Cycle 168 · Dec 15, 8:19 AM · `0d9d361`
 
 The Boise State Work entry now names the support assistant's tech (Claude Sonnet 5 and RAG) instead of repeating the hero's ticket and coworker counts.
