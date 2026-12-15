@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 22 · Dec 14, 6:04 PM · `3d02b66`
+
+The footer is one line (built by Mev with React and TypeScript, hosted on Cloudflare Pages) with Source on GitHub and Resume (PDF) links, and the Open to opportunities dot is gone.
+
+[Open this version live](https://e7e58a74.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1804-3d02b66/desktop.jpg" width="480" alt="Cycle 22 desktop, full page"> <img src="history/2026-12-14-1804-3d02b66/mobile.jpg" width="195" alt="Cycle 22 mobile, top of page">
+
+
 ## Cycle 21 · Dec 14, 6:00 PM · `10d355c`
 
 The encore screenshot loads as a 14 KB or 33 KB WebP instead of a 157 KB PNG; the page looks the same.

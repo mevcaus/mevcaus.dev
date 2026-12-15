@@ -219,3 +219,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent): performance 9, craft 9, code 8, no regressions. Fixed before commit: `sizes` was 8px off at 374px and below (16px gutters), an empty `sources` array could crash, the shared type's comment named the encore script, and the script only assumed the PNG was opaque.
 - Next: backlog 2, footer.
 
+## Cycle 22 · 2026-12-14 18:04 · footer
+
+- Item: backlog 2, footer. Commit `3d02b66` on `loop`.
+- The footer is one line on the page frame, its hairline on the text edges like the log rows: "Built by Mev Causevic with React and TypeScript, hosted on Cloudflare Pages." with "Source on GitHub" (this repo, public) and "Resume (PDF)". The Resume link fixes phones, where the header hides Resume and /writing, posts, and the 404 had none. Gone: "Open to opportunities" and its green dot, the copyright year, the centered phone layout, the old footer rules in App.css, and seven old token aliases that nothing used anymore. New `Footer.css` and `SOURCE_URL` in `src/data/site.ts`. The links don't print.
+- Verified: build passes with no warnings, no console errors, screenshots of /, /writing, the post, and the 404 at 1440 and 390 in both themes. Dash and location checks clean.
+- Review (fresh agent): taste 7, copy 7, craft 6, accessibility 8, code 7. Fixed before commit: six aliases left dead by the deleted CSS (plus one already dead), and "Mev Causevic." read like a fragment. Added to backlog: the footer sits mid screen on short pages (it did before too; the fix touches the page shell, so it gets its own cycle).
+- README refresh moved up to backlog 2: its project table still says encore is a "paid service" with "paying subscribers".
+- Next: backlog 2, README refresh.
+
