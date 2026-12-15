@@ -42,6 +42,7 @@ mevcaus.dev/
 ├── vite.config.ts              # Vite config (builds to build/ for Cloudflare Pages)
 ├── eslint.config.js            # ESLint: TypeScript, React hooks, and jsx-a11y rules
 ├── .node-version               # Node version Cloudflare builds with
+├── .github/workflows/check.yml # Lint, build, and smoke test on every push
 ├── public/
 │   ├── _redirects              # SPA fallback and /resume redirect to the PDF
 │   ├── resume.pdf              # Résumé (linked from the header and hero)
@@ -143,7 +144,7 @@ Runs ESLint with the TypeScript, React hooks, and jsx-a11y rules, then checks th
 npm run build && npm run smoke
 ```
 
-Serves `build/` the way Cloudflare Pages does and loads it in Chromium with Playwright. It checks that every prerendered page hydrates in light and dark with no console errors and keeps its h1, that each one renders with its CSS when JS is off, that unknown paths get the 404 page, and that text typed into the contact form before the JS loads is what gets sent (Formspree is stubbed). The first run needs `npx playwright install chromium`. It isn't part of the build, so Cloudflare never needs a browser.
+Serves `build/` the way Cloudflare Pages does and loads it in Chromium with Playwright. It checks that every prerendered page hydrates in light and dark with no console errors and keeps its h1, that each one renders with its CSS when JS is off, that unknown paths get the 404 page, and that text typed into the contact form before the JS loads is what gets sent (Formspree is stubbed). The first run needs `npx playwright install chromium`. It isn't part of the build, so Cloudflare never needs a browser. GitHub Actions runs lint, the build, and this test on every push and pull request (`.github/workflows/check.yml`).
 
 ## Featured Projects
 
