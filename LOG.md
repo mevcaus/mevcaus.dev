@@ -1567,3 +1567,8 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - The hero's three paragraphs were written into `Hero.tsx` while every other piece of content is typed data. New `src/data/hero.ts` exports `HERO` (`lead`, `proof`, `aside`, `as const`, with `\u00a0` where the JSX had `&nbsp;`), and `Hero.tsx` renders each through `InlineText` like the Work and Projects copy; the lead still ends with the shared `LOOKING_FOR`. None of the three strings has a hyphenated word or backticks, so `InlineText` adds no spans. README's tree says `data/` holds the hero too.
 - Verified: lint and build pass with no warnings, smoke checks (including hydration) pass, no console errors; the prerendered home HTML is byte-identical to Cycle 195's apart from asset hashes, and screenshots of / and /writing at 1440 and 390 in both themes are pixel-identical (8 of 8). No visible change, so no reviewer.
 - Next: GitHub and LinkedIn alone on a third hero row at 390 (low).
+
+## Cycle 198 · 2026-12-15 10:16 · the hero's text links stay on phones (no change)
+
+- Item: backlog 1, GitHub and LinkedIn alone on a third hero row at 390 (from the Cycle 191 critique). Nothing pushed to `loop`.
+- Looked at the Cycle 197 first screen at 390 in both themes: under the email and Resume buttons, GitHub and LinkedIn sit on their own row in the smaller text-link style, at 44px targets, and the route caption still starts above the fold. They read as a deliberate second row, and LinkedIn on the first screen is often the first thing a recruiter taps. Dropping them on phones would leave only the email and resume above the fold, which the item's own condition ruled out. Closed without a change.
