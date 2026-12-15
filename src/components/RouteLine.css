@@ -14,8 +14,6 @@
 }
 
 .route {
-  --stop: 11px;
-  --line: 1.5px;
   --dot: 9px;
   --arrow: 6px;
   position: relative;
@@ -52,7 +50,7 @@
   content: '';
   width: var(--stop);
   height: var(--stop);
-  border: var(--line) solid var(--text-2);
+  border: var(--stroke) solid var(--text-2);
   border-radius: 50%;
   background: var(--bg);
 }
@@ -132,10 +130,10 @@
   }
 
   .route-stops::before {
-    top: calc(var(--stop) / 2 - var(--line) / 2);
+    top: calc(var(--stop) / 2 - var(--stroke) / 2);
     left: 0;
     right: 0;
-    height: var(--line);
+    height: var(--stroke);
     background: var(--text-2);
   }
 
@@ -190,11 +188,11 @@
   /* Top row, turn, bottom row: one box with no left side. Its corners
      sit under the two right-hand stops. */
   .route-stops::before {
-    top: calc(var(--to-line) - var(--line) / 2);
-    bottom: calc(var(--to-line) - var(--line) / 2);
+    top: calc(var(--to-line) - var(--stroke) / 2);
+    bottom: calc(var(--to-line) - var(--stroke) / 2);
     left: 0;
-    right: calc(var(--line) / -2);
-    border: var(--line) solid var(--text-2);
+    right: calc(var(--stroke) / -2);
+    border: var(--stroke) solid var(--text-2);
     border-left: 0;
   }
 
@@ -210,7 +208,7 @@
     width: var(--arrow);
     height: var(--arrow);
     border: solid var(--text-2);
-    border-width: 0 var(--line) var(--line) 0;
+    border-width: 0 var(--stroke) var(--stroke) 0;
     transform: translate(-50%, -90%) rotate(45deg);
   }
 
