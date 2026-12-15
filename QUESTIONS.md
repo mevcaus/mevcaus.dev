@@ -42,6 +42,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 23. **JavaDropbox's N+1 (optional).** The Projects entry's "What I'd change" says the tree view runs one SELECT per file, and your July post names the batch lookup that would fix it. A reviewer asked whether that's still true in December. If you've fixed it in the repo, say so and the loop will move it to a decision bullet and keep the orphaned rows as the open gap.
    Answer:
 
+24. **Three more spots in your JavaDropbox post (optional).** A reviewer in Cycle 142 flagged these in "Two Sources of Truth, Zero Reconciliation". It's your writing, so the loop won't change it unless you say which to take. (a) "has documented issues with overflow events where changes get dropped silently": `WatchService` does drop events when its queue overflows, but it reports that with an `OVERFLOW` event, so it isn't silent. A possible fix: "when its queue overflows it drops events and only sends an OVERFLOW event, so you'd need a full rescan anyway." (b) The post turns down a startup reconciliation scan, then the last paragraph recommends "a lightweight reconciliation on boot". One sentence on how they differ (for example, cleanup running beside the live filesystem walk, so it doesn't block requests or need to catch every file) would stop an engineer from reading it as a contradiction. (c) At about 1,500 words with no headings, it reads as one long column on phones. Headings like "What I ruled out", "What I built", and "What I don't love" would break it up (the Truckstop post already has headings).
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
