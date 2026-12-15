@@ -1038,3 +1038,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of / and /writing at 1440 and 390 in both themes plus crops of the link row (one line at 390). Dash check clean.
 - Review (fresh agent): depth 8, copy 7, reach-out 7, better; every word checked against the post. Not taken: its alternative "Write-up: why not WatchService, and the gaps I left", which names one of the four designs the post weighs.
 - Next: a Testing line in the stack list.
+
+## Cycle 126 · 2026-12-15 04:15 · testing gets its own stack line
+
+- Item: backlog 1, a Testing line in the stack list (from the Cycle 123 critique). Commit `4e91fa1` on `loop`. One list in `experience.ts`.
+- New row, between Frontend and Infra and tools: Testing (JUnit 5, MockMvc, Testcontainers, Vitest, Playwright), every item from the JavaDropbox entry's "700+ automated tests (JUnit 5, MockMvc, Vitest, Playwright) ... through Testcontainers". JUnit 5 and Testcontainers left Backend and Playwright left Frontend, so Frontend is React and Angular. MockMvc and Vitest are new to the list. Every row now fits one line at 1440 (Backend wrapped before). DIRECTION.md's stack list is now five lines.
+- Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of / and /writing at 1440 and 390 in both themes plus crops of the list at 1440, 390, and 320; no horizontal scroll. Dash check clean.
+- Review (fresh agent): 10-second 9, depth 7, taste 7, copy 9, ship it; each item checked against `projects.ts`; "Frontend: React, Angular" is short but true and padding it would hurt. Added to backlog (low): link the Testing row to the JavaDropbox entry.
+- Next: the hero's support assistant sentence.

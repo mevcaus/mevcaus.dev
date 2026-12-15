@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 126 · Dec 15, 4:15 AM · `4e91fa1`
+
+The stack list has a Testing line (JUnit 5, MockMvc, Testcontainers, Vitest, Playwright), taken out of Backend and Frontend.
+
+[Open this version live](https://ed26ff92.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0415-4e91fa1/desktop.jpg" width="480" alt="Cycle 126 desktop, full page"> <img src="history/2026-12-15-0415-4e91fa1/mobile.jpg" width="195" alt="Cycle 126 mobile, top of page">
+
+
 ## Cycle 125 · Dec 15, 4:12 AM · `13cc946`
 
 The JavaDropbox entry's link to its post now reads Write-up: the designs I weighed and the gaps I left.
