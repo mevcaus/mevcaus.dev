@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 212 · Dec 15, 12:13 PM · `c48733d`
+
+On phones narrower than about 360px, a long if line in the JavaDropbox post now wraps before != instead of inside the method call.
+
+[Open this version live](https://e7474b92.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1213-c48733d/desktop.jpg" width="480" alt="Cycle 212 desktop, full page"> <img src="history/2026-12-15-1213-c48733d/mobile.jpg" width="195" alt="Cycle 212 mobile, top of page">
+
+
 ## Cycle 211 · Dec 15, 12:08 PM · `bdc71ec`
 
 On phones narrower than 375px, code drops from 13px to 12px so every line fits its box at 320px; from 375 to 389px a call's receiver now stays with it (`meta.getCreatedAt()`); nothing changes at 390px and up.

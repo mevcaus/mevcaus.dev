@@ -1672,3 +1672,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - The column change also moves breaks from 375 to 389px: `node.setCreatedDate(` / `meta.getCreatedAt()` / `.format(` instead of splitting `meta` from its call (one more row per call, which reads more naturally). 390px and up are pixel-identical to Cycle 209.
 - Verified: lint, typecheck, build, unit tests (48) and smoke (code lines fit from 320 to 860px) pass with no warnings, no console errors; 2x element shots of all four code blocks at 320, 360, and 375 in both themes; full-page screenshots of all four routes at 1440 and 390 in both themes match Cycle 209 (16 of 16); copied code text unchanged. Dash check clean.
 - Next: a tight break before `!=` in code (then route arrows on every bottom leg).
+
+## Cycle 212 · 2026-12-15 12:13 · code wraps before `!=` on small phones
+
+- Item: backlog 1, `if (meta` / `.getCreatedAt() != null) {` (from the Cycle 211 review). Commit `c48733d` on `loop`. Started at 12:09, before the deadline.
+- `scripts/highlight.mjs` has one more tight break point: after the space before `==`, `!=`, `&&`, or `||` (the same shape as the break before ` + `), so at 320px the line reads `if (meta.getCreatedAt()` / `!= null) {` instead of splitting the receiver from its call. Same number of rows. Like the other tight breaks it counts only under 390px and only inside a part too wide for a 320px box. It needs a space after the operator, so it can't match inside `===`, `!==`, `&&=`, or `||=`.
+- Review (fresh agent): craft 8, code 8, "better, ship it". Adopted: the comment now names the four operators instead of "comparison or logical" (it doesn't cover `<` or `>=`). It also pointed out the change shows only at 320 (at 360 the line fits on one row; the 360 shots differ only by antialiasing).
+- Verified: lint, typecheck, build, unit tests (48) and smoke (code fits from 320 to 860px) pass with no warnings, no console errors; 2x element shots of all four code blocks at 320, 360, and 375: only the second block changes, only below 375px; full-page screenshots of all four routes at 1440 and 390 in both themes match Cycle 211 (16 of 16); copied code text unchanged. Dash check clean.
+- Next: the code caption below 375px (low), then route arrows.
