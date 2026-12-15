@@ -453,6 +453,25 @@ try {
     await page.close();
   });
 
+  // On wide screens a post's date column hangs beside the body (see
+  // WritingPost.css), which is safe only while it ends above the first code
+  // box or route, since those run the full width.
+  await test("a post's date column clears the first full-width block", async () => {
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
+      await page.goto(`${origin}${post}`);
+      const gap = await page.evaluate(() => {
+        const aside = document.querySelector('.post-aside > :last-child');
+        const wide = document.querySelector('.post-body > :is(.post-code, .post-route)');
+        if (!aside || !wide) return Infinity;
+        return wide.getBoundingClientRect().top - aside.getBoundingClientRect().bottom;
+      });
+      expect(gap >= 24, `${post}: date column ends ${gap}px above the first full-width block`);
+    }
+    await page.close();
+  });
+
   // The copy button says "Copied" for 2 seconds after the latest click, so
   // a second click doesn't flip it back while someone is still reading it.
   // Its status text changes on every copy, since a live region is only

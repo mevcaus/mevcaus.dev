@@ -5,7 +5,7 @@ import { PROJECTS } from '../data/projects';
 import type { PostBlock } from '../data/posts';
 import { formatDate } from '../utils/date';
 import { labelCodeBlock } from '../utils/codeBlock';
-import { githubRepoUrl } from '../data/contact';
+import { OPEN_TO, githubRepoUrl } from '../data/contact';
 import { NAME, SITE_TITLE, pageTitle } from '../data/site';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import RouteLine from '../components/RouteLine';
@@ -36,23 +36,32 @@ function WritingPost({ slug }: { slug: string }) {
     <article className="section post">
       <header className="post-header">
         <h1 className="post-title">{post.title}</h1>
-        <p className="post-meta">
-          <time dateTime={post.date}>{formatDate(post.date)}</time>
-          {/* On phones the header's mark is only its glyph, so a shared
-              post names its author here (see the CSS). */}
-          <span className="post-byline">
-            <br />
-            By {NAME}
-          </span>
-          {/* The code the post quotes, one click from the top. The closing
-              links name it again for a reader who got to the end. */}
-          {repo && (
-            <>
+        {/* The date and what goes with it. On wide screens this sits in
+            the left column beside the title (see the CSS). */}
+        <div className="post-aside">
+          <p className="post-meta">
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {/* On phones the header's mark is only its glyph, so a shared
+                post names its author here (see the CSS). */}
+            <span className="post-byline">
               <br />
-              <RepoLink repo={repo} />
-            </>
-          )}
-        </p>
+              By {NAME}
+            </span>
+            {/* The code the post quotes, one click from the top. The closing
+                links name it again for a reader who got to the end. */}
+            {repo && (
+              <>
+                <br />
+                <RepoLink repo={repo} />
+              </>
+            )}
+          </p>
+          {/* What I'm looking for, before the ask at the end, for someone
+              who came for the post and may not get that far. */}
+          <p className="post-open">
+            <InlineText text={OPEN_TO} />
+          </p>
+        </div>
       </header>
 
       <div className="post-body">

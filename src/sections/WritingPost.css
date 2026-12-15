@@ -14,10 +14,13 @@
   letter-spacing: -0.02em;
 }
 
-.post-meta {
+.post-aside {
   margin-top: var(--space-12);
   font-family: var(--font-mono);
   font-size: var(--fs-label);
+}
+
+.post-meta {
   color: var(--text-3);
 }
 
@@ -25,6 +28,13 @@
    the gap below instead of over the date. */
 .post-meta .meta-link::after {
   inset: 0 0 calc(1lh - 44px);
+}
+
+/* A step apart from the meta lines and a step brighter. */
+.post-open {
+  margin-top: var(--space-12);
+  color: var(--text-2);
+  text-wrap: balance;
 }
 
 /* The header's mark names Mev above 640px and shows only its glyph at 640px
@@ -219,13 +229,14 @@
     grid-row: 1;
   }
 
-  .post-meta {
+  .post-aside {
     grid-column: 1;
     grid-row: 1;
     margin-top: 0;
-    /* Lines after the first (a post's repo) hang into the gap under the
-       title instead of making the row taller, so the body starts at the
-       same height on every post. */
+    /* Lines after the date (a post's repo, what I'm looking for) hang
+       beside the body's first paragraph instead of making the row taller,
+       so the body starts at the same height on every post. The smoke test
+       checks they end above the first full-width block. */
     height: 1lh;
   }
 
