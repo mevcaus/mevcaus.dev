@@ -6,6 +6,7 @@ import LinkTo from '../components/LinkTo';
 import RepoLink from '../components/RepoLink';
 import InlineText from '../components/InlineText';
 import { closingLinks } from '../utils/closingLinks';
+import { stackList } from '../utils/stackList';
 import './Projects.css';
 
 // The figure is at most 560px wide (Projects.css). On phones it's the full
@@ -108,7 +109,7 @@ function ProjectEntry({ project }: { project: Project }) {
         </ul>
       )}
 
-      <p className="log-stack">{project.stack.join(', ')}</p>
+      <p className="log-stack">{stackList(project.stack)}</p>
     </article>
   );
 }

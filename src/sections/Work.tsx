@@ -4,6 +4,7 @@ import type { LabeledParagraph } from '../data/note';
 import { formatMonth } from '../utils/date';
 import InlineText from '../components/InlineText';
 import LinkTo from '../components/LinkTo';
+import { stackList } from '../utils/stackList';
 import './Work.css';
 
 function MonthTime({ value }: { value: Month }) {
@@ -52,7 +53,7 @@ function JobEntry({ job }: { job: Job }) {
           <LinkTo link={job.link} />
         </p>
       )}
-      {job.stack && <p className="log-stack">{job.stack.join(', ')}</p>}
+      {job.stack && <p className="log-stack">{stackList(job.stack)}</p>}
     </article>
   );
 }
@@ -85,10 +86,8 @@ function Work() {
           {STACK.map((line) => (
             <div key={line.label} className="stack-line">
               <dt>{line.label}</dt>
-              {/* Lines break only between items, never inside one
-                  ("JUnit 5", "Linux (systemd)"). */}
               <dd>
-                {line.items.map((item) => item.replace(/ /g, '\u00a0')).join(', ')}
+                {stackList(line.items)}
                 {line.proof && (
                   <>
                     {' ('}
