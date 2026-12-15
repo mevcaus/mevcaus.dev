@@ -123,6 +123,15 @@
     display: block;
   }
 
+  /* One column, but the text keeps the wide layout's measure, so lines on
+     a tablet (from about 745px, where the column gets wider than this)
+     aren't longer than on a laptop. The hairlines between rows are on the
+     row itself, so they still run the full width. Zero specificity, so any
+     narrower cap a section sets on its own content still wins. */
+  :where(.log-row > *) {
+    max-width: var(--log-body);
+  }
+
   .section-more {
     padding-left: 0;
   }
