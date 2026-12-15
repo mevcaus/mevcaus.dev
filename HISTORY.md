@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 166 · Dec 15, 8:09 AM · `3a2c383`
+
+The Truckstop Work entry no longer repeats the hero's Kafka and GraphQL route; it keeps the shipped claim and the SQL.
+
+[Open this version live](https://9b9d5480.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0809-3a2c383/desktop.jpg" width="480" alt="Cycle 166 desktop, full page"> <img src="history/2026-12-15-0809-3a2c383/mobile.jpg" width="195" alt="Cycle 166 mobile, top of page">
+
+
 ## Cycle 164 · Dec 15, 7:58 AM · `5ccf9a2`
 
 GoProxy no longer repeats its repo as Code on GitHub; that link now appears only beside a project's write-up.
