@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 117 · Dec 15, 3:16 AM · `8c0788d`
+
+The contact form's labels read Your name, Your email, Message.
+
+[Open this version live](https://6eb11b2c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0316-8c0788d/desktop.jpg" width="480" alt="Cycle 117 desktop, full page"> <img src="history/2026-12-15-0316-8c0788d/mobile.jpg" width="195" alt="Cycle 117 mobile, top of page">
+
+
 ## Cycle 116 · Dec 15, 3:14 AM · `cca6c2c`
 
 The Boise State Work entry is one sentence (built in about a month) plus the link, instead of repeating the hero's support assistant facts.

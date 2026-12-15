@@ -966,3 +966,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all smoke checks and 33 unit tests pass, no console errors, screenshots of / at 1440 and 390 in both themes plus crops of the entry. Dash check clean.
 - Review (fresh agent): copy 8, depth 6 (unchanged; the depth lives in Projects), better. It reads a little thin next to Truckstop, which is acceptable.
 - Next: the post's generic-stops aside as a caption.
+
+## Cycle 117 · 2026-12-15 03:16 · contact form labels match
+
+- Item: contact form labels (low, from the Cycle 113 critique). Commit `8c0788d` on `loop`.
+- The labels read "Name", "Your email", "Message". "Your email" stays (the form sits right under Mev's own address, so it says whose), and "Name" is now "Your name" to match. The smoke check that fills the form uses the new label.
+- Verified: lint and build pass with no warnings, all smoke checks pass, no console errors, screenshots of / at 1440 and 390 in both themes plus crops of the form. Dash check clean.
+- Review (fresh agent): copy 8, a small improvement; "Message" reads fine without "Your".
+- Next: the post's generic-stops aside as a caption.
