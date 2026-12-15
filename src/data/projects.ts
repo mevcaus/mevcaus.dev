@@ -97,12 +97,12 @@ export const PROJECTS: Project[] = [
     diagram: SUPPORT_ASSISTANT_DIAGRAM,
     decisions: [
       'I exported 20,000+ ServiceNow tickets and wrote a Python script that uses regex to strip phone numbers, emails, and other personal info from every ticket before indexing.',
-      'I built it on Claude Sonnet 5, which I picked after testing other LLMs.',
+      'I built it on Claude\u00a0Sonnet\u00a05, which I picked after testing other LLMs.',
       'I automated a weekly refresh: a ServiceNow scheduled job pulls the 100 most popular KB articles and updates its knowledge base through a REST API.',
     ],
     next: {
       label: "What I'd change",
-      text: 'The tickets were a one-time export, so newer tickets never reach it. Only the top 100 KB articles refresh. It also has no usage metrics, so I know about 20 coworkers use it but not which answers helped.',
+      text: 'The tickets were a one-time export, so newer tickets never reach it. Only the 100 most popular KB articles refresh. It also has no usage metrics, so I know about 20 coworkers use it but not which answers helped.',
     },
     links: [],
     stack: ['Python', 'RAG', 'Claude Sonnet 5', 'ServiceNow', 'REST API'],
@@ -116,7 +116,7 @@ export const PROJECTS: Project[] = [
     summary: 'A restock and price-drop alert service for Shopify stores, on Discord.',
     diagram: ENCORE_DIAGRAM,
     decisions: [
-      'I wrote a Go service that watches about 300 Shopify listings, polling every 30 seconds with jitter, and posts restocks and price drops to Discord with one-tap cart links.',
+      'I wrote a Go service that watches about 300 Shopify listings, polling every 30\u00a0seconds with jitter, and posts restocks and price drops to Discord with one-tap cart links.',
       'I run it on a DigitalOcean droplet under a hardened systemd unit behind Caddy TLS, with Bash and PowerShell scripts for `go vet`, cross-compiling, health checks, and rollback.',
       'I added a 15-minute dead-man switch for failed polls and a `/health` endpoint that returns 503 when the service is degraded.',
     ],
