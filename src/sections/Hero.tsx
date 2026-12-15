@@ -17,9 +17,9 @@ function Hero() {
 
         <p className="hero-proof">
           I shipped a new phone field on customer accounts to production, end
-          to end. It took about 6 weeks and crosses eight stops, from
-          Salesforce to the Angular screen. I didn't know .NET or Angular when
-          I started. I learned both on the job.
+          to end. It crosses eight stops, from Salesforce to the Angular screen.
+          I didn't know .NET or Angular when I started. I learned both on the
+          job.
         </p>
 
         <p className="hero-proof">
