@@ -1776,3 +1776,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Scores: 10-second 9, depth 8, taste 8, copy 8, craft 8, accessibility 8, performance 8, code 9, reach-out 8. No keyboard traps, a logical order, the ring on every stop, Back restores focus and scroll. Throttled: first paint and LCP 936 ms, CLS 0, one long task (60 ms on /, 88 ms on a post). Gzipped: 58 kB main JS, 4.8 kB CSS.
 - Added to backlog, ranked: the JavaDropbox post's 4 code blocks are Tab stops that can't scroll; two small links with 17px tap targets; the landing focus ring boxes the whole column; header links on the home page leave focus on BODY; the toggle's label is wrong before hydration for light visitors; and (low, risky) React for a prerendered site.
 - Next: code blocks are Tab stops that do nothing.
+
+## Cycle 226 · 2026-12-15 13:47 · code blocks stay Tab stops (tried, not shipped)
+
+- Item: backlog 1, the JavaDropbox post's 4 code blocks are Tab stops that scroll nothing (from the Cycle 225 critique). Nothing pushed to `loop`.
+- Tried: Shiki's `tabindex: false` in `scripts/highlight.mjs`, deleting `utils/codeBlock.ts` (which names the stop) and its test, and a smoke assertion that no code block has a tabindex. Build, lint, 46 unit tests, and smoke passed; the post's screenshots were pixel-identical in both themes at 1440 and 390, and Tab went from the intro links straight to the email link.
+- Review (fresh agent, code): code 8, accessibility 8, "better, ship it", but it found a regression the author's checks missed: the smoke test proves no code line overflows only at default text settings. With WCAG 1.4.12 text spacing, or code forced to 16px (a minimum font size, Android text scaling), 3 or 4 of the 4 blocks scroll sideways by 14 to 90px at 320 and 390px. Chromium 158 then makes the scroller a Tab stop on its own, but Safari doesn't, so a keyboard user there couldn't reach the cut-off code. Losing content is worse than 4 extra named stops, so the change was reverted before commit.
+- Backlog: the item now proposes Tab stops only while a block actually scrolls (a small effect with a ResizeObserver), ranked low, since the current stops are friction, not a failure.
+- Next: two small-type links have 17px tap targets.
