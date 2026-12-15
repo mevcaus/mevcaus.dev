@@ -426,3 +426,9 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Item: backlog 2, the /writing description. Commit `c132cf4` on `loop`. Head tags only.
 - /writing shared the home page's description in search results and link previews. Its entry in `PAGES` now has its own, written with the my-writing-style skill and true of both posts, so it won't go stale with the next one: "Write-ups on things I've built and the calls I made along the way, from Truckstop and my own projects." The prerender puts it in the description, og, and twitter tags.
 - Verified: lint and build pass with no warnings; the three tags in `build/writing.html` carry it and the home page doesn't; all 13 route checks clean. Screenshots of / and /writing for the history entry. Dash check clean. No reviewer: nothing visible changed.
+
+## Cycle 49 · 2026-12-14 20:13 · contact form send guard
+
+- Item: backlog 1, split: the form piece (from the Cycle 47 review). Commit `242e578` on `loop`.
+- The double send guard read `sending` from the render, which only held because React re-renders between clicks. A `useRef` flag is now set before anything else in `handleSubmit` and cleared in `finally`. While a message sends, the form has `aria-busy` and the fields are `readOnly` (edits made then were never sent). Nothing changes in the normal state.
+- Verified: lint and build pass with no warnings; Playwright with Formspree held open: a double click plus a programmatic submit sent one request, the form showed `aria-busy="true"`, read-only fields, and "Sending"; after a 500 both cleared and the error showed. The early, normal, and error sends from Cycle 47 still pass, and all 13 route checks are clean. Screenshot of / for the history entry. Dash check clean. No reviewer: nothing visible changes outside the sending state, which was checked directly.

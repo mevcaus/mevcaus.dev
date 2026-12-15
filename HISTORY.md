@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 49 · Dec 14, 8:13 PM · `242e578`
+
+The contact form can't send twice on a double click, and its fields lock while a message is sending; it looks the same otherwise.
+
+[Open this version live](https://fa0a2c2d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2013-242e578/desktop.jpg" width="480" alt="Cycle 49 desktop, full page"> <img src="history/2026-12-14-2013-242e578/mobile.jpg" width="195" alt="Cycle 49 mobile, top of page">
+
+
 ## Cycle 48 · Dec 14, 8:11 PM · `c132cf4`
 
 The writing page now has its own description in search results and link previews; the page itself is unchanged.
