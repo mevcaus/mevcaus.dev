@@ -24,8 +24,6 @@ export const JOBS: Job[] = [
     start: '2026-11',
     end: null,
     paragraphs: [
-      // The hero and its route line say where the field goes, so this keeps
-      // the claim without repeating the route.
       'I shipped the phone field on customer accounts and updated the SQL for it. It took about 6\u00a0weeks from when it was introduced to done. I\'ve also fixed bugs in the Angular frontend, and I\'ve had about 5 merge requests merged.',
       {
         // The same heading as this story's section in the post.
@@ -42,8 +40,8 @@ export const JOBS: Job[] = [
     start: '2025-02',
     end: '2026-12',
     paragraphs: [
-      // The hero and Projects give the counts and who uses it. No-break
-      // spaces keep the model's name whole and the last word off a line alone.
+      // No-break spaces keep the model's name whole and the last word off a
+      // line alone.
       'I built the help desk\'s support assistant on my own in about a month. It uses Claude\u00a0Sonnet\u00a05 and RAG over past ServiceNow tickets and KB\u00a0articles.',
     ],
     link: { href: '#support-assistant', label: 'How I built the support assistant' },
@@ -87,11 +85,7 @@ export interface StackLine {
 
 export const STACK: StackLine[] = [
   {
-    // Ordered by what the page shows each one doing: Java (JavaDropbox, with
-    // its code in the post), Go (encore and GoProxy), SQL (the load board join
-    // and JavaDropbox's per-file SELECT), C# and TypeScript (the Truckstop
-    // stack), Python (the support assistant), Bash (encore's scripts). Nothing
-    // on the page shows JavaScript or C yet.
+    // Ordered by how much of the page shows each one in use, most first.
     label: 'Languages',
     items: ['Java', 'Go', 'SQL', 'C#', 'TypeScript', 'Python', 'Bash', 'JavaScript', 'C'],
   },
