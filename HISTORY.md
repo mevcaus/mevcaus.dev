@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 94 · Dec 15, 12:59 AM · `96e53e9`
+
+The Truckstop entry now opens with the shipped phone field, the load board decision follows, and the post link names both.
+
+[Open this version live](https://29f387e5.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0059-96e53e9/desktop.jpg" width="480" alt="Cycle 94 desktop, full page"> <img src="history/2026-12-15-0059-96e53e9/mobile.jpg" width="195" alt="Cycle 94 mobile, top of page">
+
+
 ## Cycle 93 · Dec 15, 12:55 AM · `cab00e6`
 
 The Truckstop entry now says I shipped the phone field from Salesforce to Angular in about 6 weeks, instead of pointing at the route drawing above.
