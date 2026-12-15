@@ -365,4 +365,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - `NavLink` has one shape: `section` (the home section's hash), `page` (a page in the app), or `href` (anything else, like the resume PDF), instead of a boolean `section` plus a separate `homeSection`.
 - Verified: lint and build pass with no warnings, no console errors, screenshots of / and /writing at 1440 and 390 in both themes. Header links checked on /, /writing, a post, and the 404; header Projects from /writing lands on Projects; All writing opens /writing at the top; Back returns to `#writing`. Above the Writing section the home page is unchanged. Dash check clean.
 - Review (fresh agent): craft 8, accessibility 8, code 7, no regressions. Fixed before commit: two ways to say "home section" in the header's link data. Kept: the 192px gap after "All writing" is the standard section break (same as after the Projects closing link).
-- Run ended at 19:13 after cycles 30 to 40 (deadline 19:22). Cycle 38 was a measurement with nothing shipped. Next: backlog 1 if WebFetch is available, otherwise backlog 5 (code captions in wide posts); backlogs 2 and 3 wait on questions 11 and 15.
+- The lock was released at 19:13 with time left before the 19:22 deadline and retaken at 19:14; no other run took it in between.
+
+## Cycle 41 · 2026-12-14 19:15 · code captions in wide posts
+
+- Item: backlog 5, code captions in wide posts. Commit `b48df80` on `loop`. CSS only.
+- Above 860px, a code block's file name caption now indents to the body column (x=480 at 1440) with the prose, so only the code box itself breaks out to the full frame width. Phones are pixel identical to Cycle 36.
+- Verified: lint and build pass with no warnings, no console errors, screenshots of / and the JavaDropbox post at 1440 and 390 in both themes. Dash check clean.
+- Review (fresh agent, short): craft and taste 7, no regressions. Fixed before commit: an unwrapped comment line. Not done: the caption now sits 248px in from its own box's left edge; the reviewer suggests putting the caption inside the top of the code box instead (added to backlog).

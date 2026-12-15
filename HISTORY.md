@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 41 · Dec 14, 7:15 PM · `b48df80`
+
+On wide screens code captions in posts line up with the prose, so only the code box breaks out to full width.
+
+[Open this version live](https://604872f6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1915-b48df80/desktop.jpg" width="480" alt="Cycle 41 desktop, full page"> <img src="history/2026-12-14-1915-b48df80/mobile.jpg" width="195" alt="Cycle 41 mobile, top of page">
+
+
 ## Cycle 40 · Dec 14, 7:13 PM · `fc6e0dc`
 
 On the home page the header's Writing link scrolls to the Writing section, which now ends with an All writing link.
