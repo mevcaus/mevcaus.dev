@@ -23,8 +23,10 @@ const manifestDir = resolve(out, '.vite');
 const ssrDir = resolve('node_modules/.prerender');
 const ROOT = '<div id="root"></div>';
 
-/** @typedef {{ url: string, file: string, title: string, description?: string, lazy?: string }} Page */
-/** @typedef {Record<string, { file: string, css?: string[] }>} Manifest */
+// Mirrors the Page interface in src/entry-server.tsx, which this Node-only
+// type check can't import (it's built for the browser).
+/** @typedef {{ url: string, file: string, title: string, description?: string, type?: 'article', lazy?: string }} Page */
+/** @typedef {Record<string, { file: string, css?: string[], imports?: string[], isEntry?: boolean }>} Manifest */
 
 /** @param {string} text */
 function escapeHtml(text) {
@@ -76,26 +78,42 @@ async function renderPage(element) {
   });
 }
 
+/**
+ * A lazy page's chunk and every chunk it imports, minus the entry chunk the
+ * page already loads, so CSS in a shared chunk is linked too.
+ * @param {Manifest} manifest @param {string} key @param {Set<string>} seen
+ * @returns {{ file: string, css?: string[] }[]}
+ */
+function chunksFor(manifest, key, seen = new Set()) {
+  const chunk = manifest[key];
+  if (!chunk) throw new Error(`${key} is not in the Vite manifest`);
+  if (seen.has(key) || chunk.isEntry) return [];
+  seen.add(key);
+  return [chunk, ...(chunk.imports ?? []).flatMap((dep) => chunksFor(manifest, dep, seen))];
+}
+
 /** @param {string} template @param {Page} page @param {string} app @param {Manifest} manifest */
 function pageHtml(template, page, app, manifest) {
   let html = replaceOnce(template, /(<title>)[^<]*(<\/title>)/, page.title);
   for (const key of ['og:title', 'twitter:title']) html = setMeta(html, key, page.title);
-  html = setMeta(html, 'og:url', SITE_URL + (page.url === '/' ? '' : page.url));
+  const url = SITE_URL + (page.url === '/' ? '' : page.url);
+  html = setMeta(html, 'og:url', url);
+  html = setMeta(html, 'og:type', page.type ?? 'website');
   if (page.description) {
     for (const key of ['description', 'og:description', 'twitter:description']) {
       html = setMeta(html, key, page.description);
     }
   }
+  // One address per page, whatever query string or trailing slash it came by.
+  const links = [`<link rel="canonical" href="${escapeHtml(url)}">`];
   if (page.lazy) {
     // Without these the page would paint unstyled until its chunk loads.
-    const chunk = manifest[page.lazy];
-    if (!chunk) throw new Error(`${page.lazy} is not in the Vite manifest`);
-    const links = [
-      ...(chunk.css ?? []).map((css) => `<link rel="stylesheet" href="/${css}">`),
-      `<link rel="modulepreload" href="/${chunk.file}">`,
-    ];
-    html = html.replace('</head>', () => `${links.join('\n    ')}\n  </head>`);
+    for (const chunk of chunksFor(manifest, page.lazy)) {
+      for (const css of chunk.css ?? []) links.push(`<link rel="stylesheet" href="/${css}">`);
+      links.push(`<link rel="modulepreload" href="/${chunk.file}">`);
+    }
   }
+  html = html.replace('</head>', () => `${links.join('\n    ')}\n  </head>`);
   if (!html.includes(ROOT)) throw new Error(`${ROOT} not found in index.html`);
   return html.replace(ROOT, () => `<div id="root" data-path="${page.url}">${app}</div>`);
 }

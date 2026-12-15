@@ -25,6 +25,8 @@ export interface Page {
   title: string;
   // Left out, the page keeps the site's description from index.html.
   description?: string;
+  // og:type. Left out, it's "website".
+  type?: 'article';
   // The lazy route's source file, so its CSS can load with the page.
   lazy?: string;
 }
@@ -42,6 +44,7 @@ export const PAGES: readonly Page[] = [
     file: `writing/${post.slug}.html`,
     title: pageTitle(post.title),
     description: post.description,
+    type: 'article' as const,
     lazy: 'src/sections/WritingPost.tsx',
   })),
 ];
