@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 132 · Dec 15, 4:48 AM · `3fdce7e`
+
+On phones the encore screenshot is now a readable crop of its price, store, and stock lines, with the full image one tap away.
+
+[Open this version live](https://dded0bc1.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0448-3fdce7e/desktop.jpg" width="480" alt="Cycle 132 desktop, full page"> <img src="history/2026-12-15-0448-3fdce7e/mobile.jpg" width="195" alt="Cycle 132 mobile, top of page">
+
+
 ## Cycle 130 · Dec 15, 4:38 AM · `476d920`
 
 Section headings are now 30px on desktop and 24px on phones, a clear step above the entry titles, and the contact email steps down to 24 and 20 so it doesn't tie the heading.
