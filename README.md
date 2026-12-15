@@ -92,7 +92,8 @@ mevcaus.dev/
 │   ├── og_image.py             # Renders it to public/og-image.png
 │   ├── encore_alert.py         # Makes the encore WebPs from the PNG
 │   └── highlight.mjs           # Highlights code for posts with Shiki
-├── tsconfig.json               # TypeScript configuration
+├── tsconfig.json               # TypeScript for the site (browser)
+├── tsconfig.node.json          # TypeScript for vite.config.ts and scripts (Node)
 └── package.json
 ```
 
@@ -125,7 +126,7 @@ Starts the Vite dev server at [http://localhost:5173](http://localhost:5173). Th
 npm run build
 ```
 
-Type checks with `tsc`, then writes the bundle to `build/`, which is what Cloudflare Pages serves. `npm run preview` serves that build locally.
+Type checks the site and the Node files (`npm run typecheck`), then writes the bundle to `build/`, which is what Cloudflare Pages serves. `npm run preview` serves that build locally.
 
 ```bash
 npm run lint
