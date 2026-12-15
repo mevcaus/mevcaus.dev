@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 77 · Dec 14, 11:10 PM · `ff3f42b`
+
+The support assistant's Projects summary is now a short technical line instead of a third retelling of the hero.
+
+[Open this version live](https://6648262a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2310-ff3f42b/desktop.jpg" width="480" alt="Cycle 77 desktop, full page"> <img src="history/2026-12-14-2310-ff3f42b/mobile.jpg" width="195" alt="Cycle 77 mobile, top of page">
+
+
 ## Cycle 76 · Dec 14, 11:07 PM · `e23055b`
 
 The GoProxy diagram's labels now share a baseline and its round robin or least connections note sits under the hub instead of under the last backend.

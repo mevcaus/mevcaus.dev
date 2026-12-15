@@ -651,3 +651,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint (all four diagrams fit and no labels overlap), build, and all 18 smoke checks pass; 2x renders of the diagram before and after at 1440 and 390 in both themes, compared with the encore diagram, and full home page screenshots. Dash check clean.
 - Review (fresh agent): taste 6 to 7, craft 6 to 7, depth 6, "a real meaning error, and it is fixed". Adopted before commit: the first try broke the note into three lines ("round robin / or least / connections"), which split the algorithm's name and left the note hanging 20px under the bottom stop; the reviewer's two-line layout with the wider right half replaced it. Added to backlog: `check-diagrams.mjs` checks labels against each other but not against stops or lines.
 - Next: support assistant summary repeats the hero.
+
+## Cycle 77 · 2026-12-14 23:10 · support assistant summary
+
+- Item: backlog 1, the support assistant summary repeats the hero (from the Cycle 71 review). Commit `ff3f42b` on `loop`. One line in `projects.ts`.
+- The summary said "A RAG assistant for Boise State's IT help desk that answers questions from past tickets and KB articles", the third telling after the hero and the Work entry (which since Cycle 71 says "Coworkers ask it questions, and it answers from past tickets and KB articles"), with the kind line right beside it saying "Internal tool at Boise State". It's now "A RAG assistant over past help desk tickets and KB articles.", a technical line like the other projects' summaries. The README table was left alone (it's a different reader and has no hero to repeat).
+- Verified: lint and build pass with no warnings, all 18 smoke checks pass, screenshots of / at 1440 and 390 in both themes, element shots of the entry at both widths. Dash check clean.
+- Review (fresh agent): copy 8, depth 7, "a small improvement". Adopted: "the help desk's past tickets" read stiff, so it's "past help desk tickets". Not taken: its rewrite "answers coworkers' questions from past help desk tickets", which would repeat the Work entry's new second sentence. Added to backlog: at 1440 the kind line wraps as "Internal tool at Boise / State".
+- Next: the diagram check covers stops (repo only), then link styles.
