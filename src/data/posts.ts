@@ -10,7 +10,8 @@ export interface PostCodeBlock {
 
 export interface PostParagraph {
   type: 'paragraph';
-  /** Plain text. Wrap identifiers in backticks to show them as code. */
+  /** Plain text. Wrap identifiers in backticks to show them as code, and
+   *  write links as [label](href). */
   content: string;
 }
 
@@ -95,7 +96,7 @@ export const POSTS: Post[] = [
       {
         type: 'paragraph',
         content:
-          'I\'m looking for a new grad backend or full-stack role starting early 2027, anywhere in the US. If your team does this kind of work, email me at mev@mevcaus.dev.',
+          'I\'m looking for a new grad backend or full-stack role starting early 2027, anywhere in the US. If your team does this kind of work, email me at [mev@mevcaus.dev](mailto:mev@mevcaus.dev).',
       },
     ],
   },

@@ -64,6 +64,20 @@
   box-decoration-break: clone;
 }
 
+/* Links inside a sentence: the accent and an underline, in the line's own
+   height (inline links are exempt from the 44px target size). */
+.post-body > p a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--ease);
+}
+
+.post-body > p a:hover {
+  color: var(--accent-hover);
+}
+
 .post-code figcaption {
   margin-bottom: var(--space-8);
   font-family: var(--font-mono);

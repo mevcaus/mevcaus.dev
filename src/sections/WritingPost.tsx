@@ -83,10 +83,40 @@ function renderBlock(block: PostBlock, index: number): ReactElement {
 // leaves the paragraph as plain text rather than turning the rest into code.
 function withInlineCode(text: string): ReactNode[] {
   const pieces = text.split('`');
-  if (pieces.length % 2 === 0) return [text];
-  return pieces.map((piece, i) =>
-    i % 2 === 1 ? <code key={i}>{breakAfterDots(piece)}</code> : piece
+  if (pieces.length % 2 === 0) return withLinks(text, 'p');
+  return pieces.flatMap<ReactNode>((piece, i) =>
+    i % 2 === 1 ? [<code key={i}>{breakAfterDots(piece)}</code>] : withLinks(piece, `p${i}`)
   );
+}
+
+// [label](href) in the prose is a link. Code is split out first, so brackets
+// inside an identifier stay code. Site paths ("/writing", not "//host") go
+// through the router, like LinkTo. Hrefs can't contain ")" or spaces.
+const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+
+function withLinks(text: string, keyPrefix: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(LINK)) {
+    const [whole, label, href] = match;
+    const at = match.index;
+    if (at > last) nodes.push(text.slice(last, at));
+    const key = `${keyPrefix}-${at}`;
+    nodes.push(
+      href.startsWith('/') && !href.startsWith('//') ? (
+        <Link key={key} to={href}>
+          {label}
+        </Link>
+      ) : (
+        <a key={key} href={href}>
+          {label}
+        </a>
+      )
+    );
+    last = at + whole.length;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return nodes;
 }
 
 // Long identifiers like repository.findByPath(path) may wrap after a dot or
