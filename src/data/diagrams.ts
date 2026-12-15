@@ -54,26 +54,28 @@ export const JAVADROPBOX_DIAGRAM: DiagramSpec = {
   ],
 };
 
+// The routing note sits under the hub it describes, right-aligned with
+// GoProxy, on the same rows as the backends' labels.
 export const GOPROXY_DIAGRAM: DiagramSpec = {
-  width: 280,
-  height: 124,
+  width: 288,
+  height: 90,
   description:
     'A client sends requests to GoProxy, which spreads them across health checked backends by round robin or least connections.',
-  lines: ['M6 48 H170', 'M130 16 V80', 'M130 16 H170', 'M130 80 H170'],
+  lines: ['M6 48 H178', 'M138 16 V80', 'M138 16 H178', 'M138 80 H178'],
   stops: [
     { x: 6, y: 48 },
-    { x: 130, y: 48, filled: true },
-    { x: 170, y: 16 },
-    { x: 170, y: 48 },
-    { x: 170, y: 80 },
+    { x: 138, y: 48, filled: true },
+    { x: 178, y: 16 },
+    { x: 178, y: 48 },
+    { x: 178, y: 80 },
   ],
   labels: [
     { x: 0, y: 34, text: 'client' },
-    { x: 120, y: 40, text: 'GoProxy', anchor: 'end' },
-    { x: 182, y: 52, text: 'backends' },
-    { x: 182, y: 68, text: 'health checks', note: true },
-    { x: 142, y: 104, text: 'round robin or', note: true },
-    { x: 142, y: 120, text: 'least connections', note: true },
+    { x: 128, y: 34, text: 'GoProxy', anchor: 'end' },
+    { x: 128, y: 68, text: 'round robin or', anchor: 'end', note: true },
+    { x: 128, y: 84, text: 'least connections', anchor: 'end', note: true },
+    { x: 190, y: 52, text: 'backends' },
+    { x: 190, y: 68, text: 'health checks', note: true },
   ],
 };
 
