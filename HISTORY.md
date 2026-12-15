@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 70 · Dec 14, 10:35 PM · `1e9f10b`
+
+Added unit tests for the date helpers, run by Node's own test runner in CI; the pages look the same.
+
+[Open this version live](https://0cf95936.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2235-1e9f10b/desktop.jpg" width="480" alt="Cycle 70 desktop, full page"> <img src="history/2026-12-14-2235-1e9f10b/mobile.jpg" width="195" alt="Cycle 70 mobile, top of page">
+
+
 ## Cycle 69 · Dec 14, 10:23 PM · `907bab3`
 
 The smoke test now checks that leaving a post in the app puts back the home page's title; the site looks the same.
