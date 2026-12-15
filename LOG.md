@@ -1539,9 +1539,17 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, smoke checks pass, no console errors; screenshots of / and /writing at 1440 and 390 in both themes, plus Contact closed and open at 1440, 390, and 320 in both themes, and opened with JS off at 390. Keyboard: Tab reaches the summary with the 2px accent ring, Enter opens it, the next Tab lands on the name field. Dash check clean.
 - Next: the home Writing list repeats the Work entry.
 
-## Cycle 194 · 2026-12-15 10:08 · the Truckstop post's description stays (tried and reverted)
+## Cycle 194 · 2026-12-15 10:06 · the Truckstop post's description stays (tried and reverted)
 
 - Item: backlog 1, the home Writing list repeats the Work entry (from the Cycle 191 critique). Nothing pushed to `loop`.
 - Tried: "The phone field I shipped at Truckstop, stop by stop from Salesforce to Angular. And a load board change we tested and didn't ship, and why." in place of the description that repeats the 200 ms and fewer than 20 loads. It wrapped cleanly at 1440, 390, and 320 (with no-break spaces in "stop by stop" and "and why."), lint, build, and smoke passed.
 - Review (fresh agent): depth 5 (old 8), taste 6, copy 6, reach-out 5, "worse, don't ship". The description is also the post's meta and link preview text and the /writing list's text, where nothing above it tells the story, so dropping the number, the tradeoff, and Kafka and GraphQL hurt the places that need the hook most; "and why" reads like a teaser. Reverted. Its suggested rewrite dropped "fewer than 20 loads", which is what makes the 200 ms a tradeoff, so not taken either; the old description stands.
 - Backlog: the item is gone. The home page repetition moves to the Work entry's link label (next).
+
+## Cycle 195 · 2026-12-15 10:09 · the Truckstop write-up link names the stops
+
+- Item: backlog 1, the write-up label repeats the 200 ms (from the Cycle 191 critique, and the Cycle 194 review). Commit `9da21ae` on `loop`.
+- The Truckstop Work entry's link read "Write-up: the phone field and the 200 ms join" right under the paragraph that tells the 200 ms join in full. It now reads "Write-up: the phone field, stop by stop" (no-break spaces in "stop by stop"), which names what the post adds: the walk through all eight stops before the join. It echoes the hero route's caption ("The phone field's eight stops") and the post's title. "200 ms" on the home page goes from three mentions to two (the Work paragraph and the Writing description, which keeps it as the link preview hook).
+- Review (fresh agent): copy 8 (from 7), depth 7, accessibility 8, "better, ship it"; one line at 1440, 390, and 320 in both themes. Its caveat that "stop" lacks context on the home page doesn't hold (the hero route above is captioned "The phone field's eight stops"), so its optional "from Salesforce to Angular" wasn't taken.
+- Verified: lint and build pass with no warnings, smoke checks pass, no console errors; screenshots of / and /writing at 1440 and 390 in both themes, plus crops of the Work entries at 1440, 390, and 320 in both themes. Dash check clean.
+- Next: the stack list's comment doesn't match it.

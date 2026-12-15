@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 195 · Dec 15, 10:09 AM · `9da21ae`
+
+The Truckstop entry's write-up link now reads 'the phone field, stop by stop' instead of repeating the 200 ms join told right above it.
+
+[Open this version live](https://b73c62ce.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1009-9da21ae/desktop.jpg" width="480" alt="Cycle 195 desktop, full page"> <img src="history/2026-12-15-1009-9da21ae/mobile.jpg" width="195" alt="Cycle 195 mobile, top of page">
+
+
 ## Cycle 193 · Dec 15, 10:01 AM · `66953b9`
 
 The contact form now sits closed behind a Write a message button, so Contact ends on the email and links; it opens with or without JS.
