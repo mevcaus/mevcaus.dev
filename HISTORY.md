@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 223 · Dec 15, 1:20 PM · `237199e`
+
+On phones narrower than 375px, every header link is now at least 44px wide, so Work is as easy to tap as the others.
+
+[Open this version live](https://b752e33a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1320-237199e/desktop.jpg" width="480" alt="Cycle 223 desktop, full page"> <img src="history/2026-12-15-1320-237199e/mobile.jpg" width="195" alt="Cycle 223 mobile, top of page">
+
+
 ## Cycle 222 · Dec 15, 1:17 PM · `381c83f`
 
 On phones narrower than 375px, the theme toggle's keyboard focus ring no longer touches the Contact link.
