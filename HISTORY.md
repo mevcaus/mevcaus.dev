@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 105 · Dec 15, 2:04 AM · `ace727f`
+
+After a link inside the site, focus moves to the new page's heading, so a screen reader announces it and Tab continues from there.
+
+[Open this version live](https://2eaa9ce6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0204-ace727f/desktop.jpg" width="480" alt="Cycle 105 desktop, full page"> <img src="history/2026-12-15-0204-ace727f/mobile.jpg" width="195" alt="Cycle 105 mobile, top of page">
+
+
 ## Cycle 104 · Dec 15, 1:51 AM · `22a12f4`
 
 Replaced React Router with a small typed router (main JS 69 KB to 57 KB gzipped), and Back now returns to where you were on the page.
