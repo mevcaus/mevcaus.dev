@@ -72,6 +72,7 @@ The favicon is two stops joined by a line, one filled.
   - Section heading (Work, Projects, Writing, Contact): 30 / 24, 600 (was 22 / 20 until Cycle 130, too close to the 18 / 17 entry titles on a page over 6,000px tall)
   - Contact email: 24 / 20, 600 (was 28 / 22, which nearly tied the larger heading)
   - Heading inside a post: 22 / 20, 600
+  - Hero lead (the first paragraph under the name): 20 / 18, 400 (from Cycle 133; it was the item title size, only 1px above the proof under it)
   - Item title (job, project, post): 18 / 17, 600
   - Body: 17 / 16, 400, line height 1.6, max 68ch
   - Small: 15 / 14

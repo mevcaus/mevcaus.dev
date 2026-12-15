@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 133 · Dec 15, 4:54 AM · `89bcc57`
+
+The hero's first paragraph is now 20px on desktop and 18 on phones, a clear step above the Truckstop proof under it.
+
+[Open this version live](https://d4240dce.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0454-89bcc57/desktop.jpg" width="480" alt="Cycle 133 desktop, full page"> <img src="history/2026-12-15-0454-89bcc57/mobile.jpg" width="195" alt="Cycle 133 mobile, top of page">
+
+
 ## Cycle 132 · Dec 15, 4:48 AM · `3fdce7e`
 
 On phones the encore screenshot is now a readable crop of its price, store, and stock lines, with the full image one tap away.
