@@ -1,6 +1,7 @@
 /* The hairline spans the text column, like the rules between log rows. */
 
 .site-footer {
+  width: 100%; /* auto margins in the page column would shrink it otherwise */
   max-width: var(--frame);
   margin: 0 auto;
   padding: 0 var(--gutter) var(--space-32);
