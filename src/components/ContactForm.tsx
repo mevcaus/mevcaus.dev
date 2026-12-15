@@ -65,7 +65,7 @@ function ContactForm() {
     >
       <div className="form-row">
         <label className="form-field">
-          <span className="form-label">Name</span>
+          <span className="form-label">Your name</span>
           <input
             className="form-input"
             type="text"

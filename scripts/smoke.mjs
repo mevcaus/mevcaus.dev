@@ -439,7 +439,7 @@ try {
     const typed = { name: 'Smoke Test', email: 'smoke@example.com', message: 'Typed early.' };
     await page.goto(origin, { waitUntil: 'commit' });
     const form = page.getByRole('form', { name: 'Contact form' });
-    await form.getByLabel('Name').fill(typed.name);
+    await form.getByLabel('Your name').fill(typed.name);
     await form.getByLabel('Your email').fill(typed.email);
     await form.getByLabel('Message').fill(typed.message);
     expect(heldBack, `${entry} was never requested, so typing may have raced hydration`);
