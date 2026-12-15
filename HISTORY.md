@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 200 · Dec 15, 10:22 AM · `797cfb7`
+
+Each post now ends with a Read next link to the other post, so Truckstop post readers are pointed to the deeper JavaDropbox one.
+
+[Open this version live](https://84339a38.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1022-797cfb7/desktop.jpg" width="480" alt="Cycle 200 desktop, full page"> <img src="history/2026-12-15-1022-797cfb7/mobile.jpg" width="195" alt="Cycle 200 mobile, top of page">
+
+
 ## Cycle 197 · Dec 15, 10:14 AM · `8070da8`
 
 The hero's sentences moved from the component into a typed data file like the rest of the content; the page is pixel-identical.
