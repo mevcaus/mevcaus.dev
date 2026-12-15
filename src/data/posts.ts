@@ -75,11 +75,6 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
       content:
         'Besides those two, I\'ve fixed bugs in the Angular frontend and had about 5 merge requests merged.',
     },
-    {
-      type: 'paragraph',
-      content:
-        'I\'m looking for a new grad backend or full-stack role starting early 2027, anywhere in the US. If your team does this kind of work, email me at [mev@mevcaus.dev](mailto:mev@mevcaus.dev).',
-    },
   ],
   'two-sources-of-truth-zero-reconciliation': [
     {
