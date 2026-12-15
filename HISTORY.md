@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 40 · Dec 14, 7:13 PM · `fc6e0dc`
+
+On the home page the header's Writing link scrolls to the Writing section, which now ends with an All writing link.
+
+[Open this version live](https://f299e1d2.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1913-fc6e0dc/desktop.jpg" width="480" alt="Cycle 40 desktop, full page"> <img src="history/2026-12-14-1913-fc6e0dc/mobile.jpg" width="195" alt="Cycle 40 mobile, top of page">
+
+
 ## Cycle 39 · Dec 14, 7:09 PM · `c086eac`
 
 The home page has a Writing section between Projects and Contact that lists both posts like /writing.
