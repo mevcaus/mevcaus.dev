@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 224 · Dec 15, 1:38 PM · `7dcca86`
+
+The hero's paragraphs end on the same right edge as the text below them on tablets.
+
+[Open this version live](https://af3ca26a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1338-7dcca86/desktop.jpg" width="480" alt="Cycle 224 desktop, full page"> <img src="history/2026-12-15-1338-7dcca86/mobile.jpg" width="195" alt="Cycle 224 mobile, top of page">
+
+
 ## Cycle 223 · Dec 15, 1:20 PM · `237199e`
 
 On phones narrower than 375px, every header link is now at least 44px wide, so Work is as easy to tap as the others.
