@@ -77,12 +77,13 @@ export const PROJECTS: Project[] = [
     diagram: JAVADROPBOX_DIAGRAM,
     decisions: [
       'I kept the filesystem as the source of truth for files and PostgreSQL for ownership, versions, and audit history, so files added outside the app (scp, a mounted drive) still show up.',
+      "If the metadata write fails after the file is on disk, the upload still looks successful, but the file has no owner or history. I chose that because losing a file is worse than losing its record. It's the part of the design I'm least satisfied with.",
       "Every POST was failing with 403. I traced it to Spring Security's deferred CSRF token loading, which a JSON-only SPA never triggers. I turned off the deferred loading and added an Axios interceptor that sends the token in the `X-XSRF-TOKEN` header.",
       `It has ${JAVADROPBOX_TESTS} automated tests (JUnit 5, MockMvc, Vitest, Playwright) running in GitHub Actions, and every database test runs on real PostgreSQL 15 through Testcontainers.`,
     ],
     next: {
       label: "What I'd change",
-      text: 'The tree view runs one SELECT per file, so a folder of 200 files fires 200 queries. A batch lookup would make it one. Deleting a directory also leaves metadata rows behind for the files that were inside it, and nothing reconciles them yet. A light reconciliation on boot would close that gap.',
+      text: 'The tree view runs one SELECT per file, so a folder of 200 files fires 200 queries. A batch lookup would make it one. Deleting a directory also leaves metadata rows behind for the files that were inside it, and nothing reconciles them yet. A light reconciliation on boot would narrow that gap and give files with no record a stub row.',
     },
     links: [
       { label: 'Write-up: the designs I weighed and the gaps I left', href: '/writing/two-sources-of-truth-zero-reconciliation' },
