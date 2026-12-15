@@ -52,6 +52,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 27. **Who the repo says built the site.** Most commits on the `loop` branch are authored by Claude (with the session link in each message), and the site's footer and Projects invite people to read its code. When you merge, do you want anything said about that, for example a short "How this site is built" note in the README saying you direct an automated Claude loop and review what it ships? The loop won't write anything about this until you say how you'd put it.
    Answer:
 
+28. **The encore screenshot (optional).** A reviewer in Cycle 191 pointed out that the Discord alert on the site shows a real store's domain and an album title. It isn't against any rule, but a visitor could read it as a drop bot pointed at one shop. Keep it as is, or should the loop blur those two details (or swap in a different alert)?
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
