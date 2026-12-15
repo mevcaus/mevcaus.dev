@@ -1553,3 +1553,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent): copy 8 (from 7), depth 7, accessibility 8, "better, ship it"; one line at 1440, 390, and 320 in both themes. Its caveat that "stop" lacks context on the home page doesn't hold (the hero route above is captioned "The phone field's eight stops"), so its optional "from Salesforce to Angular" wasn't taken.
 - Verified: lint and build pass with no warnings, smoke checks pass, no console errors; screenshots of / and /writing at 1440 and 390 in both themes, plus crops of the Work entries at 1440, 390, and 320 in both themes. Dash check clean.
 - Next: the stack list's comment doesn't match it.
+
+## Cycle 196 · 2026-12-15 10:12 · the Languages comment says why JavaScript and C close it
+
+- Item: backlog 1, the stack list's comment doesn't match it (from the Cycle 191 critique). Commit `73073f1` on `loop`.
+- Counted each Languages item in the prerendered home page: Java 11, Go 10, SQL 12, C# 3, TypeScript 3, Python 3, Bash 2 (the Boise State entry's scripts), JavaScript 1 and C 0 (only the stack line itself). So the order does follow "how much of the page shows each one in use, most first", but the comment read as if every item is shown. It now adds that JavaScript and C come last because they're from the skills list on `main` and no entry shows them in use yet. Nothing dropped from the list (they're his skills). Didn't say "on his resume", since the loop can't confirm what the PDF lists.
+- Verified: lint and build pass with no warnings, smoke checks pass, no console errors; prerendered home HTML identical to Cycle 195's apart from asset hashes, and screenshots of / and /writing at 1440 and 390 in both themes pixel-identical (8 of 8). Comment only, so no reviewer.
+- Next: hero copy lives in the component.

@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 196 · Dec 15, 10:12 AM · `73073f1`
+
+A code comment on the Languages line now says why JavaScript and C come last; the page is pixel-identical.
+
+[Open this version live](https://21a7be3f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1012-73073f1/desktop.jpg" width="480" alt="Cycle 196 desktop, full page"> <img src="history/2026-12-15-1012-73073f1/mobile.jpg" width="195" alt="Cycle 196 mobile, top of page">
+
+
 ## Cycle 195 · Dec 15, 10:09 AM · `9da21ae`
 
 The Truckstop entry's write-up link now reads 'the phone field, stop by stop' instead of repeating the 200 ms join told right above it.
