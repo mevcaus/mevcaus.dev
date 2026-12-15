@@ -4,6 +4,7 @@ import type { Project } from '../data/projects';
 import type { SiteLink } from '../data/link';
 import Diagram from '../components/marks/Diagram';
 import LinkTo from '../components/LinkTo';
+import RepoLink from '../components/RepoLink';
 import InlineText from '../components/InlineText';
 import './Projects.css';
 
@@ -17,18 +18,11 @@ const FIGURE_SIZES =
 // crop's text would be larger than the body text.
 const NARROW_SCREEN = '(max-width: 519px)';
 
-// The left column names a public repo and links it, so the code is one click
-// from the top of the entry. The visible text starts the link's name, so
-// voice control users can say what they see. The bottom row links it again
-// as "Code on GitHub" (links), for a reader who got to the end.
+// The left column names a public repo and links it. The bottom row links it
+// again as "Code on GitHub" (links), for a reader who got to the end.
 function Source({ source }: { source: Project['source'] }) {
   if ('note' in source) return <>{source.note}</>;
-  return (
-    <a className="link meta-link" href={githubRepoUrl(source.repo)}>
-      {source.repo}
-      <span className="visually-hidden"> on GitHub</span>
-    </a>
-  );
+  return <RepoLink repo={source.repo} />;
 }
 
 function ProjectEntry({ project }: { project: Project }) {

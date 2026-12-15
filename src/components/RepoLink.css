@@ -1,0 +1,13 @@
+/* The repo name is in small type. Its tap area grows to 44px tall without
+   moving the line or the focus ring. Inline-block, so the box is one line
+   tall (1lh) and the inset below adds the rest. */
+.meta-link {
+  position: relative;
+  display: inline-block;
+}
+
+.meta-link::after {
+  content: '';
+  position: absolute;
+  inset: calc((44px - 1lh) / -2) 0;
+}

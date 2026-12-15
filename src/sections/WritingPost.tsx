@@ -10,6 +10,7 @@ import { SITE_TITLE, pageTitle } from '../data/site';
 import RouteLine from '../components/RouteLine';
 import InlineText from '../components/InlineText';
 import HiringAsk from '../components/HiringAsk';
+import RepoLink from '../components/RepoLink';
 import './WritingPost.css';
 
 function WritingPost({ slug }: { slug: string }) {
@@ -37,6 +38,14 @@ function WritingPost({ slug }: { slug: string }) {
         <h1 className="post-title">{post.title}</h1>
         <p className="post-meta">
           <time dateTime={post.date}>{formatDate(post.date)}</time>
+          {/* The code the post quotes, one click from the top. The closing
+              links name it again for a reader who got to the end. */}
+          {repo && (
+            <>
+              <br />
+              <RepoLink repo={repo} />
+            </>
+          )}
         </p>
       </header>
 
