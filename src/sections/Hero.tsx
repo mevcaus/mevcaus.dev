@@ -1,5 +1,6 @@
+import InlineText from '../components/InlineText';
 import RouteLine from '../components/RouteLine';
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from '../data/contact';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, LOOKING_FOR, RESUME_URL } from '../data/contact';
 import { TRUCKSTOP_ROUTE } from '../data/route';
 import './Hero.css';
 
@@ -11,9 +12,8 @@ function Hero() {
 
         <p className="hero-lead">
           I'm a software engineering intern at Truckstop, with a BS in computer
-          science from Boise State (December&nbsp;2026). I'm looking for a new
-          grad backend or <span className="nowrap">full-stack</span> role
-          starting early 2027, anywhere in the US.
+          science from Boise State (December&nbsp;2026).{' '}
+          <InlineText text={LOOKING_FOR} />
         </p>
 
         <p className="hero-proof">

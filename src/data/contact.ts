@@ -6,3 +6,9 @@ export const GITHUB_URL = `${GITHUB}/mevcaus`;
 /** A repo's page from its "owner/name" path. */
 export const githubRepoUrl = (repo: string) => `${GITHUB}/${repo}`;
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/mevcaus';
+
+// What I'm looking for, in the same words in the hero and at the end of every
+// post. The meta descriptions in index.html say it in the third person; keep
+// them in step.
+export const LOOKING_FOR =
+  "I'm looking for a new grad backend or full-stack role starting early 2027, anywhere in the US.";

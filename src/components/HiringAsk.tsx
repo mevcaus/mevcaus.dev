@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { EMAIL } from '../data/contact';
+import { EMAIL, LOOKING_FOR } from '../data/contact';
+import InlineText from './InlineText';
 import './HiringAsk.css';
 
 // The ask that ends every post and the /writing list, since someone who
@@ -9,9 +10,8 @@ function HiringAsk({ children }: { children?: ReactNode }) {
   return (
     <footer className="hiring-ask">
       <p className="hiring-ask-text">
-        I'm looking for a new grad backend or{' '}
-        <span className="nowrap">full-stack</span> role starting early 2027,
-        anywhere in the US. If you're hiring for one, email me at{' '}
+        <InlineText text={LOOKING_FOR} /> If you're hiring for one, email me
+        at{' '}
         <a className="link" href={`mailto:${EMAIL}`}>
           {EMAIL}
         </a>
