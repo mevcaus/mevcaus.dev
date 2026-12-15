@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 156 · Dec 15, 6:58 AM · `a58149f`
+
+The link preview card's route labels are larger, so they can be read when LinkedIn or Slack shows the card small.
+
+[Open this version live](https://3edba989.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0658-a58149f/desktop.jpg" width="480" alt="Cycle 156 desktop, full page"> <img src="history/2026-12-15-0658-a58149f/mobile.jpg" width="195" alt="Cycle 156 mobile, top of page">
+
+
 ## Cycle 155 · Dec 15, 6:54 AM · `bbb6592`
 
 The Languages line now runs from what the page shows most (Java, Go, SQL) to what it shows least.
