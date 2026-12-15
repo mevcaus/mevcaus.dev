@@ -39,6 +39,7 @@ This repo is the code for the site: my work, projects, writing, resume, and a wa
 mevcaus.dev/
 ├── index.html                  # HTML shell with SEO, OG, and JSON-LD
 ├── vite.config.ts              # Vite config (builds to build/ for Cloudflare Pages)
+├── eslint.config.js            # ESLint: TypeScript, React hooks, and jsx-a11y rules
 ├── .node-version               # Node version Cloudflare builds with
 ├── public/
 │   ├── _redirects              # SPA fallback and /resume redirect to the PDF
@@ -124,6 +125,12 @@ npm run build
 ```
 
 Type checks with `tsc`, then writes the bundle to `build/`, which is what Cloudflare Pages serves. `npm run preview` serves that build locally.
+
+```bash
+npm run lint
+```
+
+Runs ESLint with the TypeScript, React hooks, and jsx-a11y rules.
 
 ## Featured Projects
 
