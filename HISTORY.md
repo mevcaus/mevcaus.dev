@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 115 · Dec 15, 3:11 AM · `a9d3822`
+
+The education row in Work is titled Education, with the degree and school under it, like the Stack block.
+
+[Open this version live](https://296102e7.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0311-a9d3822/desktop.jpg" width="480" alt="Cycle 115 desktop, full page"> <img src="history/2026-12-15-0311-a9d3822/mobile.jpg" width="195" alt="Cycle 115 mobile, top of page">
+
+
 ## Cycle 114 · Dec 15, 3:09 AM · `2e0a035`
 
 The hero's first sentence now says BS in computer science from Boise State (December 2026), and the separate grey degree line is gone.

@@ -950,3 +950,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all smoke checks and 33 unit tests pass, no console errors, screenshots of / at 1440 and 390 in both themes: name, role, Truckstop proof, the date, and the email and resume buttons on the first screen at both. Dash check clean.
 - Review (fresh agent): 10-second 9, copy 8, better. Not taken: its reword "... and a Boise State computer science grad, class of December 2026", which puts "grad" right before "a new grad ... role" in the next sentence.
 - Next: education sits under the Work heading.
+
+## Cycle 115 · 2026-12-15 03:11 · the education row is titled Education
+
+- Item: backlog 1, education sits under the Work heading (from the Cycle 113 critique). Commit `a9d3822` on `loop`. Two lines in `Work.tsx`.
+- The row after the three jobs was titled "BS in Computer Science" with "Boise State University" under it, styled like a job, so a skimmer could read the degree as one. It's now titled "Education" with "BS in Computer Science, Boise State University" under it, like the Stack block that follows. The section and nav keep the name Work and the `#work` id.
+- Verified: lint and build pass with no warnings, all smoke checks and 33 unit tests pass, no console errors, screenshots of / at 1440 and 390 in both themes plus crops of the row. Dash check clean.
+- Review (fresh agent): taste 7, copy 8, better, no regressions. Added to backlog (low): "college student." and "3.79 major GPA." each sit on a short line of their own at 1440 (both were like that before).
+- Next: support assistant facts repeated.
