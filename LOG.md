@@ -822,3 +822,9 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Above 860px the label wrapped "Private repo, running / since Sep. 2026", splitting the phrase. No reword read as well and stayed true, so the data uses non-breaking spaces inside "running since Sep. 2026" (23 mono characters, about 179px of the 200px column), the way "6 weeks" and "200 ms" already do. It now reads "Private repo, / running since Sep. 2026", like "Internal tool / at Boise State". A comment says why the escapes are there.
 - Verified: lint and build pass with no warnings, all 19 smoke checks pass, no console errors, screenshots of / at 1440 and 390 in both themes, crops of the label; measured two lines at 1440, 1000, and 870 and one line at 390 and 360. Dash check clean.
 - Review (fresh agent): craft 8, ship. Adopted before commit: the comment, so a later copy edit keeps the escapes.
+
+## Cycle 99 · 2026-12-15 01:15 · "What I'd change" through InlineText
+
+- Item: backlog 4, `next.text` through InlineText (low, from the Cycle 84 review). Skipped ahead of the diagram check item (backlog 1) because that one needs a design for which line a label belongs to and wouldn't fit the minutes left before the deadline. Commit `b2a68f6` on `loop`. The pages are unchanged.
+- The "What I'd change" paragraph rendered `next.text` as a plain `<p>`, so a backtick there would have shown literally while the decisions above it render code. It now goes through `InlineText`, and the component's comment names both uses. None of the four texts has a backtick today.
+- Verified: lint and build pass with no warnings, all 19 smoke checks pass; the prerendered home page differs from Cycle 98's only in the script's hash, so Cycle 98's screenshots were reused for the history entry. Dash check clean. No reviewer: nothing on the page changed.

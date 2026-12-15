@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 99 · Dec 15, 1:15 AM · `b2a68f6`
+
+Repo only: the What I'd change lines go through InlineText like the decisions, so backticks there would show as code; the page is unchanged.
+
+[Open this version live](https://5df345c7.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0115-b2a68f6/desktop.jpg" width="480" alt="Cycle 99 desktop, full page"> <img src="history/2026-12-15-0115-b2a68f6/mobile.jpg" width="195" alt="Cycle 99 mobile, top of page">
+
+
 ## Cycle 98 · Dec 15, 1:13 AM · `fc1f898`
 
 encore's left column label now breaks after the comma, as Private repo, then running since Sep. 2026.
