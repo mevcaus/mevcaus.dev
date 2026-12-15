@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 189 · Dec 15, 9:38 AM · `e2263f4`
+
+The route's stop size and line width are now shared tokens that the page rail and project lists read too; every page is pixel-identical.
+
+[Open this version live](https://cb1b59bd.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0938-e2263f4/desktop.jpg" width="480" alt="Cycle 189 desktop, full page"> <img src="history/2026-12-15-0938-e2263f4/mobile.jpg" width="195" alt="Cycle 189 mobile, top of page">
+
+
 ## Cycle 188 · Dec 15, 9:21 AM · `96595b9`
 
 Code blocks in posts now take their size from a new --fs-code token (14px, 13px on phones) instead of hard-coded numbers; every page is pixel-identical.
