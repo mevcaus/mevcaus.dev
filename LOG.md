@@ -1126,3 +1126,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - First try kept "that crosses eight stops" and ran 4 lines at 1440 with the email button at 676px at 390 (past what iOS Safari shows); cut before review. Final: 3 lines at 1440, 5 at 390, buttons where they were (541 and 650).
 - Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
 - Review (fresh agent, before and after side by side): copy 7, 10-second 8, reach-out 7, "clearly better, ship". Adopted before commit: the 25-word colon sentence split in two. Added to backlog: the Work entry now repeats "phone field on customer accounts through Kafka and GraphQL" from the hero almost word for word; .NET appears only as something he didn't know.
+
+## Cycle 137 · 2026-12-15 05:11 · the Work entry's systems tried and kept
+
+- Item: backlog 1, the Work entry repeats the hero's systems (from the Cycle 136 review). Nothing pushed to `loop`.
+- Tried: "I shipped a new phone field on customer accounts and updated the SQL for it." (dropping "through Kafka and GraphQL", which the hero now says). Build, lint, tests, smoke, and screenshots passed.
+- Review (fresh agent, before and after side by side): copy 7, depth 3, "keep BEFORE, AFTER is worse". Without Kafka and GraphQL the entry reads like one migration ticket to someone who skips the hero, "6 weeks" for a field and some SQL reads as slow, and the first line loses the words a recruiter scans for. Reverted.
+- Settled, with Cycles 93, 94, 110, and 131: the entry keeps "through Kafka and GraphQL" even though the hero names them too. The item is off the backlog.
