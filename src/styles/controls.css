@@ -60,7 +60,7 @@
 }
 
 /* A link in a line of small type (a repo name, the email beside a post's
-   date). Its tap area grows to 44px tall without moving the line or the
+   date, the Stack row's proof, a figure's full size link). Its tap area grows to 44px tall without moving the line or the
    focus ring. Inline-block, so the box is one line tall (1lh) and the
    inset below adds the rest. A use can move the growth, for example down
    into the gap below a line. */

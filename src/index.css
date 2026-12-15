@@ -49,8 +49,8 @@ button {
   color: inherit;
 }
 
-/* Keeps a hyphenated word ("full-stack", "first-generation") from
-   breaking at its hyphen. */
+/* Keeps a run on one line: a hyphenated word ("full-stack",
+   "first-generation") or a link with the parens around it. */
 .nowrap {
   white-space: nowrap;
 }

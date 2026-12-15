@@ -83,7 +83,7 @@ function ProjectEntry({ project }: { project: Project }) {
               about opening a bigger one. */}
           <figcaption>
             {figure.caption}{' '}
-            <a className="link" href={figure.full}>
+            <a className="link meta-link" href={figure.full}>
               Full size<span className="visually-hidden"> image</span>
             </a>
           </figcaption>

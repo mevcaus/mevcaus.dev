@@ -88,13 +88,19 @@ function Work() {
               <dt>{line.label}</dt>
               <dd>
                 {stackList(line.items)}
+                {/* The parens stay on the link's line: its tap area makes it
+                    an inline-block, which a line could otherwise break
+                    beside. */}
                 {line.proof && (
                   <>
-                    {' ('}
-                    <a className="link" href={line.proof.href}>
-                      {line.proof.label.replace(/ /g, '\u00a0')}
-                    </a>
-                    )
+                    {' '}
+                    <span className="nowrap">
+                      (
+                      <a className="link meta-link" href={line.proof.href}>
+                        {line.proof.label}
+                      </a>
+                      )
+                    </span>
                   </>
                 )}
               </dd>

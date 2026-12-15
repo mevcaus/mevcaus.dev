@@ -587,6 +587,33 @@ try {
     await page.close();
   });
 
+  // Links in a line of small type are only about 20px tall, so .meta-link
+  // (controls.css) grows their tap area to 44px. A tap 20px above or below
+  // the middle of each one must still land on it.
+  await test('small links on the home page have 44px tap areas', async () => {
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin, { waitUntil: 'networkidle' });
+    const links = page.locator('main a.meta-link');
+    const count = await links.count();
+    expect(count >= 4, `found ${count} small links`);
+    for (let i = 0; i < count; i++) {
+      const link = links.nth(i);
+      // Centered, so both test points are on screen (elementFromPoint gives
+      // null off screen). Instant, since the page scrolls smoothly.
+      const missed = await link.evaluate((a) => {
+        a.scrollIntoView({ block: 'center', behavior: 'instant' });
+        const box = a.getBoundingClientRect();
+        const x = box.left + box.width / 2;
+        const y = box.top + box.height / 2;
+        return [-20, 20].filter((dy) => document.elementFromPoint(x, y + dy)?.closest('a') !== a);
+      });
+      const label = await link.textContent();
+      expect(missed.length === 0, `"${label}" misses a tap ${missed.join(' and ')}px from its middle`);
+    }
+    await page.close();
+  });
+
   await test('text typed before hydration is what the form sends', async () => {
     const page = await context.newPage();
     const errors = watchErrors(page);
