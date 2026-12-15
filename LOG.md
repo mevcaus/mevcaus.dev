@@ -1822,3 +1822,9 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Item: a wrapped heading still gets a column-wide landing ring (from the Cycle 228 review). Closed without a change; nothing pushed to `loop`.
 - Measured by keyboard (Enter on the post link on /writing): "Two Sources of Truth, Zero Reconciliation" fits on one line at 1440 and 768, so its ring hugs the text exactly (661px box, 661px of text). It wraps to two lines at 390 and 320, where the ring is 350 and 288px wide around 332 and 269px of text: 18 to 19px of slack on the right of the shorter second line. The screenshot at 390 reads as a frame around a two-line heading, not the column-wide input look Cycle 228 fixed, so a per-line ring isn't worth the extra markup.
 - Next: the focus ring covers the parentheses around the Stack row's proof link.
+
+## Cycle 232 · 2026-12-15 14:14 · the focus ring on the parens (tried, not shipped)
+
+- Item: the focus ring covers the parentheses around the Stack row's proof link (from the Cycle 227 review). Nothing pushed to `loop`.
+- Rendered four versions focused, at 2x in both themes: as is (the ring nearly hides "(" and ")"), `outline-offset: 0` (the ring touches the "7" and the "x"), a 2px side margin on the link (the ring clears both the parens and the text), and 1px margin with offset 0 (the ring touches the text). Built the 2px margin: wrapping was unchanged at 557 of 561 widths from 320 to 1440 (at 690, 692, 938, and 940 the parenthetical moved to a second line), and checks passed. But unfocused, the row then read "( 700+ tests in JavaDropbox )" with visible gaps at 390 and 1440 in both themes, a cost on every view to fix a brief focus state, so it was reverted before review.
+- Backlog: replaced with a copy idea that removes the parens (a separator the ring can't hide), only if a later look agrees.
