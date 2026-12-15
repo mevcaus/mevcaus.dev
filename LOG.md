@@ -284,3 +284,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent): craft 7, accessibility 9, code 8. Fixed before commit: `findByPath(currentPath)` broke in the middle of a word at 390 and the wrapped line lost its padding, and an odd backtick would have turned the rest of a paragraph into code.
 - Run ended at 18:21 after cycles 19 to 29 (deadline 18:22). Cycle 25 was a measurement with nothing shipped. Next: backlog 1 if WebFetch is available, otherwise the rest of the tooling cleanup or the post page date column; Truckstop post depth waits on questions 11 and 15.
 
+
+## Cycle 30 · 2026-12-14 18:42 · email link in the Truckstop post
+
+- Run started 18:32 (deadline 19:22). The repo access tool wasn't offered again; the clone in the working directory had push access.
+- Backlog 1 skipped: WebFetch for javadropbox.mevcaus.dev timed out waiting for approval, and WebSearch didn't find it.
+- Item: the unblocked piece of backlog 2 (Truckstop post depth): the email in the post's last paragraph. Commit `890bb41` on `loop`.
+- Post paragraphs take `[label](href)` links, parsed only in prose after inline code is split out. Site paths go through the router; `//host` and other sites are plain links. The post's closing line now links `mailto:mev@mevcaus.dev`. Links in post prose use the accent and a 1px underline, at the line's own height.
+- Verified: lint and build pass with no warnings, no console errors, screenshots of /, /writing, and the post at 1440 and 390 in both themes. The JavaDropbox post still shows its 20 inline code spans and no links. Dash and location checks clean.
+- Review (fresh agent): craft 8, accessibility 8, code 7, reach-out 7, no regressions. Fixed before commit: an href like `//host` would have gone to the router. Added to backlog: one shared inline link style (it's now in three places), and a copy button next to the email at the end of posts (a mailto link does nothing without a mail app).

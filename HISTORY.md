@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 30 · Dec 14, 6:42 PM · `890bb41`
+
+The email at the end of the Truckstop post is now a link, and post paragraphs can hold links.
+
+[Open this version live](https://e56fe345.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1842-890bb41/desktop.jpg" width="480" alt="Cycle 30 desktop, full page"> <img src="history/2026-12-14-1842-890bb41/mobile.jpg" width="195" alt="Cycle 30 mobile, top of page">
+
+
 ## Cycle 29 · Dec 14, 6:21 PM · `d020cd1`
 
 In the JavaDropbox post, 20 code identifiers in the prose (findAll, file_metadata, /api/files and so on) now show as inline code; the words are unchanged.
