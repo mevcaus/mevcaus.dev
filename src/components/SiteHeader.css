@@ -38,6 +38,7 @@
   font-family: var(--font-mono);
   font-size: var(--fs-small);
   color: var(--text);
+  transition: color var(--ease);
 }
 
 .site-nav ul {
