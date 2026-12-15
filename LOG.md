@@ -958,3 +958,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all smoke checks and 33 unit tests pass, no console errors, screenshots of / at 1440 and 390 in both themes plus crops of the row. Dash check clean.
 - Review (fresh agent): taste 7, copy 8, better, no regressions. Added to backlog (low): "college student." and "3.79 major GPA." each sit on a short line of their own at 1440 (both were like that before).
 - Next: support assistant facts repeated.
+
+## Cycle 116 · 2026-12-15 03:14 · the Boise State entry stops repeating the hero
+
+- Item: backlog 1, support assistant facts repeated (from the Cycle 113 critique). Commit `cca6c2c` on `loop`. One string in `experience.ts`.
+- The Boise State entry said "I built a support assistant for the help desk team, on my own, in about a month. Coworkers ask it questions, and it answers from past tickets and KB articles." The hero says "on my own" and what it answers from, and Projects (where "How I built it" goes) has the details. The entry is now "I built a support assistant for the help desk team in about a month." plus the link. A first draft added "instead of digging through old tickets", which is not a fact Mev gave, so it was cut before the build.
+- Verified: lint and build pass with no warnings, all smoke checks and 33 unit tests pass, no console errors, screenshots of / at 1440 and 390 in both themes plus crops of the entry. Dash check clean.
+- Review (fresh agent): copy 8, depth 6 (unchanged; the depth lives in Projects), better. It reads a little thin next to Truckstop, which is acceptable.
+- Next: the post's generic-stops aside as a caption.

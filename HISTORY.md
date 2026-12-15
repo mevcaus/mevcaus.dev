@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 116 · Dec 15, 3:14 AM · `cca6c2c`
+
+The Boise State Work entry is one sentence (built in about a month) plus the link, instead of repeating the hero's support assistant facts.
+
+[Open this version live](https://24cc9100.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0314-cca6c2c/desktop.jpg" width="480" alt="Cycle 116 desktop, full page"> <img src="history/2026-12-15-0314-cca6c2c/mobile.jpg" width="195" alt="Cycle 116 mobile, top of page">
+
+
 ## Cycle 115 · Dec 15, 3:11 AM · `a9d3822`
 
 The education row in Work is titled Education, with the degree and school under it, like the Stack block.
