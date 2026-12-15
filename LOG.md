@@ -1816,3 +1816,9 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent): accessibility 9, code 8, "better, ship it", no hydration mismatch (the span text is the same on both sides; the title is undefined in the prerender and the hydration pass). Adopted before commit: a test for the moment the bug lived in (the old checks only looked after hydration), and the stale smoke comment. Not taken: the spans share the icons' class names, so sizing added to `.theme-toggle-sun` later would reach them (none exists; the CSS comment now says the classes pick the icon and the name).
 - Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; role name and title checked with JS blocked and hydrated, on light and dark systems, and after a click; first screens of / and /writing pixel-identical to before at 1440 and 390 in both themes (apart from Cycle 224's hero line); full-page screenshots at 1440 and 390 in both themes. Dash check clean.
 - Next: measure the landing ring on a wrapped post title.
+
+## Cycle 231 · 2026-12-15 14:14 · a wrapped post title's landing ring (measured, no change)
+
+- Item: a wrapped heading still gets a column-wide landing ring (from the Cycle 228 review). Closed without a change; nothing pushed to `loop`.
+- Measured by keyboard (Enter on the post link on /writing): "Two Sources of Truth, Zero Reconciliation" fits on one line at 1440 and 768, so its ring hugs the text exactly (661px box, 661px of text). It wraps to two lines at 390 and 320, where the ring is 350 and 288px wide around 332 and 269px of text: 18 to 19px of slack on the right of the shorter second line. The screenshot at 390 reads as a frame around a two-line heading, not the column-wide input look Cycle 228 fixed, so a per-line ring isn't worth the extra markup.
+- Next: the focus ring covers the parentheses around the Stack row's proof link.
