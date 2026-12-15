@@ -15,7 +15,7 @@ function Contact() {
           <a className="link" href={`mailto:${EMAIL}`}>
             {EMAIL}
           </a>
-          <CopyButton text={EMAIL} copiedMessage="Email address copied" />
+          <CopyButton text={EMAIL} what="email address" copiedMessage="Email address copied" />
         </p>
         {/* Two things the page tells, so an engineer has something to ask.
             The no-break space keeps "JavaDropbox." off a line of its own. */}

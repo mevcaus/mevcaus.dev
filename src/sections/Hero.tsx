@@ -34,7 +34,7 @@ function Hero() {
           {/* A mailto link does nothing without a mail app, so the address
               can be copied here too, like in Contact. */}
           <li>
-            <CopyButton text={EMAIL} copiedMessage="Email address copied" />
+            <CopyButton text={EMAIL} what="email address" copiedMessage="Email address copied" />
           </li>
           <li>
             <a className="button" href={RESUME_URL}>

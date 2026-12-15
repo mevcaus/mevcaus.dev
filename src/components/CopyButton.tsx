@@ -4,12 +4,14 @@ type CopyState = 'idle' | 'copied' | 'failed';
 
 interface CopyButtonProps {
   text: string;
+  /** What it copies, heard after "Copy" (the page has more than one). */
+  what: string;
   /** What screen readers hear after a copy, e.g. "Email address copied". */
   copiedMessage: string;
 }
 
 /** Copies text to the clipboard and says so, out loud too. */
-function CopyButton({ text, copiedMessage }: CopyButtonProps) {
+function CopyButton({ text, what, copiedMessage }: CopyButtonProps) {
   const [state, setState] = useState<CopyState>('idle');
   // A second click while it says "Copied" leaves state the same, so the
   // count is what restarts the 2 second reset from the latest click.
@@ -45,6 +47,7 @@ function CopyButton({ text, copiedMessage }: CopyButtonProps) {
     <>
       <button type="button" className="button js-only" onClick={copy}>
         {label}
+        {state === 'idle' && <span className="visually-hidden"> {what}</span>}
       </button>
       <span className="visually-hidden" role="status">
         {announcement}
