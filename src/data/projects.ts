@@ -59,6 +59,9 @@ export interface Project {
     (experience.ts), so the two can't drift apart. */
 export const JAVADROPBOX_TESTS = '700+';
 
+/** The support assistant's stack, shown in its Projects entry and its Work entry. */
+export const SUPPORT_ASSISTANT_STACK = ['Python', 'RAG', 'Claude Sonnet 5', 'ServiceNow', 'REST API'];
+
 export const GITHUB_PROFILE: SiteLink = {
   label: 'More on GitHub, including this site\'s code',
   href: GITHUB_URL,
@@ -102,7 +105,7 @@ export const PROJECTS: Project[] = [
       text: 'The tickets were a one-time export, so newer tickets never reach it. Only the top 100 KB articles refresh. It also has no usage metrics, so I know about 20 coworkers use it but not which answers helped.',
     },
     links: [],
-    stack: ['Python', 'RAG', 'Claude Sonnet 5', 'ServiceNow', 'REST API'],
+    stack: SUPPORT_ASSISTANT_STACK,
   },
   {
     id: 'encore',
