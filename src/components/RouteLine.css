@@ -182,8 +182,13 @@
     --dot-yb: calc(100% - var(--to-line));
     --dot-x1: 0%;
     --dot-y1: var(--dot-yb);
-    /* Past about 100px a column, the rows only spread out. */
-    max-width: calc(var(--per-row) * 100px);
+    /* As wide as a post's prose (--measure, in the body's em), so on a
+       tablet the right-hand stops line up with the text's right edge
+       instead of stopping at a phone's width. The box is a stop narrower
+       than the circles' outer edges (the margin above), so the cap leaves
+       that out. Below about 585px the column is narrower than this, so
+       there it's the full width. */
+    max-width: calc(var(--measure) - var(--stop));
   }
 
   .route-stops {

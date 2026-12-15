@@ -75,8 +75,10 @@
   margin-top: var(--space-48);
 }
 
-/* The route gets the full frame width, like code, so the eight labels
-   have room. */
+/* The route isn't indented like the prose, so the eight labels have room:
+   the straight line runs the full frame width, like code. Folded (960px
+   and below) it stops at the prose measure (RouteLine.css), except beside
+   the log grid, below. */
 .post-body > .post-route {
   margin-block: var(--space-48);
 }
@@ -254,6 +256,13 @@
 
   .post-body > :not(.post-code, .post-route) {
     margin-left: var(--log-indent);
+  }
+
+  /* From 861 to 960px the route is folded while the prose sits in the
+     right column, so a fold capped at the measure would turn in the
+     middle of the prose. Full width, it turns where the code boxes end. */
+  .post-route .route {
+    max-width: none;
   }
 }
 
