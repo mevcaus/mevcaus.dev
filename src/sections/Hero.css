@@ -32,6 +32,12 @@
   color: var(--text-2);
 }
 
+/* The production proof reads in ink, a step below the lead and above the
+   side project. */
+.hero-proof--main {
+  color: var(--text);
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;

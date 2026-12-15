@@ -16,7 +16,7 @@ function Hero() {
           <InlineText text={LOOKING_FOR} />
         </p>
 
-        <p className="hero-proof">
+        <p className="hero-proof hero-proof--main">
           I shipped a new phone field on customer accounts to production, end
           to end. It crosses eight stops, from Salesforce to the Angular screen.
           I didn't know .NET or Angular when I started. I learned both on the
