@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 135 · Dec 15, 5:04 AM · `afbd888`
+
+The JavaDropbox post now ends with a link to the JavaDropbox repo, so the code it quotes is one click away.
+
+[Open this version live](https://b9284d83.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0504-afbd888/desktop.jpg" width="480" alt="Cycle 135 desktop, full page"> <img src="history/2026-12-15-0504-afbd888/mobile.jpg" width="195" alt="Cycle 135 mobile, top of page">
+
+
 ## Cycle 133 · Dec 15, 4:54 AM · `89bcc57`
 
 The hero's first paragraph is now 20px on desktop and 18 on phones, a clear step above the Truckstop proof under it.

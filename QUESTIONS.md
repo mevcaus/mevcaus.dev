@@ -39,6 +39,8 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 
 22. **Support assistant: the index and the scrub (optional).** A reviewer said the entry never says what "index" is, while JavaDropbox names its stores. What does it run on (for example the vector store or search service, and the embedding model, or a platform that handles it)? And how did you check the regex scrub caught personal info (spot checks, a test set, something else)? One line each, only what you're OK sharing.
    Answer:
+23. **JavaDropbox's N+1 (optional).** The Projects entry's "What I'd change" says the tree view runs one SELECT per file, and your July post names the batch lookup that would fix it. A reviewer asked whether that's still true in December. If you've fixed it in the repo, say so and the loop will move it to a decision bullet and keep the orphaned rows as the open gap.
+   Answer:
 
 ## Answered
 

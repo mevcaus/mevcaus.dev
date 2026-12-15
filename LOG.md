@@ -1104,3 +1104,17 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
 - Review (fresh agent): 10-second 8, depth 7, taste 8, copy 7, craft 8, accessibility 8, performance 9, code 8, reach-out 7, ship; don't go back to 17 on phones. Adopted before commit: 16px gap on phones (the button sat at 658), the CSS comment moved to the rule it explains. Tried and reverted: a non-breaking space in "computer science" (it pushed the lead to 4 lines at 1440 and the buttons down 30px; an ordinary word break is better). Not taken: "(Dec. 2026)" for "(December 2026)" (Cycle 114's wording, kept in Cycle 123); `text-wrap: pretty` on the lead (Cycle 119 found it moves other breaks).
 - Next: the top items are low or conditional, so a critique pass.
+
+## Cycle 134 · 2026-12-15 04:55 · critique pass
+
+- The unblocked items left were low or conditional, so this cycle was a critique pass. Nothing pushed to `loop`.
+- Fresh agent, the Cycle 133 build (/, /writing, both posts at 1440 and 390 in both themes, plus the source): 10-second 9, depth 7, taste 8, copy 8, craft 8, accessibility 9, performance 8, code 9, reach-out 8. No layout bugs at 390 or 1440 in either theme.
+- Added to backlog: the hero's proof sentence leads with its smallest noun ("a new phone field") and leaves Kafka and GraphQL to the diagram labels (now item 1); the JavaDropbox post never links the repo it quotes (done in Cycle 135); padding in the Truckstop post and a run-on blurb for it on /writing.
+- Not taken: shipping the N+1 fix in JavaDropbox so it can move from "What I'd change" to a decision (that's Mev's other repo, outside this loop's access; question 23 asks if he has fixed it); a phone crop of the encore alert with the title and cart buttons (both rows are wider than the stock lines, so the text would be small again; Cycle 132). The run's prompt to the critic listed the project order as DIRECTION.md has it (JavaDropbox, GoProxy, encore, support assistant); the site's order is JavaDropbox, support assistant, encore, GoProxy, chosen in Cycle 111, and stays.
+
+## Cycle 135 · 2026-12-15 05:05 · the JavaDropbox post links its repo
+
+- Item: the JavaDropbox post never links the repo it quotes (from the Cycle 134 critique). Commit `afbd888` on `loop`.
+- "Two Sources of Truth, Zero Reconciliation" quotes `FileServingService.java` three times, but its closing links were only "All writing" and "Contact". `PostMeta` has an optional `project` (a project id from `projects.ts`); `WritingPost` looks the project up and, when it has a public repo, puts "JavaDropbox on GitHub" first in the closing links. The repo path stays written once, in `projects.ts`. The Truckstop post has no project (its code is internal).
+- Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of /, /writing, and both posts at 1440 and 390 in both themes plus the closing links at 1440, 390, and 320 (one line at 390; "Contact" wraps at 320; no horizontal scroll). Dash check clean.
+- Review (fresh agent, first version that stored `mevcaus/JavaDropbox` in the post too): depth 8, craft 8, accessibility 8, code 7, reach-out 8, ship. Adopted before commit: one source for the repo path (the id lookup). Added to backlog (low): a test that a post's project id exists and has a public repo; a repo link near the top of the post as well.
