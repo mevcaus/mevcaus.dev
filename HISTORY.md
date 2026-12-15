@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 204 · Dec 15, 11:14 AM · `908c559`
+
+The Truckstop post keeps 'about 200 ms' on one line, as the Work entry and the post description already did.
+
+[Open this version live](https://09b4738f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1114-908c559/desktop.jpg" width="480" alt="Cycle 204 desktop, full page"> <img src="history/2026-12-15-1114-908c559/mobile.jpg" width="195" alt="Cycle 204 mobile, top of page">
+
+
 ## Cycle 203 · Dec 15, 11:08 AM · `1aa60cb`
 
 When the route line folds on narrower screens, its bottom row now has a small arrow pointing into Angular, so it reads the way the data flows.
