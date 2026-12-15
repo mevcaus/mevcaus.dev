@@ -29,6 +29,7 @@ This repo is the code for the site: my work, projects, writing, resume, and a wa
 - **The route is an `<ol>`.** The hero's route is an ordered list styled into a line, not an SVG, so a screen reader hears the eight stops in order.
 - **The contact form keeps no React state for its fields.** It reads them with `FormData` on submit, so text typed before the JS loads is still what gets sent.
 - **Post bodies are a `Record<PostSlug, PostBlock[]>`.** A post in the index with no body, or a body with no post, is a type error instead of a broken page.
+- **Code in posts is plain files, highlighted at build time.** A post imports `src/data/snippets/*.java` with `?highlight`, and a small Vite plugin (`vite.config.ts`) runs Shiki on it. The browser gets colored HTML and never downloads a highlighter.
 - **The drawings opt out of forced colors.** Windows High Contrast would erase the route's line and dot (they're backgrounds), so the route and the diagrams set `forced-color-adjust: none` and draw in the user's system colors.
 - **No router library.** Four pages don't need one. `src/routes.ts` turns a path into a typed route and `App.tsx` switches over it, so a new page that isn't rendered is a type error. `src/router.tsx` covers the rest: links that don't reload, Back and Forward, and a redirect. Dropping React Router took the gzipped main bundle from 69 KB to 57 KB.
 - **Every list says `role="list"`.** The reset turns off list markers, and Safari then stops announcing a list as a list without it.
@@ -38,7 +39,7 @@ This repo is the code for the site: my work, projects, writing, resume, and a wa
 | Layer         | Technology                                             |
 | ------------- | ------------------------------------------------------ |
 | Framework     | [React 18](https://react.dev) (TypeScript)             |
-| Routing       | Its own, about 140 lines (`src/router.tsx`)            |
+| Routing       | Its own, one file (`src/router.tsx`)                   |
 | Styling       | Vanilla CSS (custom properties, no utility frameworks)  |
 | Typography    | IBM Plex Sans and Plex Mono, self-hosted (Fontsource)  |
 | Contact Form  | [Formspree](https://formspree.io)                      |
@@ -50,6 +51,7 @@ This repo is the code for the site: my work, projects, writing, resume, and a wa
 mevcaus.dev/
 ├── src/
 │   ├── data/            # Everything the site says, as typed data (jobs, projects, diagrams, posts)
+│   │   └── snippets/    # The code shown in posts, as plain files
 │   ├── sections/        # One component per page section, each with its CSS
 │   ├── components/      # Shared pieces: header, route line, diagrams, contact form
 │   ├── styles/          # Tokens, shared controls, the log layout, the page rail

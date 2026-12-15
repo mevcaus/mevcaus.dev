@@ -84,8 +84,8 @@ function renderBlock(block: PostBlock, index: number): ReactElement {
         </div>
       );
     case 'code':
-      // The code HTML is highlighted ahead of time from my own posts in
-      // data/posts.ts, never from user input, so injecting it is safe.
+      // The code HTML is highlighted at build time from my own snippets in
+      // data/snippets, never from user input, so injecting it is safe.
       return (
         <figure key={index} className="post-code">
           <figcaption>{block.filename || block.language}</figcaption>

@@ -1,10 +1,6 @@
-// Highlights a code file into the HTML that a post's code block stores in
-// src/data/posts.ts, with light and dark colors in one pass.
-//
-// Usage: node scripts/highlight.mjs FILE LANGUAGE > out.html
-// Example: node scripts/highlight.mjs Snippet.java java
-import { readFile } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
+// Highlights a post's code snippet (src/data/snippets) into HTML with light
+// and dark colors in one pass. vite.config.ts calls it at build time for
+// every `?highlight` import.
 import { codeToHtml } from 'shiki';
 
 /**
@@ -23,13 +19,3 @@ export const highlight = (code, lang) =>
       'light-plus': { '#267f99': '#1f6a80', '#008000': '#076f49' },
     },
   });
-
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [file, lang] = process.argv.slice(2);
-  if (!file || !lang) {
-    console.error('usage: node scripts/highlight.mjs FILE LANGUAGE');
-    process.exit(1);
-  }
-  const code = (await readFile(file, 'utf8')).replace(/\n$/, '');
-  process.stdout.write(await highlight(code, lang));
-}
