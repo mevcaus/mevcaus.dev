@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 79 · Dec 14, 11:15 PM · `dfdb06c`
+
+The header's current page link now has the same 1px underline as every other link, and the CSS documents all three link styles in one place.
+
+[Open this version live](https://d0b63cc0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2315-dfdb06c/desktop.jpg" width="480" alt="Cycle 79 desktop, full page"> <img src="history/2026-12-14-2315-dfdb06c/mobile.jpg" width="195" alt="Cycle 79 mobile, top of page">
+
+
 ## Cycle 78 · Dec 14, 11:13 PM · `45d32a4`
 
 The diagram check now also catches labels that cover a stop or a line; the pages look the same.

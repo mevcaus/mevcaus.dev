@@ -665,4 +665,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Item: backlog 1, from the Cycle 76 review. Commit `45d32a4` on `loop`. Repo only; the pages look the same.
 - `scripts/check-diagrams.mjs` checked that labels fit and didn't overlap each other, but not stops or lines, so a label drawn over a stop passed. It now also fails when a label's box overlaps a stop (radius 6) or a line. Lines are read from the path data, which only uses absolute `M`, `H`, and `V` (a `lineBoxes` helper turns each run into a box with half the 1.5px stroke); any other command throws with the path in the message, so a diagonal line can't slip past unchecked. The header comment and the README's lint line say what it covers.
 - Verified: all four diagrams pass; moving GoProxy's "backends" onto its stop failed with both the stop and the line named, moving "GoProxy" onto the client line failed, and an `L` command threw "can't read". Typecheck (it's in the Node config), lint, build, and all 18 smoke checks pass. Dash check clean. No reviewer: nothing on the page changed.
-- Run ended at 23:12 after cycles 70 to 78 (deadline 23:22). Next: link styles in one place, then the kind line wrap. Questions 18 and 19 are new.
+- At 23:13 the deadline hadn't passed, so the run did one more cycle.
+
+## Cycle 79 · 2026-12-14 23:15 · link styles in one place
+
+- Item: backlog 1, link styles in one place (from the Cycle 72 review). Commit `dfdb06c` on `loop`. CSS only.
+- The header's current page link (`.site-nav a[aria-current]`) had no set underline thickness, so it drew heavier than every other 1px link. It now sets `text-decoration-thickness: 1px`. The comment above `.link` in `controls.css` now names the two links that keep the text color (post titles with a grey underline, and the current page in the header), so all three link styles are described in one place.
+- Verified: lint and build pass with no warnings, all 18 smoke checks pass, screenshots of / and /writing at 1440 and 390 in both themes, crops of the header on /writing and of a post title at rest and with keyboard focus. Dash check clean.
+- Review (fresh agent): craft 8, accessibility 8. The first version also turned a post title accent on keyboard focus, like its hover; the reviewer pointed out no other link, button, or nav item does that (the site-wide 2px ring is the focus cue), so that part came out before commit to keep focus consistent. Not done: the reviewer's other note, giving a focused title a 4px ring offset because the underline sits close to the ring.
+- Run ended at 23:16 after cycles 70 to 79 (deadline 23:22). Next: the kind line wrap. Questions 18 and 19 are new; the Truckstop depth items still wait on 11 and 15, the demo link on 16, and the Sonnet 5 bullet on 17.
