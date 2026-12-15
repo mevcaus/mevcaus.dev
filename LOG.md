@@ -245,3 +245,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent): craft 9, code 8, no regressions. Fixed before commit: print would have kept the full-height column, and `100dvh` would move the footer when phone toolbars show or hide (now `100svh`).
 - Next: backlog 3, performance part 2 (font preload), kept only if it measurably helps.
 
+## Cycle 25 · 2026-12-14 18:14 · font preload, measured and not shipped
+
+- Item: backlog 3, performance part 2 (font preload). Nothing pushed to `loop`: the measurement said no, so there's no commit or history entry.
+- Tried `<link rel="preload">` for the three Plex woff2 files in `index.html`. Vite resolved them to the same hashed files the CSS imports (still exactly 3 font requests).
+- Measured on the home page at 390x844, cache off, 150 ms latency and 1.6 Mbps down, median of 5 loads: without preload, fonts start at 1.43 s and finish at 1.89 s, first contentful paint 1.46 s (in fallback fonts, then a swap). With preload, fonts finish at 0.83 s, but first contentful paint moves to 1.76 s, because 61 KB of fonts now share the line with 67 KB of JS.
+- So preloading trades about 290 ms of first paint for no font swap. Not a clear win, so it's reverted and the item is closed. If the swap ever looks bad, preloading only Plex Sans 400 is the smaller version to test.
+- Next: backlog 3, lint and tooling cleanup.
+
