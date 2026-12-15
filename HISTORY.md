@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 250 · Dec 15, 4:21 PM · `1298ff7`
+
+The email is now the hero's only button; Resume (PDF) is a link beside GitHub and LinkedIn, and on phones those three share the second row.
+
+[Open this version live](https://6b439078.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1621-1298ff7/desktop.jpg" width="480" alt="Cycle 250 desktop, full page"> <img src="history/2026-12-15-1621-1298ff7/mobile.jpg" width="195" alt="Cycle 250 mobile, top of page">
+
+
+## Cycle 249 · Dec 15, 4:16 PM · `c2209e7`
+
+The Truckstop entry's write-up link now uses the post's title, "One Field, Eight Stops", instead of promising a stop by stop walkthrough.
+
+[Open this version live](https://6c5fa2bb.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1616-c2209e7/desktop.jpg" width="480" alt="Cycle 249 desktop, full page"> <img src="history/2026-12-15-1616-c2209e7/mobile.jpg" width="195" alt="Cycle 249 mobile, top of page">
+
+
 ## Cycle 248 · Dec 15, 4:12 PM · `e08381e`
 
 Each job in Work now opens with its first paragraph in ink, like the project summaries, so what Mev did there reads first.
