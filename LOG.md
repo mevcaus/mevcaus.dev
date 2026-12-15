@@ -636,3 +636,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - `scripts/smoke.mjs` has an 18th check: with `localStorage` throwing a SecurityError on access (an init script), the home page in light mode gets `data-theme="light"`, the "Switch to dark mode" button works, and nothing logs an error. It fails on the Cycle 70 build ("data-theme is null") and passes on this one. README and the smoke file's header list it.
 - Verified: typecheck, lint, and build pass with no warnings, all 18 smoke checks and 29 unit tests pass, the guarded script is in every prerendered page, screenshots of / and /writing unchanged with no console errors. Dash check clean. No reviewer: nothing on the page changed.
 - Next: delete dead code.
+
+## Cycle 75 · 2026-12-14 23:01 · dead code removed
+
+- Item: backlog 1, delete dead code (from the Cycle 71 critique). Commit `85d0f95` on `loop`. The pages look the same.
+- Gone, each checked unused first: `tags` on every post in `postIndex.ts` (never read, but shipped in the home bundle); `InlineText`'s `[label](href)` link parsing (no data has used it since Cycle 61 moved the post ask into a footer), plus `posts.ts`'s note about it and `LinkTo`'s `className` prop, whose only other value came from that parser; `id="hero"` (nothing links to or queries it). The print rule's text color was `#1c1917` from the old stone palette; it's now `#15171a`, the light theme's `--text`, with a comment.
+- Verified: typecheck, lint, and build pass with no warnings, all 18 smoke checks and 29 unit tests pass. The prerendered HTML of /, /writing, and both posts is identical to Cycle 74's apart from the removed `id`; the main JS bundle is 419 bytes smaller (209,488 to 209,069). Screenshots of /, /writing, and the JavaDropbox post have no console errors. Dash check clean. No reviewer: nothing on the page changed.
+- Next: GoProxy diagram labels.

@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 75 · Dec 14, 11:02 PM · `85d0f95`
+
+Deleted unused code (post tags, inline link parsing, the hero's id, an old print color); the pages look the same.
+
+[Open this version live](https://93975b54.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2302-85d0f95/desktop.jpg" width="480" alt="Cycle 75 desktop, full page"> <img src="history/2026-12-14-2302-85d0f95/mobile.jpg" width="195" alt="Cycle 75 mobile, top of page">
+
+
 ## Cycle 74 · Dec 14, 10:59 PM · `84dec26`
 
 The theme and its toggle now work when a browser blocks site storage, with a smoke check for it; the pages look the same.
