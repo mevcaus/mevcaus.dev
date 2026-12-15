@@ -842,3 +842,9 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all 19 smoke checks and 29 unit tests pass, no console errors, screenshots of / and the JavaDropbox post at 1440 and 390 in both themes, a 2x before and after crop of the GoProxy bullet. Dash check clean.
 - Review (fresh agent): craft 8, ship. Added to backlog: the left side ("(`foo`)") and closing quotes aren't covered; nothing uses them yet.
 - Run ended at 01:20 after cycles 92 to 101 (deadline 01:22). Next: the diagram check (label nearer its own line), then the optional router split. The network items still need WebFetch approval or allowed hosts (question 16); the Truckstop depth items wait on 11 and 15, the Sonnet bullet on 17. Question 11 now also asks who ran the load board test.
+
+## Cycle 102 · 2026-12-15 01:21 · router size measured
+
+- At 01:20 the deadline (01:22) hadn't passed, so the run re-took the lock for one more short cycle. Item: the first piece of "smaller router" (optional, from the Cycle 84 critique), which says to measure first. Nothing pushed to `loop`.
+- A throwaway Vite config (not committed) put react-router and its dependencies, React, and the app in separate chunks. Gzipped with -9: router 13.4 KB, React 45.3 KB, app 10.8 KB. So the router is about a fifth of the 69.5 KB main JS, close to the critique's 15 KB guess. The backlog item now has the numbers and the list of what a replacement must cover.
+- Run ended at 01:21 after cycles 92 to 102. Next: the diagram check (label nearer its own line), then the router's next piece.
