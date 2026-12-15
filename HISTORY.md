@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 127 · Dec 15, 4:18 AM · `07902ba`
+
+The hero's second proof paragraph now opens At Boise State's IT help desk, I also built a support assistant on my own.
+
+[Open this version live](https://3ecc9570.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0418-07902ba/desktop.jpg" width="480" alt="Cycle 127 desktop, full page"> <img src="history/2026-12-15-0418-07902ba/mobile.jpg" width="195" alt="Cycle 127 mobile, top of page">
+
+
 ## Cycle 126 · Dec 15, 4:15 AM · `4e91fa1`
 
 The stack list has a Testing line (JUnit 5, MockMvc, Testcontainers, Vitest, Playwright), taken out of Backend and Frontend.

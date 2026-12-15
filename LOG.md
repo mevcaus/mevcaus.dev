@@ -1046,3 +1046,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of / and /writing at 1440 and 390 in both themes plus crops of the list at 1440, 390, and 320; no horizontal scroll. Dash check clean.
 - Review (fresh agent): 10-second 9, depth 7, taste 7, copy 9, ship it; each item checked against `projects.ts`; "Frontend: React, Angular" is short but true and padding it would hurt. Added to backlog (low): link the Testing row to the JavaDropbox entry.
 - Next: the hero's support assistant sentence.
+
+## Cycle 127 · 2026-12-15 04:18 · the hero's support assistant sentence
+
+- Item: backlog 1, the hero's support assistant sentence (from the Cycle 123 critique). Commit `07902ba` on `loop`. One sentence in `Hero.tsx`.
+- "I also built a support assistant for Boise State's IT help desk, on my own." is now "At Boise State's IT help desk, I also built a support assistant on my own." The place comes first, so the reader knows the paragraph has left Truckstop, and "on my own" no longer trails after a comma. Same facts; the next two sentences are unchanged. The paragraph keeps its line count (2 at 1440, 4 at 390), and the email and resume buttons stay on the first screen at 390.
+- Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
+- Review (fresh agent): copy 8, better; "also" still reads right after the Truckstop paragraph; no alternative clearly better.
+- Next: the top items left are low or conditional, so a critique pass.
