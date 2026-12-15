@@ -25,6 +25,12 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 17. **Why Sonnet 5 for the support assistant?** The Projects entry says "I built it on Claude Sonnet 5, which I picked after testing other LLMs." Engineers will ask what made it win: answer quality on your tickets, cost, speed, context size, something else? One line is plenty. If there was no real reason beyond "it worked best", say so and the loop will cut the line (the model is already named in the diagram and stack).
    Answer:
 
+18. **Unknown URLs return 200 (optional).** Right now `_redirects` sends every unknown path to `index.html` with status 200, and the page then shows "not found". Search engines call that a soft 404, and an engineer who curls a bad URL sees 200. The fix is to build a real `404.html` and drop the catch-all line, so Cloudflare answers unknown paths with a 404 status. That replaces the SPA fallback, which SITE_LOOP.md says to keep (every real page is prerendered now, so nothing else needs it). OK to make that swap?
+   Answer:
+
+19. **Two lines in your JavaDropbox post (optional).** In "Two Sources of Truth, Zero Reconciliation", two paragraphs open with a fragment that reads like a lost subheading: "Startup reconciliation scan." and "Java WatchService for real-time sync." The loop could make them "The first was a startup reconciliation scan: ..." and "The second was Java's `WatchService`: ...". A reviewer also flagged "hiding in plain sight" and "the kind of thing that ages poorly" as stock phrases. It's your writing, so the loop won't touch it unless you say which of these to change.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

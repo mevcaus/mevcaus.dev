@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 71 · Dec 14, 10:46 PM · `940fe17`
+
+The Boise State entry in Work now says what the support assistant does instead of repeating the hero's ticket and coworker numbers, and its link reads How I built it.
+
+[Open this version live](https://ad04fba4.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2246-940fe17/desktop.jpg" width="480" alt="Cycle 71 desktop, full page"> <img src="history/2026-12-14-2246-940fe17/mobile.jpg" width="195" alt="Cycle 71 mobile, top of page">
+
+
 ## Cycle 70 · Dec 14, 10:35 PM · `1e9f10b`
 
 Added unit tests for the date helpers, run by Node's own test runner in CI; the pages look the same.
