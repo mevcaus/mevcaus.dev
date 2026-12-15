@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 112 · Dec 15, 3:03 AM · `4d88ddf`
+
+The stack list splits Frontend from Infra and tools, and no tool name breaks across a line.
+
+[Open this version live](https://2355a571.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0303-4d88ddf/desktop.jpg" width="480" alt="Cycle 112 desktop, full page"> <img src="history/2026-12-15-0303-4d88ddf/mobile.jpg" width="195" alt="Cycle 112 mobile, top of page">
+
+
 ## Cycle 111 · Dec 15, 2:59 AM · `b9ee29f`
 
 Projects now run JavaDropbox, Support assistant, encore, GoProxy, so the project with real users comes second and the thinnest one comes last.

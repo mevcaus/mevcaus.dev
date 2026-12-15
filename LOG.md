@@ -926,3 +926,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all smoke checks and 33 unit tests pass, no console errors, screenshots of / at 1440 and 390 in both themes, plus the top and end of Projects. The Boise State entry's "How I built it" still lands on the assistant (its top at 0px at both widths). Dash check clean.
 - Review (fresh agent, on the first version): depth 7, taste 7, reach-out 7, "slightly worse"; its order was adopted before commit, as above.
 - Next: split the stack row.
+
+## Cycle 112 · 2026-12-15 03:03 · the stack list gets four true labels
+
+- Item: backlog 1, split the stack row (from the Cycle 107 critique). Commit `4d88ddf` on `loop`.
+- "Frontend and infra" held Git and Claude Code, which are neither. It's now two rows: Frontend (React, Angular, Playwright) and Infra and tools (Docker, GitHub Actions, Linux (systemd), DigitalOcean, Git, Claude Code). No items added or removed. DIRECTION.md's "three line stack list" is now four lines.
+- Also, from the review: at 1440 "Testcontainers" sat alone on the Backend row's second line. `text-wrap: pretty` fixed that but then split "JUnit / 5", so the list now joins items with non-breaking spaces inside each name (`Work.tsx`); lines break only between items. Checked at 1440, 390, and 320: no item splits, no lone last item at 1440 or 390, no horizontal scroll.
+- Verified: lint and build pass with no warnings (a first try with `replaceAll` failed the typecheck on the ES2020 lib and was replaced with a regex), all smoke checks and 33 unit tests pass, no console errors, screenshots of / at 1440 and 390 in both themes plus crops of the list. Dash check clean.
+- Review (fresh agent): copy 8, taste 7, keep; Playwright under Frontend holds up (it tests the browser, as JUnit 5 sits under Backend).
