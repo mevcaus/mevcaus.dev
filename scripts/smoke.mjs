@@ -455,6 +455,8 @@ try {
 
   // The copy button says "Copied" for 2 seconds after the latest click, so
   // a second click doesn't flip it back while someone is still reading it.
+  // Its status text changes on every copy, since a live region is only
+  // read out again when its text changes.
   await test('a second copy restarts the "Copied" timer', async () => {
     const clip = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
     const page = await clip.newPage();
@@ -471,11 +473,18 @@ try {
     const pasted = await page.evaluate(() => navigator.clipboard.readText());
     const mailto = await page.locator('#contact a[href^="mailto:"]').first().getAttribute('href');
     expect(`mailto:${pasted}` === mailto, `copied "${pasted}", the email link is ${mailto}`);
+    const status = page.locator('#contact [role="status"]');
+    const firstStatus = await status.textContent();
     await page.waitForTimeout(1500);
     await button.click();
     await page.waitForTimeout(1000);
     const label = await button.textContent();
     expect(label === 'Copied', `1s after a second click it says "${label}"`);
+    const secondStatus = await status.textContent();
+    expect(
+      secondStatus !== firstStatus && secondStatus?.trim() === firstStatus?.trim(),
+      `the status went from "${firstStatus}" to "${secondStatus}"`
+    );
     await clip.close();
   });
 

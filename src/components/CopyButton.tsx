@@ -32,11 +32,14 @@ function CopyButton({ text, copiedMessage }: CopyButtonProps) {
   };
 
   const label = { idle: 'Copy', copied: 'Copied', failed: 'Copy failed' }[state];
-  const announcement = {
-    idle: '',
-    copied: copiedMessage,
-    failed: 'Copy failed. Select the address to copy it.',
-  }[state];
+  // A live region speaks only when its text changes, so a second copy within
+  // 2 seconds adds or drops a trailing no-break space to be heard again.
+  const announcement =
+    {
+      idle: '',
+      copied: copiedMessage,
+      failed: 'Copy failed. Select the address to copy it.',
+    }[state] + (state !== 'idle' && copies % 2 === 0 ? '\u00a0' : '');
 
   return (
     <>
