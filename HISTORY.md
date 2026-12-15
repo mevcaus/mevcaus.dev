@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 252 · Dec 15, 4:51 PM · `ebe9b92`
+
+The Truckstop post's load board section gets the same fork drawing as the home page, sized so its labels match the route figure's.
+
+[Open this version live](https://5de70373.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1651-ebe9b92/desktop.jpg" width="480" alt="Cycle 252 desktop, full page"> <img src="history/2026-12-15-1651-ebe9b92/mobile.jpg" width="195" alt="Cycle 252 mobile, top of page">
+
+
 ## Cycle 251 · Dec 15, 4:42 PM · `4899bc0`
 
 The Truckstop entry's load board story gets a small drawing: a dashed branch to hiding the loads (the join, about 200 ms slower) and a solid one to what the team did, kept showing them (fewer than 20 active loads).
