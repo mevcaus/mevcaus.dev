@@ -21,9 +21,16 @@ THEMES = ("dark", "light")
 
 
 class SpaHandler(http.server.SimpleHTTPRequestHandler):
+    # Like Cloudflare Pages: the file itself, then the path plus .html
+    # (prerendered pages like /writing), then the SPA fallback.
     def send_head(self):
-        path = Path(self.translate_path(self.path))
-        if not path.exists():
+        url = self.path.split("?", 1)[0].split("#", 1)[0]
+        path = Path(self.translate_path(url))
+        if url == "/" or path.is_file():
+            pass
+        elif path.with_name(path.name + ".html").is_file():
+            self.path = url + ".html"
+        else:
             self.path = "/index.html"
         return super().send_head()
 

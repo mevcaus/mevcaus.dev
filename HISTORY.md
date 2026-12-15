@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 44 · Dec 14, 8:00 PM · `fa14580`
+
+Writing and each post are now prerendered too, with their own page titles and link preview tags, so they show before the JS loads.
+
+[Open this version live](https://7e1a802c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2000-fa14580/desktop.jpg" width="480" alt="Cycle 44 desktop, full page"> <img src="history/2026-12-14-2000-fa14580/mobile.jpg" width="195" alt="Cycle 44 mobile, top of page">
+
+
 ## Cycle 43 · Dec 14, 7:51 PM · `7d760e4`
 
 The home page is now prerendered at build time, so it shows before the JS loads and works with JS off; the contact form falls back to a plain post.
