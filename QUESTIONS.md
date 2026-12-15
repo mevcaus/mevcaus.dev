@@ -47,6 +47,11 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 25. **How would you describe Truckstop in a few words?** A reviewer pointed out that a recruiter outside freight may not know what Truckstop is, and the hero just says "a software engineering intern at Truckstop". The only fact the loop has is that the load board is Truckstop's public product. How would you put it in four to eight words (for example "a freight marketplace for carriers and brokers")? Or leave the hero as is if you'd rather not describe the company.
    Answer:
 
+26. **Two engineer questions about the phone field (optional).** A reviewer in Cycle 165 said the Truckstop post is the page's production proof but adds little beyond the home page. Either of these, in general terms only, would give it a real section: how did existing customer accounts get the new field (left empty, backfilled from Salesforce, something else)? And when the Kafka event gained the new field, how did you keep it safe for consumers that didn't know about it yet? Skip either if it's off limits or you don't remember.
+   Answer:
+27. **Who the repo says built the site.** Most commits on the `loop` branch are authored by Claude (with the session link in each message), and the site's footer and Projects invite people to read its code. When you merge, do you want anything said about that, for example a short "How this site is built" note in the README saying you direct an automated Claude loop and review what it ships? The loop won't write anything about this until you say how you'd put it.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
