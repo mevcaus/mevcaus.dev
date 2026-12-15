@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 167 · Dec 15, 8:13 AM · `5a0a5a3`
+
+The Boise State Work entry no longer repeats the support assistant's stack line; it ends on its link to the Projects entry, which lists it.
+
+[Open this version live](https://ba9987a0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0813-5a0a5a3/desktop.jpg" width="480" alt="Cycle 167 desktop, full page"> <img src="history/2026-12-15-0813-5a0a5a3/mobile.jpg" width="195" alt="Cycle 167 mobile, top of page">
+
+
 ## Cycle 166 · Dec 15, 8:09 AM · `3a2c383`
 
 The Truckstop Work entry no longer repeats the hero's Kafka and GraphQL route; it keeps the shipped claim and the SQL.
