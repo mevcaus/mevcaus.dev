@@ -473,3 +473,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all 15 smoke checks pass, screenshots of / and the post at 1440 and 390 in both themes. CI passed on Cycle 53's commit. Dash check clean.
 - Review (fresh agent): copy 6 to 8, depth 5 to 5 (no new facts; the tradeoff's depth waits on question 11). Adopted before commit: keep "It's one field, but", the line that says the title, which the first merge had dropped (with a tense switch), and keep the SQL sentence before the naming aside. Not done: rewording "from when it was introduced to done" (Mev's phrase).
 - Next: finish the token migration.
+
+## Cycle 55 · 2026-12-14 21:05 · token migration finished
+
+- Item: backlog 1, finish the token migration (from the Cycle 53 critique). Commit `d1b66bc` on `loop`. CSS only; the pages look the same.
+- The "Old names" alias block in `src/index.css` (24 names, 19 unused) is gone. The five still in use now read the real tokens: `.section` pads by `--section-gap` and `--gutter` with `max-width: var(--frame)`, `.section-title` uses `--fs-heading` and inherits Plex Sans (its `--font-serif` alias pointed at the sans font anyway), and the rail measures from `--gutter` and `--section-gap`. `.section`'s 640px media rule is gone too, since those tokens already change at that width. CSS 17.19 to 16.34 kB (4.25 to 4.06 kB gzipped).
+- Verified: lint and build pass with no warnings, all 15 smoke checks pass. Pixel diff of /, /writing, both posts, and a 404 path at 1440 and 390 in both themes against the Cycle 54 build: identical apart from the route line's moving dot. The swapped tokens are equal at every width (`--gutter` and `--space-xl` are both 32px above 640). Dash check clean. No reviewer: nothing visible changed.
+- Next: the rail stub on /writing.
