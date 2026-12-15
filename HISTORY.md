@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 39 · Dec 14, 7:09 PM · `c086eac`
+
+The home page has a Writing section between Projects and Contact that lists both posts like /writing.
+
+[Open this version live](https://57c3730b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1909-c086eac/desktop.jpg" width="480" alt="Cycle 39 desktop, full page"> <img src="history/2026-12-14-1909-c086eac/mobile.jpg" width="195" alt="Cycle 39 mobile, top of page">
+
+
 ## Cycle 37 · Dec 14, 7:04 PM · `c1491e9`
 
 Code only: one shared link style, and posts reuse LinkTo; the pages look the same.
