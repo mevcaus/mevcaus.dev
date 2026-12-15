@@ -251,9 +251,8 @@
   }
 }
 
-/* No travel: the dot already sits on the last stop, which is filled. Also
-   without JS (the prerendered home page), where nothing would start it. */
-@media (prefers-reduced-motion: reduce), (scripting: none) {
+/* No travel: the dot already sits on the last stop, which is filled. */
+@media (prefers-reduced-motion: reduce) {
   .route-dot {
     animation: none;
     left: var(--dot-x1);
@@ -265,6 +264,22 @@
     background: var(--accent);
     border-color: var(--accent);
   }
+}
+
+/* The same without JS (the prerendered home page), where nothing would
+   start the dot. No data-theme on the root means no JS ran, since the
+   inline script in index.html sets it before first paint. That also
+   catches JS blocked by an extension or a CSP, as in controls.css. */
+:root:not([data-theme]) .route-dot {
+  animation: none;
+  left: var(--dot-x1);
+  top: var(--dot-y1);
+}
+
+:root:not([data-theme]) .route-stop:last-child::before {
+  animation: none;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 /* Windows High Contrast and other forced color modes would erase the
