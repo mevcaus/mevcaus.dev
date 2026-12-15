@@ -761,3 +761,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all 18 smoke checks and 29 unit tests pass, no console errors, screenshots of / at 1440 and 390 in both themes, crops of the Truckstop entry (both numbers stay with their units at 390). Dash check clean.
 - Review (fresh agent): copy 8, ship ("says what you'll learn"). Its caveats, not changed: the label doesn't hint at the join story in the post, and the two parallel labels lead to different kinds of place (a project entry and a post).
 - Run ended at 00:22 after cycles 80 to 90 (deadline 00:22). Next: trim the README's file tree, then the low items. Questions 20 to 22 are new; the Truckstop depth items still wait on 11 and 15, the demo link on 16, and the Sonnet 5 bullet on 17.
+
+## Cycle 91 · 2026-12-15 00:21 · README tree trimmed
+
+- At 00:21 the deadline (00:22) hadn't passed, so the run re-took the lock and did one more cycle.
+- Item: the README item's second piece (from the Cycle 84 critique). Commit `5ce36dc` on `loop`. README only; the site output is identical to Cycle 90, so its screenshots were reused for the history entry.
+- The Project Structure tree listed nearly every file in about 70 lines. It's now 9: `src/data`, `sections`, `components`, `styles`, `entry-server.tsx`, `scripts`, `public`, and the CI workflow, each with one line on what it holds. The CI line names what `check.yml` actually runs (lint, unit tests, build, smoke test). With Cycle 89's Decisions section, the README now reads as reasons, not an inventory.
+- Verified: lint passes, every path in the tree exists, dash check on the README clean. No reviewer: nothing on the page changed.
+- Run ended at 00:22 after cycles 80 to 91. Next: the backlog's top unblocked items are the low ones (the screenshot redirect check and the demo link wait on network access; the Truckstop depth items on questions 11 and 15; the Sonnet bullet on 17), so the next run should start with a critique pass. Questions 20 to 22 are new.
