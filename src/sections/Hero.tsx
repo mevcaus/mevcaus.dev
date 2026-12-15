@@ -22,6 +22,12 @@ function Hero() {
           I started. I learned both on the job.
         </p>
 
+        <p className="hero-proof">
+          I also built a support assistant for Boise State's IT help desk, on
+          my own. It answers questions from 20,000+ past tickets. About
+          20&nbsp;coworkers use it.
+        </p>
+
         <p className="hero-school">
           BS Computer Science, Boise State University, December 2026
         </p>
