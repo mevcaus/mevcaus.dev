@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 214 · Dec 15, 12:17 PM · `89b172d`
+
+On phones and tablets the folded route now has a left chevron on every leg of its bottom row, so the whole row reads right to left.
+
+[Open this version live](https://2a507beb.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1217-89b172d/desktop.jpg" width="480" alt="Cycle 214 desktop, full page"> <img src="history/2026-12-15-1217-89b172d/mobile.jpg" width="195" alt="Cycle 214 mobile, top of page">
+
+
 ## Cycle 212 · Dec 15, 12:13 PM · `c48733d`
 
 On phones narrower than about 360px, a long if line in the JavaDropbox post now wraps before != instead of inside the method call.
