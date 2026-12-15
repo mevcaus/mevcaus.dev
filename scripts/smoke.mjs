@@ -453,6 +453,32 @@ try {
     await page.close();
   });
 
+  // The copy button says "Copied" for 2 seconds after the latest click, so
+  // a second click doesn't flip it back while someone is still reading it.
+  await test('a second copy restarts the "Copied" timer', async () => {
+    const clip = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
+    const page = await clip.newPage();
+    await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+    await waitForReact(page);
+    const button = page.locator('#contact button.js-only');
+    await button.click();
+    // The label changes after the clipboard write resolves, so wait for it.
+    const copied = await button
+      .filter({ hasText: /^Copied$/ })
+      .waitFor({ timeout: 1000 })
+      .then(() => true, () => false);
+    expect(copied, `the first click says "${await button.textContent()}"`);
+    const pasted = await page.evaluate(() => navigator.clipboard.readText());
+    const mailto = await page.locator('#contact a[href^="mailto:"]').first().getAttribute('href');
+    expect(`mailto:${pasted}` === mailto, `copied "${pasted}", the email link is ${mailto}`);
+    await page.waitForTimeout(1500);
+    await button.click();
+    await page.waitForTimeout(1000);
+    const label = await button.textContent();
+    expect(label === 'Copied', `1s after a second click it says "${label}"`);
+    await clip.close();
+  });
+
   // The rail is scoped to sections that follow the hero, so a wrapper
   // around them would hide it without an error.
   await test('the page rail draws on the home page only', async () => {

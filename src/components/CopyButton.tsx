@@ -11,12 +11,15 @@ interface CopyButtonProps {
 /** Copies text to the clipboard and says so, out loud too. */
 function CopyButton({ text, copiedMessage }: CopyButtonProps) {
   const [state, setState] = useState<CopyState>('idle');
+  // A second click while it says "Copied" leaves state the same, so the
+  // count is what restarts the 2 second reset from the latest click.
+  const [copies, setCopies] = useState(0);
 
   useEffect(() => {
     if (state === 'idle') return;
     const timer = window.setTimeout(() => setState('idle'), 2000);
     return () => window.clearTimeout(timer);
-  }, [state]);
+  }, [state, copies]);
 
   const copy = async () => {
     try {
@@ -25,6 +28,7 @@ function CopyButton({ text, copiedMessage }: CopyButtonProps) {
     } catch {
       setState('failed');
     }
+    setCopies((n) => n + 1);
   };
 
   const label = { idle: 'Copy', copied: 'Copied', failed: 'Copy failed' }[state];
