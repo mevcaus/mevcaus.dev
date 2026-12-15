@@ -49,9 +49,17 @@ function RouteLine({ stops, label }: RouteLineProps) {
         className={`route${started ? ' route--started' : ''}`}
         style={{ '--stops': stops.length, '--per-row': perRow } as CSSProperties}
       >
-        {/* Shown only when the line folds (RouteLine.css). First, so it
-            paints under the stops and the dot. */}
-        <span className="route-arrow" aria-hidden="true" />
+        {/* One chevron per leg of the bottom row, shown only when the line
+            folds (RouteLine.css). First, so they paint under the stops and
+            the dot. */}
+        {Array.from({ length: perRow - 1 }, (_, leg) => (
+          <span
+            key={leg}
+            className="route-arrow"
+            style={{ '--leg': leg } as CSSProperties}
+            aria-hidden="true"
+          />
+        ))}
         {/* Safari drops list semantics when list-style is none, so say it. */}
         <ol className="route-stops" role="list" aria-labelledby={labelId}>
           {stops.map((stop, i) => {
