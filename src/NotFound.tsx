@@ -25,7 +25,7 @@ function NotFound() {
       <p className="not-found-text">
         This page doesn't exist. Maybe it's on a branch I forgot to merge.
       </p>
-      <ul className="not-found-links">
+      <ul className="not-found-links" role="list">
         <li>
           <Link className="text-link" to="/">
             Home

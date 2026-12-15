@@ -32,7 +32,7 @@ function Hero() {
           BS Computer Science, Boise State University, December 2026
         </p>
 
-        <ul className="hero-actions">
+        <ul className="hero-actions" role="list">
           <li>
             <a className="button button--primary" href={`mailto:${EMAIL}`}>
               {EMAIL}

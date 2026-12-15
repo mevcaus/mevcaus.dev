@@ -1,6 +1,7 @@
 // Loads the built site in Chromium and checks what a unit test can't:
 //
-// - every prerendered page renders, with its CSS, when JS is off
+// - every prerendered page renders, with its CSS, when JS is off, and every
+//   list on it says role="list"
 // - every prerendered page hydrates in light and dark with no console
 //   errors, keeps the h1 it was prerendered with, loads no stylesheet the
 //   prerendered HTML didn't already link, and names the theme toggle for
@@ -210,6 +211,10 @@ try {
       expect(h1.length > 0, 'the h1 is empty');
       const font = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
       expect(font.includes('IBM Plex Sans'), `CSS didn't load (body font is ${font})`);
+      // index.css turns off list markers, and Safari then stops announcing a
+      // list as a list unless it says role="list".
+      const bare = await page.locator('ul:not([role="list"]), ol:not([role="list"])').count();
+      expect(bare === 0, `${bare} list(s) without role="list"`);
       prerendered[path] = { h1, css: await stylesheets(page) };
       await page.close();
     });

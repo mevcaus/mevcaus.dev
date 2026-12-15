@@ -23,7 +23,7 @@ function Contact() {
 
       <div className="log-row">
         <p className="log-meta">Resume and profiles</p>
-        <ul className="contact-links">
+        <ul className="contact-links" role="list">
           <li>
             <a className="text-link" href={RESUME_URL}>
               Resume (PDF)

@@ -23,7 +23,7 @@ function ProjectEntry({ project }: { project: Project }) {
         <Diagram spec={project.diagram} />
       </div>
 
-      <ul className="project-decisions">
+      <ul className="project-decisions" role="list">
         {project.decisions.map((text) => (
           <li key={text}>
             <InlineText text={text} />
@@ -65,7 +65,7 @@ function ProjectEntry({ project }: { project: Project }) {
       )}
 
       {project.links.length > 0 && (
-        <ul className="log-link project-links">
+        <ul className="log-link project-links" role="list">
           {project.links.map((link) => (
             <li key={link.href}>
               <LinkTo link={link} />

@@ -63,7 +63,7 @@ function SiteHeader() {
         )}
 
         <nav className="site-nav" aria-label="Main">
-          <ul>
+          <ul role="list">
             {LINKS.map((link) => (
               <li key={link.label} className={link.wideOnly ? 'site-nav-wide' : undefined}>
                 <NavItem link={link} pathname={pathname} />
