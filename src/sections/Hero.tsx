@@ -1,3 +1,4 @@
+import CopyButton from '../components/CopyButton';
 import InlineText from '../components/InlineText';
 import RouteLine from '../components/RouteLine';
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, LOOKING_FOR, RESUME_URL } from '../data/contact';
@@ -29,6 +30,11 @@ function Hero() {
             <a className="button button--primary" href={`mailto:${EMAIL}`}>
               {EMAIL}
             </a>
+          </li>
+          {/* A mailto link does nothing without a mail app, so the address
+              can be copied here too, like in Contact. */}
+          <li>
+            <CopyButton text={EMAIL} copiedMessage="Email address copied" />
           </li>
           <li>
             <a className="button" href={RESUME_URL}>

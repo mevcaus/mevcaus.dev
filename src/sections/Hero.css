@@ -54,6 +54,12 @@
   margin-block: var(--space-32) var(--space-48);
 }
 
+/* Wide enough for "Copied" at both text sizes, so a copy doesn't push the
+   Resume button and the links sideways. */
+.hero-actions .button.js-only {
+  min-width: 5.75em;
+}
+
 @media (max-width: 640px) {
   .hero {
     padding-top: var(--space-24);
