@@ -54,9 +54,12 @@ function Work() {
         <JobEntry key={job.org} job={job} />
       ))}
 
+      {/* Titled like Stack below, so the degree doesn't read as a job. */}
       <article className="log-row">
-        <h3 className="log-title">{EDUCATION.degree}</h3>
-        <p className="log-sub">{EDUCATION.school}</p>
+        <h3 className="log-title">Education</h3>
+        <p className="log-sub">
+          {EDUCATION.degree}, {EDUCATION.school}
+        </p>
         <p className="log-meta">
           <MonthTime value={EDUCATION.end} />
         </p>
