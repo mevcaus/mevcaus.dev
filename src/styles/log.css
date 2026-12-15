@@ -1,5 +1,5 @@
-/* The log layout that Work and Projects share: dates and labels in a
-   narrow left column, the entry on the right, rows split by hairlines.
+/* The log layout that Work, Projects, and Writing share: dates and labels
+   in a narrow left column, the entry on the right, rows split by hairlines.
    Each row is the grid itself, with the heading first in the DOM so
    heading navigation lands on it. One column on small screens. */
 
@@ -34,10 +34,13 @@
   line-height: 1.4;
 }
 
+/* A post title keeps the text color, so the list reads as headings, but
+   its underline is dark enough (--text-3, not the hairline color) to say
+   it's a link. */
 .log-title-link {
   color: var(--text);
   text-decoration: underline;
-  text-decoration-color: var(--rule);
+  text-decoration-color: var(--text-3);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition: color var(--ease), text-decoration-color var(--ease);
