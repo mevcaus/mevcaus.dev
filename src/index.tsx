@@ -8,6 +8,7 @@ import './index.css';
 import './styles/controls.css';
 import './styles/rail.css';
 import './styles/log.css';
+import './styles/section.css';
 import App from './App';
 
 const container = document.getElementById('root')!;

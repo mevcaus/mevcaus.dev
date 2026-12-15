@@ -85,12 +85,12 @@ mevcaus.dev/
 │   │   ├── tokens.css          # Colors, type steps, spacing
 │   │   ├── controls.css        # Shared buttons and links
 │   │   ├── log.css             # The two column log layout
-│   │   └── rail.css            # The page rail (its stops alone below 1200px)
+│   │   ├── rail.css            # The page rail (its stops alone below 1200px)
+│   │   └── section.css         # Home sections and their headings
 │   ├── App.tsx                 # Root component with Suspense routing
 │   ├── entry-server.tsx        # The pages to prerender, for the build
 │   ├── NotFound.tsx            # 404 page
-│   ├── App.css                 # Styles for parts not rebuilt yet
-│   └── index.css               # CSS reset and base styles
+│   └── index.css               # CSS reset, base, and print styles
 ├── scripts/
 │   ├── og-image.html           # The link preview image, as a page
 │   ├── og_image.py             # Renders it to public/og-image.png

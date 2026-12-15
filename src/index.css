@@ -83,3 +83,21 @@ button:focus:not(:focus-visible) {
     scroll-behavior: auto !important;
   }
 }
+
+/* Print: no header or post footer, ink on white. */
+@media print {
+  .site-header,
+  .post-footer {
+    display: none !important;
+  }
+
+  #root {
+    display: block;
+    min-height: 0;
+  }
+
+  body {
+    background: white !important;
+    color: #15171a !important; /* --text in the light theme */
+  }
+}

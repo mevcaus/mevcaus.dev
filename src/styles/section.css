@@ -1,0 +1,18 @@
+/* A home page section (Work, Projects, Writing, Contact) and its heading.
+   Sections are one --section-gap apart, not two: each pads only its top,
+   and main pads the page's bottom once (index.css). The rail (rail.css)
+   adds the line and the heading stops. */
+
+.section {
+  padding: var(--section-gap) var(--gutter) 0;
+  max-width: var(--frame);
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: var(--fs-heading);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: var(--space-32);
+}

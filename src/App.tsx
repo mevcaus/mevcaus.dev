@@ -6,7 +6,6 @@ import {
   useLocation,
   useNavigationType,
 } from 'react-router-dom';
-import './App.css';
 import { useHashScroll } from './hooks/useHashScroll';
 import SiteHeader from './components/SiteHeader';
 import Hero from './sections/Hero';
