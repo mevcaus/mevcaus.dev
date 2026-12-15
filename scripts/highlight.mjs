@@ -19,9 +19,13 @@ const BREAKS = [
 ];
 // More places, used only on phones narrower than 390px and only inside a
 // part too wide to fit there on its own: before a dot on a name (a call, a
-// field, `.class`), between a declared type and its variable, and at the
-// spaces of a long string.
-const TIGHT_BREAKS = [/(?<=\w)(?=\.[A-Za-z_])/g, /(?<=[\w>] )(?=\w+ = )/g];
+// field, `.class`), between a declared type and its variable, before a
+// ==, !=, && or ||, and at the spaces of a long string.
+const TIGHT_BREAKS = [
+  /(?<=\w)(?=\.[A-Za-z_])/g,
+  /(?<=[\w>] )(?=\w+ = )/g,
+  /(?<= )(?=(?:[!=]=|&&|\|\|) )/g,
+];
 const LONG_STRING = 24;
 // Characters that fit a code box at 320px, less one to spare: 288px of
 // 12px Plex Mono (tokens.css) is 40 at 0.6em each. Every wider screen fits
