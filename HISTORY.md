@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 145 · Dec 15, 5:56 AM · `1cc3704`
+
+The Truckstop post's blurb now says what the post covers (Kafka, GraphQL, the 200 ms join) instead of repeating the hero's .NET and Angular line.
+
+[Open this version live](https://2208cafa.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0556-1cc3704/desktop.jpg" width="480" alt="Cycle 145 desktop, full page"> <img src="history/2026-12-15-0556-1cc3704/mobile.jpg" width="195" alt="Cycle 145 mobile, top of page">
+
+
 ## Cycle 144 · Dec 15, 5:51 AM · `439232f`
 
 On phones, code blocks in the JavaDropbox post now fade at the right edge while there is more to scroll.
