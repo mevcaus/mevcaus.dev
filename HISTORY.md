@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 201 · Dec 15, 10:51 AM · `cd5c6bf`
+
+Long code lines in the JavaDropbox post now wrap with a hanging indent instead of scrolling, so on phones the quoted findByPath call shows in full.
+
+[Open this version live](https://ba2f8ee4.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1051-cd5c6bf/desktop.jpg" width="480" alt="Cycle 201 desktop, full page"> <img src="history/2026-12-15-1051-cd5c6bf/mobile.jpg" width="195" alt="Cycle 201 mobile, top of page">
+
+
 ## Cycle 200 · Dec 15, 10:22 AM · `797cfb7`
 
 Each post now ends with a Read next link to the other post, so Truckstop post readers are pointed to the deeper JavaDropbox one.
