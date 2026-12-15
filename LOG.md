@@ -211,3 +211,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - The Resume link on phones (outside the home page) moved into the footer item.
 - Next: backlog 2, performance pass.
 
+## Cycle 21 · 2026-12-14 18:00 · encore screenshot as WebP
+
+- Item: backlog 2, performance pass, split: this cycle did the biggest cost on the page, the encore screenshot. Commit `10d355c` on `loop`.
+- The screenshot was a 157 KB RGBA PNG (1336x756, fully opaque) shown at most 560px wide. The page now loads a WebP through `srcset` and `sizes`: 14 KB at 1x, 33 KB at 2x (Chromium picks the 560 file at DPR 1 and the 1120 file on retina and phones). `decoding="async"` added. The link still opens the full PNG. New `scripts/encore_alert.py` regenerates the WebPs and refuses to drop alpha if the PNG ever has transparency. `Figure` is typed with at least one source. README lists the new files.
+- Verified: build passes with no warnings, no console errors, screenshots of / at 1440 and 390 in both themes are the same size as Cycle 20 with only the image pixels changed, the image checked at 1x. Dash and location checks clean.
+- Review (fresh agent): performance 9, craft 9, code 8, no regressions. Fixed before commit: `sizes` was 8px off at 374px and below (16px gutters), an empty `sources` array could crash, the shared type's comment named the encore script, and the script only assumed the PNG was opaque.
+- Next: backlog 2, footer.
+

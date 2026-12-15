@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 21 · Dec 14, 6:00 PM · `10d355c`
+
+The encore screenshot loads as a 14 KB or 33 KB WebP instead of a 157 KB PNG; the page looks the same.
+
+[Open this version live](https://2184c566.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1800-10d355c/desktop.jpg" width="480" alt="Cycle 21 desktop, full page"> <img src="history/2026-12-14-1800-10d355c/mobile.jpg" width="195" alt="Cycle 21 mobile, top of page">
+
+
 ## Cycle 20 · Dec 14, 5:56 PM · `04987b5`
 
 Route line, page rail, project diagrams, and the logo dot now draw in Windows High Contrast mode, and the Contact email link is a full 44px tap target.
