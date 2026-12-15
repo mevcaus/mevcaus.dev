@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 36 · Dec 14, 7:02 PM · `b803916`
+
+On wide screens a post's date sits in the left column and its title and prose in the right, so titles stay put when opened from /writing.
+
+[Open this version live](https://58b154cf.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1902-b803916/desktop.jpg" width="480" alt="Cycle 36 desktop, full page"> <img src="history/2026-12-14-1902-b803916/mobile.jpg" width="195" alt="Cycle 36 mobile, top of page">
+
+
 ## Cycle 35 · Dec 14, 6:57 PM · `e03f7f1`
 
 Tooling only: a lint step checks every project diagram fits a phone and its labels don't overlap.
