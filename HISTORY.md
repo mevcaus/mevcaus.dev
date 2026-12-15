@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 52 · Dec 14, 8:49 PM · `065143c`
+
+GitHub Actions now runs lint, the build, and the smoke test on every push; the site looks the same.
+
+[Open this version live](https://b3a7f65d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2049-065143c/desktop.jpg" width="480" alt="Cycle 52 desktop, full page"> <img src="history/2026-12-14-2049-065143c/mobile.jpg" width="195" alt="Cycle 52 mobile, top of page">
+
+
 ## Cycle 51 · Dec 14, 8:47 PM · `56e3cd1`
 
 The repo now has a browser smoke test (npm run smoke) that checks hydration, pages with JS off, 404s, and the contact form; the site looks the same.
