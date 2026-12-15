@@ -34,6 +34,7 @@
 
   /* Type steps in px, desktop first. Mobile values are below. */
   --fs-name: 56px;
+  --fs-page: 36px;     /* a post's title */
   --fs-display: 28px;  /* the email address in Contact */
   --fs-heading: 22px;
   --fs-title: 18px;
@@ -67,6 +68,7 @@
 @media (max-width: 640px) {
   :root {
     --fs-name: 40px;
+    --fs-page: 28px;
     --fs-display: 22px;
     --fs-heading: 20px;
     --fs-title: 17px;

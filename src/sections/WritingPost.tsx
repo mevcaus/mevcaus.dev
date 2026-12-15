@@ -3,6 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { POSTS } from '../data/posts';
 import type { PostBlock } from '../data/posts';
 import { formatDate } from '../utils/date';
+import './WritingPost.css';
 
 function WritingPost() {
   const { slug } = useParams<{ slug: string }>();
@@ -12,7 +13,9 @@ function WritingPost() {
     if (post) {
       document.title = `${post.title} | Mevludin Causevic`;
     }
-    return () => { document.title = 'Mevludin Causevic | Software Engineer'; };
+    return () => {
+      document.title = 'Mevludin Causevic | Software Engineer';
+    };
   }, [post]);
 
   if (!post) {
@@ -20,29 +23,27 @@ function WritingPost() {
   }
 
   return (
-    <div className="writing-page">
-      <div className="writing-toolbar no-print">
-        <Link to="/writing" className="writing-toolbar-back">&larr; Back to Writing</Link>
+    <article className="section post">
+      <header className="post-header">
+        <h1 className="post-title">{post.title}</h1>
+        <p className="post-meta">
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
+        </p>
+      </header>
+
+      <div className="post-body">
+        {post.body.map((block, i) => renderBlock(block, i))}
       </div>
 
-      <article className="writing-paper writing-article">
-        <header className="writing-article-header">
-          <h1 className="writing-article-title">{post.title}</h1>
-          <div className="writing-article-meta">
-            <time>{formatDate(post.date)}</time>
-            <div className="writing-article-tags">
-              {post.tags.map((tag) => (
-                <span key={tag} className="writing-tag">{tag}</span>
-              ))}
-            </div>
-          </div>
-        </header>
-
-        <div className="writing-article-body">
-          {post.body.map((block, i) => renderBlock(block, i))}
-        </div>
-      </article>
-    </div>
+      <p className="post-footer">
+        <Link className="text-link" to="/writing">
+          All writing
+        </Link>
+        <Link className="text-link" to="/#contact">
+          Contact
+        </Link>
+      </p>
+    </article>
   );
 }
 
@@ -51,17 +52,13 @@ function renderBlock(block: PostBlock, index: number) {
     return <p key={index}>{block.content}</p>;
   }
 
-  // so using dangerouslySetInnerHTML for the Prism output is safe here.
+  // The code HTML is highlighted ahead of time from my own posts in
+  // data/posts.ts, never from user input, so injecting it is safe.
   return (
-    <div key={index} className="writing-code-wrapper">
-      <div className="writing-code-header">
-        <span className="writing-code-dot"></span>
-        <span className="writing-code-dot"></span>
-        <span className="writing-code-dot"></span>
-        <span className="writing-code-lang">{block.filename || block.language}</span>
-      </div>
-      <div className="writing-code-shiki" dangerouslySetInnerHTML={{ __html: block.content }} />
-    </div>
+    <figure key={index} className="post-code">
+      <figcaption>{block.filename || block.language}</figcaption>
+      <div dangerouslySetInnerHTML={{ __html: block.content }} />
+    </figure>
   );
 }
 

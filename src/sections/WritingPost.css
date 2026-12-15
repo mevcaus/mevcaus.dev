@@ -1,0 +1,101 @@
+/* A post reads as one column on the page frame, in the same type as the
+   home page. Code sits on --bg-code with its file name above it. */
+
+.post-header,
+.post-body > p,
+.post-footer {
+  max-width: var(--log-body);
+}
+
+.post-title {
+  font-size: var(--fs-page);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.post-meta {
+  margin-top: var(--space-12);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--text-3);
+}
+
+.post-body {
+  margin-top: var(--space-48);
+}
+
+.post-body > p {
+  color: var(--text);
+  line-height: 1.7;
+  overflow-wrap: break-word; /* long identifiers like fileMetadataRepository.findByPath(...) */
+}
+
+.post-body > * + * {
+  margin-top: var(--space-24);
+}
+
+.post-code figcaption {
+  margin-bottom: var(--space-8);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--text-3);
+}
+
+.post-code pre {
+  padding: var(--space-16) var(--space-24);
+  overflow-x: auto;
+  background: var(--bg-code) !important; /* over Shiki's inline white */
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.post-code code {
+  font-family: inherit;
+}
+
+[data-theme='dark'] .post-code .shiki span {
+  color: var(--shiki-dark) !important;
+}
+
+/* Two of Shiki's light-plus colors miss AA on --bg-code (3.98:1 and
+   4.46:1). These darker versions of the same hues pass (5.3:1, 5.4:1). */
+[data-theme='light'] .post-code span[style*='#267F99' i] {
+  color: #1f6a80 !important;
+}
+
+[data-theme='light'] .post-code span[style*='#008000' i] {
+  color: #076f49 !important;
+}
+
+.post-footer {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-24);
+  margin-top: var(--space-48);
+}
+
+/* Code gets the full frame width (prose stays at 680px), and on phones
+   it runs to the screen edges so fewer lines need a sideways scroll. */
+@media (max-width: 640px) {
+  .post-code {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  .post-code figcaption {
+    padding-inline: var(--gutter);
+  }
+
+  .post-code pre {
+    padding: var(--space-12) var(--gutter);
+    border-radius: 0;
+    font-size: 13px;
+  }
+}
+
+/* No section headings here, so no page rail (it would end at nothing). */
+main > article.section.post::after {
+  content: none;
+}
