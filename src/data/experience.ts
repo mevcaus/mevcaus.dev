@@ -1,4 +1,5 @@
 import type { SiteLink } from './link';
+import { JAVADROPBOX_TESTS } from './projects';
 import type { LabeledParagraph } from './note';
 
 /** A month as YYYY-MM, so it can go straight into <time dateTime>. */
@@ -96,7 +97,7 @@ export const STACK: StackLine[] = [
     // The tools behind JavaDropbox's 700+ tests (projects.ts).
     label: 'Testing',
     items: ['JUnit 5', 'MockMvc', 'Testcontainers', 'Vitest', 'Playwright'],
-    proof: { href: '#javadropbox', label: '700+ tests in JavaDropbox' },
+    proof: { href: '#javadropbox', label: `${JAVADROPBOX_TESTS} tests in JavaDropbox` },
   },
   {
     label: 'Infra and tools',

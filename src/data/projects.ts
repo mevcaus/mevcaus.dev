@@ -55,6 +55,10 @@ export interface Project {
   stack: string[];
 }
 
+/** JavaDropbox's automated test count, also linked from the stack list
+    (experience.ts), so the two can't drift apart. */
+export const JAVADROPBOX_TESTS = '700+';
+
 export const GITHUB_PROFILE: SiteLink = {
   label: 'More on GitHub, including this site\'s code',
   href: GITHUB_URL,
@@ -71,7 +75,7 @@ export const PROJECTS: Project[] = [
     decisions: [
       'I kept the filesystem as the source of truth for files and PostgreSQL for ownership, versions, and audit history, so files added outside the app (scp, a mounted drive) still show up.',
       'Every POST was failing with 403. I traced it to Spring Security\'s deferred CSRF token loading, which a JSON-only SPA never triggers. I turned off the deferred loading and added an Axios interceptor that sends the token in the `X-XSRF-TOKEN` header.',
-      'It has 700+ automated tests (JUnit 5, MockMvc, Vitest, Playwright) running in GitHub Actions, and every database test runs on real PostgreSQL 15 through Testcontainers.',
+      `It has ${JAVADROPBOX_TESTS} automated tests (JUnit 5, MockMvc, Vitest, Playwright) running in GitHub Actions, and every database test runs on real PostgreSQL 15 through Testcontainers.`,
     ],
     next: {
       label: 'What I\'d change',
