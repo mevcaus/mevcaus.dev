@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 19 · Dec 14, 5:44 PM · `81b76c7`
+
+New Truckstop write-up, One Field, Eight Stops, with the route line and the load board tradeoff, linked from the Work entry.
+
+[Open this version live](https://73162217.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1744-81b76c7/desktop.jpg" width="480" alt="Cycle 19 desktop, full page"> <img src="history/2026-12-14-1744-81b76c7/mobile.jpg" width="195" alt="Cycle 19 mobile, top of page">
+
+
 ## Cycle 18 · Dec 14, 5:21 PM · `ecd7a11`
 
 Same home page; the 404 page now uses the site header and layout, shows the missing path, and links home, to writing, and to email.

@@ -16,6 +16,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 14. **Run overlap (loop setup, optional).** This run fired at 4:09 PM and, per the time box, worked until 5:22 PM. The next run fires at 5:09 PM, finds the lock, waits 10 minutes, and gives up, so as set up now about every other hourly run does nothing. If you want every run to work, either move the schedule so runs start just after :22 (for example :25), or make the deadline the next :05. Nothing changes until you say.
    Answer:
 
+15. **The Truckstop post.** Cycle 19 added a post, "One Field, Eight Stops" (`/writing/one-field-eight-stops`, preview link in HISTORY.md), written in your voice from the facts you gave. Please read it before merging. Right now it mostly repeats the home page, because that's all the loop knows. One or two of these would give it real depth, in general terms only: how did you test the phone field across all the stops? What broke or surprised you along the way? What was hardest about picking up .NET and Angular, and what helped? Skip anything you'd rather not share.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

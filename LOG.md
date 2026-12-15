@@ -188,3 +188,15 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: build passes, no console errors, screenshots of / and /nope at 1440 and 390 in both themes. Dash and location checks clean.
 - Review (fresh agent, short): ship. Fixed before commit: encoded paths like `/caf%C3%A9` now show decoded.
 - Run ended at 17:21 after cycles 9 to 18 (deadline 17:22). Next: backlog 1 if WebFetch is available, otherwise backlog 2, the Truckstop write-up.
+
+## Cycle 19 · 2026-12-14 17:44 · Truckstop write-up
+
+- Run started 17:32 (deadline 18:22). The repo access tool wasn't offered this run, but the clone in the working directory already had push access, so the run used it.
+- Item: backlog 2, the Truckstop write-up. Backlog 1 is still blocked: WebFetch timed out waiting for approval, and WebSearch found neither the JavaDropbox demo nor the GoProxy repo. Commit `81b76c7` on `loop`.
+- New post, "One Field, Eight Stops" (`/writing/one-field-eight-stops`, newest first on /writing): learning .NET and Angular on the job, the phone field's route drawn with the hero's `RouteLine` at full frame width, each stop in one plain paragraph, about 6 weeks, then "The join we didn't ship" (about 200 ms, fewer than 20 loads, the team kept showing them), the bug fixes and about 5 merge requests, and a closing line on the role he wants. Generic stop names only, with one sentence saying why. Mev's own phrase "a full lifecycle thing" is in it.
+- Post data gained `heading` and `route` block types; `renderBlock` is a typed switch, so a new block type without a case fails the type check. The Work entry for Truckstop links to the post ("The write-up").
+- `LinkTo` moved out of Projects into `src/components/LinkTo.tsx` with a shared `SiteLink` type, so Work's internal links go through the router (no reload). `RouteLine` no longer sets its own top margin; the hero and the post space it.
+- Verified: build passes with no warnings, no console errors, screenshots of /, /writing, and the post at 1440 and 390 in both themes, plus the route at 961 and no horizontal scroll at 320, 390, 961, or 1440. The Work link opens the post at the top without a reload. The hero is pixel identical apart from the moving dot. One h1 and one main. Dash and location checks clean.
+- Review (fresh agent, first draft): 10-second 6, depth 5, taste 7, copy 6, craft 8, accessibility 8, performance 9, code 8, reach-out 6 (post page scores). Fixed before commit: the description said the whole stack was learned on the job (only .NET and Angular were) and dropped "about" from 200 ms, a slogan line, a backwards 6 weeks sentence, the post ending on a disclaimer (now one clause in the route paragraph, and the post ends on the role he wants), a link label that promised more than the post has (now "The write-up"), a stray blank line, and a margin override that reached into RouteLine's CSS. Not fixable without Mev: the post mostly repeats the home page. Asked question 15 and added backlog 5 (post depth) and the phone Resume link to the accessibility pass.
+- Next: backlog 2, accessibility pass (backlog 1 needs WebFetch).
+
