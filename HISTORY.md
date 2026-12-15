@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 144 · Dec 15, 5:51 AM · `439232f`
+
+On phones, code blocks in the JavaDropbox post now fade at the right edge while there is more to scroll.
+
+[Open this version live](https://78580c96.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0551-439232f/desktop.jpg" width="480" alt="Cycle 144 desktop, full page"> <img src="history/2026-12-15-0551-439232f/mobile.jpg" width="195" alt="Cycle 144 mobile, top of page">
+
+
 ## Cycle 143 · Dec 15, 5:43 AM · `5e4a165`
 
 The code in the JavaDropbox post now lives in plain .java files highlighted at build time; the pages look the same.
