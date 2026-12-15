@@ -619,6 +619,35 @@ try {
     await clip.close();
   });
 
+  // When the clipboard refuses, the hero's Copy says "Failed" in the room
+  // kept for "Copied", so Resume and the links beside it don't move, and
+  // the status says what to do instead.
+  await test('a failed copy says so without moving the hero row', async () => {
+    const denied = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await denied.addInitScript(() => {
+      navigator.clipboard.writeText = () => Promise.reject(new Error('denied'));
+    });
+    const page = await denied.newPage();
+    await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+    await waitForReact(page);
+    const resume = page.locator('.hero-actions a[href$=".pdf"]');
+    const before = await resume.boundingBox();
+    const button = page.locator('.hero-email button.js-only');
+    await button.click();
+    const failed = await button
+      .filter({ hasText: /^Failed/ })
+      .waitFor({ timeout: 1000 })
+      .then(() => true, () => false);
+    expect(failed, `after a refused copy it says "${await button.textContent()}"`);
+    const name = await button.evaluate((el) => el.textContent);
+    expect(name === 'Failed to copy email address', `its name is "${name}"`);
+    const status = await page.locator('.hero-email [role="status"]').textContent();
+    expect((status ?? '').startsWith('Copy failed.'), `the status says "${status}"`);
+    const after = await resume.boundingBox();
+    expect(before?.x === after?.x && before?.y === after?.y, `Resume moved from ${JSON.stringify(before)} to ${JSON.stringify(after)}`);
+    await denied.close();
+  });
+
   // The rail is scoped to sections that follow the hero, so a wrapper
   // around them would hide it without an error.
   await test('the page rail draws on the home page only', async () => {

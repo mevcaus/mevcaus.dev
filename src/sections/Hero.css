@@ -55,9 +55,9 @@
 }
 
 /* The email and its Copy link, closer to each other than to the rest.
-   The second track is wide enough for "Copied" at both text sizes, so a
-   copy doesn't push Resume and the links sideways, while the link keeps
-   its own width and its focus ring hugs the word. */
+   The second track is wide enough for "Copied" and "Failed" at both text
+   sizes, so a copy doesn't push Resume and the links sideways, while the
+   link keeps its own width and its focus ring hugs the word. */
 .hero-email {
   display: grid;
   grid-template-columns: auto minmax(calc(3.5 * var(--fs-small)), auto);

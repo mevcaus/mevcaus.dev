@@ -60,7 +60,7 @@
 }
 
 /* A Copy button drawn as a link (CopyButton's link look) reads as a status
-   while it says "Copied" or "Copy failed", not as a link with that name.
+   while it says "Copied" or "Failed", not as a link with that name.
    One selector more specific than :hover, so hovering doesn't bring the
    accent back. */
 .text-link[data-state]:not([data-state='idle']) {

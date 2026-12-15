@@ -19,7 +19,7 @@
   text-underline-offset: 6px;
 }
 
-/* Room for "Copied" so the button doesn't change width. */
+/* Room for "Copied" and "Failed" so the button doesn't change width. */
 .contact-email .button {
   min-width: 96px;
 }

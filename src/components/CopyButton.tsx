@@ -35,7 +35,10 @@ function CopyButton({ text, what, copiedMessage, look = 'button' }: CopyButtonPr
     setCopies((n) => n + 1);
   };
 
-  const label = { idle: 'Copy', copied: 'Copied', failed: 'Copy failed' }[state];
+  // "Failed", not "Copy failed": it replaces the word "Copy" that was just
+  // clicked, and it fits the room kept for "Copied", so nothing beside it
+  // moves. The status line below says what to do instead.
+  const label = { idle: 'Copy', copied: 'Copied', failed: 'Failed' }[state];
   // A live region speaks only when its text changes, so a second copy within
   // 2 seconds adds or drops a trailing no-break space to be heard again.
   const announcement =
@@ -55,6 +58,7 @@ function CopyButton({ text, what, copiedMessage, look = 'button' }: CopyButtonPr
       >
         {label}
         {state === 'idle' && <span className="visually-hidden"> {what}</span>}
+        {state === 'failed' && <span className="visually-hidden"> to copy {what}</span>}
       </button>
       <span className="visually-hidden" role="status">
         {announcement}
