@@ -33,7 +33,7 @@ export const JOBS: Job[] = [
     start: '2025-02',
     end: '2026-12',
     paragraphs: [
-      'I built a support assistant for the help desk team, on my own, in about a month. Coworkers ask it questions, and it answers from past tickets and KB articles.',
+      'I built a support assistant for the help desk team in about a month.',
     ],
     link: { href: '#support-assistant', label: 'How I built it' },
   },
