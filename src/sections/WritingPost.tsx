@@ -5,6 +5,7 @@ import { POSTS } from '../data/posts';
 import { PROJECTS } from '../data/projects';
 import type { PostBlock } from '../data/posts';
 import { formatDate } from '../utils/date';
+import { labelCodeBlock } from '../utils/codeBlock';
 import { githubRepoUrl } from '../data/contact';
 import { NAME, SITE_TITLE, pageTitle } from '../data/site';
 import RouteLine from '../components/RouteLine';
@@ -98,15 +99,22 @@ function renderBlock(block: PostBlock, index: number): ReactElement {
           <RouteLine stops={block.stops} label={block.label} showLabel />
         </div>
       );
-    case 'code':
+    case 'code': {
       // The code HTML is highlighted at build time from my own snippets in
-      // data/snippets, never from user input, so injecting it is safe.
+      // data/snippets, never from user input, so injecting it is safe. Its
+      // tab stop takes the caption as its name. A page shows one post, so
+      // the block's index is a unique id.
+      const captionId = `post-code-${index}`;
       return (
         <figure key={index} className="post-code">
-          <figcaption>{block.filename || block.language}</figcaption>
-          <div className="post-code-frame" dangerouslySetInnerHTML={{ __html: block.content }} />
+          <figcaption id={captionId}>{block.filename || block.language}</figcaption>
+          <div
+            className="post-code-frame"
+            dangerouslySetInnerHTML={{ __html: labelCodeBlock(block.content, captionId) }}
+          />
         </figure>
       );
+    }
   }
 }
 
