@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 96 · Dec 15, 1:05 AM · `6b2b033`
+
+Repo only: post code blocks now take their colors from CSS variables, with no important overrides; the posts look the same.
+
+[Open this version live](https://c65ef3ce.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0105-6b2b033/desktop.jpg" width="480" alt="Cycle 96 desktop, full page"> <img src="history/2026-12-15-0105-6b2b033/mobile.jpg" width="195" alt="Cycle 96 mobile, top of page">
+
+
 ## Cycle 95 · Dec 15, 1:02 AM · `be485cd`
 
 Repo only: measured preloading the mono font (first paint 60 ms later, no layout gain), kept it out, and wrote the numbers into prerender.mjs.
