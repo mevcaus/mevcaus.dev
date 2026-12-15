@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 81 · Dec 14, 11:42 PM · `6e05ea3`
+
+The encore screenshot's caption now just says what it shows, a restock alert from the current version, so the paragraph under it is the only place that says it was built for one Discord server.
+
+[Open this version live](https://201d1c54.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2342-6e05ea3/desktop.jpg" width="480" alt="Cycle 81 desktop, full page"> <img src="history/2026-12-14-2342-6e05ea3/mobile.jpg" width="195" alt="Cycle 81 mobile, top of page">
+
+
 ## Cycle 80 · Dec 14, 11:38 PM · `d9db8ae`
 
 Two line labels in the left column now split evenly, so the support assistant's reads "Internal tool / at Boise State" instead of leaving "State" alone.

@@ -31,6 +31,12 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 19. **Two lines in your JavaDropbox post (optional).** In "Two Sources of Truth, Zero Reconciliation", two paragraphs open with a fragment that reads like a lost subheading: "Startup reconciliation scan." and "Java WatchService for real-time sync." The loop could make them "The first was a startup reconciliation scan: ..." and "The second was Java's `WatchService`: ...". A reviewer also flagged "hiding in plain sight" and "the kind of thing that ages poorly" as stock phrases. It's your writing, so the loop won't touch it unless you say which of these to change.
    Answer:
 
+20. **encore: variants that don't track stock (optional).** The Discord screenshot on the site shows an alert saying "This variant does not track inventory, so it reads as available whether or not stock exists. Checkout may still refuse." A reviewer pointed out that's a real edge case you handled, but no bullet explains it. If you remember, one line on what you decided and why (alert anyway with a warning, rather than skip those variants?) would make a strong bullet.
+   Answer:
+
+21. **encore: "hardened systemd unit" (optional).** The encore entry says you run it "under a hardened systemd unit". Engineers will ask what that means. Which settings did you use (for example a dedicated user, `NoNewPrivileges`, `ProtectSystem=strict`, `PrivateTmp`)? Name two or three and the loop will put them in, or say so if "hardened" should go.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

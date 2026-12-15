@@ -683,3 +683,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all 18 smoke checks and 29 unit tests pass, screenshots of / and /writing at 1440 and 390 in both themes with no console errors, crops of the encore and support assistant entries at 1440 and 1000 in both themes. Dash check clean (run with `LC_ALL=C.UTF-8`; the default locale makes `grep -P` reject `\x{2013}`).
 - Review (fresh agent): taste 8, craft 8, code 8, ship. Adopted: the comment no longer quotes the label, so it can't go stale when the copy changes. Not taken: a non-breaking space in "Boise State" for browsers without balance (the site's floor is already Safari 17.5, which has it). Added to backlog: the encore caption and the paragraph under it both say "built for one Discord server"; the "20,000+ tickets" label can read as the question line's; encore's label splits mid-phrase (low).
 - Next: the encore caption.
+
+## Cycle 81 · 2026-12-14 23:40 · encore caption says it once
+
+- Item: backlog 1, the encore caption repeats the next line (from the Cycle 80 review). Commit `6e05ea3` on `loop`. One string in `projects.ts`.
+- The screenshot's caption was "An alert from the current version, built for one Discord server." and the "What I'm changing" paragraph right under it opens "It was built for one Discord server." The caption is now "A restock alert from the current version.", which is what the picture shows (the embed is labeled RESTOCK). The one-server fact stays in the paragraph, where it sets up the rebuild. Alt text unchanged.
+- Verified: lint and build pass with no warnings, all 18 smoke checks and 29 unit tests pass, screenshots of / and /writing at 1440 and 390 in both themes with no console errors, crops of the figure, caption, and paragraph at 1440 and 390 in both themes. Dash check clean.
+- Review (fresh agent): copy 8, ship, "a small, correct cut of duplicated copy". Its other notes: the screenshot shows a "stock not tracked" warning no bullet explains, and "hardened systemd unit" names no setting; both need Mev's facts, so they're questions 20 and 21. Added to backlog: the figure is unreadable at 390 and nothing says it opens full size.
+- Next: the tickets label in the support assistant diagram.
