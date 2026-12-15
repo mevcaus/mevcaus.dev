@@ -5,16 +5,10 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mqeogppb';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-interface Fields {
-  name: string;
-  email: string;
-  message: string;
-}
-
-const EMPTY: Fields = { name: '', email: '', message: '' };
-
+// The fields are uncontrolled and read when the form is sent. The page is
+// prerendered, so someone can type before React hydrates it, and that text
+// is what should go out.
 function ContactForm() {
-  const [fields, setFields] = useState<Fields>(EMPTY);
   const [status, setStatus] = useState<Status>('idle');
   const sentRef = useRef<HTMLParagraphElement>(null);
 
@@ -24,18 +18,12 @@ function ContactForm() {
     if (status === 'sent') sentRef.current?.focus();
   }, [status]);
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFields((prev) => ({ ...prev, [name]: value }));
-  };
-
   const sending = status === 'sending';
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (sending) return;
+    const fields = Object.fromEntries(new FormData(e.currentTarget));
     setStatus('sending');
     try {
       const res = await fetch(FORMSPREE_ENDPOINT, {
@@ -44,7 +32,6 @@ function ContactForm() {
         body: JSON.stringify(fields),
       });
       if (!res.ok) throw new Error(`Formspree returned ${res.status}`);
-      setFields(EMPTY);
       setStatus('sent');
     } catch {
       setStatus('error');
@@ -77,8 +64,6 @@ function ContactForm() {
             type="text"
             name="name"
             autoComplete="name"
-            value={fields.name}
-            onChange={handleChange}
             required
           />
         </label>
@@ -89,8 +74,6 @@ function ContactForm() {
             type="email"
             name="email"
             autoComplete="email"
-            value={fields.email}
-            onChange={handleChange}
             required
           />
         </label>
@@ -101,8 +84,6 @@ function ContactForm() {
           className="form-input form-textarea"
           name="message"
           rows={5}
-          value={fields.message}
-          onChange={handleChange}
           required
         />
       </label>
