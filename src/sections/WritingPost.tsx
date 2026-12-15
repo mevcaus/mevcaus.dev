@@ -2,8 +2,10 @@ import { useEffect } from 'react';
 import type { ReactElement } from 'react';
 import { Link, Redirect } from '../router';
 import { POSTS } from '../data/posts';
+import { PROJECTS } from '../data/projects';
 import type { PostBlock } from '../data/posts';
 import { formatDate } from '../utils/date';
+import { githubRepoUrl } from '../data/contact';
 import { SITE_TITLE, pageTitle } from '../data/site';
 import RouteLine from '../components/RouteLine';
 import InlineText from '../components/InlineText';
@@ -26,6 +28,9 @@ function WritingPost({ slug }: { slug: string }) {
     return <Redirect to="/writing" />;
   }
 
+  const project = PROJECTS.find((p) => p.id === post.project);
+  const repo = project && 'repo' in project.source ? project.source.repo : null;
+
   return (
     <article className="section post">
       <header className="post-header">
@@ -41,6 +46,11 @@ function WritingPost({ slug }: { slug: string }) {
 
       <HiringAsk>
         <p className="post-links">
+          {project && repo && (
+            <a className="text-link" href={githubRepoUrl(repo)}>
+              {project.name} on GitHub
+            </a>
+          )}
           <Link className="text-link" to="/writing">
             All writing
           </Link>

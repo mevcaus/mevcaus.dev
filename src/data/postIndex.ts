@@ -7,6 +7,9 @@ export interface PostMeta {
   title: string;
   date: string;
   description: string;
+  /** The id of the project (projects.ts) the post is about. If it has a
+      public repo, the post links it at its end. */
+  project?: string;
 }
 
 export const POST_INDEX = [
@@ -23,6 +26,7 @@ export const POST_INDEX = [
     date: '2026-07-01',
     description:
       'How JavaDropbox handles file metadata when the filesystem and the database disagree.',
+    project: 'javadropbox',
   },
 ] as const satisfies readonly PostMeta[];
 
