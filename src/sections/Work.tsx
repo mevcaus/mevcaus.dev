@@ -8,6 +8,20 @@ function MonthTime({ value }: { value: Month }) {
   return <time dateTime={value}>{formatMonth(value)}</time>;
 }
 
+// A fragment, not a wrapper: each paragraph is its own item in the row's
+// grid.
+function LogText({ paragraphs }: { paragraphs: string[] }) {
+  return (
+    <>
+      {paragraphs.map((text) => (
+        <p key={text} className="log-text">
+          {text}
+        </p>
+      ))}
+    </>
+  );
+}
+
 // Each entry is the grid itself: the heading comes first in the DOM, so
 // heading navigation lands on it, and CSS moves the dates into the left
 // column on wide screens.
@@ -20,11 +34,7 @@ function JobEntry({ job }: { job: Job }) {
         <MonthTime value={job.start} /> to{' '}
         {job.end ? <MonthTime value={job.end} /> : 'Present'}
       </p>
-      {job.paragraphs.map((text) => (
-        <p key={text} className="log-text">
-          {text}
-        </p>
-      ))}
+      <LogText paragraphs={job.paragraphs} />
       {job.link && (
         <p className="log-link">
           <LinkTo link={job.link} />
@@ -50,7 +60,7 @@ function Work() {
         <p className="log-meta">
           <MonthTime value={EDUCATION.end} />
         </p>
-        <p className="log-text">{EDUCATION.note}</p>
+        <LogText paragraphs={EDUCATION.paragraphs} />
       </article>
 
       <div className="log-row">

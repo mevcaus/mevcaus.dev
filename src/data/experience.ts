@@ -53,14 +53,17 @@ export interface Degree {
   degree: string;
   school: string;
   end: Month;
-  note: string;
+  paragraphs: string[];
 }
 
 export const EDUCATION: Degree = {
   degree: 'BS in Computer Science',
   school: 'Boise State University',
   end: '2026-12',
-  note: 'Dean\'s List with Highest Honors four straight terms, Fall 2024 to Spring 2026. 3.79 major GPA.',
+  paragraphs: [
+    'Dean\'s List with Highest Honors four straight terms, Fall 2024 to Spring 2026. 3.79\u00a0major\u00a0GPA.',
+    'I started in economics, where a mentor got me into coding. I taught myself, went through Hack Reactor, and then made computer science my major. I\'m a first-generation college\u00a0student.',
+  ],
 };
 
 export interface StackLine {
