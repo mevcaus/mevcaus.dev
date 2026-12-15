@@ -455,7 +455,8 @@ try {
 
   // On wide screens a post's date column hangs beside the body (see
   // WritingPost.css), which is safe only while it ends above the first code
-  // box or route, since those run the full width.
+  // box or route, since those run the full width. Its links' tap areas
+  // grow 44px tall down into the gap below their line, so they count too.
   await test("a post's date column clears the first full-width block", async () => {
     const page = await context.newPage();
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -465,7 +466,10 @@ try {
         const aside = document.querySelector('.post-aside > :last-child');
         const wide = document.querySelector('.post-body > :is(.post-code, .post-route)');
         if (!aside || !wide) return Infinity;
-        return wide.getBoundingClientRect().top - aside.getBoundingClientRect().bottom;
+        const bottoms = [...document.querySelectorAll('.post-aside .meta-link')].map(
+          (link) => link.getBoundingClientRect().top + 44,
+        );
+        return wide.getBoundingClientRect().top - Math.max(aside.getBoundingClientRect().bottom, ...bottoms);
       });
       expect(gap >= 24, `${post}: date column ends ${gap}px above the first full-width block`);
     }

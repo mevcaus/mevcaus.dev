@@ -1,5 +1,4 @@
 import { githubRepoUrl } from '../data/contact';
-import './RepoLink.css';
 
 /**
  * A public repo named in small type (mevcaus/JavaDropbox), linked so the code

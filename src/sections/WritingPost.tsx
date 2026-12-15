@@ -5,7 +5,7 @@ import { PROJECTS } from '../data/projects';
 import type { PostBlock } from '../data/posts';
 import { formatDate } from '../utils/date';
 import { labelCodeBlock } from '../utils/codeBlock';
-import { OPEN_TO, githubRepoUrl } from '../data/contact';
+import { EMAIL, OPEN_TO, githubRepoUrl } from '../data/contact';
 import { NAME, SITE_TITLE, pageTitle } from '../data/site';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import RouteLine from '../components/RouteLine';
@@ -56,10 +56,18 @@ function WritingPost({ slug }: { slug: string }) {
               </>
             )}
           </p>
-          {/* What I'm looking for, before the ask at the end, for someone
-              who came for the post and may not get that far. */}
+          {/* What I'm looking for and where to write, before the ask at the
+              end, for someone who came for the post and may not get that
+              far. */}
           <p className="post-open">
             <InlineText text={OPEN_TO} />
+            <br />
+            {/* "Email" in plain text, so the address doesn't read as a
+                second repo link on posts that have one. */}
+            Email{' '}
+            <a className="link meta-link" href={`mailto:${EMAIL}`}>
+              {EMAIL}
+            </a>
           </p>
         </div>
       </header>

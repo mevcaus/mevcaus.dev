@@ -23,9 +23,10 @@
   color: var(--text-3);
 }
 
-/* The repo sits on the line under the date, so its tap area grows down into
-   the gap below instead of over the date. */
-.post-meta .meta-link::after {
+/* The repo sits on the line under the date and the email under what I'm
+   looking for, so their tap areas grow down into the gap below instead of
+   over the line above. */
+.post-aside .meta-link::after {
   inset: 0 0 calc(1lh - 44px);
 }
 
@@ -244,10 +245,10 @@
     grid-column: 1;
     grid-row: 1;
     margin-top: 0;
-    /* Lines after the date (a post's repo, what I'm looking for) hang
-       beside the body's first paragraph instead of making the row taller,
-       so the body starts at the same height on every post. The smoke test
-       checks they end above the first full-width block. */
+    /* Lines after the date (a post's repo, what I'm looking for, the
+       email) hang beside the body's first paragraph instead of making the
+       row taller, so the body starts at the same height on every post. The
+       smoke test checks they end above the first full-width block. */
     height: 1lh;
   }
 
