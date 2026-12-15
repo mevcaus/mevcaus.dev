@@ -52,7 +52,7 @@
      can't make the line run past the last stop. */
   .hero ~ .section:not(:has(~ .section))::after {
     bottom: auto;
-    height: calc(var(--section-gap) + var(--fs-heading) * 0.6);
+    height: calc(var(--section-gap) + var(--fs-section) * 0.6);
   }
 
   .section-title {

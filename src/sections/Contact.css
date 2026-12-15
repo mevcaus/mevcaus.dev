@@ -12,7 +12,7 @@
 .contact-email a {
   display: flex;
   align-items: center;
-  min-height: 44px; /* 22px type on phones is only 35px tall */
+  min-height: 44px; /* 20px type on phones is only 32px tall */
   font-size: var(--fs-display);
   font-weight: 600;
   letter-spacing: -0.01em;
