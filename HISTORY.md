@@ -6,6 +6,69 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 185 · Dec 15, 9:14 AM · `5f003e6`
+
+Screen readers now hear a second email copy too: the hidden status text changes on every copy (the page is unchanged).
+
+[Open this version live](https://a4f4b040.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0914-5f003e6/desktop.jpg" width="480" alt="Cycle 185 desktop, full page"> <img src="history/2026-12-15-0914-5f003e6/mobile.jpg" width="195" alt="Cycle 185 mobile, top of page">
+
+
+## Cycle 184 · Dec 15, 9:13 AM · `2533de7`
+
+The section gap now comes from the spacing scale (96px desktop, 64px phones) instead of repeating the numbers; every page is pixel-identical.
+
+[Open this version live](https://7331691f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0913-2533de7/desktop.jpg" width="480" alt="Cycle 184 desktop, full page"> <img src="history/2026-12-15-0913-2533de7/mobile.jpg" width="195" alt="Cycle 184 mobile, top of page">
+
+
+## Cycle 183 · Dec 15, 9:10 AM · `a62af8c`
+
+When JS is blocked by an extension or a CSP, the hero's route dot now sits on Angular, filled, as it already did with JS off (normal pages unchanged).
+
+[Open this version live](https://50ff12ec.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0910-a62af8c/desktop.jpg" width="480" alt="Cycle 183 desktop, full page"> <img src="history/2026-12-15-0910-a62af8c/mobile.jpg" width="195" alt="Cycle 183 mobile, top of page">
+
+
+## Cycle 182 · Dec 15, 9:06 AM · `3094863`
+
+Removed CSS that matched nothing (a post link rule) and five repeats of the global list reset; every page is pixel-identical.
+
+[Open this version live](https://cef31b8b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0906-3094863/desktop.jpg" width="480" alt="Cycle 182 desktop, full page"> <img src="history/2026-12-15-0906-3094863/mobile.jpg" width="195" alt="Cycle 182 mobile, top of page">
+
+
+## Cycle 181 · Dec 15, 9:03 AM · `c4f79ce`
+
+The email copy button now says Copied for 2 seconds after the latest click instead of flipping back 2 seconds after the first, with a smoke test for it.
+
+[Open this version live](https://e9c4695c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0903-c4f79ce/desktop.jpg" width="480" alt="Cycle 181 desktop, full page"> <img src="history/2026-12-15-0903-c4f79ce/mobile.jpg" width="195" alt="Cycle 181 mobile, top of page">
+
+
+## Cycle 180 · Dec 15, 8:58 AM · `0d6de23`
+
+The router and the 404 page now share one tested safeDecode helper instead of two copies (the page is unchanged).
+
+[Open this version live](https://45bd4d08.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0858-0d6de23/desktop.jpg" width="480" alt="Cycle 180 desktop, full page"> <img src="history/2026-12-15-0858-0d6de23/mobile.jpg" width="195" alt="Cycle 180 mobile, top of page">
+
+
+## Cycle 179 · Dec 15, 8:57 AM · `4abf00f`
+
+A post now names its project with a ProjectId type, so a misspelled id fails to compile instead of silently dropping the repo link (the page is unchanged).
+
+[Open this version live](https://1f045075.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0857-4abf00f/desktop.jpg" width="480" alt="Cycle 179 desktop, full page"> <img src="history/2026-12-15-0857-4abf00f/mobile.jpg" width="195" alt="Cycle 179 mobile, top of page">
+
+
 ## Cycle 177 · Dec 15, 8:52 AM · `57a9a02`
 
 A stale tsconfig.tsbuildinfo is no longer tracked in the repo, and .gitignore keeps it out (the page is unchanged).

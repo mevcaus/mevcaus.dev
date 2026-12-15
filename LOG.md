@@ -1435,3 +1435,53 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Code quality 8 ("unusually careful work for a new grad"; held back by small leftovers and dense comments). It confirmed `tsc` and `eslint .` are clean, every dependency is used and in the right list, and CI has no gap that would let a broken build pass.
 - Added to backlog, at the top: a post's `project` is an untyped string (a typo drops the repo link silently; a `ProjectId` union would make it a type error); the safe-decode helper is written twice (`routes.ts`, `NotFound.tsx`); CopyButton's "Copied" resets 2s after the first click, not the latest; dead CSS (a `.post-body > p .link` rule and five repeats of the global `list-style: none`); the route's no-JS fallback uses `(scripting: none)`, which `controls.css` itself says misses JS blocked by an extension; two spacing tokens unused while their values are hard-coded.
 - Next: a post's project id gets a type.
+
+## Cycle 179 · 2026-12-15 08:57 · a post's project id is a type
+
+- Item: backlog 1, a post's project is an untyped string (from the Cycle 178 critique). Commit `4abf00f` on `loop`.
+- `projects.ts` now exports `ProjectId` (`'javadropbox' | 'support-assistant' | 'encore' | 'goproxy'`); `Project.id` and `PostMeta.project` both use it (a type-only import, so no runtime cycle). Checked: `project: 'javadropbx'` now fails `tsc` with "Did you mean 'javadropbox'?". The smoke check that was there to catch a renamed id now says the type catches that and it checks the link itself.
+- Verified: typecheck, lint, and build pass with no warnings, smoke checks and 44 unit tests pass, prerendered HTML of all four pages unchanged. No visible change, so no reviewer.
+
+## Cycle 180 · 2026-12-15 08:58 · one safe decode helper
+
+- Item: backlog 2, the safe-decode helper is written twice (from the Cycle 178 critique). Commit `0d6de23` on `loop`.
+- `routes.ts` exports `safeDecode` (with a doc comment and an example of each case), used for the post slug and by `NotFound` for the path it shows; `readablePath` is gone and its comment moved to the call. Two new unit tests (46 now): a whole path decodes, and bad encoding comes back as is.
+- Verified: typecheck, lint, and build pass with no warnings, smoke checks (including the 404) and 46 unit tests pass, prerendered HTML unchanged. No visible change, so no reviewer.
+
+## Cycle 181 · 2026-12-15 09:02 · the copy button's reset follows the latest click
+
+- Item: backlog 1, CopyButton resets after the first click, not the latest (from the Cycle 178 critique). Commit `c4f79ce` on `loop`.
+- A second click while the button said "Copied" set the same state, so the 2 second reset effect didn't restart and the label flipped back to "Copy" 2 seconds after the first click. A `copies` counter, bumped after both the copied and the failed branch, is now in the effect's deps. New smoke test: with clipboard permissions, click, wait for "Copied", check the clipboard holds the address the page's mailto link uses, click again 1.5s later, and expect "Copied" 1s after that. With the old component it fails (checked). README's smoke paragraph mentions it.
+- Verified: typecheck, lint, and build pass with no warnings, smoke checks and 46 unit tests pass, prerendered HTML unchanged (the label only changes after a click). Dash check clean.
+- Review (fresh agent, diff only): craft 8, accessibility 7, code 8, "fine to ship"; the counter is clearer than keying state on an object, which a later edit could "simplify" back into the bug. Adopted before commit: the clipboard check (`clipboard-read` was granted but unused). Added to backlog: a second copy within 2s leaves the status text the same, so screen readers don't announce it again (was already so).
+
+## Cycle 182 · 2026-12-15 09:05 · CSS that did nothing is gone
+
+- Item: backlog 1, dead CSS (from the Cycle 178 critique). Commit `3094863` on `loop`.
+- Removed `.post-body > p .link` and its comment from `WritingPost.css` (post paragraphs render only `code` and `span.nowrap`; Playwright counted 0 matches on both posts), and `list-style: none` from `.site-footer-links`, `.project-decisions`, `.project-links`, `.contact-links`, and `.not-found-links` (all `ul`, checked in the built pages, and `index.css` already resets every `ul, ol`; no other `list-style` or `::marker` rule in `src`).
+- Verified: lint and build pass with no warnings, smoke checks pass, no console errors. Full-page screenshots of all four routes at 1440 and 390 in both themes are pixel-identical to Cycle 169's; the 404 at 390 looked right. No visible change, so no reviewer.
+
+## Cycle 183 · 2026-12-15 09:10 · the route dot parks when JS is blocked
+
+- Item: backlog 1, the route's no-JS fallback misses blocked JS (from the Cycle 178 critique). Commit `a62af8c` on `loop`.
+- `RouteLine.css` parked the dot on the last stop under `(prefers-reduced-motion: reduce), (scripting: none)`. With JS enabled but blocked (an extension, a CSP), `scripting: none` doesn't match, so the dot sat on Salesforce and Angular stayed unfilled. The reduced-motion block now has one job, and the no-JS case is two rules under `:root:not([data-theme])`, the signal `controls.css` already uses (only the inline script in index.html sets it, before first paint). Checked in Chromium with the bundle and the inline script blocked: before, the dot was at x 238 with the last stop unfilled; after, at x 1203 (Angular) and filled, at 1440 and 390. Also checked JS off (screenshot crop) and reduced motion: both still parked and filled.
+- Verified: lint and build pass with no warnings, smoke checks pass, no console errors; normal-page screenshots of / and the Truckstop post at 1440 and 390 in both themes are pixel-identical to Cycle 169's (one 1px difference in a post top shot was the dot mid-travel). Dash check clean.
+- Review (fresh agent, diff only): craft 9, code 8, "fine to ship"; checked specificity against `.route--started .route-dot`, the folded layout's variables, forced colors, dark mode without data-theme (`light-dark()` follows the system), and no flash (the inline script runs before the stylesheet). Adopted before commit: drop the now redundant `(scripting: none)` and a clearer comment.
+
+## Cycle 184 · 2026-12-15 09:11 · the section gap uses the spacing scale
+
+- Item: backlog 1, unused spacing tokens (from the Cycle 178 critique). Commit `2533de7` on `loop`.
+- `--space-64` and `--space-96` in `tokens.css` were read by nothing, while `--section-gap` hard-coded 96px (and 64px at 640px and below) a few lines down. `--section-gap` now reads `var(--space-96)` and `var(--space-64)`, so every step on the 4px scale is in use.
+- Verified: lint and build pass with no warnings, smoke checks pass, no console errors; full-page screenshots of all four routes at 1440 and 390 in both themes are pixel-identical to Cycle 169's. No visible change, so no reviewer.
+
+## Cycle 185 · 2026-12-15 09:13 · a repeat copy is announced
+
+- Item: backlog 1, a repeat copy isn't announced (from the Cycle 181 review). Commit `5f003e6` on `loop`.
+- A live region is read out only when its text changes, and a second copy within 2 seconds left the `role="status"` text as "Email address copied", so a screen reader user heard nothing. The status text now gains or drops a trailing no-break space on alternate copies (from the `copies` count added in Cycle 181); idle stays empty. The copy smoke test now also checks the status text after the second copy differs from the first but reads the same trimmed. With the old component it fails ("the status went from ... to ..."), checked.
+- Verified: typecheck, lint, and build pass with no warnings, smoke checks and 46 unit tests pass, prerendered HTML unchanged (the status is empty until a click and visually hidden). No visible change, so no reviewer.
+
+## Cycle 186 · 2026-12-15 09:16 · critique pass (the CSS)
+
+- The backlog was back to items blocked on Mev or conditional, so a short critique pass on the CSS alone (fresh agent, cross-checked against the TSX). Nothing pushed to `loop`.
+- Added to backlog, at the top: the header mark snaps to the accent on hover while the nav links beside it fade (it shares their hover rule but not their `transition`); code block sizes 14px and 13px are hard-coded outside the type scale; the rail's stop size and border width copy the route's `--stop` and `--line` instead of sharing a token; an `a:focus:not(:focus-visible)` outline reset is dead in the browsers `light-dark()` already requires.
+- Next: the header mark's hover transition.
