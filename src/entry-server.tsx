@@ -37,6 +37,8 @@ export const PAGES: readonly Page[] = [
     url: '/writing',
     file: 'writing.html',
     title: pageTitle('Writing'),
+    description:
+      "Write-ups on things I've built and the calls I made along the way, from Truckstop and my own projects.",
     lazy: 'src/sections/WritingList.tsx',
   },
   ...POST_INDEX.map((post) => ({
