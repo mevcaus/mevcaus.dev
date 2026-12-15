@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <title>og-image</title>
 <!-- The 1200x630 link preview. Regenerate public/og-image.png with
-     python3 scripts/og_image.py after npm ci. -->
+     python3 scripts/og_image.py after npm ci, then bump the ?v= on og:image
+     and twitter:image in index.html so LinkedIn and Slack fetch it again.
+     The alt text there says what this card says. -->
 <style>
   @font-face { font-family: 'Plex Sans'; font-weight: 400; src: url('../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); }
   @font-face { font-family: 'Plex Sans'; font-weight: 600; src: url('../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); }
   @font-face { font-family: 'Plex Mono'; font-weight: 400; src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; background: #f7f7f5; color: #15171a; font-family: 'Plex Sans', sans-serif; }
-  .frame { position: absolute; inset: 72px 88px; display: flex; flex-direction: column; }
+  .frame { position: absolute; inset: 56px 88px 64px; display: flex; flex-direction: column; }
   .mark { font-family: 'Plex Mono', monospace; font-size: 24px; color: #4a4f57; display: flex; align-items: center; gap: 14px; }
-  h1 { margin-top: 48px; font-size: 104px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
-  .lead { margin-top: 24px; font-size: 38px; line-height: 1.35; color: #4a4f57; max-width: 980px; }
+  h1 { margin-top: 40px; font-size: 104px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+  .lead { margin-top: 20px; font-size: 38px; line-height: 1.35; color: #4a4f57; max-width: 980px; }
   /* Stops evenly spaced from the text's left edge to its right edge.
      Labels alternate below and above the line so 22px mono fits. */
   .route { margin-top: auto; margin-bottom: 34px; position: relative; display: flex; justify-content: space-between; list-style: none; }
@@ -39,7 +41,7 @@
       mevcaus.dev
     </p>
     <h1>Mev Causevic</h1>
-    <p class="lead">Software engineering intern at Truckstop. Looking for a new grad backend or full-stack role starting early 2027.</p>
+    <p class="lead">Software engineering intern at Truckstop.<br>Looking for a new grad backend or full-stack role starting&nbsp;early&nbsp;2027, anywhere&nbsp;in&nbsp;the&nbsp;US.</p>
     <ol class="route">
       <li><span class="stop"></span><span class="label">Salesforce</span></li>
       <li><span class="stop"></span><span class="label">database</span></li>

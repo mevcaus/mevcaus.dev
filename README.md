@@ -1,6 +1,6 @@
 # mevcaus.dev
 
-My personal site. I'm Mev Causevic, a software engineering intern at Truckstop (BS in Computer Science, Boise State University, December 2026), looking for a new grad backend or full-stack role starting early 2027.
+My personal site. I'm Mev Causevic, a software engineering intern at Truckstop (BS in Computer Science, Boise State University, December 2026), looking for a new grad backend or full-stack role starting early 2027, anywhere in the US.
 
 Live site: [mevcaus.dev](https://mevcaus.dev)
 
