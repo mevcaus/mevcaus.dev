@@ -982,3 +982,9 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all smoke checks and 33 unit tests pass, no console errors, screenshots of the post and / at 1440 and 390 in both themes. Dash check clean.
 - Review (fresh agent, on a first caption "(generic names, since the real ones are Truckstop's)"): copy 7, better; it pointed out that Salesforce, Kafka, GraphQL, and Angular are real names, so "generic names" overstated it. Reworded before commit.
 - Next: education row wraps (low), then the direction cue at the route's turn (low).
+
+## Cycle 119 · 2026-12-15 03:20 · pretty wrapping tried and reverted
+
+- Item: education row wraps (low, from the Cycle 115 review). Nothing pushed to `loop`.
+- Tried `text-wrap: pretty` on `.log-text` (Work, Projects, Writing, Contact). At 1440 it fixed "college student." but split "Fall 2024 to Spring / 2026.", broke "first- / generation" at the hyphen, and pushed "for everyone." in the load board paragraph onto its own line. Reverted before commit; the backlog item now says what to try instead (only that row, keeping "Spring 2026" and "first-generation" together).
+- Run ended at 03:20 after cycles 109 to 119 (deadline 03:22). Next: education row wraps (narrower try), then the direction cue at the route's turn. The network items still need allowed hosts (question 16); the Truckstop depth items wait on 11 and 15, the Sonnet bullet on 17.
