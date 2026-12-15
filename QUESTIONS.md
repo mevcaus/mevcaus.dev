@@ -37,6 +37,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 21. **encore: "hardened systemd unit" (optional).** The encore entry says you run it "under a hardened systemd unit". Engineers will ask what that means. Which settings did you use (for example a dedicated user, `NoNewPrivileges`, `ProtectSystem=strict`, `PrivateTmp`)? Name two or three and the loop will put them in, or say so if "hardened" should go.
    Answer:
 
+22. **Support assistant: the index and the scrub (optional).** A reviewer said the entry never says what "index" is, while JavaDropbox names its stores. What does it run on (for example the vector store or search service, and the embedding model, or a platform that handles it)? And how did you check the regex scrub caught personal info (spot checks, a test set, something else)? One line each, only what you're OK sharing.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

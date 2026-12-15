@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 82 · Dec 14, 11:47 PM · `184e4f3`
+
+In the support assistant diagram the question line moved down 16px, so the 20,000+ tickets label clearly belongs to the tickets line above it.
+
+[Open this version live](https://62444880.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2347-184e4f3/desktop.jpg" width="480" alt="Cycle 82 desktop, full page"> <img src="history/2026-12-14-2347-184e4f3/mobile.jpg" width="195" alt="Cycle 82 mobile, top of page">
+
+
 ## Cycle 81 · Dec 14, 11:42 PM · `6e05ea3`
 
 The encore screenshot's caption now just says what it shows, a restock alert from the current version, so the paragraph under it is the only place that says it was built for one Discord server.

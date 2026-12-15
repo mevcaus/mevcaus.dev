@@ -691,3 +691,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all 18 smoke checks and 29 unit tests pass, screenshots of / and /writing at 1440 and 390 in both themes with no console errors, crops of the figure, caption, and paragraph at 1440 and 390 in both themes. Dash check clean.
 - Review (fresh agent): copy 8, ship, "a small, correct cut of duplicated copy". Its other notes: the screenshot shows a "stock not tracked" warning no bullet explains, and "hardened systemd unit" names no setting; both need Mev's facts, so they're questions 20 and 21. Added to backlog: the figure is unreadable at 390 and nothing says it opens full size.
 - Next: the tickets label in the support assistant diagram.
+
+## Cycle 82 · 2026-12-14 23:44 · tickets label belongs to its line
+
+- Item: backlog 1, the support assistant diagram's tickets label (from the Cycle 80 review). Commit `184e4f3` on `loop`. One spec in `src/data/diagrams.ts`.
+- "20,000+ tickets" hangs under the tickets line (the "regex scrub" label is above it), and its text sat 15px under that line and 17px over the question line, so it could read as the question's label. The question line, "Claude Sonnet 5", and "answers" moved down 16px, so the label is 15px from its line and 33px from the next. The diagram is 176px tall (was 160). Label offsets still match the other diagrams (14px above a line, 24 under, like JavaDropbox's "upload"). The spec's comment says why the gap is wider.
+- Verified: lint (all four diagrams fit, no overlaps), build, all 18 smoke checks and 29 unit tests pass, no console errors, 2x crops of the diagram before and after at 1440 and 390 in both themes, full home page screenshots. Dash check clean.
+- Review (fresh agent): taste 8, craft 8, code 8, ship. It read the 40 then 60px left spacing as grouping the index's two inputs apart from the question, mirrored by index, Claude, answers on the right. Its other notes: "index" never says what it runs on, and the scrub bullet doesn't say how it was checked (question 22); the Sonnet line names no reason (already question 17). Added to backlog (low): the diagram check can't catch a label equally near two lines.
+- Next: the encore figure on phones.
