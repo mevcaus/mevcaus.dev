@@ -177,6 +177,10 @@
     grid-column: 1;
     grid-row: 1;
     margin-top: 0;
+    /* Lines after the first (a post's repo) hang into the gap under the
+       title instead of making the row taller, so the body starts at the
+       same height on every post. */
+    height: 1lh;
   }
 
   .post-body > :not(.post-code, .post-route) {
