@@ -96,6 +96,12 @@
   .site-nav a {
     padding: 0 var(--space-4);
   }
+
+  /* With no gap, the toggle's focus ring (2px, 2px out) would touch the
+     last link's text. */
+  .site-header-inner .theme-toggle {
+    margin-left: var(--space-4);
+  }
 }
 
 /* Forced colors: the glyph's line follows the link color already. Its dot
