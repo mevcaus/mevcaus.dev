@@ -523,3 +523,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint, typecheck, and build pass with no warnings, all 16 smoke checks pass, no sideways scroll at 320. Both posts are pixel identical to Cycle 59 at 1440 and 390 in both themes (apart from the route's moving dot). The first try also held `SELECT * FROM file_metadata` on one line, which pushed a line down in the JavaDropbox post on phones; code with spaces now wraps as before. Dash check clean.
 - Review (fresh agent): copy 8, depth 7, craft 8, code 8, ship. Adopted before commit: the nowrap rule no longer assumes every bullet's code is short (it now applies only to single names without break points), and the component comment says "a run of prose". Not done: naming the exact Spring setting and why Axios's default header wasn't enough (needs the JavaDropbox repo, which this sandbox can't read).
 - Next: the reach-out line at the end of posts.
+
+## Cycle 61 · 2026-12-14 21:57 · every post ends with the ask
+
+- Item: backlog 1, the reach-out line at the end of posts (from the Cycle 59 critique). Commit `35eb691` on `loop`.
+- Only the Truckstop post ended with Mev's ask (its last body paragraph, from Cycle 30); the JavaDropbox post ended with just "All writing" and "Contact". The ask now lives once in a shared `<footer>` inside each post's article, under a hairline, in body color and line height, with the email as a mailto link from `contact.ts`, then the same two links. The paragraph is gone from the Truckstop post's body, so it shows once per post.
+- Wording: "I'm looking for a new grad backend or full-stack role starting early 2027, anywhere in the US. If you're hiring for one, email me at mev@mevcaus.dev." The old second sentence ("If your team does this kind of work") didn't fit a solo project post.
+- Verified: lint, typecheck, and build pass with no warnings, all 16 smoke checks pass, screenshots of every route at 1440 and 390 in both themes plus crops of both post endings. Dash check clean.
+- Review (fresh agent): copy 7, craft 7, accessibility 9, code 8, reach-out 6 on the first draft. Adopted before commit: body color and line height instead of `--text-2` (in grey it looked like the site's colophon right below it), the new second sentence, and one shared link underline rule. Not done: dropping "Contact" (that section also has LinkedIn, GitHub, and the form).
+- Next: section spacing.

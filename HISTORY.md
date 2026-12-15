@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 61 · Dec 14, 9:58 PM · `35eb691`
+
+Both posts now end with the same short ask (the role Mev wants and his email) above the links back, instead of only the Truckstop post.
+
+[Open this version live](https://31cbe851.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2158-35eb691/desktop.jpg" width="480" alt="Cycle 61 desktop, full page"> <img src="history/2026-12-14-2158-35eb691/mobile.jpg" width="195" alt="Cycle 61 mobile, top of page">
+
+
 ## Cycle 60 · Dec 14, 9:53 PM · `d67d8d4`
 
 JavaDropbox's CSRF bullet now says it was the deferred token loading that got turned off, and the header name shows as code that doesn't split on phones.
