@@ -93,7 +93,11 @@
     gap: 0;
   }
 
+  /* Tighter padding, but each link stays at least 44px wide too ("Work"
+     alone would be about 40px). */
   .site-nav a {
+    justify-content: center;
+    min-width: 44px;
     padding: 0 var(--space-4);
   }
 
