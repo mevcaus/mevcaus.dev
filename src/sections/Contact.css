@@ -10,6 +10,9 @@
 }
 
 .contact-email a {
+  display: flex;
+  align-items: center;
+  min-height: 44px; /* 22px type on phones is only 35px tall */
   font-size: var(--fs-display);
   font-weight: 600;
   letter-spacing: -0.01em;

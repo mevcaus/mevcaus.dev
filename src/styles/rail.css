@@ -46,3 +46,13 @@
     background: var(--bg);
   }
 }
+
+/* The line is a background, so forced colors would erase it. Draw it in
+   the user's system text color instead. (The stops are borders, which the
+   browser already keeps.) */
+@media (min-width: 1200px) and (forced-colors: active) {
+  .section::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

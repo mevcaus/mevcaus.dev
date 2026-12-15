@@ -156,3 +156,17 @@
     border-color: var(--accent);
   }
 }
+
+/* Windows High Contrast and other forced color modes would erase the
+   line, the dot, and the last stop's fill (they are backgrounds, and the
+   fill is animated), so the route opts out and draws itself in the user's
+   system colors. Nothing outside it changes. */
+@media (forced-colors: active) {
+  .route {
+    --bg: Canvas;
+    --text: CanvasText;
+    --text-2: CanvasText;
+    --accent: Highlight;
+    forced-color-adjust: none;
+  }
+}

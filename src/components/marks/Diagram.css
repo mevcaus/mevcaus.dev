@@ -35,3 +35,15 @@
 .diagram-note {
   fill: var(--text-3);
 }
+
+/* Forced colors leave SVG fills alone, so the diagrams would keep the
+   site's grays and blue. Use the user's system colors, like the route. */
+@media (forced-colors: active) {
+  .diagram {
+    --bg: Canvas;
+    --text-2: CanvasText;
+    --text-3: CanvasText;
+    --accent: Highlight;
+    forced-color-adjust: none;
+  }
+}

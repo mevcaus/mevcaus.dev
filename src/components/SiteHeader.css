@@ -83,3 +83,11 @@
     padding: 0 var(--space-4);
   }
 }
+
+/* Forced colors: the glyph's line follows the link color already. Its dot
+   uses the user's highlight color, like the route. */
+@media (forced-colors: active) {
+  .route-glyph {
+    --accent: Highlight;
+  }
+}
