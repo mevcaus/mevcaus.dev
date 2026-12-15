@@ -4,6 +4,11 @@ import Diagram from '../components/marks/Diagram';
 import LinkTo from '../components/LinkTo';
 import './Projects.css';
 
+// The figure is at most 560px wide (Projects.css). On phones it's the full
+// width less the gutters (tokens.css): 20px each side, 16px at 374px and below.
+const FIGURE_SIZES =
+  '(max-width: 374px) calc(100vw - 32px), (max-width: 600px) calc(100vw - 40px), 560px';
+
 function ProjectEntry({ project }: { project: Project }) {
   const { figure, next } = project;
 
@@ -25,13 +30,18 @@ function ProjectEntry({ project }: { project: Project }) {
 
       {figure && (
         <figure className="project-figure">
-          <a href={figure.src} className="project-figure-link">
+          <a href={figure.full} className="project-figure-link">
             <img
-              src={figure.src}
+              src={figure.sources[0].src}
+              srcSet={figure.sources
+                .map((source) => `${source.src} ${source.width}w`)
+                .join(', ')}
+              sizes={FIGURE_SIZES}
               alt={figure.alt}
               width={figure.width}
               height={figure.height}
               loading="lazy"
+              decoding="async"
             />
           </a>
           <figcaption>{figure.caption}</figcaption>

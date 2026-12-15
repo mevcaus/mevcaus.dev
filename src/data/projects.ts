@@ -8,10 +8,20 @@ import {
 import type { DiagramSpec } from './diagrams';
 import type { SiteLink } from './link';
 
-export interface Figure {
+export interface FigureSource {
   src: string;
+  /** Pixel width, for srcset. */
+  width: number;
+}
+
+export interface Figure {
+  /** Display sizes, smallest first. At least one. */
+  sources: [FigureSource, ...FigureSource[]];
+  /** The full size image the figure links to. */
+  full: string;
   alt: string;
   caption: string;
+  /** The full image's size, so the page saves the right space for it. */
   width: number;
   height: number;
 }
@@ -92,7 +102,12 @@ export const PROJECTS: Project[] = [
       text: 'It was built for one Discord server. I\'m rebuilding it as a self-serve product: you add the bot to your own server, pay, and set up tracking yourself. The rebuild also adds automated deploys and encrypted nightly off-site database backups through GitHub Actions.',
     },
     figure: {
-      src: '/shop-watch-alert.png',
+      // Made from the PNG by scripts/encore_alert.py.
+      sources: [
+        { src: '/encore-alert-560.webp', width: 560 },
+        { src: '/encore-alert-1120.webp', width: 1120 },
+      ],
+      full: '/shop-watch-alert.png',
       alt: 'An encore restock alert in Discord showing the product, price, store, stock status, and add-to-cart buttons',
       caption: 'An alert from the current version, built for one Discord server.',
       width: 1336,
