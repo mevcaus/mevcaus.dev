@@ -57,7 +57,8 @@ function Hero() {
 
         <RouteLine
           stops={TRUCKSTOP_ROUTE}
-          label="The phone field's eight stops, in order"
+          label="The phone field's eight stops"
+          showLabel
         />
       </div>
     </section>

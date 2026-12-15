@@ -12,7 +12,7 @@ This repo is the code for the site: my work, projects, writing, resume, and a wa
 
 ## What's in it
 
-- **Route line**: the hero draws the path one Truckstop feature took, from Salesforce to Angular, as an ordered list styled in CSS. One dot travels it once, and it sits still under `prefers-reduced-motion`.
+- **Route line**: the hero draws the path one Truckstop feature took, from Salesforce to Angular, as an ordered list styled in CSS. On narrow screens it folds into two rows that turn at the right edge. One dot travels it once, and it sits still under `prefers-reduced-motion`.
 - **Project diagrams**: each project has a small SVG of how it works, drawn by one component from typed specs in `src/data/diagrams.ts`.
 - **Writing**: posts at `/writing`, loaded with `React.lazy()` so the home page doesn't carry them.
 - **Prerendered**: the build renders the home page, `/writing`, and each post to static HTML with their own titles and link previews, then React hydrates it. Pages show before the JS loads and read fine with JS off.

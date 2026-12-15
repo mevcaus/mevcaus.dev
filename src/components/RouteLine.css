@@ -1,17 +1,22 @@
-/* Wide screens: stops spread evenly along one horizontal line, the first
-   and last stop on the text edges. Narrow screens: the same list runs top
-   to bottom, like a transit map. The dot moves from (x0, y0) to (x1, y1),
-   which each layout sets, so resizing never restarts it. */
+/* Wide screens: stops spread evenly along one horizontal line. Narrow
+   screens: the same list folds into two rows that turn at the right edge,
+   like a transit map. Either way the first stop sits on the text edge and
+   the line ends on the other. The dot moves from (x0, y0) through (xa, ya)
+   and (xb, yb) to (x1, y1), which each layout sets (on the fold, the two
+   ends of the turn), so resizing never restarts it. */
+
+/* The optional caption above the line. */
+.route-label {
+  margin-bottom: var(--space-16);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--text-3);
+}
 
 .route {
   --stop: 11px;
   --line: 1.5px;
-  --row: 28px;
   --dot: 9px;
-  --dot-x0: 0%;
-  --dot-y0: calc(var(--stop) / 2);
-  --dot-x1: 100%;
-  --dot-y1: var(--dot-y0);
   position: relative;
   /* Stop centers sit half a stop in, so the circles line up with the text.
      Space above and below is up to the page that uses it. */
@@ -20,7 +25,6 @@
 
 .route-stops {
   position: relative;
-  height: calc(var(--stop) + var(--space-12) + 1.2em);
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   line-height: 1.2;
@@ -29,34 +33,17 @@
 .route-stops::before {
   content: '';
   position: absolute;
-  top: calc(var(--stop) / 2 - var(--line) / 2);
-  left: 0;
-  right: 0;
-  height: var(--line);
-  background: var(--text-2);
 }
 
 .route-stop {
   position: absolute;
-  top: 0;
-  left: calc(100% * var(--i) / (var(--stops) - 1));
-  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-12);
   color: var(--text-2);
   white-space: nowrap;
 }
 
-.route-stop:first-child {
-  transform: translateX(calc(var(--stop) / -2));
-  align-items: flex-start;
-}
-
 .route-stop:last-child {
-  transform: translateX(calc(-100% + var(--stop) / 2));
-  align-items: flex-end;
   color: var(--text);
 }
 
@@ -78,7 +65,7 @@
   margin: calc(var(--dot) / -2) 0 0 calc(var(--dot) / -2);
   border-radius: 50%;
   background: var(--accent);
-  animation: route-travel 2000ms ease-in-out 300ms both paused;
+  animation: route-travel 2000ms 300ms both paused;
 }
 
 .route-stop:last-child::before {
@@ -90,8 +77,29 @@
   animation-play-state: running;
 }
 
+/* Ease in along the first leg, hold that top speed through the middle (the
+   turn, when folded), ease out along the last, so the speed never jumps.
+   An ease-in ends at about 1.72 times its leg's average speed. With legs
+   over 48.5% of the time, the middle must cover about 5% of the length:
+   47.5% to 52.5% on the straight line, and close to the turn's share of
+   the fold. Same feel as one ease-in-out. */
 @keyframes route-travel {
-  to {
+  0% {
+    left: var(--dot-x0);
+    top: var(--dot-y0);
+    animation-timing-function: cubic-bezier(0.42, 0, 1, 1);
+  }
+  48.5% {
+    left: var(--dot-xa);
+    top: var(--dot-ya);
+    animation-timing-function: linear;
+  }
+  51.5% {
+    left: var(--dot-xb);
+    top: var(--dot-yb);
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
     left: var(--dot-x1);
     top: var(--dot-y1);
   }
@@ -104,41 +112,117 @@
   }
 }
 
-/* Below this width the first two labels would touch. */
-@media (max-width: 960px) {
+/* One line. Middle labels center under their stops; the end labels align
+   to the text edges. */
+@media (width > 960px) {
   .route {
-    --dot-x0: calc(var(--stop) / 2);
-    --dot-y0: calc(var(--row) / 2);
-    --dot-x1: var(--dot-x0);
-    --dot-y1: calc(100% - var(--row) / 2);
-    margin: 0;
+    --dot-x0: 0%;
+    --dot-y0: calc(var(--stop) / 2);
+    --dot-xa: 47.5%;
+    --dot-ya: var(--dot-y0);
+    --dot-xb: 52.5%;
+    --dot-yb: var(--dot-y0);
+    --dot-x1: 100%;
+    --dot-y1: var(--dot-y0);
   }
 
   .route-stops {
-    height: auto;
-    display: grid;
-    grid-auto-rows: var(--row);
+    height: calc(var(--stop) + var(--space-12) + 1.2em);
   }
 
   .route-stops::before {
-    top: calc(var(--row) / 2);
-    bottom: calc(var(--row) / 2);
-    left: calc(var(--stop) / 2 - var(--line) / 2);
-    right: auto;
-    width: var(--line);
-    height: auto;
+    top: calc(var(--stop) / 2 - var(--line) / 2);
+    left: 0;
+    right: 0;
+    height: var(--line);
+    background: var(--text-2);
   }
 
-  /* Still positioned, so the stops paint over the line. */
-  .route-stop,
-  .route-stop:first-child,
-  .route-stop:last-child {
-    position: relative;
-    left: auto;
-    transform: none;
-    flex-direction: row;
+  .route-stop {
+    top: 0;
+    left: calc(100% * var(--i) / (var(--stops) - 1));
+    transform: translateX(-50%);
     align-items: center;
-    gap: var(--space-16);
+    gap: var(--space-12);
+  }
+
+  .route-stop:first-child {
+    transform: translateX(calc(var(--stop) / -2));
+    align-items: flex-start;
+  }
+
+  .route-stop:last-child {
+    transform: translateX(calc(-100% + var(--stop) / 2));
+    align-items: flex-end;
+  }
+}
+
+/* Below this width the first two labels would touch, so the line folds.
+   Top row: labels above the line. Bottom row: labels below it. Each stop's
+   --x is how far across its row it sits, from 0 to 1, and its label moves
+   the same share of its own width to the left of the stop: the first
+   label starts at the text edge, the last ends at the other, and the ones
+   between keep at least 10px apart down to a 360px screen. */
+@media (width <= 960px) {
+  .route {
+    --label-h: calc(var(--fs-label) * 1.2);
+    --row-h: calc(var(--label-h) + var(--space-8) + var(--stop));
+    --fold-gap: var(--space-24);
+    /* From the top (or bottom) edge to the centers of that row's stops. */
+    --to-line: calc(var(--row-h) - var(--stop) / 2);
+    --dot-x0: 0%;
+    --dot-y0: var(--to-line);
+    --dot-xa: 100%;
+    --dot-ya: var(--dot-y0);
+    --dot-xb: 100%;
+    --dot-yb: calc(100% - var(--to-line));
+    --dot-x1: 0%;
+    --dot-y1: var(--dot-yb);
+    /* Past about 100px a column, the rows only spread out. */
+    max-width: calc(var(--per-row) * 100px);
+  }
+
+  .route-stops {
+    height: calc(2 * var(--row-h) + var(--fold-gap));
+  }
+
+  /* Top row, turn, bottom row: one box with no left side. Its corners
+     sit under the two right-hand stops. */
+  .route-stops::before {
+    top: calc(var(--to-line) - var(--line) / 2);
+    bottom: calc(var(--to-line) - var(--line) / 2);
+    left: 0;
+    right: calc(var(--line) / -2);
+    border: var(--line) solid var(--text-2);
+    border-left: 0;
+  }
+
+  .route-stop {
+    top: 0;
+    left: calc(100% * var(--x));
+    transform: translateX(
+      calc(-100% * var(--x) + var(--stop) * (var(--x) - 0.5))
+    );
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+
+  .route-stop::before {
+    margin-left: calc(var(--x) * (100% - var(--stop)));
+  }
+
+  .route-stop--back {
+    top: auto;
+    bottom: 0;
+    flex-direction: column;
+  }
+}
+
+/* Narrower than that, "Salesforce" and "database" would touch. */
+@media (width < 360px) {
+  .route {
+    --fs-label: 12px;
   }
 }
 
