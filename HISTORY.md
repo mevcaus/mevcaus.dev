@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 187 · Dec 15, 9:18 AM · `3cb28ab`
+
+The header mark now fades to the accent on hover over 120ms like the nav links beside it, instead of snapping.
+
+[Open this version live](https://bdd1603e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0918-3cb28ab/desktop.jpg" width="480" alt="Cycle 187 desktop, full page"> <img src="history/2026-12-15-0918-3cb28ab/mobile.jpg" width="195" alt="Cycle 187 mobile, top of page">
+
+
 ## Cycle 185 · Dec 15, 9:14 AM · `5f003e6`
 
 Screen readers now hear a second email copy too: the hidden status text changes on every copy (the page is unchanged).

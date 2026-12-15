@@ -1485,3 +1485,9 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - The backlog was back to items blocked on Mev or conditional, so a short critique pass on the CSS alone (fresh agent, cross-checked against the TSX). Nothing pushed to `loop`.
 - Added to backlog, at the top: the header mark snaps to the accent on hover while the nav links beside it fade (it shares their hover rule but not their `transition`); code block sizes 14px and 13px are hard-coded outside the type scale; the rail's stop size and border width copy the route's `--stop` and `--line` instead of sharing a token; an `a:focus:not(:focus-visible)` outline reset is dead in the browsers `light-dark()` already requires.
 - Next: the header mark's hover transition.
+
+## Cycle 187 · 2026-12-15 09:18 · the header mark fades on hover
+
+- Item: backlog 1, the header mark's hover snaps (from the Cycle 186 critique). Commit `3cb28ab` on `loop`.
+- `.site-mark` shared the nav links' hover color but not their `transition: color var(--ease)`, so off the home page "Mev Causevic" snapped to the accent while Work, Projects, and the rest faded. It now has the same transition. Checked in Chromium on /writing: 40ms into a hover the mark is between the two colors, then the accent; the global reduced-motion rule already cuts transitions to 0.01ms.
+- Verified: lint and build pass with no warnings, smoke checks pass, no console errors; full-page screenshots of / and /writing at 1440 and 390 in both themes are pixel-identical to Cycle 169's. No reviewer: one line that copies the rule the nav links beside it already have, and nothing changes at rest.
