@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 13 · Dec 14, 4:59 PM · `6fbde26`
+
+Same look; the site now builds with Vite instead of the retired Create React App, still into build/ for Cloudflare.
+
+[Open this version live](https://50893486.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1659-6fbde26/desktop.jpg" width="480" alt="Cycle 13 desktop, full page"> <img src="history/2026-12-14-1659-6fbde26/mobile.jpg" width="195" alt="Cycle 13 mobile, top of page">
+
+
 ## Cycle 12 · Dec 14, 4:54 PM · `631f90b`
 
 Each project now has a small diagram of how it works, drawn in the same thin line and open stop style as the hero route.

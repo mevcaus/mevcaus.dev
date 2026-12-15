@@ -13,6 +13,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 13. **Why, for encore and GoProxy.** The Projects entries now list what you built, but engineers look for the reason behind each choice. One line each, only if you remember: why poll Shopify every 30 seconds with jitter (rate limits, getting blocked, something else)? Why a 15-minute dead-man switch? In GoProxy, why sync/atomic counters instead of a mutex? Skip any you don't have a real answer for.
    Answer:
 
+14. **Run overlap (loop setup, optional).** This run fired at 4:09 PM and, per the time box, worked until 5:22 PM. The next run fires at 5:09 PM, finds the lock, waits 10 minutes, and gives up, so as set up now about every other hourly run does nothing. If you want every run to work, either move the schedule so runs start just after :22 (for example :25), or make the deadline the next :05. Nothing changes until you say.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
