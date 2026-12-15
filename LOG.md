@@ -1230,3 +1230,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of / and both posts at 1440 and 390 in both themes; the Truckstop post and the phone layouts are pixel-identical to before. Dash check clean.
 - Review (fresh agent, first version with `margin-bottom: -1lh`): craft 8, code 8, "better, ship". Adopted before commit: `height: 1lh` instead, which holds for any number of extra lines, not just one. Noted: the link's tap area ends about 4px above the body; a post that opens with a full width code block or route would sit right under it.
 - History: the first `history.py` call failed because the shots folder had only the post pages (it needs the home page too); retook with / included.
+
+## Cycle 151 · 2026-12-15 06:21 · critique pass (Work, Contact, footer, 404)
+
+- Started at 06:19, before the deadline. The backlog's unblocked items were all low, conditional, or waiting on Mev, so this cycle was a short critique pass on the parts the Cycle 142 critique spent less time on. Nothing pushed to `loop`.
+- Fresh agent, the Cycle 150 build: 10-second 8, depth 8, taste 8, copy 7, craft 8, accessibility 8, performance 9, code 8, reach-out 7. Footer fine; the form's double send guard and pre-hydration typing noted as good.
+- Added to backlog, now at the top: the Boise State Work entry is one thin line (facts to add are already in `projects.ts`; the critic's "Claude Sonnet 4" was wrong, the site says Sonnet 5); Contact doesn't restate the role and start; the Languages line is long and flat (low; dropping C would be Mev's call).
+- Its third point, unknown URLs returning 200, is question 18 (SITE_LOOP.md says to keep the SPA fallback until Mev answers).
+- Run ended at 06:21 after cycles 142 to 151 (deadline 06:22). Pushed to `loop`: 143 (post code as plain files, README), 144 (code block scroll fade), 145 (Truckstop post blurb), 146 (contact form honeypot), 147 (repo link at the top of the JavaDropbox post), 148 (route turn chevron), 149 (route labels at 320), 150 (post header height). 142 and 151 were critique passes. Question 24 added (three spots in Mev's JavaDropbox post). The Cloudflare preview host is still blocked from the sandbox (backlog "Check the old screenshot redirect"). Next: the Boise State Work entry.
