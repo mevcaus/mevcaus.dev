@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 162 · Dec 15, 7:49 AM · `224489a`
+
+JavaDropbox's closing links now lead with the write-up and end with Code on GitHub, and the write-up link wraps evenly on small phones.
+
+[Open this version live](https://6e5b2944.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0749-224489a/desktop.jpg" width="480" alt="Cycle 162 desktop, full page"> <img src="history/2026-12-15-0749-224489a/mobile.jpg" width="195" alt="Cycle 162 mobile, top of page">
+
+
 ## Cycle 161 · Dec 15, 7:43 AM · `9925a64`
 
 The header's mark now names Mev on every page but home (where it is only the glyph), so a post opened from a link says whose it is.
