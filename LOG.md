@@ -974,3 +974,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all smoke checks pass, no console errors, screenshots of / at 1440 and 390 in both themes plus crops of the form. Dash check clean.
 - Review (fresh agent): copy 8, a small improvement; "Message" reads fine without "Your".
 - Next: the post's generic-stops aside as a caption.
+
+## Cycle 118 · 2026-12-15 03:18 · the post's route gets a caption
+
+- Item: the post's generic-stops aside as a caption (from the Cycle 113 critique). Commit `2fcf442` on `loop`.
+- In "One Field, Eight Stops", the paragraph under the route said, mid-description, "(The stops are generic on purpose, since the names behind them are Truckstop's.)". That aside is gone, and the post's route now shows its label as a mono caption, like the hero's: "The phone field's eight stops, with Truckstop's internal names left out" (also the list's accessible name). "It was a full lifecycle thing." stays (Mev's words).
+- Verified: lint and build pass with no warnings, all smoke checks and 33 unit tests pass, no console errors, screenshots of the post and / at 1440 and 390 in both themes. Dash check clean.
+- Review (fresh agent, on a first caption "(generic names, since the real ones are Truckstop's)"): copy 7, better; it pointed out that Salesforce, Kafka, GraphQL, and Angular are real names, so "generic names" overstated it. Reworded before commit.
+- Next: education row wraps (low), then the direction cue at the route's turn (low).

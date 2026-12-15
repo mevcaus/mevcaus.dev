@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 118 · Dec 15, 3:18 AM · `2fcf442`
+
+The Truckstop post's route has a caption saying Truckstop's internal names are left out, and that aside is gone from the paragraph under it.
+
+[Open this version live](https://4b4868a6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0318-2fcf442/desktop.jpg" width="480" alt="Cycle 118 desktop, full page"> <img src="history/2026-12-15-0318-2fcf442/mobile.jpg" width="195" alt="Cycle 118 mobile, top of page">
+
+
 ## Cycle 117 · Dec 15, 3:16 AM · `8c0788d`
 
 The contact form's labels read Your name, Your email, Message.
