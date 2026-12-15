@@ -3,7 +3,8 @@
 // Keep <title> in index.html the same for the dev server.
 export const SITE_NAME = 'Mevludin (Mev) Causevic';
 
-// The name the page shows: the hero, a post's byline, and the footer.
+// The name the page shows: the hero, the header's mark (off the home page),
+// a post's byline on phones, and the footer.
 export const NAME = 'Mev Causevic';
 export const SITE_TITLE = `${SITE_NAME} | Software Engineer`;
 

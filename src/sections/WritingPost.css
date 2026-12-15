@@ -27,6 +27,15 @@
   inset: 0 0 calc(1lh - 44px);
 }
 
+/* The header's mark names Mev above 640px and shows only its glyph at 640px
+   and below (components/SiteHeader.css), so the byline fills in there. The
+   smoke test checks the two breakpoints stay in step. */
+@media (width > 640px) {
+  .post-byline {
+    display: none;
+  }
+}
+
 .post-body {
   margin-top: var(--space-48);
 }
@@ -199,12 +208,6 @@
 
   .post-body > :not(.post-code, .post-route) {
     margin-left: var(--log-indent);
-  }
-
-  /* The rail has room for the date and one hanging line (the repo); a third
-     line would bring the repo's tap area down onto the body. */
-  .post-byline {
-    display: none;
   }
 }
 

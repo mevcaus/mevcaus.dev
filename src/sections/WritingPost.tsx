@@ -38,8 +38,8 @@ function WritingPost({ slug }: { slug: string }) {
         <h1 className="post-title">{post.title}</h1>
         <p className="post-meta">
           <time dateTime={post.date}>{formatDate(post.date)}</time>
-          {/* The header's mark says mevcaus.dev, so a shared post names its
-              author here. Hidden on the log grid (see the CSS). */}
+          {/* On phones the header's mark is only its glyph, so a shared
+              post names its author here (see the CSS). */}
           <span className="post-byline">
             <br />
             By {NAME}

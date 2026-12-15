@@ -2,6 +2,7 @@ import { Link, usePathname } from '../router';
 import RouteGlyph from './marks/RouteGlyph';
 import ThemeToggle from './ThemeToggle';
 import { RESUME_URL } from '../data/contact';
+import { NAME } from '../data/site';
 import './SiteHeader.css';
 
 interface NavLink {
@@ -50,15 +51,18 @@ function SiteHeader() {
         Skip to content
       </a>
       <div className="site-header-inner">
+        {/* Off the home page the mark names Mev, so a post opened from a
+            link says whose it is (the address bar already shows the
+            domain). On the home page the hero's name sits right under it,
+            so the mark is only the glyph, as on phones. */}
         {onHome ? (
-          <a href="#top" className="site-mark" aria-label="mevcaus.dev, top of page">
+          <a href="#top" className="site-mark" aria-label={`${NAME}, top of page`}>
             <RouteGlyph />
-            <span className="site-mark-text">mevcaus.dev</span>
           </a>
         ) : (
-          <Link to="/" className="site-mark" aria-label="mevcaus.dev, home">
+          <Link to="/" className="site-mark" aria-label={`${NAME}, home`}>
             <RouteGlyph />
-            <span className="site-mark-text">mevcaus.dev</span>
+            <span className="site-mark-text">{NAME}</span>
           </Link>
         )}
 

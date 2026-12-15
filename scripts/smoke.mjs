@@ -412,6 +412,29 @@ try {
     await page.close();
   });
 
+  // The header's mark hides its text at 640px and below, and a post's byline
+  // shows only there. The two breakpoints live in two CSS files, so check a
+  // post names Mev exactly once on each side of them. The home page's mark
+  // has no text (the hero's name is right under it).
+  await test('a post names its author once at every width', async () => {
+    const page = await context.newPage();
+    /** @param {string} selector */
+    const shown = (selector) =>
+      page.evaluate((s) => (document.querySelector(s)?.getClientRects().length ?? 0) > 0, selector);
+    for (const width of [640, 641]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`${origin}/writing/one-field-eight-stops`);
+      const mark = await shown('.site-mark-text');
+      const byline = await shown('.post-byline');
+      expect(mark !== byline, `at ${width}px: mark text ${mark}, byline ${byline}`);
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(origin);
+    const homeMark = await page.locator('.site-mark-text').count();
+    expect(homeMark === 0, `the home page's mark has text`);
+    await page.close();
+  });
+
   // The rail is scoped to sections that follow the hero, so a wrapper
   // around them would hide it without an error.
   await test('the page rail draws on the home page only', async () => {
