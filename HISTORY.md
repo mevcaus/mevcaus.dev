@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 228 · Dec 15, 2:07 PM · `cc21e86`
+
+When a link lands on a heading, its focus ring hugs the text instead of boxing the whole column.
+
+[Open this version live](https://f87896a2.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1407-cc21e86/desktop.jpg" width="480" alt="Cycle 228 desktop, full page"> <img src="history/2026-12-15-1407-cc21e86/mobile.jpg" width="195" alt="Cycle 228 mobile, top of page">
+
+
 ## Cycle 227 · Dec 15, 2:02 PM · `bcdadbf`
 
 The Stack row's test link and the encore figure's full size link get 44px tap areas on phones.
