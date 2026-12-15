@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 15 · Dec 14, 5:13 PM · `1144fa5`
+
+The JavaDropbox post now reads like the rest of the site: no card or tag chips, the title and date in the site's type, wider code blocks, and code colors that pass AA.
+
+[Open this version live](https://cd186a6f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1713-1144fa5/desktop.jpg" width="480" alt="Cycle 15 desktop, full page"> <img src="history/2026-12-14-1713-1144fa5/mobile.jpg" width="195" alt="Cycle 15 mobile, top of page">
+
+
 ## Cycle 14 · Dec 14, 5:07 PM · `82603b6`
 
 Writing pages now use the same header and footer as the home page, and /writing lists posts as a dated log; the post page itself is next.
