@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 230 · Dec 15, 2:14 PM · `e1923a4`
+
+The theme toggle's screen reader name is right from first paint for light-mode visitors, not only after the app loads.
+
+[Open this version live](https://f5723942.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1414-e1923a4/desktop.jpg" width="480" alt="Cycle 230 desktop, full page"> <img src="history/2026-12-15-1414-e1923a4/mobile.jpg" width="195" alt="Cycle 230 mobile, top of page">
+
+
 ## Cycle 228 · Dec 15, 2:07 PM · `cc21e86`
 
 When a link lands on a heading, its focus ring hugs the text instead of boxing the whole column.
