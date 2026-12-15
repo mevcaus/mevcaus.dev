@@ -47,8 +47,10 @@
     background: var(--rail-color);
   }
 
-  /* Stop the line at the last heading's center. */
-  main > .hero ~ .section:last-child::after {
+  /* Stop the line at the last heading's center. "No section after it"
+     rather than :last-child, so anything placed after Contact in main
+     can't make the line run past the last stop. */
+  .hero ~ .section:not(:has(~ .section))::after {
     bottom: auto;
     height: calc(var(--section-gap) + var(--fs-heading) * 0.6);
   }
