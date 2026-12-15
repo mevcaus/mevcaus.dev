@@ -27,16 +27,14 @@
   line-height: 1.5;
 }
 
+/* Lines may not break at the hyphen in "full-stack". */
+.hero-keep {
+  white-space: nowrap;
+}
+
 .hero-proof {
   margin-top: var(--space-16);
   color: var(--text-2);
-}
-
-.hero-school {
-  margin-top: var(--space-16);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  color: var(--text-3);
 }
 
 .hero-actions {
