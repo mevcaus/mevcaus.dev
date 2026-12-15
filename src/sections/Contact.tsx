@@ -17,9 +17,12 @@ function Contact() {
           </a>
           <CopyButton text={EMAIL} copiedMessage="Email address copied" />
         </p>
+        {/* Two things the page tells, so an engineer has something to ask.
+            The no-break space keeps "JavaDropbox." off a line of its own. */}
         <p className="log-text">
-          <InlineText text={LOOKING_FOR} /> Write if you're hiring for one, or
-          ask me about anything on this page.
+          <InlineText text={LOOKING_FOR} /> Write if you're hiring for one. You
+          can also ask me about the join we didn't ship at Truckstop, or what
+          I'd change in&nbsp;JavaDropbox.
         </p>
       </div>
 
