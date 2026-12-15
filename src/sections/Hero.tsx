@@ -53,11 +53,7 @@ function Hero() {
           </li>
         </ul>
 
-        <RouteLine
-          stops={TRUCKSTOP_ROUTE}
-          label="The phone field's eight stops"
-          showLabel
-        />
+        <RouteLine stops={TRUCKSTOP_ROUTE} label="The phone field's eight stops" />
       </div>
     </section>
   );

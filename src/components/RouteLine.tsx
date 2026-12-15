@@ -4,9 +4,8 @@ import './RouteLine.css';
 
 interface RouteLineProps {
   stops: readonly string[];
+  /** Shown above the line, and names the list for screen readers. */
   label: string;
-  /** Show the label above the line too, not only to screen readers. */
-  showLabel?: boolean;
 }
 
 // A line with one stop per step. It is an ordered list, so screen readers
@@ -16,9 +15,9 @@ interface RouteLineProps {
 // Narrow screens fold the line into two rows that turn at the right edge:
 // the first half runs left to right, the rest comes back right to left.
 // Each stop gets its place across its row (--x, 0 to 1) here, since CSS
-// can't count back. The fold assumes an even number of stops (both routes
-// on the site have eight), so the last stop lands on the left edge.
-function RouteLine({ stops, label, showLabel = false }: RouteLineProps) {
+// can't count back. The fold assumes an even number of stops (the site's
+// one route has eight), so the last stop lands on the left edge.
+function RouteLine({ stops, label }: RouteLineProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [started, setStarted] = useState(false);
   const labelId = useId();
@@ -42,23 +41,16 @@ function RouteLine({ stops, label, showLabel = false }: RouteLineProps) {
 
   return (
     <>
-      {showLabel && (
-        <p id={labelId} className="route-label">
-          {label}
-        </p>
-      )}
+      <p id={labelId} className="route-label">
+        {label}
+      </p>
       <div
         ref={ref}
         className={`route${started ? ' route--started' : ''}`}
         style={{ '--stops': stops.length, '--per-row': perRow } as CSSProperties}
       >
         {/* Safari drops list semantics when list-style is none, so say it. */}
-        <ol
-          className="route-stops"
-          role="list"
-          aria-label={showLabel ? undefined : label}
-          aria-labelledby={showLabel ? labelId : undefined}
-        >
+        <ol className="route-stops" role="list" aria-labelledby={labelId}>
           {stops.map((stop, i) => {
             const back = i >= perRow;
             const col = back ? 2 * perRow - 1 - i : i;
