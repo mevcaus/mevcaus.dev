@@ -51,7 +51,7 @@ mevcaus.dev/
 │   ├── manifest.json           # Web app manifest
 │   ├── robots.txt              # Crawler rules
 │   ├── encore-alert-*.webp     # encore alert screenshot at 1x and 2x
-│   └── shop-watch-alert.png    # The same screenshot, full size
+│   └── encore-alert.png        # The same screenshot, full size
 ├── src/                        # Each component or section keeps its CSS next to it
 │   ├── components/
 │   │   ├── SiteHeader.tsx      # Header with the route glyph and nav

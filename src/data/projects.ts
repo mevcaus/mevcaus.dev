@@ -106,7 +106,7 @@ export const PROJECTS: Project[] = [
         { src: '/encore-alert-560.webp', width: 560 },
         { src: '/encore-alert-1120.webp', width: 1120 },
       ],
-      full: '/shop-watch-alert.png',
+      full: '/encore-alert.png',
       alt: 'An encore restock alert in Discord showing the product, price, store, stock status, and add-to-cart buttons',
       caption: 'An alert from the current version, built for one Discord server.',
       width: 1336,

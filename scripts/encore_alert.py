@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image
 
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
-SOURCE = PUBLIC / "shop-watch-alert.png"
+SOURCE = PUBLIC / "encore-alert.png"
 WIDTHS = (560, 1120)
 
 
