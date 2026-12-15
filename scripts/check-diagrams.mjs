@@ -1,7 +1,8 @@
 // Checks the project diagrams in src/data/diagrams.ts without a browser:
 // every diagram fits a 320px phone (288px), every label and stop stays
-// inside its drawing, and no label overlaps another label, a stop, or a
-// line. Labels are 12px Plex Mono,
+// inside its drawing, no label overlaps another label, a stop, or a line,
+// and no label sits about as near two lines (so it can't be read as the
+// other line's). Labels are 12px Plex Mono,
 // which is 7.2px a character, so their boxes can be worked out from the
 // text alone.
 //
@@ -19,6 +20,9 @@ const ASCENT = 9; // cap height and a little, above the baseline
 const DESCENT = 3; // below the baseline (commas, the tail of a p)
 const STOP_RADIUS = 6; // 4.5 plus half the 1.5 stroke, rounded up
 const HALF_STROKE = 0.75; // lines are 1.5px
+// A label belongs to the nearest line above or below it. The next nearest
+// has to be at least this many times as far, or the label is ambiguous.
+const NEAREST_RATIO = 1.5;
 
 /** @typedef {import('../src/data/diagrams').DiagramLabel} DiagramLabel */
 /** @typedef {import('../src/data/diagrams').DiagramSpec} DiagramSpec */
@@ -114,11 +118,22 @@ for (const [name, spec] of Object.entries(diagrams)) {
     }
   }
 
-  for (const path of spec.lines) {
-    for (const line of lineBoxes(path)) {
-      for (const { label, box } of boxes) {
-        if (overlaps(box, line)) fail(`"${label.text}" overlaps the line "${path}"`);
-      }
+  const lines = spec.lines.flatMap((path) => lineBoxes(path).map((line) => ({ path, line })));
+  for (const { path, line } of lines) {
+    for (const { label, box } of boxes) {
+      if (overlaps(box, line)) fail(`"${label.text}" overlaps the line "${path}"`);
+    }
+  }
+
+  // Gaps from each label to the horizontal runs it sits over or under.
+  for (const { label, box } of boxes) {
+    const gaps = lines
+      .filter(({ line }) => line.bottom - line.top < line.right - line.left)
+      .filter(({ line }) => line.left < box.right && box.left < line.right)
+      .map(({ line }) => Math.max(line.top - box.bottom, box.top - line.bottom))
+      .sort((a, b) => a - b);
+    if (gaps.length > 1 && gaps[1] < gaps[0] * NEAREST_RATIO) {
+      fail(`"${label.text}" is ${gaps[0].toFixed(1)}px from one line and ${gaps[1].toFixed(1)}px from another`);
     }
   }
 }
