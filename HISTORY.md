@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 160 · Dec 15, 7:21 AM · `21ab5dd`
+
+Code comments in posts now wrap on narrow screens, so the comment the JavaDropbox post quotes is readable on a phone.
+
+[Open this version live](https://50cfb59e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0721-21ab5dd/desktop.jpg" width="480" alt="Cycle 160 desktop, full page"> <img src="history/2026-12-15-0721-21ab5dd/mobile.jpg" width="195" alt="Cycle 160 mobile, top of page">
+
+
 ## Cycle 158 · Dec 15, 7:11 AM · `a297dd5`
 
 Posts on phones and narrow windows now say By Mev Causevic under the date.
