@@ -20,15 +20,15 @@
   }
 
   /* The join: from the hero route's first stop, left to the rail, then
-     down through the hero's bottom padding to the first section's line.
-     It starts at the stop's center, under the circle, so no gap shows at
-     any zoom. The route sits half a stop in from the text edge. Assumes
-     the route is the hero's last child. */
+     down to the first section's line. The route is the hero's last child
+     and the hero has no bottom padding, so the route's bottom is Work's
+     top. It starts at the stop's center, under the circle, so no gap shows
+     at any zoom. The route sits half a stop in from the text edge. */
   .hero .route::before {
     content: '';
     position: absolute;
     top: calc(var(--stop) / 2 - var(--rail-line) / 2);
-    bottom: calc(var(--hero-pad-bottom) * -1);
+    bottom: 0;
     left: calc(var(--stop) / -2 - var(--rail-offset));
     width: calc(var(--rail-offset) + var(--stop) / 2);
     border-top: var(--rail-line) solid var(--rail-color);

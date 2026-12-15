@@ -1,6 +1,7 @@
 .hero {
-  --hero-pad-bottom: var(--space-64); /* the page rail's join runs through it */
-  padding: var(--space-48) var(--gutter) var(--hero-pad-bottom);
+  /* No bottom padding: Work's own top padding is the gap, so the hero ends
+     one section gap above Work like every other section break. */
+  padding: var(--space-48) var(--gutter) 0;
 }
 
 .hero-inner {
@@ -48,7 +49,6 @@
 
 @media (max-width: 640px) {
   .hero {
-    --hero-pad-bottom: var(--space-48);
     padding-top: var(--space-24);
   }
 
