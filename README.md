@@ -86,6 +86,9 @@ mevcaus.dev/
 │   ├── NotFound.tsx            # 404 page
 │   ├── App.css                 # Styles for parts not rebuilt yet
 │   └── index.css               # CSS reset and base styles
+├── scripts/
+│   ├── og-image.html           # The link preview image, as a page
+│   └── og_image.py             # Renders it to public/og-image.png
 ├── tsconfig.json               # TypeScript configuration
 └── package.json
 ```
