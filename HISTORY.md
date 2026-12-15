@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 64 · Dec 14, 10:09 PM · `fcbf400`
+
+Prerendered pages now preload the two IBM Plex Sans files, so on a slow connection the text fonts arrive about 350 ms sooner; the pages look the same.
+
+[Open this version live](https://d3c4fa15.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2209-fcbf400/desktop.jpg" width="480" alt="Cycle 64 desktop, full page"> <img src="history/2026-12-14-2209-fcbf400/mobile.jpg" width="195" alt="Cycle 64 mobile, top of page">
+
+
 ## Cycle 63 · Dec 14, 10:07 PM · `3da482a`
 
 Post dates now read like the Work dates (Dec. 14, 2026 instead of December 14, 2026), from one month table.

@@ -548,3 +548,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint, typecheck, and build pass with no warnings, all 16 smoke checks pass, a table check of 15 inputs (good dates, a leap day, and 11 that must throw) behaves as intended, crops of the home Writing list and a post header at 1440 and 390 in both themes. Dash check clean.
 - Review (fresh agent): craft 9, code 8, ship. Adopted before commit: the strict format and day checks. Added to backlog: unit tests for the small helpers.
 - Next: preload the body font.
+
+## Cycle 64 · 2026-12-14 22:09 · body fonts preloaded
+
+- Item: backlog 1, preload the body font (from the Cycle 59 critique). Commit `fcbf400` on `loop`. Head tags only; the pages look the same.
+- `scripts/prerender.mjs` reads the hashed Plex Sans 400 and 600 woff2 files from the Vite manifest's `assets` for the entry and adds `<link rel="preload" as="font" type="font/woff2" crossorigin>` for both to every prerendered page (and `index.html`, the SPA fallback). It throws unless it finds exactly two, so a renamed font fails the build instead of quietly dropping the preload. Plex Mono (dates and labels) still loads from the CSS. The `Manifest` JSDoc type gained `assets`.
+- Measured in Chromium with 150 ms latency and about 200 kB/s: both font files start at about 175 ms instead of 510 ms and finish at about 775 ms instead of 1,140 ms, three runs each way. Three font requests either way (no duplicates, so the `crossorigin` matches), and no "preloaded but not used" warnings.
+- Verified: lint, typecheck, and build pass with no warnings, all 16 smoke checks pass, screenshots of / and /writing unchanged. Dash check clean. No reviewer: nothing visible changed, and the measurement is the check.
+- Next: section breaks on phones.
