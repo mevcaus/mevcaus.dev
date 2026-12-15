@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 215 · Dec 15, 12:41 PM · `979b64a`
+
+Each post's first screen now shows the email as a link under the line about what role he wants, so a reader from a shared link can write without scrolling to the end.
+
+[Open this version live](https://8a568803.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1241-979b64a/desktop.jpg" width="480" alt="Cycle 215 desktop, full page"> <img src="history/2026-12-15-1241-979b64a/mobile.jpg" width="195" alt="Cycle 215 mobile, top of page">
+
+
 ## Cycle 214 · Dec 15, 12:17 PM · `89b172d`
 
 On phones and tablets the folded route now has a left chevron on every leg of its bottom row, so the whole row reads right to left.
