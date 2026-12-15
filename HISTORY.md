@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 54 · Dec 14, 9:02 PM · `f627bcf`
+
+The Truckstop post's intro is two paragraphs shorter, so the 200 ms join story starts on the first screen on desktop.
+
+[Open this version live](https://aac4ecfe.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2102-f627bcf/desktop.jpg" width="480" alt="Cycle 54 desktop, full page"> <img src="history/2026-12-14-2102-f627bcf/mobile.jpg" width="195" alt="Cycle 54 mobile, top of page">
+
+
 ## Cycle 53 · Dec 14, 8:57 PM · `e8c6532`
 
 The hero now names both pieces of production work: the Truckstop phone field and the Boise State support assistant about 20 coworkers use.

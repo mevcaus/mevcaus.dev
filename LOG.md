@@ -464,3 +464,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all 15 smoke checks pass, screenshots of / at 1440 and 390 in both themes. Everything through LinkedIn is still on the first screen (the email button at about y=650 of 844 on phones, y=511 of 900 at 1440); the route line moved down 71px at 1440. Dash check clean.
 - Review (fresh agent): 10-second 8 to 9, taste 8, copy 8, craft 8, reach-out 7. Adopted before commit: its rewrite, which leads with "I built" instead of the help desk job (so a fast reader doesn't file him under IT support) and keeps one specific noun (20,000+ past tickets). Not done: "Boise State" now appears twice in three lines (the school line), and the "eight stops" sentence sits one paragraph further from the route line.
 - Next: tell the phone field story once in each place.
+
+## Cycle 54 · 2026-12-14 21:02 · Truckstop post intro
+
+- Item: backlog 1, tell the phone field story once in each place. Commit `f627bcf` on `loop`.
+- The post (`/writing/one-field-eight-stops`) had four paragraphs and the route before its best section, two of them repeating the hero. The first two are now one ("I started at Truckstop... without knowing .NET or Angular. I learned both on the job. The feature I shipped end to end was one new field..."), and the one-line "about 6 weeks" paragraph joins the paragraph that walks the stops. No facts changed; "It was a full lifecycle thing" stays (Mev's own phrase), and so does "from when it was introduced to done" (his wording). "6 weeks" has a non-breaking space. At 1440 "The join we didn't ship" now starts at y=739, on the first screen.
+- Left alone on purpose: the Truckstop Work entry. It's where the nav's Work link lands, so it keeps saying what he shipped; it already adds the producer, Kafka, consumer, and GraphQL detail the hero doesn't have.
+- Verified: lint and build pass with no warnings, all 15 smoke checks pass, screenshots of / and the post at 1440 and 390 in both themes. CI passed on Cycle 53's commit. Dash check clean.
+- Review (fresh agent): copy 6 to 8, depth 5 to 5 (no new facts; the tradeoff's depth waits on question 11). Adopted before commit: keep "It's one field, but", the line that says the title, which the first merge had dropped (with a tense switch), and keep the SQL sentence before the naming aside. Not done: rewording "from when it was introduced to done" (Mev's phrase).
+- Next: finish the token migration.
