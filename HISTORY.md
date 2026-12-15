@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 222 · Dec 15, 1:17 PM · `381c83f`
+
+On phones narrower than 375px, the theme toggle's keyboard focus ring no longer touches the Contact link.
+
+[Open this version live](https://a64a4d47.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1317-381c83f/desktop.jpg" width="480" alt="Cycle 222 desktop, full page"> <img src="history/2026-12-15-1317-381c83f/mobile.jpg" width="195" alt="Cycle 222 mobile, top of page">
+
+
 ## Cycle 221 · Dec 15, 1:13 PM · `a473829`
 
 The theme toggle's icon in the header now ends on the same right edge as the text, like the logo on the left.
