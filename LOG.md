@@ -1006,3 +1006,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of /, /writing, and both posts at 1440 and 390 in both themes. After: 0 hyphen breaks at any width; only paragraphs with a hyphenated word moved (net +9 lines over all 452 page and width cases); no horizontal scroll at 320, 360, 390. Dash check clean.
 - Review (fresh agent): 10-second 9, depth 8, taste 7, copy 7, craft 8, accessibility 8, performance 8, code 8, reach-out 8, better, no regression. Fixed before commit: project summaries skipped the rule, `\w` missed accented letters, the `MAX_UNBROKEN` comment spoke only of code, a 100 character JSX line. Added to backlog: the role sentence is written twice (Hero and HiringAsk). Not taken: cutting the load board paragraph in Work down to a sentence (Mev asked for the story to have a real place in the Work entry as well as the post).
 - Next: one source for the role sentence.
+
+## Cycle 122 · 2026-12-15 04:01 · one copy of the role sentence
+
+- Item: backlog 1, one source for the role sentence (from the Cycle 121 review). Commit `abb4a2d` on `loop`.
+- "I'm looking for a new grad backend or full-stack role starting early 2027, anywhere in the US." is now `LOOKING_FOR` in `data/contact.ts`, rendered through `InlineText` in the hero and in `HiringAsk`, so both hand-placed `nowrap` spans are gone (InlineText keeps "full-stack" whole). A comment there points at the third-person copies in `index.html`'s meta tags, which are static HTML.
+- Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of /, /writing, and the Truckstop post at 1440 and 390 in both themes. Every paragraph on /, /writing, and both posts has the same text and the same line breaks as Cycle 121 at every width from 320 to 1440. Dash check clean.
+- Review: none, since nothing on the page changed (the brief asks for one on visible changes).
+- Next: the remaining items are low, conditional, or wait on Mev, so a critique pass.

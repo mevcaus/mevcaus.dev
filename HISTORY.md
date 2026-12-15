@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 122 · Dec 15, 4:01 AM · `abb4a2d`
+
+No visible change: the hero and the end of each post now share one copy of the role sentence.
+
+[Open this version live](https://3e9cd601.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0401-abb4a2d/desktop.jpg" width="480" alt="Cycle 122 desktop, full page"> <img src="history/2026-12-15-0401-abb4a2d/mobile.jpg" width="195" alt="Cycle 122 mobile, top of page">
+
+
 ## Cycle 121 · Dec 15, 3:58 AM · `1cd6de7`
 
 Lines no longer break inside hyphenated words (lock-free, self-serve, pre-existing) anywhere on the site, including the posts.
