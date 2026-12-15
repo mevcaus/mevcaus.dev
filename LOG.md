@@ -293,3 +293,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Post paragraphs take `[label](href)` links, parsed only in prose after inline code is split out. Site paths go through the router; `//host` and other sites are plain links. The post's closing line now links `mailto:mev@mevcaus.dev`. Links in post prose use the accent and a 1px underline, at the line's own height.
 - Verified: lint and build pass with no warnings, no console errors, screenshots of /, /writing, and the post at 1440 and 390 in both themes. The JavaDropbox post still shows its 20 inline code spans and no links. Dash and location checks clean.
 - Review (fresh agent): craft 8, accessibility 8, code 7, reach-out 7, no regressions. Fixed before commit: an href like `//host` would have gone to the router. Added to backlog: one shared inline link style (it's now in three places), and a copy button next to the email at the end of posts (a mailto link does nothing without a mail app).
+
+## Cycle 31 · 2026-12-14 18:43 · Node tsconfig
+
+- Item: backlog 3, tooling cleanup, last piece. Commit `eeed3d8` on `loop`. Tooling only; the site is unchanged.
+- `vite.config.ts` was type checked with the browser's settings (DOM lib, `vite/client` types). New `tsconfig.node.json` checks it and `scripts/highlight.mjs` (with `checkJs`) against Node types instead; `tsconfig.json` now covers only `src`. New `npm run typecheck` runs both, and `npm run build` is `npm run typecheck && vite build` (same command, same `build/` folder). `eslint.config.js` stays out of the type check because two of its plugins ship no types; ESLint lints it. Checked that a planted type error in `vite.config.ts` fails the check. README updated.
+- Verified: lint and build pass with no warnings, no console errors, screenshot of / for the history entry. Dash check clean. No reviewer: nothing visible changed.
+- Closed backlog 3. A GitHub Actions lint check stays an idea (in backlog 6 now); pushing a workflow file may need a token scope the loop doesn't have.

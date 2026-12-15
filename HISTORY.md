@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 31 · Dec 14, 6:43 PM · `eeed3d8`
+
+Tooling only: vite.config.ts and the scripts are type checked with Node types in their own tsconfig.
+
+[Open this version live](https://a54e1a8f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1843-eeed3d8/desktop.jpg" width="480" alt="Cycle 31 desktop, full page"> <img src="history/2026-12-14-1843-eeed3d8/mobile.jpg" width="195" alt="Cycle 31 mobile, top of page">
+
+
 ## Cycle 30 · Dec 14, 6:42 PM · `890bb41`
 
 The email at the end of the Truckstop post is now a link, and post paragraphs can hold links.
