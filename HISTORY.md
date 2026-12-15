@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 72 · Dec 14, 10:51 PM · `54d0c5b`
+
+Post titles in the Writing lists now have a visible underline in both themes, so they read as links.
+
+[Open this version live](https://87577b85.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2251-54d0c5b/desktop.jpg" width="480" alt="Cycle 72 desktop, full page"> <img src="history/2026-12-14-2251-54d0c5b/mobile.jpg" width="195" alt="Cycle 72 mobile, top of page">
+
+
 ## Cycle 71 · Dec 14, 10:46 PM · `940fe17`
 
 The Boise State entry in Work now says what the support assistant does instead of repeating the hero's ticket and coworker numbers, and its link reads How I built it.

@@ -612,3 +612,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all 17 smoke checks and 29 unit tests pass, screenshots of / at 1440 and 390 in both themes plus crops of Work. Dash check clean.
 - Review (fresh agent): copy 6 to 7, 10-second 8, reach-out 7, depth 7, "a small improvement". Adopted before commit: the first cut ("on my own, in about a month." alone) left the longest job as the thinnest entry with no word on what the assistant does, so the second sentence came back without the numbers, and the vaguer link label changed. Added to backlog: the Projects summary for the assistant also restates the hero.
 - Next: post titles that read as links.
+
+## Cycle 72 · 2026-12-14 22:50 · post titles read as links
+
+- Item: backlog 1, post titles read as links (from the Cycle 71 critique). Commit `54d0c5b` on `loop`. CSS only.
+- Post titles on /writing and in the home Writing list are the only links in their rows, but their underline used `--rule` (about 1.3:1 light, 1.4:1 dark), so they looked like plain headings, and the token's own comment says it is "hairlines only, never meaning". The underline now uses `--text-3` (5.4:1 light, 6.2:1 dark). The title keeps the text color and weight, so the rows still read as headings; hover still turns it accent. log.css's top comment now names Writing as a user of the layout.
+- Verified: lint and build pass with no warnings, all 17 smoke checks pass, screenshots of / and /writing at 1440 and 390 in both themes, plus crops of a title at rest, on hover, and with keyboard focus in both themes. Dash check clean.
+- Review (fresh agent): taste 8, craft 8, accessibility 9, "small but correct", no regressions (it checked the underline pixels are #62666f and that it reads quieter than the accent links). Fixed before commit: the stale log.css comment. Added to backlog: the current nav item's underline has no set thickness, and keyboard focus on a title doesn't recolor it like hover does.
+- Next: separate "More on GitHub" from the last project.
