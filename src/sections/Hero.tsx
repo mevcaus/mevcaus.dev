@@ -1,6 +1,7 @@
 import InlineText from '../components/InlineText';
 import RouteLine from '../components/RouteLine';
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, LOOKING_FOR, RESUME_URL } from '../data/contact';
+import { HERO } from '../data/hero';
 import { TRUCKSTOP_ROUTE } from '../data/route';
 import { NAME } from '../data/site';
 import './Hero.css';
@@ -12,22 +13,15 @@ function Hero() {
         <h1 className="hero-name">{NAME}</h1>
 
         <p className="hero-lead">
-          I'm a software engineering intern at Truckstop, with a BS in computer
-          science from Boise State (December&nbsp;2026).{' '}
-          <InlineText text={LOOKING_FOR} />
+          <InlineText text={HERO.lead} /> <InlineText text={LOOKING_FOR} />
         </p>
 
         <p className="hero-proof hero-proof--main">
-          I shipped a feature to production end to end. It's a new phone field
-          on customer accounts, from Salesforce through Kafka and GraphQL to the
-          Angular screen. I didn't know .NET or Angular when I started. I
-          learned both on the job.
+          <InlineText text={HERO.proof} />
         </p>
 
         <p className="hero-proof">
-          At Boise State's IT help desk, I also built a support assistant on
-          my own. It answers questions from 20,000+ past tickets. About
-          20&nbsp;coworkers use it.
+          <InlineText text={HERO.aside} />
         </p>
 
         <ul className="hero-actions" role="list">

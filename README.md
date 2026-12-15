@@ -50,7 +50,7 @@ This repo is the code for the site: my work, projects, writing, resume, and a wa
 ```
 mevcaus.dev/
 ├── src/
-│   ├── data/            # Jobs, projects, diagrams, and posts as typed data
+│   ├── data/            # The hero, jobs, projects, diagrams, and posts as typed data
 │   │   └── snippets/    # The code shown in posts, as plain files
 │   ├── sections/        # One component per page section, each with its CSS
 │   ├── components/      # Shared pieces: header, route line, diagrams, contact form
