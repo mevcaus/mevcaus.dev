@@ -7,8 +7,8 @@ export const GITHUB_URL = `${GITHUB}/mevcaus`;
 export const githubRepoUrl = (repo: string) => `${GITHUB}/${repo}`;
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/mevcaus';
 
-// What I'm looking for, in the same words in the hero and at the end of every
-// post. The meta descriptions in index.html say it in the third person; keep
-// them in step.
+// What I'm looking for, in the same words wherever the ask appears. The meta
+// descriptions in index.html say it in the third person; keep them in step.
+// No-break spaces keep "anywhere in the US" on one line.
 export const LOOKING_FOR =
-  "I'm looking for a new grad backend or full-stack role starting early 2027, anywhere in the US.";
+  "I'm looking for a new grad backend or full-stack role starting early 2027, anywhere\u00a0in\u00a0the\u00a0US.";

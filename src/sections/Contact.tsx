@@ -1,6 +1,7 @@
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from '../data/contact';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, LOOKING_FOR, RESUME_URL } from '../data/contact';
 import ContactForm from '../components/ContactForm';
 import CopyButton from '../components/CopyButton';
+import InlineText from '../components/InlineText';
 import './Contact.css';
 
 function Contact() {
@@ -17,7 +18,8 @@ function Contact() {
           <CopyButton text={EMAIL} copiedMessage="Email address copied" />
         </p>
         <p className="log-text">
-          Write about a role, or ask me about anything on this page.
+          <InlineText text={LOOKING_FOR} /> Write if you're hiring for one, or
+          ask me about anything on this page.
         </p>
       </div>
 
