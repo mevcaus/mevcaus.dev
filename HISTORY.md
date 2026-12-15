@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 237 · Dec 15, 3:00 PM · `162689e`
+
+The support assistant's summary now says what it does and that about 20 coworkers use it, and its gap line says where that number comes from.
+
+[Open this version live](https://092f18a4.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1500-162689e/desktop.jpg" width="480" alt="Cycle 237 desktop, full page"> <img src="history/2026-12-15-1500-162689e/mobile.jpg" width="195" alt="Cycle 237 mobile, top of page">
+
+
 ## Cycle 236 · Dec 15, 2:53 PM · `484b73e`
 
 JavaDropbox's entry now names the upload tradeoff from Mev's post, and its gap line says a boot reconciliation would narrow the gap, not close it.
