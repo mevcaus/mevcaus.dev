@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 146 · Dec 15, 5:58 AM · `e14b453`
+
+The contact form has a hidden honeypot field that Formspree uses to drop spam; the page looks the same.
+
+[Open this version live](https://3b071b11.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0558-e14b453/desktop.jpg" width="480" alt="Cycle 146 desktop, full page"> <img src="history/2026-12-15-0558-e14b453/mobile.jpg" width="195" alt="Cycle 146 mobile, top of page">
+
+
 ## Cycle 145 · Dec 15, 5:56 AM · `1cc3704`
 
 The Truckstop post's blurb now says what the post covers (Kafka, GraphQL, the 200 ms join) instead of repeating the hero's .NET and Angular line.

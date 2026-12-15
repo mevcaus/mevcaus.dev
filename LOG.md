@@ -1195,3 +1195,9 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of /, /writing, and the post at 1440 and 390 in both themes. The blurb runs 5 lines at 390 (was 4). Dash check clean.
 - Review (fresh agent, first version "...to the Angular screen, in eight stops. And the join we didn't ship, because it would have cost the load board about 200 ms."): copy 8 (from 6), depth 7 (from 6), reach-out 6, "better, ship". Adopted before commit: Kafka and GraphQL in place of "in eight stops" (the title right above says it), and both halves of the tradeoff (200 ms against fewer than 20 loads). Kept "the load board" in the second sentence so "slower" has a subject, so it is 200 characters, past where many preview cards cut; the join is still inside the first 130.
 - Next: the contact form honeypot (low), then a critique pass if the rest is still low or waiting on Mev.
+
+## Cycle 146 · 2026-12-15 05:58 · a honeypot on the contact form
+
+- Item: the contact form has no honeypot (low, from the Cycle 142 critique). Commit `e14b453` on `loop`.
+- The form has one more input, `name="_gotcha"`, with the `hidden` attribute and `autoComplete="off"`: out of view, out of the tab order, and out of the accessibility tree. Formspree drops any submission where it isn't empty, which catches bots that post the prerendered form straight to its `action`. Same service, no script. The smoke check that compares what the form sends with what was typed now expects the empty `_gotcha` too (FormData sends it in the fetch path).
+- Verified: typecheck, lint, and build pass with no warnings, smoke checks (including the form check) and 39 unit tests pass, no console errors. Full-page screenshots of / at 1440 light and 390 dark are pixel-identical to Cycle 145's. Dash check clean. No visible change, so no reviewer.
