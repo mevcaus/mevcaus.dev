@@ -105,30 +105,32 @@ export const ENCORE_DIAGRAM: DiagramSpec = {
 // Two ways into the index, like JavaDropbox: KB articles weekly from the
 // top, tickets through the scrub from the left. A question meets the index
 // at the model, which writes the answer. The column sits at x=166 so
-// "Claude Sonnet 5" fits.
+// "Claude Sonnet 5" fits. The tickets label hangs under its line (the scrub
+// label is above it), so the question line sits 60px lower, far enough
+// that the label reads as the tickets line's and not the question's.
 export const SUPPORT_ASSISTANT_DIAGRAM: DiagramSpec = {
   width: 288,
-  height: 160,
+  height: 176,
   description:
     'Past tickets go through a regex scrub before the index. The 100 most popular KB articles join the index every week. A question goes to Claude Sonnet 5, which answers from the index.',
-  lines: ['M6 26 H166 V66', 'M6 66 H166', 'M166 66 V150', 'M6 110 H166'],
+  lines: ['M6 26 H166 V66', 'M6 66 H166', 'M166 66 V166', 'M6 126 H166'],
   stops: [
     { x: 6, y: 26 },
     { x: 6, y: 66 },
     { x: 86, y: 66 },
     { x: 166, y: 66, filled: true },
-    { x: 6, y: 110 },
-    { x: 166, y: 110 },
-    { x: 166, y: 150 },
+    { x: 6, y: 126 },
+    { x: 166, y: 126 },
+    { x: 166, y: 166 },
   ],
   labels: [
     { x: 0, y: 12, text: 'KB articles' },
     { x: 92, y: 12, text: 'top 100, weekly', note: true },
     { x: 86, y: 52, text: 'regex scrub', anchor: 'middle' },
     { x: 0, y: 90, text: '20,000+ tickets' },
-    { x: 0, y: 134, text: 'question' },
+    { x: 0, y: 150, text: 'question' },
     { x: 178, y: 70, text: 'index' },
-    { x: 178, y: 114, text: 'Claude Sonnet 5' },
-    { x: 178, y: 154, text: 'answers' },
+    { x: 178, y: 130, text: 'Claude Sonnet 5' },
+    { x: 178, y: 170, text: 'answers' },
   ],
 };
