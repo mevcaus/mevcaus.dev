@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 69 · Dec 14, 10:23 PM · `907bab3`
+
+The smoke test now checks that leaving a post in the app puts back the home page's title; the site looks the same.
+
+[Open this version live](https://ffe3921c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2223-907bab3/desktop.jpg" width="480" alt="Cycle 69 desktop, full page"> <img src="history/2026-12-14-2223-907bab3/mobile.jpg" width="195" alt="Cycle 69 mobile, top of page">
+
+
 ## Cycle 68 · Dec 14, 10:20 PM · `34c7bec`
 
 The full-size encore screenshot is now /encore-alert.png, and the old shop-watch address redirects to it; the page looks the same.
