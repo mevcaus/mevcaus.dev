@@ -19,6 +19,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 15. **The Truckstop post.** Cycle 19 added a post, "One Field, Eight Stops" (`/writing/one-field-eight-stops`, preview link in HISTORY.md), written in your voice from the facts you gave. Please read it before merging. Right now it mostly repeats the home page, because that's all the loop knows. One or two of these would give it real depth, in general terms only: how did you test the phone field across all the stops? What broke or surprised you along the way? What was hardest about picking up .NET and Angular, and what helped? Skip anything you'd rather not share.
    Answer:
 
+16. **JavaDropbox demo and GoProxy repo (backlog 2).** The loop can't check either one: this sandbox's network settings block javadropbox.mevcaus.dev, and its GitHub access only covers the mevcaus.dev repo, so it can't read github.com/mevcaus/goproxy. Two quick answers would unblock it: is javadropbox.mevcaus.dev up and fine to link as a live demo? And does `GetNextBackend` in GoProxy's `serverpool.go` still hand a down backend's whole share to the next one in line (the "What I'd change" line in SITE_LOOP.md)? Or allow those hosts for the loop and it will check itself.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

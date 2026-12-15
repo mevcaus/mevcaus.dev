@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 51 · Dec 14, 8:47 PM · `56e3cd1`
+
+The repo now has a browser smoke test (npm run smoke) that checks hydration, pages with JS off, 404s, and the contact form; the site looks the same.
+
+[Open this version live](https://0c590a59.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2047-56e3cd1/desktop.jpg" width="480" alt="Cycle 51 desktop, full page"> <img src="history/2026-12-14-2047-56e3cd1/mobile.jpg" width="195" alt="Cycle 51 mobile, top of page">
+
+
 ## Cycle 49 · Dec 14, 8:13 PM · `242e578`
 
 The contact form can't send twice on a double click, and its fields lock while a message is sending; it looks the same otherwise.
