@@ -1,19 +1,26 @@
-export function formatDate(dateStr: string): string {
-  const [year, month, day] = dateStr.split('-').map(Number);
-  const date = new Date(year, month - 1, day);
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
-}
-
+// Dates are written the way the resume writes them ("Nov. 2026"), from a
+// fixed table rather than the runtime's locale, so the prerendered HTML and
+// the browser always agree. A malformed date throws, which fails the
+// prerender at build time instead of shipping a bad <time dateTime>.
 const MONTHS = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'];
 
-/** "2026-11" to "Nov. 2026", the way the resume writes months. */
-export function formatMonth(month: string): string {
-  const [year, m] = month.split('-').map(Number);
+const DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
+const MONTH = /^(\d{4})-(\d{2})$/;
+
+/** "2026-12-14" to "Dec. 14, 2026". */
+export function formatDate(date: string): string {
+  const [year, m, day] = (DAY.exec(date) ?? []).slice(1).map(Number);
   const name = MONTHS[m - 1];
-  if (!name || !year) throw new Error(`Not a YYYY-MM month: ${month}`);
+  // Day 0 of the next month is the last day of this one.
+  const lastDay = new Date(Date.UTC(year, m, 0)).getUTCDate();
+  if (!name || day < 1 || day > lastDay) throw new Error(`Not a YYYY-MM-DD date: ${date}`);
+  return `${name} ${day}, ${year}`;
+}
+
+/** "2026-11" to "Nov. 2026". */
+export function formatMonth(month: string): string {
+  const [year, m] = (MONTH.exec(month) ?? []).slice(1).map(Number);
+  const name = MONTHS[m - 1];
+  if (!name) throw new Error(`Not a YYYY-MM month: ${month}`);
   return `${name} ${year}`;
 }
