@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 152 · Dec 15, 6:25 AM · `1dac13b`
+
+The Boise State Work entry now says what the support assistant answers from, who uses it, and its stack.
+
+[Open this version live](https://45f2e10a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0625-1dac13b/desktop.jpg" width="480" alt="Cycle 152 desktop, full page"> <img src="history/2026-12-15-0625-1dac13b/mobile.jpg" width="195" alt="Cycle 152 mobile, top of page">
+
+
 ## Cycle 150 · Dec 15, 6:18 AM · `8227125`
 
 On desktop the JavaDropbox post's body now starts at the same height as the Truckstop post's; the repo line hangs into the gap.
