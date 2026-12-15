@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 149 · Dec 15, 6:13 AM · `47571a6`
+
+On 320px phones the route's labels drop to 11px, so Salesforce and database no longer run together.
+
+[Open this version live](https://5be7dbf6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0613-47571a6/desktop.jpg" width="480" alt="Cycle 149 desktop, full page"> <img src="history/2026-12-15-0613-47571a6/mobile.jpg" width="195" alt="Cycle 149 mobile, top of page">
+
+
 ## Cycle 148 · Dec 15, 6:11 AM · `6ef9767`
 
 On phones the route line has a small chevron at its turn, so the bottom row reads right to left.
