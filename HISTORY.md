@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 210 · Dec 15, 12:01 PM · `758d5ed`
+
+No visible change: the smoke test now fails if a post's code line runs past its box at any width from 346px up.
+
+[Open this version live](https://2e89675b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1201-758d5ed/desktop.jpg" width="480" alt="Cycle 210 desktop, full page"> <img src="history/2026-12-15-1201-758d5ed/mobile.jpg" width="195" alt="Cycle 210 mobile, top of page">
+
+
 ## Cycle 209 · Dec 15, 11:58 AM · `810a389`
 
 Code blocks on 375px phones no longer run past the box, and fewer lines are cut at 320px; nothing changes at 390px and up.
