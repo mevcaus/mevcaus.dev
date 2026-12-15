@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 86 · Dec 15, 12:10 AM · `85866c8`
+
+The hero no longer says the phone field took about 6 weeks; that number moved to the Truckstop Work entry, and the hero is one line shorter on phones.
+
+[Open this version live](https://92a81c20.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0010-85866c8/desktop.jpg" width="480" alt="Cycle 86 desktop, full page"> <img src="history/2026-12-15-0010-85866c8/mobile.jpg" width="195" alt="Cycle 86 mobile, top of page">
+
+
 ## Cycle 85 · Dec 15, 12:06 AM · `60b22fc`
 
 The Truckstop entry now opens with the load board call (about 200 ms, fewer than 20 loads), and the phone field gets one sentence instead of retelling the route above it.
