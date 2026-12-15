@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 136 · Dec 15, 5:09 AM · `2f59dd0`
+
+The hero's Truckstop sentence now leads with shipping a feature to production end to end and names Kafka and GraphQL in the text.
+
+[Open this version live](https://c0158a9a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0509-2f59dd0/desktop.jpg" width="480" alt="Cycle 136 desktop, full page"> <img src="history/2026-12-15-0509-2f59dd0/mobile.jpg" width="195" alt="Cycle 136 mobile, top of page">
+
+
 ## Cycle 135 · Dec 15, 5:04 AM · `afbd888`
 
 The JavaDropbox post now ends with a link to the JavaDropbox repo, so the code it quotes is one click away.
