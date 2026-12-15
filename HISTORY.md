@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 98 · Dec 15, 1:13 AM · `fc1f898`
+
+encore's left column label now breaks after the comma, as Private repo, then running since Sep. 2026.
+
+[Open this version live](https://afaf5646.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0113-fc1f898/desktop.jpg" width="480" alt="Cycle 98 desktop, full page"> <img src="history/2026-12-15-0113-fc1f898/mobile.jpg" width="195" alt="Cycle 98 mobile, top of page">
+
+
 ## Cycle 97 · Dec 15, 1:11 AM · `e340c07`
 
 Colors are one light-dark() pair per token, so with JS off the site follows the system's dark setting, and printing from dark mode now prints in light colors.
