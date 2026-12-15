@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 168 · Dec 15, 8:19 AM · `0d9d361`
+
+The Boise State Work entry now names the support assistant's tech (Claude Sonnet 5 and RAG) instead of repeating the hero's ticket and coworker counts.
+
+[Open this version live](https://45669bd3.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0819-0d9d361/desktop.jpg" width="480" alt="Cycle 168 desktop, full page"> <img src="history/2026-12-15-0819-0d9d361/mobile.jpg" width="195" alt="Cycle 168 mobile, top of page">
+
+
 ## Cycle 167 · Dec 15, 8:13 AM · `5a0a5a3`
 
 The Boise State Work entry no longer repeats the support assistant's stack line; it ends on its link to the Projects entry, which lists it.
