@@ -1,11 +1,11 @@
 import { githubRepoUrl } from '../data/contact';
 import { GITHUB_PROFILE, PROJECTS } from '../data/projects';
 import type { Project } from '../data/projects';
-import type { SiteLink } from '../data/link';
 import Diagram from '../components/marks/Diagram';
 import LinkTo from '../components/LinkTo';
 import RepoLink from '../components/RepoLink';
 import InlineText from '../components/InlineText';
+import { closingLinks } from '../utils/closingLinks';
 import './Projects.css';
 
 // The figure is at most 560px wide (Projects.css). On phones it's the full
@@ -26,13 +26,10 @@ function Source({ source }: { source: Project['source'] }) {
 
 function ProjectEntry({ project }: { project: Project }) {
   const { figure, next, source } = project;
-  // The bottom row repeats the repo as "Code on GitHub" for a reader who got
-  // to the end. It goes last because the left column already links the code,
-  // so the project's own links (a write-up) lead.
-  const links: SiteLink[] =
-    'repo' in source
-      ? [...project.links, { label: 'Code on GitHub', href: githubRepoUrl(source.repo) }]
-      : project.links;
+  const links = closingLinks(
+    project.links,
+    'repo' in source ? githubRepoUrl(source.repo) : null,
+  );
 
   return (
     <article className="log-row" id={project.id}>
