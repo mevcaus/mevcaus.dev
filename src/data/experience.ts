@@ -1,5 +1,5 @@
 import type { SiteLink } from './link';
-import { JAVADROPBOX_TESTS, SUPPORT_ASSISTANT_STACK } from './projects';
+import { JAVADROPBOX_TESTS } from './projects';
 import type { LabeledParagraph } from './note';
 
 /** A month as YYYY-MM, so it can go straight into <time dateTime>. */
@@ -13,6 +13,7 @@ export interface Job {
   end: Month | null;
   paragraphs: (string | LabeledParagraph)[];
   link?: SiteLink;
+  /** Left out when the link goes to a Projects entry that lists it. */
   stack?: string[];
 }
 
@@ -44,7 +45,6 @@ export const JOBS: Job[] = [
       'I built a support assistant for the help desk in about a month, on my own. It answers questions from 20,000+ past ServiceNow tickets and the 100 most popular KB articles. About 20 coworkers use it.',
     ],
     link: { href: '#support-assistant', label: 'How I built the support assistant' },
-    stack: SUPPORT_ASSISTANT_STACK,
   },
   {
     org: 'Hack Reactor',
