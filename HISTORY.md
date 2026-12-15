@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 227 · Dec 15, 2:02 PM · `bcdadbf`
+
+The Stack row's test link and the encore figure's full size link get 44px tap areas on phones.
+
+[Open this version live](https://fdc0a8c5.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1402-bcdadbf/desktop.jpg" width="480" alt="Cycle 227 desktop, full page"> <img src="history/2026-12-15-1402-bcdadbf/mobile.jpg" width="195" alt="Cycle 227 mobile, top of page">
+
+
 ## Cycle 224 · Dec 15, 1:38 PM · `7dcca86`
 
 The hero's paragraphs end on the same right edge as the text below them on tablets.
