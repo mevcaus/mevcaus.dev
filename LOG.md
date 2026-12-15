@@ -1403,3 +1403,28 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Item: backlog 4, `NavLink` is typed loosely (from the Cycle 169 critique). Commit `f204765` on `loop`.
 - In `SiteHeader.tsx`, `section`, `page`, and `href` were all optional, so `{ label: 'X' }` compiled and rendered an `<a>` with no href. `NavLink` is now a shared base (`label`, `wideOnly`) joined with a union: a home section (`` `#${string}` ``, with an optional `` `/${string}` `` page) or a plain `href`, each side marking the other's fields `never`. `NavItem` narrows on `href` first, and its last fallthrough (the untyped `<a href={link.href}>`) is gone. Checked with a throwaway file of `@ts-expect-error` lines: no target, both a section and an href, and a section without `#` all fail to compile; a section with a page compiles.
 - Verified: typecheck, lint, and build pass with no warnings, smoke checks pass, and the prerendered HTML of all four pages is identical to Cycle 168's apart from asset hashes. No visible change, so no reviewer.
+
+## Cycle 174 · 2026-12-15 08:48 · the 404 gets its own tab title
+
+- Item: backlog 1, the 404 tab keeps the home title (from the Cycle 169 critique). Commit `e1a1570` on `loop`.
+- Unknown paths are served the home page's HTML, and `NotFound` set no title, so a 404 tab read "Mevludin (Mev) Causevic | Software Engineer". `WritingList` and `WritingPost` each set and restored `document.title` in their own effect. A new `src/hooks/useDocumentTitle.ts` does it for all three; the 404 now reads "Not found | Mevludin (Mev) Causevic". `WritingPost` calls it before its early return (an unknown slug passes `SITE_TITLE`, then redirects to /writing, which sets its own). The smoke test now waits for the 404's exact title, built from the prerendered /writing title; with the hook call removed it fails ("the 404 tab reads ... not ..."), checked. README notes the title in the smoke list and the hooks folder.
+- Verified: typecheck, lint, and build pass with no warnings, smoke checks and 44 unit tests pass, prerendered HTML of all four pages identical to Cycle 168's apart from asset hashes. Dash check clean.
+- Review (fresh agent, diff only): craft 8, accessibility 8, code 8, "correct" (traced post to home, post to /writing, unknown slug, home to 404 and Back, post to post). Adopted before commit: the exact-title check (it was `startsWith`) and three comments (`site.ts`, the smoke test's restore check, and the hook's own). Added to backlog: nothing checks that a page's prerendered title matches its `useDocumentTitle` call.
+
+## Cycle 175 · 2026-12-15 08:49 · data strings drop their escaped apostrophes
+
+- Item: backlog 1, escaped apostrophes in the data files (from the Cycle 169 critique). Commit `b741543` on `loop`.
+- 29 single-quoted strings with `\'` in `experience.ts`, `projects.ts`, `posts.ts`, `postIndex.ts`, and `closingLinks.test.ts` are now double-quoted with plain apostrophes (`"The join we didn't ship"`), the same "fewest escapes" choice Prettier makes. Done with a one-off script on the TypeScript AST (string literals only, and only those with no `"` inside), so no comment or template literal was touched. Four paragraphs in the JavaDropbox post keep their escapes: they hold both `"` and backticks, so neither quote style avoids one. No lint rule added: ESLint's `quotes` with `avoidEscape` only allows double quotes, it doesn't flag an escape, and the core formatting rules are deprecated in ESLint 9.
+- Verified: typecheck, lint, and build pass with no warnings, 44 unit tests pass, prerendered HTML of all four pages identical to Cycle 168's apart from asset hashes. No visible change, so no reviewer.
+
+## Cycle 176 · 2026-12-15 08:51 · the smoke test ties each page's two titles
+
+- Item: backlog 1, a page's two titles can drift (from the Cycle 174 review). Commit `6170626` on `loop`.
+- Each page's title is written in `PAGES` in `entry-server.tsx` (the prerender) and again in its `useDocumentTitle` call. The smoke test's JS-off pass now records `document.title` next to the h1 and stylesheets, and the hydrate test (light and dark, every prerendered page) waits for the same title after the effect runs. Checked that it fails: with /writing's hook changed to "Posts", both /writing hydrate tests failed with `title is "Posts | ...", prerendered as "Writing | ..."`. README's smoke paragraph says "keeps its h1 and title".
+- Verified: typecheck (including the smoke tsconfig), lint, and build pass with no warnings, smoke checks pass. Test only, so no visible change and no reviewer.
+
+## Cycle 177 · 2026-12-15 08:52 · the repo stops tracking a build leftover
+
+- Item: found while looking for the next code item (backlog was down to items blocked on Mev or conditional). Commit `57a9a02` on `loop`.
+- `tsconfig.tsbuildinfo` sat in the repo root, last changed in an older cycle. No tsconfig sets `incremental` or `composite` and every one sets `noEmit`, so `npm run typecheck` never reads or writes it; it was a leftover from an earlier setup, and the first thing an engineer sees in the file list. Removed with `git rm`, and `.gitignore` now has `*.tsbuildinfo`. Nothing in the repo referenced it.
+- Verified: typecheck, lint, and build pass with no warnings, and the build doesn't recreate the file. No visible change, so no reviewer.

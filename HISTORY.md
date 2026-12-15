@@ -6,6 +6,33 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 176 · Dec 15, 8:51 AM · `6170626`
+
+The smoke test now fails if a page's title after hydrating differs from its prerendered title (the page is unchanged).
+
+[Open this version live](https://e368c535.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0851-6170626/desktop.jpg" width="480" alt="Cycle 176 desktop, full page"> <img src="history/2026-12-15-0851-6170626/mobile.jpg" width="195" alt="Cycle 176 mobile, top of page">
+
+
+## Cycle 175 · Dec 15, 8:49 AM · `b741543`
+
+Data strings that held an apostrophe now use double quotes instead of backslash escapes (the page is unchanged).
+
+[Open this version live](https://86aae719.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0849-b741543/desktop.jpg" width="480" alt="Cycle 175 desktop, full page"> <img src="history/2026-12-15-0849-b741543/mobile.jpg" width="195" alt="Cycle 175 mobile, top of page">
+
+
+## Cycle 174 · Dec 15, 8:48 AM · `e1a1570`
+
+The 404 page's tab now reads Not found instead of the home title, and one useDocumentTitle hook sets the title on every page but home (pages look the same).
+
+[Open this version live](https://408695d4.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0848-e1a1570/desktop.jpg" width="480" alt="Cycle 174 desktop, full page"> <img src="history/2026-12-15-0848-e1a1570/mobile.jpg" width="195" alt="Cycle 174 mobile, top of page">
+
+
 ## Cycle 173 · Dec 15, 8:43 AM · `f204765`
 
 Header links are now a union type, so a link with no target, or two kinds of target, fails to compile (the page is unchanged).
