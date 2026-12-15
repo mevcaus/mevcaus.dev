@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 108 · Dec 15, 2:22 AM · `79cd871`
+
+The /writing list now ends with the same hiring ask and email as the posts, from one shared component.
+
+[Open this version live](https://07ae6e23.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0222-79cd871/desktop.jpg" width="480" alt="Cycle 108 desktop, full page"> <img src="history/2026-12-15-0222-79cd871/mobile.jpg" width="195" alt="Cycle 108 mobile, top of page">
+
+
 ## Cycle 106 · Dec 15, 2:14 AM · `5ebbedc`
 
 After Back or Forward, focus returns to the link you left the page from, so a keyboard or screen reader user picks up where they were.
