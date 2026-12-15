@@ -1297,3 +1297,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, post headers at 1440, 861, 860, 390, and 320 in both themes, all routes at 1440 and 390. Desktop posts and phone pages are pixel-identical to Cycle 157 except an 8px antialiasing change in the footer line (React now writes the name as its own text node). Dash check clean.
 - Review (fresh agent, the version before the constant): 10-second 7, taste 7, craft 8, accessibility 8, code 7, "better". Adopted before commit: the `NAME` constant (the name was typed in three places). Added to backlog: desktop posts still don't show the name near the top (try the header mark as the name).
 - Next: posts give no resume path at the end.
+
+## Cycle 159 · 2026-12-15 07:15 · a resume link at the end of posts (not shipped)
+
+- Item: backlog 1, posts give no resume path at the end (from the Cycle 157 critique). Nothing pushed to `loop`.
+- Tried "Resume (PDF)" after Contact in the post's closing links. Built, passed lint, smoke checks, and tests, and wrapped cleanly at 1440, 390, and 320.
+- Review (fresh agent): reach-out 6, craft 5, code 8, "neutral, leaning worse". On posts the footer's own "Resume (PDF)" sits about 160px below the closing links, on the same phone screen (the footer carries it because the phone header drops it), so the new link only repeated it, and at 390 it wrapped onto a line by itself. The critique's premise was wrong, so the change was reverted before commit and the item removed. Its other idea (Resume first and Contact dropped, since the ask's paragraph already has the email) wasn't tried: Contact also leads to the form.
+- Next: on phones, the code clips the comment the prose quotes.
