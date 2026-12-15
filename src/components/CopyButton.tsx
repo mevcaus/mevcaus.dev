@@ -36,7 +36,7 @@ function CopyButton({ text, copiedMessage }: CopyButtonProps) {
 
   return (
     <>
-      <button type="button" className="button" onClick={copy}>
+      <button type="button" className="button js-only" onClick={copy}>
         {label}
       </button>
       <span className="visually-hidden" role="status">
