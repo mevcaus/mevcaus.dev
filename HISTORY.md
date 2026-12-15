@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 124 · Dec 15, 4:09 AM · `6b3805d`
+
+The Truckstop entry's load board paragraph has a small label, The join we didn't ship, like each project's What I'd change.
+
+[Open this version live](https://028835cc.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0409-6b3805d/desktop.jpg" width="480" alt="Cycle 124 desktop, full page"> <img src="history/2026-12-15-0409-6b3805d/mobile.jpg" width="195" alt="Cycle 124 mobile, top of page">
+
+
 ## Cycle 122 · Dec 15, 4:01 AM · `abb4a2d`
 
 No visible change: the hero and the end of each post now share one copy of the role sentence.

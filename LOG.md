@@ -1022,3 +1022,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Added to backlog, now at the top: a label over the load board paragraph in the Truckstop entry, a clearer label for the JavaDropbox write-up link, a Testing line in the stack list, and the hero's "on my own" sentence.
 - Not taken: reopening the Truckstop Work entry with "That field went through Kafka and GraphQL" (Cycles 93, 94, and 110 settled that the entry must stand alone for someone who jumps to #work, and "from when it was introduced to done" is Mev's wording); putting the public repos first in Projects (Cycle 111 chose the current order with reasons); changing "with a BS in computer science from Boise State (December 2026)" (Cycle 114's wording, which carries the month); reading times on posts (no reader asked for it).
 - Next: a label over the load board paragraph.
+
+## Cycle 124 · 2026-12-15 04:09 · the load board story gets a label
+
+- Item: backlog 1, label the load board decision (from the Cycle 123 critique). Commit `6b3805d` on `loop`.
+- The Truckstop entry's second paragraph now sits under a small h4, "The join we didn't ship", the heading that story has in the Truckstop post. Text and order unchanged. `Job.paragraphs` takes a string or a `LabeledParagraph` (new `data/note.ts`, which the projects' `next` field now uses too), and the "What I'd change" style moved from `Projects.css` to `log.css` as `.log-note`, shared by both.
+- Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of / and /writing at 1440 and 390 in both themes plus crops of the entry; no horizontal scroll; the paragraph breaks exactly as before. Dash check clean.
+- Review (fresh agent): 10-second 9, depth 8, taste 8, copy 7, craft 9, accessibility 9, performance 9, code 7, reach-out 8, slightly better, no regressions (h2, h3, h4 in order). Fixed before commit: the projects' `next` field wrote the same shape inline. Not taken: importing the heading from `posts.ts` to keep the two in step (that would pull the posts' highlighted code into the home page bundle; the comment in `experience.ts` points at the post). Added to backlog (low): only the unshipped story has a label.
+- Next: name what the JavaDropbox write-up holds.
