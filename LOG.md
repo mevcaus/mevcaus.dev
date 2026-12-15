@@ -1133,3 +1133,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Tried: "I shipped a new phone field on customer accounts and updated the SQL for it." (dropping "through Kafka and GraphQL", which the hero now says). Build, lint, tests, smoke, and screenshots passed.
 - Review (fresh agent, before and after side by side): copy 7, depth 3, "keep BEFORE, AFTER is worse". Without Kafka and GraphQL the entry reads like one migration ticket to someone who skips the hero, "6 weeks" for a field and some SQL reads as slow, and the first line loses the words a recruiter scans for. Reverted.
 - Settled, with Cycles 93, 94, 110, and 131: the entry keeps "through Kafka and GraphQL" even though the hero names them too. The item is off the backlog.
+
+## Cycle 138 · 2026-12-15 05:13 · the Truckstop post's blurb in two sentences
+
+- Item: backlog 1, padding in the Truckstop post (from the Cycle 134 critique). Commit `997f83e` on `loop`.
+- The /writing and home blurb was one sentence that hung "which I learned on the job" between two objects. It is now "How I shipped a phone field at Truckstop in .NET and Angular, which I learned on the job. And the join we didn't ship, because it would have cost the load board about 200 ms." (the second half uses the post's own section heading, and "How I" matches the other post's "How JavaDropbox"). In the post, "I also updated the SQL along the way." is "I updated the SQL too." Kept: "It was a full lifecycle thing." (Mev's words) and the closing paragraph (the only place in the post with the bug fixes and merge requests).
+- Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of /, /writing, and the post at 1440 and 390 in both themes. Dash check clean.
+- Review (fresh agent): both edits better, copy 8, ship. Noted, not changed: the blurb's second sentence is a fragment starting with "And" (fine for a list blurb); "I updated the SQL too" and "I wrote the SQL" in the next section are different SQL, which the section break makes clear.

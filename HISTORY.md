@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 138 · Dec 15, 5:13 AM · `997f83e`
+
+The Truckstop post's blurb is now two plain sentences, and the post drops a filler phrase about the SQL.
+
+[Open this version live](https://55a86afa.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0513-997f83e/desktop.jpg" width="480" alt="Cycle 138 desktop, full page"> <img src="history/2026-12-15-0513-997f83e/mobile.jpg" width="195" alt="Cycle 138 mobile, top of page">
+
+
 ## Cycle 136 · Dec 15, 5:09 AM · `2f59dd0`
 
 The hero's Truckstop sentence now leads with shipping a feature to production end to end and names Kafka and GraphQL in the text.
