@@ -15,9 +15,19 @@ export interface FigureSource {
   width: number;
 }
 
+/** Part of the image for phones, where the whole image's text would be
+    too small to read. Projects.tsx picks the screen width. */
+export interface FigureCrop {
+  src: string;
+  /** The crop's size, so the page saves the right space for it. */
+  width: number;
+  height: number;
+}
+
 export interface Figure {
   /** Display sizes, smallest first. At least one. */
   sources: [FigureSource, ...FigureSource[]];
+  narrow?: FigureCrop;
   /** The full size image, linked from the caption. */
   full: string;
   alt: string;
@@ -113,8 +123,9 @@ export const PROJECTS: Project[] = [
         { src: '/encore-alert-560.webp', width: 560 },
         { src: '/encore-alert-1120.webp', width: 1120 },
       ],
+      narrow: { src: '/encore-alert-phone.webp', width: 666, height: 135 },
       full: '/encore-alert.png',
-      alt: 'An encore restock alert in Discord showing the product, price, store, stock status, and add-to-cart buttons',
+      alt: 'An encore restock alert in Discord: price $124.98, store shop.macmillerswebsite.com, stock preorder or backorder (stock not tracked)',
       caption: 'A restock alert from the current version.',
       width: 1336,
       height: 756,

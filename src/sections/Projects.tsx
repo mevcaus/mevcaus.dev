@@ -12,6 +12,11 @@ import './Projects.css';
 const FIGURE_SIZES =
   '(max-width: 374px) calc(100vw - 32px), (max-width: 600px) calc(100vw - 40px), 560px';
 
+// Up to this width a figure shows its crop (Figure.narrow), if it has one.
+// Below it the whole image's text drops under about 9px, and above it the
+// crop's text would be larger than the body text.
+const NARROW_SCREEN = '(max-width: 519px)';
+
 // The left column names a public repo and links it, so the code is one click
 // from the top of the entry. The visible text starts the link's name, so
 // voice control users can say what they see. The bottom row links it again
@@ -57,21 +62,31 @@ function ProjectEntry({ project }: { project: Project }) {
 
       {figure && (
         <figure className="project-figure">
-          <img
-            src={figure.sources[0].src}
-            srcSet={figure.sources
-              .map((img) => `${img.src} ${img.width}w`)
-              .join(', ')}
-            sizes={FIGURE_SIZES}
-            alt={figure.alt}
-            width={figure.width}
-            height={figure.height}
-            loading="lazy"
-            decoding="async"
-          />
-          {/* A visible link, not a link around the image: on a phone the
-              image's text is too small to read, and a wrapped image says
-              nothing about opening a bigger one. */}
+          <picture>
+            {figure.narrow && (
+              <source
+                media={NARROW_SCREEN}
+                srcSet={figure.narrow.src}
+                width={figure.narrow.width}
+                height={figure.narrow.height}
+              />
+            )}
+            <img
+              src={figure.sources[0].src}
+              srcSet={figure.sources
+                .map((img) => `${img.src} ${img.width}w`)
+                .join(', ')}
+              sizes={FIGURE_SIZES}
+              alt={figure.alt}
+              width={figure.width}
+              height={figure.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          {/* A visible link, not a link around the image: a phone shows
+              only part of the image, and a wrapped image says nothing
+              about opening a bigger one. */}
           <figcaption>
             {figure.caption}{' '}
             <a className="link" href={figure.full}>

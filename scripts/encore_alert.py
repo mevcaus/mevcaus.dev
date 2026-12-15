@@ -3,6 +3,10 @@
 The page shows the screenshot at most 560 CSS px wide, so it loads a WebP
 at 1x or 2x of that. The PNG stays as the full size image behind the link.
 
+On phones the whole alert shrinks to about a quarter of its size and its
+text can't be read, so phones get a crop instead: the alert's price,
+store, and stock lines, at the PNG's own resolution.
+
 Usage (from the repo root, needs Pillow):
   python3 scripts/encore_alert.py
 """
@@ -13,6 +17,10 @@ from PIL import Image
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
 SOURCE = PUBLIC / "encore-alert.png"
 WIDTHS = (560, 1120)
+# (left, top, right, bottom) in the PNG: from the alert's green edge to the
+# end of the stock line, and from above the price line to below the stock
+# line. Starting higher would take in the empty band beside the thumbnail.
+PHONE_CROP = (124, 335, 790, 470)
 
 
 def main() -> None:
@@ -28,6 +36,10 @@ def main() -> None:
             out, "WEBP", quality=80, method=6
         )
         print(f"{out.name}: {width}x{height}, {out.stat().st_size // 1024} KB")
+    crop = image.crop(PHONE_CROP)
+    out = PUBLIC / "encore-alert-phone.webp"
+    crop.save(out, "WEBP", quality=80, method=6)
+    print(f"{out.name}: {crop.width}x{crop.height}, {out.stat().st_size // 1024} KB")
 
 
 if __name__ == "__main__":
