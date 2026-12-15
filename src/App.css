@@ -35,6 +35,6 @@
 
   body {
     background: white !important;
-    color: #1c1917 !important;
+    color: #15171a !important; /* --text in the light theme */
   }
 }

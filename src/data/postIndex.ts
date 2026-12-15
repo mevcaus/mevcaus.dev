@@ -7,7 +7,6 @@ export interface PostMeta {
   title: string;
   date: string;
   description: string;
-  tags: readonly string[];
 }
 
 export const POST_INDEX = [
@@ -17,7 +16,6 @@ export const POST_INDEX = [
     date: '2026-12-14',
     description:
       'Shipping a phone field at Truckstop in .NET and Angular, which I learned on the job, and a join that would have cost the load board about 200\u00a0ms.',
-    tags: ['dotnet', 'angular', 'kafka', 'graphql'],
   },
   {
     slug: 'two-sources-of-truth-zero-reconciliation',
@@ -25,7 +23,6 @@ export const POST_INDEX = [
     date: '2026-07-01',
     description:
       'How JavaDropbox handles file metadata when the filesystem and the database disagree.',
-    tags: ['java', 'spring-boot', 'postgresql', 'system-design'],
   },
 ] as const satisfies readonly PostMeta[];
 

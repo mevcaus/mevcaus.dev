@@ -12,8 +12,7 @@ export interface PostCodeBlock {
 
 export interface PostParagraph {
   type: 'paragraph';
-  /** Plain text. Wrap identifiers in backticks to show them as code, and
-   *  write links as [label](href). */
+  /** Plain text. Wrap identifiers in backticks to show them as code. */
   content: string;
 }
 
