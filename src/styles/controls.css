@@ -32,7 +32,10 @@
 
 /* A link that looks like a link: the accent and a 1px underline, darker
    on hover. Each use sets its own size, and its own underline offset if
-   4px doesn't suit that size. */
+   4px doesn't suit that size. Two links keep the text color instead, with
+   the same 1px underline 4px down: a post title (.log-title-link, a grey
+   underline, accent on hover) and the header's current page
+   (.site-nav a[aria-current], the underline in the text color). */
 .link,
 .text-link {
   color: var(--accent);
