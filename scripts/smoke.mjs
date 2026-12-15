@@ -473,16 +473,16 @@ try {
   });
 
   // Code lines wrap only at the break points scripts/highlight.mjs picks,
-  // and which ones count depends on the width (WritingPost.css). A few deep
-  // lines still run past the box on the narrowest phones, but from 346px up
-  // none should. Scan every even width to 860px (wider screens give the
-  // box more room) and name the first character past the box's content
-  // edge. Spaces don't count: a soft wrap hangs them past the edge.
-  await test('code lines fit their box from 346px up', async () => {
+  // and which ones count depends on the width (WritingPost.css), so check
+  // that none runs past its box at any even width from 320 to 860px (wider
+  // screens give the box more room). Name the first character past the
+  // box's content edge. Spaces don't count: a soft wrap hangs them there.
+  await test('code lines fit their box from 320px up', async () => {
     const page = await context.newPage();
     for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
       await page.goto(`${origin}${post}`);
-      for (let width = 346; width <= 860; width += 2) {
+      await page.evaluate(() => document.fonts.ready);
+      for (let width = 320; width <= 860; width += 2) {
         await page.setViewportSize({ width, height: 900 });
         const cut = await page.evaluate(() => {
           const range = document.createRange();

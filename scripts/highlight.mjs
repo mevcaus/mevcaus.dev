@@ -23,9 +23,10 @@ const BREAKS = [
 // spaces of a long string.
 const TIGHT_BREAKS = [/(?<=\w)(?=\.[A-Za-z_])/g, /(?<=[\w>] )(?=\w+ = )/g];
 const LONG_STRING = 24;
-// Characters that fit a code box at 320px: 288px of 13px Plex Mono, 0.6em
-// each. A wrapped part starts HANG past the line's indent (WritingPost.css).
-const NARROW_COLUMNS = 36;
+// Characters that fit a code box at 320px, less one to spare: 288px of
+// 12px Plex Mono (tokens.css) is 40 at 0.6em each. Every wider screen fits
+// more. A wrapped part starts HANG past the line's indent (WritingPost.css).
+const NARROW_COLUMNS = 39;
 const HANG = 6;
 
 /**

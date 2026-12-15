@@ -104,5 +104,6 @@
 @media (max-width: 374px) {
   :root {
     --gutter: 16px;
+    --fs-code: 12px; /* at least 40 characters across, so no code line runs past its box */
   }
 }
