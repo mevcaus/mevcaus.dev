@@ -732,3 +732,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all 18 smoke checks and 29 unit tests pass, no console errors, screenshots of / at 1440 and 390 in both themes (name, role, proof, and the email and resume buttons still on the first screen at both), crops of the Truckstop entry. Dash check clean.
 - Review (fresh agent): 10-second 8, depth 7, copy 7, craft 9, ship ("better without 6 weeks"). Adopted before commit: the first hero version made one 24 word sentence ("..., end to end, through eight stops from Salesforce to the Angular screen"), so it's two sentences again; the first Work version joined two unrelated facts with "and" ("took about 6 weeks to ship, and I updated the SQL for it"), so they're split. Added to backlog (low): "the route above" points at a drawing with no visible label.
 - Next: `role="list"` on unstyled lists.
+
+## Cycle 87 · 2026-12-15 00:11 · every list says role="list"
+
+- Item: backlog 1, from the Cycle 84 critique. Commit `2bd27eb` on `loop`. The pages look the same.
+- `src/index.css` turns off list markers on every `ul` and `ol`, and Safari's VoiceOver then stops announcing a list as a list unless it says `role="list"` (the eslint config already allows that on purpose). Only the route and the footer links had it. Now the header nav, hero actions, project decisions, project links, Contact's links, and the 404 page's links do too, so the rule is simply "every list". `scripts/smoke.mjs`'s JS off check now also fails when a prerendered page has a `ul` or `ol` without it, and its header says so.
+- Verified: lint and build pass with no warnings; all 18 smoke checks and 29 unit tests pass. Removing the hero list's role made "/ renders with JS off" fail with "1 list(s) without role="list"", then it passed again with the role back. The built home page has 10 lists, all with the role. Screenshots of / and /writing at 1440 and 390 in both themes are pixel identical to Cycle 86's apart from the route's moving dot. Dash check clean. No reviewer: nothing on the page changed.
+- Next: delete App.css.

@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 87 · Dec 15, 12:14 AM · `2bd27eb`
+
+Every list on the site now says role=list so Safari keeps announcing them as lists, with a smoke check for it; the pages look the same.
+
+[Open this version live](https://98fddee7.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0014-2bd27eb/desktop.jpg" width="480" alt="Cycle 87 desktop, full page"> <img src="history/2026-12-15-0014-2bd27eb/mobile.jpg" width="195" alt="Cycle 87 mobile, top of page">
+
+
 ## Cycle 86 · Dec 15, 12:10 AM · `85866c8`
 
 The hero no longer says the phone field took about 6 weeks; that number moved to the Truckstop Work entry, and the hero is one line shorter on phones.
