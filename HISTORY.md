@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 14 · Dec 14, 5:07 PM · `82603b6`
+
+Writing pages now use the same header and footer as the home page, and /writing lists posts as a dated log; the post page itself is next.
+
+[Open this version live](https://f9a49265.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1707-82603b6/desktop.jpg" width="480" alt="Cycle 14 desktop, full page"> <img src="history/2026-12-14-1707-82603b6/mobile.jpg" width="195" alt="Cycle 14 mobile, top of page">
+
+
 ## Cycle 13 · Dec 14, 4:59 PM · `6fbde26`
 
 Same look; the site now builds with Vite instead of the retired Create React App, still into build/ for Cloudflare.
