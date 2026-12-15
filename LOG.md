@@ -1289,3 +1289,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Fresh agent, the Cycle 156 build: 10-second 8, depth 8, taste 8.5, copy 7.5, craft 8, accessibility 8.5, performance 8.5, code 8.5, reach-out 7.5. Posts are the weak spot for reach-out. No rule breaks found.
 - Added to backlog, now at the top: posts never name Mev above the fold on phones; posts give no resume path at the end; on phones the catch block clips the comment the prose quotes; JavaDropbox lists its repo link before its write-up; code blocks are unnamed tab stops (low). It also raised the encore phone crop again (backlog item already there; now marked as worth doing).
 - Next: posts never name Mev on phones.
+
+## Cycle 158 · 2026-12-15 07:11 · posts name their author on phones
+
+- Item: backlog 1, posts never name Mev above the fold on phones (from the Cycle 157 critique). Commit `a297dd5` on `loop`.
+- The header's mark says "mevcaus.dev" (only the glyph at 640px and below), so a shared post showed no name until the footer. The post header now has a plain "By Mev Causevic" line under the date at 860px and below, where the post is one column. Above 860px the date sits in the rail with the repo hanging into the gap under the title, and a third line would bring the repo link's 44px tap area onto the body, so the byline is hidden there. Plain text, not a link, so it can't steal taps from the repo link. The name now lives in one `NAME` constant in `site.ts`, used by the hero, the byline, and the footer.
+- Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, post headers at 1440, 861, 860, 390, and 320 in both themes, all routes at 1440 and 390. Desktop posts and phone pages are pixel-identical to Cycle 157 except an 8px antialiasing change in the footer line (React now writes the name as its own text node). Dash check clean.
+- Review (fresh agent, the version before the constant): 10-second 7, taste 7, craft 8, accessibility 8, code 7, "better". Adopted before commit: the `NAME` constant (the name was typed in three places). Added to backlog: desktop posts still don't show the name near the top (try the header mark as the name).
+- Next: posts give no resume path at the end.

@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 158 · Dec 15, 7:11 AM · `a297dd5`
+
+Posts on phones and narrow windows now say By Mev Causevic under the date.
+
+[Open this version live](https://d9a2321f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0711-a297dd5/desktop.jpg" width="480" alt="Cycle 158 desktop, full page"> <img src="history/2026-12-15-0711-a297dd5/mobile.jpg" width="195" alt="Cycle 158 mobile, top of page">
+
+
 ## Cycle 156 · Dec 15, 6:58 AM · `a58149f`
 
 The link preview card's route labels are larger, so they can be read when LinkedIn or Slack shows the card small.
