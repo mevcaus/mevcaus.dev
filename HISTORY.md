@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 193 · Dec 15, 10:01 AM · `66953b9`
+
+The contact form now sits closed behind a Write a message button, so Contact ends on the email and links; it opens with or without JS.
+
+[Open this version live](https://cab01d8f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1001-66953b9/desktop.jpg" width="480" alt="Cycle 193 desktop, full page"> <img src="history/2026-12-15-1001-66953b9/mobile.jpg" width="195" alt="Cycle 193 mobile, top of page">
+
+
 ## Cycle 192 · Dec 15, 9:55 AM · `befe074`
 
 The Contact ask now names two things to ask about (the join we didn't ship at Truckstop, and what I'd change in JavaDropbox) instead of anything on this page.
