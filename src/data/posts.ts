@@ -10,6 +10,7 @@ export interface PostCodeBlock {
 
 export interface PostParagraph {
   type: 'paragraph';
+  /** Plain text. Wrap identifiers in backticks to show them as code. */
   content: string;
 }
 
@@ -135,17 +136,17 @@ export const POSTS: Post[] = [
       {
         type: 'paragraph',
         content:
-          'This worked fine until I needed to know who uploaded a file. The filesystem can tell you when a file was created and when it was last modified, but it has no concept of "who." I needed a file_metadata table for ownership, audit history, and eventually version tracking. What I didn\'t have was a migration path for the files already sitting on disk.',
+          'This worked fine until I needed to know who uploaded a file. The filesystem can tell you when a file was created and when it was last modified, but it has no concept of "who." I needed a `file_metadata` table for ownership, audit history, and eventually version tracking. What I didn\'t have was a migration path for the files already sitting on disk.',
       },
       {
         type: 'paragraph',
         content:
-          'The straightforward approach would be to make the database the sole source of truth. Every file listing comes from SELECT * FROM file_metadata. One source, clean queries (you can make this work with findAll and build the tree in memory, or use recursive CTEs). But this breaks immediately for a self-hosted file storage app. Users can drop files into the serving directory through their OS file manager, through scp, through a mounted drive. Any file placed on disk without going through the upload API has no metadata row. Under a database-only model, that file is invisible. It exists on disk but never shows up in the UI.',
+          'The straightforward approach would be to make the database the sole source of truth. Every file listing comes from `SELECT * FROM file_metadata`. One source, clean queries (you can make this work with `findAll` and build the tree in memory, or use recursive CTEs). But this breaks immediately for a self-hosted file storage app. Users can drop files into the serving directory through their OS file manager, through scp, through a mounted drive. Any file placed on disk without going through the upload API has no metadata row. Under a database-only model, that file is invisible. It exists on disk but never shows up in the UI.',
       },
       {
         type: 'paragraph',
         content:
-          'The opposite approach, staying filesystem-only, doesn\'t hold either. BasicFileAttributes gives you creationTime and lastModifiedTime, but these values aren\'t stable. Copy a file from one volume to another and the creation time resets to the copy timestamp. Move it within the same volume and it might preserve the original. The behavior varies by OS and filesystem. More importantly, there\'s no ownership field to read. Audit history is impossible.',
+          'The opposite approach, staying filesystem-only, doesn\'t hold either. `BasicFileAttributes` gives you `creationTime` and `lastModifiedTime`, but these values aren\'t stable. Copy a file from one volume to another and the creation time resets to the copy timestamp. Move it within the same volume and it might preserve the original. The behavior varies by OS and filesystem. More importantly, there\'s no ownership field to read. Audit history is impossible.',
       },
       {
         type: 'paragraph',
@@ -155,17 +156,17 @@ export const POSTS: Post[] = [
       {
         type: 'paragraph',
         content:
-          'Startup reconciliation scan. Walk the entire directory tree when the application boots, compare it against file_metadata, create rows for anything missing. This handles pre-existing files, but it means the first request after boot blocks on a potentially slow scan. Worse, it doesn\'t handle files added while the app is running. You\'d need periodic re-scans, which is polling the filesystem and hoping nothing slips through between intervals. For a side project with one user, the complexity wasn\'t justified.',
+          'Startup reconciliation scan. Walk the entire directory tree when the application boots, compare it against `file_metadata`, create rows for anything missing. This handles pre-existing files, but it means the first request after boot blocks on a potentially slow scan. Worse, it doesn\'t handle files added while the app is running. You\'d need periodic re-scans, which is polling the filesystem and hoping nothing slips through between intervals. For a side project with one user, the complexity wasn\'t justified.',
       },
       {
         type: 'paragraph',
         content:
-          'Java WatchService for real-time sync. Register a filesystem watcher on the serving directory, react to create/modify/delete events by updating the database. In theory this keeps the two systems in lockstep. In practice, WatchService on macOS uses polling under the hood, not native filesystem events. It\'s unreliable for large directory trees and has documented issues with overflow events where changes get dropped silently. I didn\'t want to build the core metadata system on a notification mechanism I couldn\'t trust to deliver every event.',
+          'Java `WatchService` for real-time sync. Register a filesystem watcher on the serving directory, react to create/modify/delete events by updating the database. In theory this keeps the two systems in lockstep. In practice, `WatchService` on macOS uses polling under the hood, not native filesystem events. It\'s unreliable for large directory trees and has documented issues with overflow events where changes get dropped silently. I didn\'t want to build the core metadata system on a notification mechanism I couldn\'t trust to deliver every event.',
       },
       {
         type: 'paragraph',
         content:
-          'What I actually built: filesystem for existence, database for enrichment. The directory tree is always constructed by walking the real filesystem. For each node, the code checks whether a FileMetadata row exists. If it does, timestamps and ownership come from PostgreSQL. If it doesn\'t, the code falls back to BasicFileAttributes and labels the owner "system".',
+          'What I actually built: filesystem for existence, database for enrichment. The directory tree is always constructed by walking the real filesystem. For each node, the code checks whether a `FileMetadata` row exists. If it does, timestamps and ownership come from PostgreSQL. If it doesn\'t, the code falls back to `BasicFileAttributes` and labels the owner "system".',
       },
       {
         type: 'paragraph',
@@ -197,7 +198,7 @@ export const POSTS: Post[] = [
       {
         type: 'paragraph',
         content:
-          'This runs once per file, per tree build. Every call to /api/files walks the filesystem and enriches each node individually. The fallback path reads OS-level attributes:',
+          'This runs once per file, per tree build. Every call to `/api/files` walks the filesystem and enriches each node individually. The fallback path reads OS-level attributes:',
       },
       {
         type: 'code',
@@ -252,17 +253,17 @@ export const POSTS: Post[] = [
       {
         type: 'paragraph',
         content:
-          'There are other gaps I know about. The listFiles method, which powers the older flat-listing endpoint, uses pure filesystem with zero metadata enrichment. The getDirectoryTree method, which powers the current tree view, uses the dual-source approach. Two listing paths in the same service class, two different metadata strategies. Directory deletion calls recordDeletion for the top-level directory but doesn\'t cascade to clean up FileMetadata rows for files that were inside it. Those orphaned rows accumulate in the database, pointing to paths that no longer exist on disk, and nothing ever cleans them up.',
+          'There are other gaps I know about. The `listFiles` method, which powers the older flat-listing endpoint, uses pure filesystem with zero metadata enrichment. The `getDirectoryTree` method, which powers the current tree view, uses the dual-source approach. Two listing paths in the same service class, two different metadata strategies. Directory deletion calls `recordDeletion` for the top-level directory but doesn\'t cascade to clean up `FileMetadata` rows for files that were inside it. Those orphaned rows accumulate in the database, pointing to paths that no longer exist on disk, and nothing ever cleans them up.',
       },
       {
         type: 'paragraph',
         content:
-          'There\'s also an N+1 query problem hiding in plain sight. populateNodeMetadata calls fileMetadataRepository.findByPath(currentPath) once per node. A directory with 200 files fires 200 individual SELECT queries during a single tree build. A batch query, something like findByPathIn(Set<String> paths), would collapse that to one round trip. I haven\'t done it because the current query count hasn\'t caused visible latency at the scale I use the app. It will if the directory grows.',
+          'There\'s also an N+1 query problem hiding in plain sight. `populateNodeMetadata` calls `fileMetadataRepository.findByPath(currentPath)` once per node. A directory with 200 files fires 200 individual SELECT queries during a single tree build. A batch query, something like `findByPathIn(Set<String> paths)`, would collapse that to one round trip. I haven\'t done it because the current query count hasn\'t caused visible latency at the scale I use the app. It will if the directory grows.',
       },
       {
         type: 'paragraph',
         content:
-          'The right next step is probably a lightweight reconciliation on boot: walk the filesystem, flag any FileMetadata rows whose paths don\'t resolve to real files, create stub rows for files on disk that have no metadata. Not a full bidirectional sync, just enough to narrow the gap between the two sources over time. I haven\'t built it because the current approach works well enough for one user on one machine. But "works well enough" is the kind of thing that ages poorly, and I\'d rather have written it down here than discover it later.',
+          'The right next step is probably a lightweight reconciliation on boot: walk the filesystem, flag any `FileMetadata` rows whose paths don\'t resolve to real files, create stub rows for files on disk that have no metadata. Not a full bidirectional sync, just enough to narrow the gap between the two sources over time. I haven\'t built it because the current approach works well enough for one user on one machine. But "works well enough" is the kind of thing that ages poorly, and I\'d rather have written it down here than discover it later.',
       },
     ],
   },

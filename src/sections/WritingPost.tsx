@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { POSTS } from '../data/posts';
 import type { PostBlock } from '../data/posts';
@@ -53,7 +53,7 @@ function WritingPost() {
 function renderBlock(block: PostBlock, index: number): ReactElement {
   switch (block.type) {
     case 'paragraph':
-      return <p key={index}>{block.content}</p>;
+      return <p key={index}>{withInlineCode(block.content)}</p>;
     case 'heading':
       return (
         <h2 key={index} className="post-heading">
@@ -76,6 +76,25 @@ function renderBlock(block: PostBlock, index: number): ReactElement {
         </figure>
       );
   }
+}
+
+// Text between backticks is code: `findAll` reads as an identifier, not a
+// word. Even pieces are prose, odd pieces are code. An unmatched backtick
+// leaves the paragraph as plain text rather than turning the rest into code.
+function withInlineCode(text: string): ReactNode[] {
+  const pieces = text.split('`');
+  if (pieces.length % 2 === 0) return [text];
+  return pieces.map((piece, i) =>
+    i % 2 === 1 ? <code key={i}>{breakAfterDots(piece)}</code> : piece
+  );
+}
+
+// Long identifiers like repository.findByPath(path) may wrap after a dot or
+// an opening paren, instead of in the middle of a word.
+function breakAfterDots(code: string): ReactNode[] {
+  return code
+    .split(/(?<=[.(])/)
+    .flatMap((part, i) => (i === 0 ? [part] : [<wbr key={i} />, part]));
 }
 
 export default WritingPost;
