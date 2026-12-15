@@ -152,7 +152,7 @@ Runs the unit tests (`src/**/*.test.ts`) with Node's built-in test runner. Node 
 npm run build && npm run smoke
 ```
 
-Serves `build/` the way Cloudflare Pages does and loads it in Chromium with Playwright. It checks that every prerendered page hydrates in light and dark with no console errors and keeps its h1, that each one renders with its CSS when JS is off, that unknown paths get the 404 page, that the page rail only draws on the home page, that leaving a post restores the home title, and that text typed into the contact form before the JS loads is what gets sent (Formspree is stubbed). The first run needs `npx playwright install chromium`. It isn't part of the build, so Cloudflare never needs a browser. GitHub Actions runs lint, the unit tests, the build, and this test on every push and pull request (`.github/workflows/check.yml`).
+Serves `build/` the way Cloudflare Pages does and loads it in Chromium with Playwright. It checks that every prerendered page hydrates in light and dark with no console errors and keeps its h1, that the theme toggle still works when site storage is blocked, that each one renders with its CSS when JS is off, that unknown paths get the 404 page, that the page rail only draws on the home page, that leaving a post restores the home title, and that text typed into the contact form before the JS loads is what gets sent (Formspree is stubbed). The first run needs `npx playwright install chromium`. It isn't part of the build, so Cloudflare never needs a browser. GitHub Actions runs lint, the unit tests, the build, and this test on every push and pull request (`.github/workflows/check.yml`).
 
 ## Featured Projects
 

@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 
 export type Theme = 'light' | 'dark';
 
@@ -20,6 +20,25 @@ function subscribe(onChange: () => void): () => void {
   return () => observer.disconnect();
 }
 
+// When site data is blocked, localStorage throws on every access. A theme
+// the visitor picks then lasts for the visit instead of breaking the page.
+function storedTheme(): Theme | null {
+  try {
+    const stored = localStorage.getItem('theme');
+    return stored === 'light' || stored === 'dark' ? stored : null;
+  } catch {
+    return null;
+  }
+}
+
+function storeTheme(theme: Theme) {
+  try {
+    localStorage.setItem('theme', theme);
+  } catch {
+    // Not saved, so the next visit follows the system setting again.
+  }
+}
+
 // The prerendered HTML can't know the visitor's theme. React renders the
 // hydration pass with this value, then re-renders with the real one.
 const serverTheme = (): Theme => 'dark';
@@ -33,11 +52,13 @@ export function useTheme() {
       .forEach((meta) => meta.setAttribute('content', THEME_COLOR[theme]));
   }, [theme]);
 
-  // Follow the system setting until the visitor picks a theme.
+  // Follow the system setting until the visitor picks a theme, on this
+  // visit or (if it was saved) an earlier one.
+  const picked = useRef(false);
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const handler = (e: MediaQueryListEvent) => {
-      if (!localStorage.getItem('theme')) {
+      if (!picked.current && !storedTheme()) {
         root().setAttribute('data-theme', e.matches ? 'dark' : 'light');
       }
     };
@@ -47,7 +68,8 @@ export function useTheme() {
 
   const toggleTheme = () => {
     const next: Theme = readTheme() === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('theme', next);
+    picked.current = true;
+    storeTheme(next);
     root().setAttribute('data-theme', next);
   };
 

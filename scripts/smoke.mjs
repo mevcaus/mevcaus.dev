@@ -5,6 +5,7 @@
 //   errors, keeps the h1 it was prerendered with, loads no stylesheet the
 //   prerendered HTML didn't already link, and names the theme toggle for
 //   the theme it's in
+// - the theme still works when site storage is blocked
 // - unknown paths show the 404 page, and unknown posts go to /writing
 // - the page rail draws beside every home section and nowhere else
 // - text typed into the contact form before the JS loads is what gets sent
@@ -241,6 +242,33 @@ try {
     }
     await context.close();
   }
+
+  // With site data blocked, even reading localStorage throws. The page must
+  // still pick a theme (or the toggle stays hidden) and switch without errors.
+  await test('the theme works with site storage blocked', async () => {
+    const blocked = await browser.newContext({ colorScheme: 'light' });
+    await blocked.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', {
+        get() {
+          throw new DOMException('The operation is insecure.', 'SecurityError');
+        },
+      });
+    });
+    const page = await blocked.newPage();
+    const errors = watchErrors(page);
+    await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+    await waitForReact(page);
+    const theme = () => page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+    const before = await theme();
+    expect(before === 'light', `data-theme is ${before}, the system setting is light`);
+    await page
+      .getByRole('button', { name: 'Switch to dark mode', exact: true })
+      .click({ timeout: 2000 });
+    const after = await theme();
+    expect(after === 'dark', `after the toggle, data-theme is ${after}`);
+    expectNoErrors(errors);
+    await blocked.close();
+  });
 
   const context = await browser.newContext();
 
