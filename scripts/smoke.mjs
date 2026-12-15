@@ -134,7 +134,8 @@ function expect(condition, message) {
 /**
  * Collects console errors and uncaught errors. In a production build React
  * reports a text or structure mismatch during hydration as one of these
- * (attribute mismatches are silent, so the theme check below covers those).
+ * (attribute mismatches are silent, so the checks below look at the page
+ * after hydration, not just for errors).
  * @param {import('playwright').Page} page
  */
 function watchErrors(page) {
@@ -231,6 +232,22 @@ try {
     expect(bg === 'rgb(15, 17, 19)', `the background is ${bg}, not the dark --bg`);
     await dark.close();
   });
+
+  // The prerender can't know the theme, but the toggle's name must be right
+  // before the app loads: the inline script sets data-theme and the CSS
+  // shows the matching name. Block the app's JS to see that moment.
+  for (const colorScheme of /** @type {const} */ (['light', 'dark'])) {
+    await test(`the toggle is named for ${colorScheme} before hydration`, async () => {
+      const toggle = `Switch to ${colorScheme === 'light' ? 'dark' : 'light'} mode`;
+      const early = await browser.newContext({ colorScheme });
+      await early.route('**/assets/*.js', (route) => route.abort());
+      const page = await early.newPage();
+      await page.goto(origin + '/');
+      const toggles = await page.getByRole('button', { name: toggle, exact: true }).count();
+      expect(toggles === 1, `no theme toggle named "${toggle}" before the JS runs`);
+      await early.close();
+    });
+  }
 
   for (const colorScheme of /** @type {const} */ (['light', 'dark'])) {
     const toggle = `Switch to ${colorScheme === 'light' ? 'dark' : 'light'} mode`;

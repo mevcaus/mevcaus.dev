@@ -24,7 +24,7 @@
   height: var(--toggle-icon);
 }
 
-/* Show the icon for the theme you'd switch to. */
+/* Show the icon for the theme you'd switch to, and the name that says so. */
 .theme-toggle-sun,
 [data-theme='light'] .theme-toggle-moon {
   display: block;

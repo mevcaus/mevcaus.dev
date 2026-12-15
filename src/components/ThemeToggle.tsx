@@ -1,20 +1,30 @@
+import { useSyncExternalStore } from 'react';
 import { useTheme } from '../hooks/useTheme';
 import './ThemeToggle.css';
+
+const noSubscribe = () => () => {};
 
 // The theme is read here, not passed down, so only this button re-renders
 // when it changes (including once right after hydration).
 function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
+  // The prerendered page can't know the theme, so the tooltip waits for
+  // hydration. The name doesn't: it's the hidden text below, which the CSS
+  // shows or hides with the icons, so it's right from first paint.
+  const hydrated = useSyncExternalStore(noSubscribe, () => true, () => false);
+  const label = `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`;
 
   return (
     <button
       type="button"
       className="theme-toggle js-only"
       onClick={toggleTheme}
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      title={hydrated ? label : undefined}
     >
+      <span className="visually-hidden theme-toggle-sun">Switch to light mode</span>
+      <span className="visually-hidden theme-toggle-moon">Switch to dark mode</span>
       <svg
+        aria-hidden="true"
         className="theme-toggle-icon theme-toggle-sun"
         viewBox="0 0 24 24"
         fill="none"
@@ -34,6 +44,7 @@ function ThemeToggle() {
         <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
       </svg>
       <svg
+        aria-hidden="true"
         className="theme-toggle-icon theme-toggle-moon"
         viewBox="0 0 24 24"
         fill="none"
