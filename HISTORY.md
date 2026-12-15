@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 24 · Dec 14, 6:10 PM · `7315e3a`
+
+On short pages like /writing and the 404, the footer now sits at the bottom of the screen instead of halfway down.
+
+[Open this version live](https://6791ff19.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1810-7315e3a/desktop.jpg" width="480" alt="Cycle 24 desktop, full page"> <img src="history/2026-12-14-1810-7315e3a/mobile.jpg" width="195" alt="Cycle 24 mobile, top of page">
+
+
 ## Cycle 23 · Dec 14, 6:06 PM · `4ebb4eb`
 
 README only: new intro, a plain features list, and a project table that matches the site (no paid service or subscriber wording for encore). The site looks the same.

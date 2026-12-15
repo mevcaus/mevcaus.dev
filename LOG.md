@@ -237,3 +237,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Re-ranked: the footer on short pages (visible on /writing and the 404) moved above the font preload idea, which may not help.
 - Next: backlog 2, footer at the bottom of short pages.
 
+## Cycle 24 · 2026-12-14 18:10 · footer on short pages
+
+- Item: backlog 3, footer at the bottom of short pages (backlog 1 needs WebFetch, backlog 2 waits on Mev's answers). Commit `7315e3a` on `loop`.
+- `#root` is a flex column at least one screen tall (`100svh`, with a `100vh` fallback) and `main` takes the spare room, so on /writing and the 404 the footer ends at the bottom of the screen instead of halfway down. The footer gets `width: 100%`, since its auto margins would shrink it inside the column. Print goes back to a plain block.
+- Verified: build passes, no console errors, screenshots of /, /writing, and /nope at 1440 and 390 in both themes. Long pages are pixel identical to Cycle 22 apart from the moving dot. The footer's bottom edge sits exactly at the screen bottom on short pages at 390 and 1440, it's 1040px wide and centered on desktop, and nothing scrolls sideways at 320, 390, or 1440. Dash and location checks clean.
+- Review (fresh agent): craft 9, code 8, no regressions. Fixed before commit: print would have kept the full-height column, and `100dvh` would move the footer when phone toolbars show or hide (now `100svh`).
+- Next: backlog 3, performance part 2 (font preload), kept only if it measurably helps.
+
