@@ -1014,3 +1014,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of /, /writing, and the Truckstop post at 1440 and 390 in both themes. Every paragraph on /, /writing, and both posts has the same text and the same line breaks as Cycle 121 at every width from 320 to 1440. Dash check clean.
 - Review: none, since nothing on the page changed (the brief asks for one on visible changes).
 - Next: the remaining items are low, conditional, or wait on Mev, so a critique pass.
+
+## Cycle 123 · 2026-12-15 04:06 · critique pass
+
+- The unblocked items left were low or conditional, so this cycle was a critique pass, as in Cycle 113. Nothing pushed to `loop`.
+- Fresh agent, the Cycle 122 build (/, /writing, both posts at 1440 and 390 in both themes, plus the source): 10-second 9, depth 8, taste 7, copy 8, craft 8, accessibility 8, performance 8, code 8, reach-out 8. No layout bugs in any screenshot.
+- Added to backlog, now at the top: a label over the load board paragraph in the Truckstop entry, a clearer label for the JavaDropbox write-up link, a Testing line in the stack list, and the hero's "on my own" sentence.
+- Not taken: reopening the Truckstop Work entry with "That field went through Kafka and GraphQL" (Cycles 93, 94, and 110 settled that the entry must stand alone for someone who jumps to #work, and "from when it was introduced to done" is Mev's wording); putting the public repos first in Projects (Cycle 111 chose the current order with reasons); changing "with a BS in computer science from Boise State (December 2026)" (Cycle 114's wording, which carries the month); reading times on posts (no reader asked for it).
+- Next: a label over the load board paragraph.
