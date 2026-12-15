@@ -1,3 +1,5 @@
+import { LOAD_BOARD_DIAGRAM } from './diagrams';
+import type { DiagramSpec } from './diagrams';
 import { TRUCKSTOP_ROUTE } from './route';
 import buildTreeRecursively from './snippets/build-tree-recursively.java?highlight';
 import populateNodeFromFileSystem from './snippets/populate-node-from-file-system.java?highlight';
@@ -33,7 +35,13 @@ export interface PostRoute {
   label: string;
 }
 
-export type PostBlock = PostCodeBlock | PostParagraph | PostHeading | PostRoute;
+/** A small diagram from diagrams.ts, in the prose column. */
+export interface PostDiagram {
+  type: 'diagram';
+  spec: DiagramSpec;
+}
+
+export type PostBlock = PostCodeBlock | PostParagraph | PostHeading | PostRoute | PostDiagram;
 
 export interface Post extends PostMeta {
   body: PostBlock[];
@@ -62,6 +70,11 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'heading',
       content: "The join we didn't ship",
+    },
+    // The same drawing as the Work entry's story.
+    {
+      type: 'diagram',
+      spec: LOAD_BOARD_DIAGRAM,
     },
     {
       type: 'paragraph',

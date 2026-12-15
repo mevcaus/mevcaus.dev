@@ -114,8 +114,8 @@ export const ENCORE_DIAGRAM: DiagramSpec = {
 // dashed because the team didn't take it; the detour is solid, ends on the
 // filled dot, and says what happened in the past tense. Labels sit right
 // of the two ends at x=100, so "fewer than 20 active loads" (the fact as
-// Mev gave it) ends at 287. No description: the paragraph under the
-// drawing tells the same story.
+// Mev gave it) ends at 287. No description: in the Work entry and in the
+// Truckstop post, the paragraphs under the drawing tell the same story.
 export const LOAD_BOARD_DIAGRAM: DiagramSpec = {
   width: 288,
   height: 102,

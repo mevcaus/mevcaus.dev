@@ -83,6 +83,17 @@
   margin-block: var(--space-48);
 }
 
+/* A diagram sits in the prose column like a paragraph. Its labels are
+   12px so it fits a 320px phone (diagrams.ts), but in a post it sits near
+   the route, whose labels are 13px from 360px up. Zoom by 13/12 there so
+   both figures use one label size; check-diagrams.mjs still holds, since
+   everything scales together. */
+@media (width >= 360px) {
+  .post-diagram .diagram {
+    zoom: 1.0834;
+  }
+}
+
 /* The file name sits inside the top of the code box, like an editor tab
    label, so it stays with the code it names at every width. --code-pad is
    the box's side padding (the gutter on phones). */
@@ -227,10 +238,11 @@
 
 /* Wide screens: the post sits on the log grid, like /writing. The date
    takes the left column and the title the right, so a title stays at the
-   same x when you open it from the list. Prose, headings, and the closing
-   links indent to the same column. Code boxes and the route break out to
-   the full frame width. The body stays in block flow (an indent, not a
-   grid) so its margins still collapse and the spacing doesn't change. */
+   same x when you open it from the list. Prose, headings, diagrams, and
+   the closing links indent to the same column. Code boxes and the route
+   break out to the full frame width. The body stays in block flow (an
+   indent, not a grid) so its margins still collapse and the spacing
+   doesn't change. */
 @media (width > 860px) {
   .post-header {
     display: grid;

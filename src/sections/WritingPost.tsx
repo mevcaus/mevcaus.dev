@@ -9,6 +9,7 @@ import { EMAIL, OPEN_TO, githubRepoUrl } from '../data/contact';
 import { NAME, SITE_TITLE, pageTitle } from '../data/site';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useScrollStops } from '../hooks/useScrollStops';
+import Diagram from '../components/marks/Diagram';
 import RouteLine from '../components/RouteLine';
 import InlineText from '../components/InlineText';
 import HiringAsk from '../components/HiringAsk';
@@ -121,6 +122,12 @@ function renderBlock(block: PostBlock, index: number): ReactElement {
       return (
         <div key={index} className="post-route">
           <RouteLine stops={block.stops} label={block.label} />
+        </div>
+      );
+    case 'diagram':
+      return (
+        <div key={index} className="post-diagram">
+          <Diagram spec={block.spec} />
         </div>
       );
     case 'code': {
