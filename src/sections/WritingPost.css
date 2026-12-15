@@ -68,21 +68,23 @@
 }
 
 /* The file name sits inside the top of the code box, like an editor tab
-   label, so it stays with the code it names at every width. */
+   label, so it stays with the code it names at every width. --code-pad is
+   the box's side padding (the gutter on phones). */
 .post-code {
+  --code-pad: var(--space-24);
   background: var(--bg-code);
   border-radius: var(--radius);
 }
 
 .post-code figcaption {
-  padding: var(--space-16) var(--space-24) 0;
+  padding: var(--space-16) var(--code-pad) 0;
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   color: var(--text-3);
 }
 
 .post-code pre {
-  padding: var(--space-12) var(--space-24) var(--space-16);
+  padding: var(--space-12) var(--code-pad) var(--space-16);
   overflow-x: auto;
   background: var(--bg-code);
   border-radius: var(--radius);
@@ -95,10 +97,12 @@
   font-family: inherit;
 }
 
-/* A line that runs past the edge gets a fade there, so the block reads as
-   one that scrolls. The pre's own sideways scroll drives it: the fade clears
-   at the end, and a block with nothing to scroll has an inactive timeline,
-   so no fade. Browsers without scroll timelines show the plain block. */
+/* A line with nowhere to wrap (see below) runs past the edge and gets a
+   fade there, so the block reads as one that scrolls. The fade covers only
+   the side padding, so it never dims a line that wrapped. The pre's own
+   sideways scroll drives it: the fade clears at the end, and a block with
+   nothing to scroll has an inactive timeline, so no fade. Browsers without
+   scroll timelines show the plain block. */
 @supports (animation-timeline: scroll()) {
   .post-code-frame {
     position: relative;
@@ -114,7 +118,7 @@
     position: absolute;
     inset-block: 0;
     right: 0;
-    width: var(--space-48);
+    width: var(--code-pad);
     background: linear-gradient(to right, transparent, var(--bg-code));
     pointer-events: none;
     border-end-end-radius: var(--radius);
@@ -122,7 +126,7 @@
     animation: code-more linear both;
     animation-timeline: --code-x;
     /* Clears over the fade's own width, however far the block scrolls. */
-    animation-range: calc(100% - var(--space-48)) 100%;
+    animation-range: calc(100% - var(--code-pad)) 100%;
   }
 }
 
@@ -143,18 +147,35 @@
   }
 }
 
-/* Code scrolls, but a comment is prose (and a post may quote it), so it
-   wraps at the box's edge and the rest hangs under its text, past the "// "
-   (--indent comes from scripts/highlight.mjs). The right padding keeps it
-   out from under the scroll fade, which is 48px wide. */
-.post-code .line-comment {
-  --hang: calc(var(--indent) + 3ch);
+/* A line wraps at the box's edge instead of scrolling (a post may quote
+   any of it), and the rest hangs under its own text: 6ch deeper for code,
+   so it never lines up with a 4 space block, and past the "// " for a
+   comment. scripts/highlight.mjs sets --indent and splits code into parts
+   that don't wrap, with a break point between them. Parts in one run stay
+   together except on the narrowest phones. */
+.post-code .line {
+  --hang: calc(var(--indent) + 6ch);
   display: inline-block;
   width: 100%;
   white-space: pre-wrap;
   padding-left: var(--hang);
-  padding-right: calc(var(--space-48) - var(--space-24));
   text-indent: calc(var(--hang) * -1);
+}
+
+.post-code .line-comment {
+  --hang: calc(var(--indent) + 3ch);
+}
+
+.post-code .part {
+  white-space: pre;
+}
+
+/* A <wbr> breaks even inside a span that doesn't wrap, so the run's own
+   break points are taken out above the narrowest phones. */
+@media (width > 374px) {
+  .post-code .run > wbr {
+    display: none;
+  }
 }
 
 /* scripts/highlight.mjs gives each token its two colors as variables. */
@@ -214,24 +235,21 @@
 }
 
 /* Code gets the full frame width (prose stays at 680px), and on phones
-   it runs to the screen edges so fewer lines need a sideways scroll. */
+   it runs to the screen edges so fewer lines need to wrap. */
 @media (max-width: 640px) {
   .post-code {
+    --code-pad: var(--gutter);
     margin-inline: calc(var(--gutter) * -1);
     border-radius: 0;
   }
 
   .post-code figcaption {
-    padding: var(--space-12) var(--gutter) 0;
+    padding-top: var(--space-12);
   }
 
   .post-code pre {
-    padding: var(--space-12) var(--gutter);
+    padding-bottom: var(--space-12);
     border-radius: 0;
-  }
-
-  .post-code .line-comment {
-    padding-right: calc(var(--space-48) - var(--gutter));
   }
 
   .post-code-frame::after {

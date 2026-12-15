@@ -3,13 +3,119 @@
 // every `?highlight` import.
 import { codeToHtml } from 'shiki';
 
+/** @typedef {import('hast').Element} Element */
+/** @typedef {import('hast').ElementContent} ElementContent */
+
+// Where a code line may wrap, like an editor's soft wrap: after an open
+// paren that has arguments, after ", " and " = ", before " + ", before a
+// chained call, and before a method's name where it's declared. Never at
+// any other space.
+const BREAKS = [
+  /(?<=\()(?!\))/g,
+  /(?<=, )/g,
+  /(?<= = )/g,
+  /(?<= )(?=\+ )/g,
+  /(?<=\))(?=\.)/g,
+  /(?<=[\w>] )(?<!new )(?=\w+\()/g,
+];
+// More places, used only on the narrowest phones: before a call on a name,
+// and at the spaces of a long string.
+const TIGHT_BREAKS = [/(?<=\w)(?=\.\w+\()/g];
+const LONG_STRING = 24;
+
+/**
+ * Finds the string literals in a line and where a trailing `//` comment
+ * starts, so breaks stay out of both.
+ * @param {string} text
+ */
+function scan(text) {
+  /** @type {[number, number][]} */
+  const strings = [];
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '/' && text[i + 1] === '/') return { strings, end: i };
+    if (c !== '"' && c !== "'") continue;
+    let j = i + 1;
+    while (j < text.length && text[j] !== c) j += text[j] === '\\' ? 2 : 1;
+    strings.push([i, j + 1]);
+    i = j;
+  }
+  return { strings, end: text.length };
+}
+
+/** @param {string} text @param {RegExp[]} patterns */
+const offsets = (text, patterns) =>
+  patterns.flatMap((pattern) => [...text.matchAll(pattern)].map((m) => m.index));
+
+/** @param {string} className @param {ElementContent[]} children @returns {Element} */
+const span = (className, children) => ({
+  type: 'element',
+  tagName: 'span',
+  properties: { className: [className] },
+  children,
+});
+
+/** @type {Element} */
+const WBR = { type: 'element', tagName: 'wbr', properties: {}, children: [] };
+
+/**
+ * Regroups a code line's tokens so it wraps only at its break points. Each
+ * stretch between two breaks is a span.part that doesn't wrap, with a
+ * <wbr> between parts. Parts split only by tight breaks sit together in a
+ * span.run, whose own <wbr>s count only on the narrowest phones
+ * (WritingPost.css). A <wbr> adds no text, so copied code is unchanged.
+ * @param {Element} node @param {string} text
+ */
+function addBreaks(node, text) {
+  const indent = text.length - text.trimStart().length;
+  const { strings, end } = scan(text);
+  const inString = (/** @type {number} */ i) => strings.some(([s, e]) => i > s && i < e);
+  const usable = (/** @type {number} */ i) => i > indent && i < end && !inString(i);
+  const breaks = new Set(offsets(text, BREAKS).filter(usable));
+  const tight = new Set(offsets(text, TIGHT_BREAKS).filter(usable));
+  for (const [s, e] of strings) {
+    if (e - s < LONG_STRING) continue;
+    for (let i = s + 1; i < e - 1; i++) if (text[i - 1] === ' ') tight.add(i);
+  }
+  const cuts = [...new Set([...breaks, ...tight])].sort((a, b) => a - b);
+
+  /** @type {Element[][][]} runs of parts of token pieces */
+  const runs = [[[]]];
+  let start = 0;
+  for (const token of node.children) {
+    // Shiki wraps every token in a span. If that changes, fail the build
+    // rather than count offsets wrong.
+    if (token.type !== 'element') throw new Error(`expected a token span, got ${token.type}`);
+    const value = token.children.map((c) => (c.type === 'text' ? c.value : '')).join('');
+    const stop = start + value.length;
+    // A token that spans a break is cut into pieces with the same colors.
+    const edges = [start, ...cuts.filter((i) => i > start && i < stop), stop];
+    for (let k = 0; k < edges.length - 1; k++) {
+      const [from, to] = [edges[k], edges[k + 1]];
+      if (breaks.has(from)) runs.push([[]]);
+      else if (tight.has(from)) runs[runs.length - 1].push([]);
+      const piece =
+        edges.length === 2
+          ? token
+          : { ...token, children: [{ type: 'text', value: text.slice(from, to) }] };
+      const run = runs[runs.length - 1];
+      run[run.length - 1].push(/** @type {Element} */ (piece));
+    }
+    start = stop;
+  }
+
+  const join = (/** @type {Element[]} */ items) => items.flatMap((item, i) => (i ? [WBR, item] : [item]));
+  node.children = join(runs.map((run) => span('run', join(run.map((part) => span('part', part))))));
+}
+
 /**
  * Each token's colors go in CSS variables (--shiki-light, --shiki-dark), not
  * an inline color, so WritingPost.css picks one per theme. Two light-plus
  * colors miss AA on --bg-code (3.98:1 and 4.46:1), so they're swapped for
- * darker versions of the same hues (5.3:1 and 5.4:1). A `//` comment line
- * gets the class line-comment and its leading spaces as --indent, so on a
- * phone it can wrap like prose and hang under its own text (WritingPost.css).
+ * darker versions of the same hues (5.3:1 and 5.4:1). Every line gets its
+ * leading spaces as --indent, so on a narrow screen it can wrap and hang
+ * under its own text (WritingPost.css). A `//` comment line gets the class
+ * line-comment and wraps like prose; a code line gets break points.
  * @param {string} code @param {string} lang @returns {Promise<string>}
  */
 export const highlight = (code, lang) => {
@@ -26,9 +132,12 @@ export const highlight = (code, lang) => {
         line(node, line) {
           const text = lines[line - 1];
           const rest = text.trimStart();
-          if (!rest.startsWith('//')) return;
-          this.addClassToHast(node, 'line-comment');
           node.properties.style = `--indent:${text.length - rest.length}ch`;
+          if (rest.startsWith('//')) {
+            this.addClassToHast(node, 'line-comment');
+          } else {
+            addBreaks(node, text);
+          }
         },
       },
     ],
