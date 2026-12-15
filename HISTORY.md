@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 211 · Dec 15, 12:08 PM · `bdc71ec`
+
+On phones narrower than 375px, code drops from 13px to 12px so every line fits its box at 320px; from 375 to 389px a call's receiver now stays with it (`meta.getCreatedAt()`); nothing changes at 390px and up.
+
+[Open this version live](https://f2705a9f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1208-bdc71ec/desktop.jpg" width="480" alt="Cycle 211 desktop, full page"> <img src="history/2026-12-15-1208-bdc71ec/mobile.jpg" width="195" alt="Cycle 211 mobile, top of page">
+
+
 ## Cycle 210 · Dec 15, 12:01 PM · `758d5ed`
 
 No visible change: the smoke test now fails if a post's code line runs past its box at any width from 346px up.
