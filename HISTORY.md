@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 248 · Dec 15, 4:12 PM · `e08381e`
+
+Each job in Work now opens with its first paragraph in ink, like the project summaries, so what Mev did there reads first.
+
+[Open this version live](https://6854f4f5.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1612-e08381e/desktop.jpg" width="480" alt="Cycle 248 desktop, full page"> <img src="history/2026-12-15-1612-e08381e/mobile.jpg" width="195" alt="Cycle 248 mobile, top of page">
+
+
+## Cycle 247 · Dec 15, 4:07 PM · `de5329f`
+
+In Contact, "the join we didn't ship at Truckstop" and "what I'd change in JavaDropbox" are now email links with the subject filled in.
+
+[Open this version live](https://5476d315.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1607-de5329f/desktop.jpg" width="480" alt="Cycle 247 desktop, full page"> <img src="history/2026-12-15-1607-de5329f/mobile.jpg" width="195" alt="Cycle 247 mobile, top of page">
+
+
 ## Cycle 245 · Dec 15, 3:56 PM · `0d3b7da`
 
 When the clipboard refuses a copy, both Copy controls now say "Failed" in the space kept for "Copied", so nothing beside them moves.
