@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 32 · Dec 14, 6:48 PM · `2d3c655`
+
+On wide screens the page rail now leaves the hero route's first stop and turns down into Work, so the route and the rail are one line.
+
+[Open this version live](https://e0c450b8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1848-2d3c655/desktop.jpg" width="480" alt="Cycle 32 desktop, full page"> <img src="history/2026-12-14-1848-2d3c655/mobile.jpg" width="195" alt="Cycle 32 mobile, top of page">
+
+
 ## Cycle 31 · Dec 14, 6:43 PM · `eeed3d8`
 
 Tooling only: vite.config.ts and the scripts are type checked with Node types in their own tsconfig.
