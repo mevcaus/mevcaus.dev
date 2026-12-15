@@ -26,7 +26,7 @@ const ROOT = '<div id="root"></div>';
 // Mirrors the Page interface in src/entry-server.tsx, which this Node-only
 // type check can't import (it's built for the browser).
 /** @typedef {{ url: string, file: string, title: string, description?: string, type?: 'article', lazy?: string }} Page */
-/** @typedef {Record<string, { file: string, css?: string[], imports?: string[], isEntry?: boolean }>} Manifest */
+/** @typedef {Record<string, { file: string, css?: string[], assets?: string[], imports?: string[], isEntry?: boolean }>} Manifest */
 
 /** @param {string} text */
 function escapeHtml(text) {
@@ -92,6 +92,18 @@ function chunksFor(manifest, key, seen = new Set()) {
   return [chunk, ...(chunk.imports ?? []).flatMap((dep) => chunksFor(manifest, dep, seen))];
 }
 
+const BODY_FONT = /\/ibm-plex-sans-latin-(400|600)-normal-[\w-]+\.woff2$/;
+
+/**
+ * The hashed Plex Sans 400 and 600 woff2 files the entry's CSS points at.
+ * @param {Manifest} manifest @returns {string[]}
+ */
+function bodyFonts(manifest) {
+  const fonts = (manifest['index.html']?.assets ?? []).filter((file) => BODY_FONT.test(file));
+  if (fonts.length !== 2) throw new Error(`Expected 2 Plex Sans woff2 files, found ${fonts.length}`);
+  return fonts;
+}
+
 /** @param {string} template @param {Page} page @param {string} app @param {Manifest} manifest */
 function pageHtml(template, page, app, manifest) {
   let html = replaceOnce(template, /(<title>)[^<]*(<\/title>)/, page.title);
@@ -106,6 +118,12 @@ function pageHtml(template, page, app, manifest) {
   }
   // One address per page, whatever query string or trailing slash it came by.
   const links = [`<link rel="canonical" href="${escapeHtml(url)}">`];
+  // The body and heading fonts are only found once the CSS is parsed, so the
+  // first screen could paint in a fallback font and then swap. Ask for them
+  // up front. Mono (dates and labels) waits for the CSS.
+  for (const font of bodyFonts(manifest)) {
+    links.push(`<link rel="preload" href="/${font}" as="font" type="font/woff2" crossorigin>`);
+  }
   if (page.lazy) {
     // Without these the page would paint unstyled until its chunk loads.
     for (const chunk of chunksFor(manifest, page.lazy)) {
