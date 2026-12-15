@@ -1,13 +1,14 @@
-/* Under a hairline like the one between home page sections. On wide
-   screens it indents to the log's body column, like the text above it. */
+/* Under a hairline like the one between home page sections. The hairline
+   takes the width of where it sits (a post sets its own, WritingPost.css),
+   and the text keeps the log's body width. */
 .hiring-ask {
-  max-width: var(--log-body);
   margin-top: var(--space-48);
   padding-top: var(--space-32);
   border-top: 1px solid var(--rule);
 }
 
 .hiring-ask-text {
+  max-width: var(--log-body);
   color: var(--text);
   line-height: 1.7;
   overflow-wrap: break-word;
@@ -19,20 +20,16 @@
   text-underline-offset: 3px;
 }
 
+/* On wide screens the text indents to the log's body column. Under a list
+   of log rows (/writing), the hairline runs the full width like the rules
+   between the rows, and only the text moves in. */
 @media (width > 860px) {
   .hiring-ask {
     margin-left: var(--log-indent);
   }
 
-  /* Under a list of log rows, the hairline runs the full width like the
-     rules between the rows, and only the text indents. */
   .log-row ~ .hiring-ask {
-    max-width: none;
     margin-left: 0;
     padding-left: var(--log-indent);
-  }
-
-  .log-row ~ .hiring-ask > * {
-    max-width: var(--log-body);
   }
 }

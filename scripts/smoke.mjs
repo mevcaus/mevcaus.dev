@@ -453,6 +453,28 @@ try {
     await page.close();
   });
 
+  // On /writing the hairline above the closing ask runs as wide as the
+  // rules between the posts, on both sides of the 860px log breakpoint.
+  await test("the /writing ask's hairline matches the rows'", async () => {
+    const page = await context.newPage();
+    await page.goto(`${origin}/writing`);
+    for (const width of [390, 768, 860, 861, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const edges = await page.evaluate(() => {
+        const row = document.querySelector('.log-row + .log-row');
+        const ask = document.querySelector('.log-row ~ .hiring-ask');
+        if (!row || !ask) return null;
+        const [a, b] = [row.getBoundingClientRect(), ask.getBoundingClientRect()];
+        return { row: [a.left, a.right], ask: [b.left, b.right] };
+      });
+      expect(edges !== null, 'no row divider or ask on /writing');
+      if (!edges) continue;
+      const same = edges.row.every((x, i) => Math.abs(x - edges.ask[i]) < 1);
+      expect(same, `${width}px: rows span ${edges.row.join(' to ')}, the ask ${edges.ask.join(' to ')}`);
+    }
+    await page.close();
+  });
+
   // On wide screens a post's date column hangs beside the body (see
   // WritingPost.css), which is safe only while it ends above the first code
   // box or route, since those run the full width. Its links' tap areas
