@@ -86,6 +86,8 @@ export interface StackLine {
 export const STACK: StackLine[] = [
   {
     // Ordered by how much of the page shows each one in use, most first.
+    // JavaScript and C come last: they're from the skills list on main,
+    // but no entry here shows them in use yet.
     label: 'Languages',
     items: ['Java', 'Go', 'SQL', 'C#', 'TypeScript', 'Python', 'Bash', 'JavaScript', 'C'],
   },
