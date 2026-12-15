@@ -66,3 +66,12 @@
   column-gap: var(--space-24);
   list-style: none;
 }
+
+/* On small phones the write-up's label takes two lines, which fill the 44px
+   target and leave it tight against the text above. Padding keeps the gaps
+   the same as a one-line link's (the box is still 44px for one line), and
+   balancing keeps the last word from sitting alone. */
+.project-links .text-link {
+  padding-block: var(--link-pad);
+  text-wrap: balance;
+}

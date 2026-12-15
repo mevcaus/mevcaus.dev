@@ -18,8 +18,7 @@ const FIGURE_SIZES =
 // crop's text would be larger than the body text.
 const NARROW_SCREEN = '(max-width: 519px)';
 
-// The left column names a public repo and links it. The bottom row links it
-// again as "Code on GitHub" (links), for a reader who got to the end.
+// The left column names a public repo and links it.
 function Source({ source }: { source: Project['source'] }) {
   if ('note' in source) return <>{source.note}</>;
   return <RepoLink repo={source.repo} />;
@@ -27,9 +26,12 @@ function Source({ source }: { source: Project['source'] }) {
 
 function ProjectEntry({ project }: { project: Project }) {
   const { figure, next, source } = project;
+  // The bottom row repeats the repo as "Code on GitHub" for a reader who got
+  // to the end. It goes last because the left column already links the code,
+  // so the project's own links (a write-up) lead.
   const links: SiteLink[] =
     'repo' in source
-      ? [{ label: 'Code on GitHub', href: githubRepoUrl(source.repo) }, ...project.links]
+      ? [...project.links, { label: 'Code on GitHub', href: githubRepoUrl(source.repo) }]
       : project.links;
 
   return (
