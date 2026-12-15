@@ -18,7 +18,7 @@ export const POST_INDEX = [
     title: 'One Field, Eight Stops',
     date: '2026-12-14',
     description:
-      'How I shipped a phone field at Truckstop in .NET and Angular, which I learned on the job. And the join we didn\'t ship, because it would have cost the load board about 200\u00a0ms.',
+      'How a phone field I shipped at Truckstop gets from Salesforce through Kafka and GraphQL to Angular. And the join we didn\'t ship: it made the load board about 200\u00a0ms slower to hide fewer than 20 loads.',
   },
   {
     slug: 'two-sources-of-truth-zero-reconciliation',
