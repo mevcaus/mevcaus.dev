@@ -488,3 +488,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint and build pass with no warnings, all 15 smoke checks pass. Pixel diff of /, /writing, both posts, and a 404 path at 1440 and 390 in both themes against Cycle 55: only /writing at 1440 changed, inside the old stub's box (x 187 to 198, y 68 to 183); the rest differ only at the route's moving dot. Dash check clean.
 - Review (fresh agent, short): craft and code 8, no regressions; it checked specificity (the last-child end still wins, so the line still stops at Contact's heading) and the forced-colors rule. Fixed before commit: the comment still said "every section". Added to backlog: the rail now depends on the hero and sections being siblings in `main`, so a smoke check that home draws it at 1440 would catch a silent break.
 - Next: the smoke check for the rail, or bullets without a decision.
+
+## Cycle 57 · 2026-12-14 21:13 · smoke check for the rail
+
+- Item: backlog 1, from the Cycle 56 review. Commit `86f028f` on `loop`. Repo only; the site output is identical to Cycle 56, so its screenshots were reused for the history entry.
+- `scripts/smoke.mjs` has a 16th check: at 1440x900, every section on `/` draws the rail's line (`::after`) and its heading's stop (`::before`), and no section on /writing draws either. A small `railParts` helper reads both through `getComputedStyle`. README lists it.
+- Verified: typecheck, lint, and all 16 smoke checks pass. Renaming `.hero~.section` in the built CSS made the new check fail with all four home sections reported undrawn, then it passed again on the real build. GitHub Actions passed on `86f028f` and on every other commit from this run (`56e3cd1` through `5dcb1a7`), and so did the Cloudflare previews. Dash check clean. No reviewer: nothing on the page changed.
+- Next: bullets without a decision.

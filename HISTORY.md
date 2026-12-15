@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 57 · Dec 14, 9:12 PM · `86f028f`
+
+The smoke test now checks that the page rail draws on the home page and nowhere else; the site looks the same.
+
+[Open this version live](https://f3dc1d59.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2112-86f028f/desktop.jpg" width="480" alt="Cycle 57 desktop, full page"> <img src="history/2026-12-14-2112-86f028f/mobile.jpg" width="195" alt="Cycle 57 mobile, top of page">
+
+
 ## Cycle 56 · Dec 14, 9:10 PM · `5dcb1a7`
 
 The writing page no longer shows a stray rail line above its heading; the rail now belongs to the home page only.
