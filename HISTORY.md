@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 104 · Dec 15, 1:51 AM · `22a12f4`
+
+Replaced React Router with a small typed router (main JS 69 KB to 57 KB gzipped), and Back now returns to where you were on the page.
+
+[Open this version live](https://6f457cd7.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0151-22a12f4/desktop.jpg" width="480" alt="Cycle 104 desktop, full page"> <img src="history/2026-12-15-0151-22a12f4/mobile.jpg" width="195" alt="Cycle 104 mobile, top of page">
+
+
 ## Cycle 103 · Dec 15, 1:22 AM · `4d908b9`
 
 Repo only: the diagram check now fails when a label sits about as near two lines; the pages are unchanged.
