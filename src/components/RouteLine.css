@@ -55,6 +55,11 @@
   background: var(--bg);
 }
 
+/* The folded line's second chevron (see below). */
+.route-arrow {
+  display: none;
+}
+
 .route-dot {
   position: absolute;
   left: var(--dot-x0);
@@ -210,6 +215,23 @@
     border: solid var(--text-2);
     border-width: 0 var(--stroke) var(--stroke) 0;
     transform: translate(-50%, -90%) rotate(45deg);
+  }
+
+  /* The same chevron pointing left, halfway along the bottom row's last
+     leg, so the row's end reads as the way into the last stop. Rotated,
+     its ink sits about 1.6px left of its 6px box's center (the corner
+     reaches half the diagonal, 4.2px, the arms only the stroke), so
+     -23.5% instead of -50% centers the ink, not the box, on the point. */
+  .route-arrow {
+    display: block;
+    position: absolute;
+    top: calc(100% - var(--to-line));
+    left: calc(50% / (var(--per-row) - 1));
+    width: var(--arrow);
+    height: var(--arrow);
+    border: solid var(--text-2);
+    border-width: 0 0 var(--stroke) var(--stroke);
+    transform: translate(-23.5%, -50%) rotate(45deg);
   }
 
   .route-stop {
