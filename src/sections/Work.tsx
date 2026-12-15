@@ -13,13 +13,20 @@ function MonthTime({ value }: { value: Month }) {
 
 // A fragment, not a wrapper: each paragraph is its own item in the row's
 // grid. A labeled one gets a small heading, styled like a project's "What
-// I'd change".
-function LogText({ paragraphs }: { paragraphs: (string | LabeledParagraph)[] }) {
+// I'd change". With `lead`, the first paragraph reads in ink, like a
+// project's summary.
+function LogText({
+  paragraphs,
+  lead = false,
+}: {
+  paragraphs: (string | LabeledParagraph)[];
+  lead?: boolean;
+}) {
   return (
     <>
-      {paragraphs.map((paragraph) =>
+      {paragraphs.map((paragraph, index) =>
         typeof paragraph === 'string' ? (
-          <p key={paragraph} className="log-text">
+          <p key={paragraph} className={lead && index === 0 ? 'log-text log-lead' : 'log-text'}>
             <InlineText text={paragraph} />
           </p>
         ) : (
@@ -47,7 +54,7 @@ function JobEntry({ job }: { job: Job }) {
         <MonthTime value={job.start} /> to{' '}
         {job.end ? <MonthTime value={job.end} /> : 'Present'}
       </p>
-      <LogText paragraphs={job.paragraphs} />
+      <LogText paragraphs={job.paragraphs} lead />
       {job.link && (
         <p className="log-link">
           <LinkTo link={job.link} />
