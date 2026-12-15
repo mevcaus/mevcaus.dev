@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 29 · Dec 14, 6:21 PM · `d020cd1`
+
+In the JavaDropbox post, 20 code identifiers in the prose (findAll, file_metadata, /api/files and so on) now show as inline code; the words are unchanged.
+
+[Open this version live](https://a09cebe8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1821-d020cd1/desktop.jpg" width="480" alt="Cycle 29 desktop, full page"> <img src="history/2026-12-14-1821-d020cd1/mobile.jpg" width="195" alt="Cycle 29 mobile, top of page">
+
+
 ## Cycle 28 · Dec 14, 6:18 PM · `7da2e79`
 
 Old links like /#about now land on Work even when typed into a tab that already has the site open. The site looks the same.

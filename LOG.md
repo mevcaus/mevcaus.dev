@@ -276,3 +276,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified in a browser: opening `/#skills` lands on Work with `#work` in the address bar, typing `#about` into the open tab does the same, typing `#projects` and clicking Contact still scroll normally, Back still works, and Work from /writing lands on Work. Lint and build pass, no console errors. No reviewer: nothing visible changed.
 - Next: backlog 3, the rest of the tooling cleanup, or the post page follow ups.
 
+## Cycle 29 · 2026-12-14 18:21 · inline code in the JavaDropbox post
+
+- Item: post page follow ups, second half (the date column idea is still open). Commit `d020cd1` on `loop`.
+- 20 identifiers in the JavaDropbox post's prose (`findAll`, `file_metadata`, `SELECT * FROM file_metadata`, `/api/files`, `fileMetadataRepository.findByPath(currentPath)` and so on) are wrapped in backticks in `posts.ts`, and the paragraph renderer shows them as `<code>` in Plex Mono on `--bg-code`. A script checked the text is identical apart from the backticks. Long identifiers wrap after a dot or an opening paren (`<wbr>`), and a wrapped one keeps its padding on each line. An unmatched backtick leaves the paragraph as plain text.
+- Verified: lint and build pass, no console errors or warnings, no horizontal scroll at 320, 390, or 1440 in both themes, the copied text still reads `fileMetadataRepository.findByPath(currentPath)`. Screenshots of / and the post for the history entry. Dash check clean.
+- Review (fresh agent): craft 7, accessibility 9, code 8. Fixed before commit: `findByPath(currentPath)` broke in the middle of a word at 390 and the wrapped line lost its padding, and an odd backtick would have turned the rest of a paragraph into code.
+- Run ended at 18:21 after cycles 19 to 29 (deadline 18:22). Cycle 25 was a measurement with nothing shipped. Next: backlog 1 if WebFetch is available, otherwise the rest of the tooling cleanup or the post page date column; Truckstop post depth waits on questions 11 and 15.
+
