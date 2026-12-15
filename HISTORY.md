@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 236 · Dec 15, 2:53 PM · `484b73e`
+
+JavaDropbox's entry now names the upload tradeoff from Mev's post, and its gap line says a boot reconciliation would narrow the gap, not close it.
+
+[Open this version live](https://857f9ec0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1453-484b73e/desktop.jpg" width="480" alt="Cycle 236 desktop, full page"> <img src="history/2026-12-15-1453-484b73e/mobile.jpg" width="195" alt="Cycle 236 mobile, top of page">
+
+
 ## Cycle 234 · Dec 15, 2:35 PM · `ba5e4a3`
 
 Code in the JavaDropbox post fits its box on 390px phones in browsers that round letters to whole pixels, which fixes GitHub's failing check.
