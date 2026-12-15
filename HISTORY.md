@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 148 · Dec 15, 6:11 AM · `6ef9767`
+
+On phones the route line has a small chevron at its turn, so the bottom row reads right to left.
+
+[Open this version live](https://f523c800.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0611-6ef9767/desktop.jpg" width="480" alt="Cycle 148 desktop, full page"> <img src="history/2026-12-15-0611-6ef9767/mobile.jpg" width="195" alt="Cycle 148 mobile, top of page">
+
+
 ## Cycle 147 · Dec 15, 6:05 AM · `d283e44`
 
 The JavaDropbox post links its repo under the date, at the top of the post, like the Projects rail does.
