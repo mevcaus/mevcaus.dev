@@ -6,8 +6,8 @@ interface InlineTextProps {
 }
 
 // A run of prose from the data files, where text between backticks is code.
-// Used by posts and by the project decisions, so an identifier looks the
-// same in both.
+// Used by posts and by the projects' decisions and "What I'd change" lines,
+// so an identifier looks the same everywhere.
 function InlineText({ text }: InlineTextProps) {
   return <>{withInlineCode(text)}</>;
 }

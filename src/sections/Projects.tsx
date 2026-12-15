@@ -82,7 +82,9 @@ function ProjectEntry({ project }: { project: Project }) {
       {next && (
         <div className="project-next">
           <h4>{next.label}</h4>
-          <p>{next.text}</p>
+          <p>
+            <InlineText text={next.text} />
+          </p>
         </div>
       )}
 
