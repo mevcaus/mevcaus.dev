@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 27 · Dec 14, 6:16 PM · `1657420`
+
+Tooling only: the Shiki script that highlights code for posts is now in the repo. The site looks the same.
+
+[Open this version live](https://6808bd14.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1816-1657420/desktop.jpg" width="480" alt="Cycle 27 desktop, full page"> <img src="history/2026-12-14-1816-1657420/mobile.jpg" width="195" alt="Cycle 27 mobile, top of page">
+
+
 ## Cycle 26 · Dec 14, 6:14 PM · `4b89e39`
 
 Tooling only: ESLint with TypeScript, React hooks, and jsx-a11y rules, and an npm run lint script. The site looks the same.

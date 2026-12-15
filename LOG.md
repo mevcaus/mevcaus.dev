@@ -262,3 +262,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: `npm ci`, `npm run lint` (clean), and `npm run build` pass, no console errors, screenshot of / for the history entry. README documents the lint script and the config file. Dash check clean. No reviewer: nothing visible changed.
 - Next: backlog 3, the rest of the tooling cleanup (shiki).
 
+## Cycle 27 · 2026-12-14 18:17 · Shiki generator
+
+- Item: backlog 3, tooling cleanup, second piece. Commit `1657420` on `loop`. Tooling only; the site is unchanged.
+- `shiki` was a dev dependency nothing used: the post's highlighted HTML was baked into `posts.ts` by a script that wasn't in the repo. New `scripts/highlight.mjs` (file and language in, HTML out, light-plus and dark-plus in one pass). Checked by stripping the four existing code blocks back to plain Java and running them through it: all four came out byte for byte identical, so it's the real generator. `PostCodeBlock.content` points at it, README lists it, and ESLint now covers `scripts/*.mjs`.
+- Verified: `npm run lint` clean, build passes, no console errors, screenshots of / and the JavaDropbox post for the history entry. Dash check clean. No reviewer: nothing visible changed.
+- Next: backlog 3, the rest of the tooling cleanup (a Node tsconfig for `vite.config.ts`), or a small item if time is short.
+
