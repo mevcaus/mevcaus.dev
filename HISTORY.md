@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 109 · Dec 15, 2:51 AM · `ceeb77f`
+
+On phones the route line folds into two rows that turn at the right edge, and a caption names it at every width.
+
+[Open this version live](https://c068a483.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0251-ceeb77f/desktop.jpg" width="480" alt="Cycle 109 desktop, full page"> <img src="history/2026-12-15-0251-ceeb77f/mobile.jpg" width="195" alt="Cycle 109 mobile, top of page">
+
+
 ## Cycle 108 · Dec 15, 2:22 AM · `79cd871`
 
 The /writing list now ends with the same hiring ask and email as the posts, from one shared component.

@@ -44,7 +44,7 @@ One thin line with small open circles for stops, labeled in mono, tracing the Tr
 - Drawn by us in SVG or HTML and CSS. Generic labels only (internal info rule).
 - In the hero it stays modest (about 72px tall on desktop) and sits under the text. The sentence about Truckstop carries the proof; the line shows it.
 - On load, one accent dot travels the line once (about 2 seconds) and stops at Angular, which fills in. Nothing loops. With `prefers-reduced-motion`, the dot starts at the end.
-- Desktop: horizontal across the full frame width (up to 976px, not the 680px text column), so eight 13px labels have room. If two labels would touch, alternate them above and below the line. Mobile: vertical, like a transit map, stops top to bottom.
+- Desktop: horizontal across the full frame width (up to 976px, not the 680px text column), so eight 13px labels have room. If two labels would touch, alternate them above and below the line. Mobile (960px and below): folded into two rows that turn at the right edge, like a transit map (changed from a vertical list in Cycle 109, which took about 210px and read as a plain list). The hero shows the label as a small mono caption at every width.
 - Caption in mono: "One new field on customer accounts, from Salesforce to the screen." The two numbers (about 6 weeks for the feature, about 5 merge requests merged) are separate facts and go in the Work entry, not the caption.
 - Screen readers get the route as an ordered list, not an unlabeled SVG.
 
