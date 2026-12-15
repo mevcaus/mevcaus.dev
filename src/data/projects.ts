@@ -94,7 +94,7 @@ export const PROJECTS: Project[] = [
     id: 'support-assistant',
     name: 'Support assistant',
     source: { note: 'Internal tool at Boise State' },
-    summary: 'A RAG assistant over past help desk tickets and KB articles.',
+    summary: 'A RAG assistant that answers help desk questions from past tickets and KB articles. About 20 coworkers use it.',
     diagram: SUPPORT_ASSISTANT_DIAGRAM,
     decisions: [
       'I exported 20,000+ ServiceNow tickets and wrote a Python script that uses regex to strip phone numbers, emails, and other personal info from every ticket before indexing.',
@@ -103,7 +103,7 @@ export const PROJECTS: Project[] = [
     ],
     next: {
       label: "What I'd change",
-      text: 'The tickets were a one-time export, so newer tickets never reach it. Only the 100 most popular KB articles refresh. It also has no usage metrics, so I know about 20 coworkers use it but not which answers helped.',
+      text: "The tickets were a one-time export, so newer tickets never reach it. Only the 100 most popular KB articles refresh. It also has no usage metrics, so I know roughly how many coworkers use it but not which answers helped.",
     },
     links: [],
     stack: ['Python', 'RAG', 'Claude Sonnet 5', 'ServiceNow', 'REST API'],
