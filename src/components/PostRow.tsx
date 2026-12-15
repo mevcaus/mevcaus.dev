@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../router';
 import type { PostMeta } from '../data/postIndex';
 import { formatDate } from '../utils/date';
 

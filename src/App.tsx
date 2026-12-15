@@ -1,11 +1,7 @@
 import React, { useEffect, useLayoutEffect, Suspense } from 'react';
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  useLocation,
-  useNavigationType,
-} from 'react-router-dom';
+import { BrowserRouter, usePathname, useNavigationType } from './router';
+import { matchRoute } from './routes';
+import type { Route } from './routes';
 import { useHashScroll } from './hooks/useHashScroll';
 import SiteHeader from './components/SiteHeader';
 import Hero from './sections/Hero';
@@ -25,7 +21,7 @@ interface PageProps {
 
 // Every page gets the same header, main landmark, and footer.
 function Page({ children }: PageProps) {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   const navigationType = useNavigationType();
 
   // A new page starts at the top, unless the link points at a section.
@@ -69,50 +65,34 @@ function ResumeRedirect() {
   return null;
 }
 
-// The routes without a router, so the build can prerender them with a
-// StaticRouter (src/entry-server.tsx) and the browser can run them with
-// BrowserRouter.
+// A ReactElement, not a ReactNode: a Route with no case here returns
+// undefined, which is then a type error.
+function content(route: Exclude<Route, { page: 'resume' }>): React.ReactElement {
+  switch (route.page) {
+    case 'home':
+      return <HomePage />;
+    case 'writing':
+      return <WritingList />;
+    case 'post':
+      return <WritingPost slug={route.slug} />;
+    case 'notFound':
+      return <NotFound />;
+  }
+}
+
+// The pages without the router around them, so the build can prerender them
+// with a StaticRouter (src/entry-server.tsx) and the browser can run them
+// with a BrowserRouter.
 export function AppRoutes() {
+  const route = matchRoute(usePathname());
+  if (route.page === 'resume') return <ResumeRedirect />;
+  // One boundary for every page, so while a lazy page loads after a click
+  // (a transition) the page you clicked from stays up. A boundary that
+  // mounted with the new page would show its blank fallback instead.
   return (
-    <Routes>
-      <Route
-        path="/"
-        element={
-          <Page>
-            <HomePage />
-          </Page>
-        }
-      />
-      <Route path="/resume" element={<ResumeRedirect />} />
-      <Route
-        path="/writing"
-        element={
-          <Page>
-            <Suspense fallback={null}>
-              <WritingList />
-            </Suspense>
-          </Page>
-        }
-      />
-      <Route
-        path="/writing/:slug"
-        element={
-          <Page>
-            <Suspense fallback={null}>
-              <WritingPost />
-            </Suspense>
-          </Page>
-        }
-      />
-      <Route
-        path="*"
-        element={
-          <Page>
-            <NotFound />
-          </Page>
-        }
-      />
-    </Routes>
+    <Page>
+      <Suspense fallback={null}>{content(route)}</Suspense>
+    </Page>
   );
 }
 

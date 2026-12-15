@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import type { ReactElement } from 'react';
-import { Link, useParams, Navigate } from 'react-router-dom';
+import { Link, Redirect } from '../router';
 import { POSTS } from '../data/posts';
 import type { PostBlock } from '../data/posts';
 import { formatDate } from '../utils/date';
@@ -10,8 +10,7 @@ import RouteLine from '../components/RouteLine';
 import InlineText from '../components/InlineText';
 import './WritingPost.css';
 
-function WritingPost() {
-  const { slug } = useParams<{ slug: string }>();
+function WritingPost({ slug }: { slug: string }) {
   const post = POSTS.find((p) => p.slug === slug);
 
   useEffect(() => {
@@ -24,7 +23,7 @@ function WritingPost() {
   }, [post]);
 
   if (!post) {
-    return <Navigate to="/writing" replace />;
+    return <Redirect to="/writing" />;
   }
 
   return (

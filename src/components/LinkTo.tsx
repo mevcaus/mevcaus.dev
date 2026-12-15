@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../router';
 import type { SiteLink } from '../data/link';
 
 // Paths inside the site ("/writing", not "//host") go through the router,

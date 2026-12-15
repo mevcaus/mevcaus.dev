@@ -7,7 +7,8 @@
 //   prerendered HTML didn't already link, and names the theme toggle for
 //   the theme it's in
 // - the theme still works when site storage is blocked
-// - unknown paths show the 404 page, and unknown posts go to /writing
+// - unknown paths show the 404 page, unknown posts go to /writing, and
+//   links inside the site open pages without a reload
 // - the page rail draws beside every home section and nowhere else
 // - text typed into the contact form before the JS loads is what gets sent
 //   (Formspree is stubbed, nothing leaves the machine)
@@ -305,6 +306,45 @@ try {
     await waitForReact(page);
     const { pathname } = new URL(page.url());
     expect(pathname === '/writing', `ended at ${pathname}`);
+    expectNoErrors(errors);
+    await page.close();
+  });
+
+  // src/router.tsx: a link inside the site opens the page without a reload
+  // and starts it at the top, and Back returns without a reload to where
+  // the reader was (the browser restores it, since Back is a POP).
+  await test('links inside the site open pages without a reload', async () => {
+    const page = await context.newPage();
+    const errors = watchErrors(page);
+    await page.goto(origin, { waitUntil: 'networkidle' });
+    await waitForReact(page);
+    // A reload starts a new document, which drops this.
+    await page.evaluate(() => {
+      document.documentElement.dataset.smoke = 'same-document';
+    });
+    const kept = () => page.evaluate(() => document.documentElement.dataset.smoke === 'same-document');
+
+    // The home page's Writing list is far down, so the click starts scrolled.
+    const link = page.locator('#writing .log-title-link').first();
+    await link.scrollIntoViewIfNeeded();
+    const left = await page.evaluate(() => window.scrollY);
+    expect(left > 0, 'the Writing list is in the first screen, so nothing checks the scroll');
+    await link.click();
+    await page.waitForURL(/\/writing\/[^/]+$/);
+    await page.locator('h1.post-title').waitFor();
+    expect(await kept(), 'opening a post reloaded the page');
+    const top = await page.evaluate(() => window.scrollY);
+    expect(top === 0, `the post opened at scrollY ${top}, not the top`);
+
+    await page.goBack();
+    await page.waitForURL(`${origin}/`);
+    await page.locator('#work').waitFor();
+    expect(await kept(), 'Back reloaded the page');
+    const restored = await page
+      .waitForFunction((y) => Math.abs(window.scrollY - y) < 2, left, { timeout: 2000 })
+      .then(() => true, () => false);
+    const back = await page.evaluate(() => window.scrollY);
+    expect(restored, `Back landed at scrollY ${back}, the reader left from ${left}`);
     expectNoErrors(errors);
     await page.close();
   });

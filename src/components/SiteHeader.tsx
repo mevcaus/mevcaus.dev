@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, usePathname } from '../router';
 import RouteGlyph from './marks/RouteGlyph';
 import ThemeToggle from './ThemeToggle';
 import { RESUME_URL } from '../data/contact';
@@ -41,7 +41,7 @@ function NavItem({ link, pathname }: { link: NavLink; pathname: string }) {
 }
 
 function SiteHeader() {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   const onHome = pathname === '/';
 
   return (

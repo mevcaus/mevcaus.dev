@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import type { ReactElement } from 'react';
-import { StaticRouter } from 'react-router-dom';
+import { StaticRouter } from './router';
 import { AppRoutes } from './App';
 import { POST_INDEX } from './data/postIndex';
 import { SITE_TITLE, pageTitle } from './data/site';
@@ -11,7 +11,7 @@ import { SITE_TITLE, pageTitle } from './data/site';
 export function app(url: string): ReactElement {
   return (
     <StrictMode>
-      <StaticRouter location={url}>
+      <StaticRouter pathname={url}>
         <AppRoutes />
       </StaticRouter>
     </StrictMode>

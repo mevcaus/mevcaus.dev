@@ -18,7 +18,7 @@ process.env.NODE_ENV = 'production';
 const SITE_URL = 'https://mevcaus.dev';
 const out = resolve('build');
 const manifestDir = resolve(out, '.vite');
-// Inside node_modules, so the bundle's bare imports (react, react-router-dom)
+// Inside node_modules, so the bundle's bare imports (react, react-dom)
 // resolve to the project's own packages.
 const ssrDir = resolve('node_modules/.prerender');
 const ROOT = '<div id="root"></div>';

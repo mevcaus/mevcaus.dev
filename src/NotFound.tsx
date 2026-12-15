@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, usePathname } from './router';
 import { EMAIL } from './data/contact';
 import './NotFound.css';
 
@@ -12,7 +12,7 @@ function readablePath(path: string): string {
 }
 
 function NotFound() {
-  const pathname = readablePath(useLocation().pathname);
+  const pathname = readablePath(usePathname());
 
   return (
     <section className="section not-found" aria-labelledby="not-found-title">
