@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 42 · Dec 14, 7:18 PM · `cd2a4c9`
+
+Code blocks in posts show their file name inside the top of the code box, so the label stays with the code at every width.
+
+[Open this version live](https://012cd5f4.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1918-cd2a4c9/desktop.jpg" width="480" alt="Cycle 42 desktop, full page"> <img src="history/2026-12-14-1918-cd2a4c9/mobile.jpg" width="195" alt="Cycle 42 mobile, top of page">
+
+
 ## Cycle 41 · Dec 14, 7:15 PM · `b48df80`
 
 On wide screens code captions in posts line up with the prose, so only the code box breaks out to full width.

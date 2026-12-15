@@ -373,3 +373,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Above 860px, a code block's file name caption now indents to the body column (x=480 at 1440) with the prose, so only the code box itself breaks out to the full frame width. Phones are pixel identical to Cycle 36.
 - Verified: lint and build pass with no warnings, no console errors, screenshots of / and the JavaDropbox post at 1440 and 390 in both themes. Dash check clean.
 - Review (fresh agent, short): craft and taste 7, no regressions. Fixed before commit: an unwrapped comment line. Not done: the caption now sits 248px in from its own box's left edge; the reviewer suggests putting the caption inside the top of the code box instead (added to backlog).
+
+## Cycle 42 · 2026-12-14 19:18 · file name inside the code box
+
+- Item: backlog 5, code caption inside the box (from the Cycle 41 review). Commit `cd2a4c9` on `loop`. CSS only.
+- Each code block in a post is one box now: the figure carries `--bg-code` and the radius, the file name sits inside its top (16px in, 12px above the code; 12px on phones), and the code follows. At 1440 the caption is at x=256, beside the code it names, instead of 248px in from the box (Cycle 41) or out in the date column (Cycle 36). Caption contrast on the code background: 4.99:1 light, 5.73:1 dark.
+- Verified: lint and build pass with no warnings, no console errors, screenshots of / and the JavaDropbox post at 1440 and 390 in both themes, no sideways scroll at 390. Dash check clean.
+- Review (fresh agent, short): craft and taste 8, better than Cycle 41, no regressions. Fixed before commit: the top inset was tighter than the bottom, so the caption could pass for a comment line, and a badly wrapped comment.
+- Run ended at 19:18 after cycles 30 to 42 (deadline 19:22). Cycle 38 was a measurement with nothing shipped. The only unblocked item left (his story) needs more than the 4 minutes that remained. Next: backlog 1 if WebFetch is available; otherwise backlog 5 (his story) or a critique pass; backlogs 2 and 3 wait on questions 11 and 15.
