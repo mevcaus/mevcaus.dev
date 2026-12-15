@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 154 · Dec 15, 6:48 AM · `490c8d2`
+
+The link preview card and README now say anywhere in the US, and previews will fetch the new card.
+
+[Open this version live](https://5518c3e4.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0648-490c8d2/desktop.jpg" width="480" alt="Cycle 154 desktop, full page"> <img src="history/2026-12-15-0648-490c8d2/mobile.jpg" width="195" alt="Cycle 154 mobile, top of page">
+
+
 ## Cycle 153 · Dec 15, 6:43 AM · `24018c3`
 
 Contact now says what role Mev wants, when, and where, right under the email.
