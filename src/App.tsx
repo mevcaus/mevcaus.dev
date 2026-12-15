@@ -14,6 +14,7 @@ import SiteHeader from './components/SiteHeader';
 import Hero from './sections/Hero';
 import Work from './sections/Work';
 import Projects from './sections/Projects';
+import Writing from './sections/Writing';
 import Contact from './sections/Contact';
 import Footer from './components/Footer';
 import NotFound from './NotFound';
@@ -57,6 +58,7 @@ function HomePage() {
       <Hero />
       <Work />
       <Projects />
+      <Writing />
       <Contact />
     </>
   );
