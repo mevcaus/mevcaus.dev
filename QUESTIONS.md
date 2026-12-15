@@ -44,6 +44,8 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 
 24. **Three more spots in your JavaDropbox post (optional).** A reviewer in Cycle 142 flagged these in "Two Sources of Truth, Zero Reconciliation". It's your writing, so the loop won't change it unless you say which to take. (a) "has documented issues with overflow events where changes get dropped silently": `WatchService` does drop events when its queue overflows, but it reports that with an `OVERFLOW` event, so it isn't silent. A possible fix: "when its queue overflows it drops events and only sends an OVERFLOW event, so you'd need a full rescan anyway." (b) The post turns down a startup reconciliation scan, then the last paragraph recommends "a lightweight reconciliation on boot". One sentence on how they differ (for example, cleanup running beside the live filesystem walk, so it doesn't block requests or need to catch every file) would stop an engineer from reading it as a contradiction. (c) At about 1,500 words with no headings, it reads as one long column on phones. Headings like "What I ruled out", "What I built", and "What I don't love" would break it up (the Truckstop post already has headings).
    Answer:
+25. **How would you describe Truckstop in a few words?** A reviewer pointed out that a recruiter outside freight may not know what Truckstop is, and the hero just says "a software engineering intern at Truckstop". The only fact the loop has is that the load board is Truckstop's public product. How would you put it in four to eight words (for example "a freight marketplace for carriers and brokers")? Or leave the hero as is if you'd rather not describe the company.
+   Answer:
 
 ## Answered
 

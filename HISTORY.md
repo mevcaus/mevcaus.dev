@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 155 · Dec 15, 6:54 AM · `bbb6592`
+
+The Languages line now runs from what the page shows most (Java, Go, SQL) to what it shows least.
+
+[Open this version live](https://8a098340.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0654-bbb6592/desktop.jpg" width="480" alt="Cycle 155 desktop, full page"> <img src="history/2026-12-15-0654-bbb6592/mobile.jpg" width="195" alt="Cycle 155 mobile, top of page">
+
+
 ## Cycle 154 · Dec 15, 6:48 AM · `490c8d2`
 
 The link preview card and README now say anywhere in the US, and previews will fetch the new card.
