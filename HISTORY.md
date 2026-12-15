@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 245 · Dec 15, 3:56 PM · `0d3b7da`
+
+When the clipboard refuses a copy, both Copy controls now say "Failed" in the space kept for "Copied", so nothing beside them moves.
+
+[Open this version live](https://5ecb2015.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1556-0d3b7da/desktop.jpg" width="480" alt="Cycle 245 desktop, full page"> <img src="history/2026-12-15-1556-0d3b7da/mobile.jpg" width="195" alt="Cycle 245 mobile, top of page">
+
+
 ## Cycle 244 · Dec 15, 3:48 PM · `d3f884a`
 
 After a click, the hero's Copy link shows "Copied" in grey with no underline, so it reads as a status instead of a link.
