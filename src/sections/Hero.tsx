@@ -24,7 +24,7 @@ function Hero() {
         </p>
 
         <p className="hero-proof">
-          I also built a support assistant for Boise State's IT help desk, on
+          At Boise State's IT help desk, I also built a support assistant on
           my own. It answers questions from 20,000+ past tickets. About
           20&nbsp;coworkers use it.
         </p>
