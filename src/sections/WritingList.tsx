@@ -2,12 +2,13 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { POSTS } from '../data/posts';
 import { formatDate } from '../utils/date';
+import { SITE_NAME, SITE_TITLE } from '../data/site';
 
 function WritingList() {
   useEffect(() => {
-    document.title = 'Writing | Mevludin Causevic';
+    document.title = `Writing | ${SITE_NAME}`;
     return () => {
-      document.title = 'Mevludin Causevic | Software Engineer';
+      document.title = SITE_TITLE;
     };
   }, []);
 

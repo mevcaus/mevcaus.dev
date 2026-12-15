@@ -3,6 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { POSTS } from '../data/posts';
 import type { PostBlock } from '../data/posts';
 import { formatDate } from '../utils/date';
+import { SITE_NAME, SITE_TITLE } from '../data/site';
 import './WritingPost.css';
 
 function WritingPost() {
@@ -11,10 +12,10 @@ function WritingPost() {
 
   useEffect(() => {
     if (post) {
-      document.title = `${post.title} | Mevludin Causevic`;
+      document.title = `${post.title} | ${SITE_NAME}`;
     }
     return () => {
-      document.title = 'Mevludin Causevic | Software Engineer';
+      document.title = SITE_TITLE;
     };
   }, [post]);
 
