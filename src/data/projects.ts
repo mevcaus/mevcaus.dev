@@ -68,7 +68,7 @@ export const PROJECTS: Project[] = [
       text: 'The tree view runs one SELECT per file, so a folder of 200 files fires 200 queries. A batch lookup would make it one. Deleting a directory also leaves metadata rows behind for the files that were inside it, and nothing reconciles them yet. A light reconciliation on boot would close that gap.',
     },
     links: [
-      { label: 'How the metadata works', href: '/writing/two-sources-of-truth-zero-reconciliation' },
+      { label: 'Write-up: the designs I weighed and the gaps I left', href: '/writing/two-sources-of-truth-zero-reconciliation' },
     ],
     stack: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'React'],
   },
