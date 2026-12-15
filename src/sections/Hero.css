@@ -54,10 +54,16 @@
   margin-block: var(--space-32) var(--space-48);
 }
 
-/* Wide enough for "Copied" at both text sizes, so a copy doesn't push the
-   Resume button and the links sideways. */
-.hero-actions .button.js-only {
-  min-width: 5.75em;
+/* The email and its Copy link, closer to each other than to the rest.
+   The second track is wide enough for "Copied" at both text sizes, so a
+   copy doesn't push Resume and the links sideways, while the link keeps
+   its own width and its focus ring hugs the word. */
+.hero-email {
+  display: grid;
+  grid-template-columns: auto minmax(calc(3.5 * var(--fs-small)), auto);
+  justify-items: start;
+  align-items: center;
+  column-gap: var(--space-8);
 }
 
 @media (max-width: 640px) {

@@ -26,15 +26,19 @@ function Hero() {
         </p>
 
         <ul className="hero-actions" role="list">
-          <li>
+          {/* A mailto link does nothing without a mail app, so the address
+              can be copied here too, like in Contact. Copy is a text link
+              beside the email, so it reads as part of it, not a third box. */}
+          <li className="hero-email">
             <a className="button button--primary" href={`mailto:${EMAIL}`}>
               {EMAIL}
             </a>
-          </li>
-          {/* A mailto link does nothing without a mail app, so the address
-              can be copied here too, like in Contact. */}
-          <li>
-            <CopyButton text={EMAIL} what="email address" copiedMessage="Email address copied" />
+            <CopyButton
+              text={EMAIL}
+              what="email address"
+              copiedMessage="Email address copied"
+              look="link"
+            />
           </li>
           <li>
             <a className="button" href={RESUME_URL}>
