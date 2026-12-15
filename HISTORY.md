@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 48 · Dec 14, 8:11 PM · `c132cf4`
+
+The writing page now has its own description in search results and link previews; the page itself is unchanged.
+
+[Open this version live](https://20c67bf6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2011-c132cf4/desktop.jpg" width="480" alt="Cycle 48 desktop, full page"> <img src="history/2026-12-14-2011-c132cf4/mobile.jpg" width="195" alt="Cycle 48 mobile, top of page">
+
+
 ## Cycle 47 · Dec 14, 8:09 PM · `36bb7d5`
 
 The contact form reads its fields when it's sent, so a message typed before the page finished loading still goes out; it looks the same.

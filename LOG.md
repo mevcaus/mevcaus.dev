@@ -420,3 +420,9 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - The form was controlled (`useState` for name, email, and message). With the page prerendered, someone could type before React hydrated, and React's empty state would then be what got sent. Now the inputs are uncontrolled and `handleSubmit` reads them with `Object.fromEntries(new FormData(e.currentTarget))` before the first await. The `Fields` type, `EMPTY`, and the change handler are gone. On success the form is replaced by the "Sent" note as before; on an error the text stays in the fields.
 - Verified: lint and build pass with no warnings; Playwright with Formspree stubbed: typed before hydration (the app JS held back), the payload had the typed text; a normal send; a 500 shows the error and keeps the text. No console errors; all 13 route checks still clean. Screenshot of / for the history entry. Dash check clean.
 - Review (fresh agent, short): code 8, accessibility 8, no regressions. Added to backlog: a ref for the in-flight guard, `readOnly` and `aria-busy` while sending, and committing a browser smoke test so the hydration cases can't quietly break.
+
+## Cycle 48 · 2026-12-14 20:11 · writing page description
+
+- Item: backlog 2, the /writing description. Commit `c132cf4` on `loop`. Head tags only.
+- /writing shared the home page's description in search results and link previews. Its entry in `PAGES` now has its own, written with the my-writing-style skill and true of both posts, so it won't go stale with the next one: "Write-ups on things I've built and the calls I made along the way, from Truckstop and my own projects." The prerender puts it in the description, og, and twitter tags.
+- Verified: lint and build pass with no warnings; the three tags in `build/writing.html` carry it and the home page doesn't; all 13 route checks clean. Screenshots of / and /writing for the history entry. Dash check clean. No reviewer: nothing visible changed.
