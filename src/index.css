@@ -96,8 +96,14 @@ button:focus:not(:focus-visible) {
     min-height: 0;
   }
 
+  /* Every token resolves to its light side, whatever the toggle or system
+     says, so grey text, links, and code stay readable on white. */
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+  }
+
   body {
     background: white !important;
-    color: #15171a !important; /* --text in the light theme */
   }
 }

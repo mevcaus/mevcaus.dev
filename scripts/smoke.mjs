@@ -221,6 +221,16 @@ try {
   }
   await noJs.close();
 
+  // With JS off nothing sets data-theme, so the colors follow the system.
+  await test('JS off follows a dark system setting', async () => {
+    const dark = await browser.newContext({ javaScriptEnabled: false, colorScheme: 'dark' });
+    const page = await dark.newPage();
+    await page.goto(origin + '/');
+    const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(bg === 'rgb(15, 17, 19)', `the background is ${bg}, not the dark --bg`);
+    await dark.close();
+  });
+
   for (const colorScheme of /** @type {const} */ (['light', 'dark'])) {
     const toggle = `Switch to ${colorScheme === 'light' ? 'dark' : 'light'} mode`;
     const context = await browser.newContext({ colorScheme });

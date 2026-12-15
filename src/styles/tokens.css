@@ -1,30 +1,26 @@
 /* Design tokens. Ink on paper with one accent. Every text color passes
-   WCAG AA on --bg in both themes (contrast noted next to each). */
+   WCAG AA on --bg in both themes (contrast noted next to each, light then
+   dark). Each color is one light-dark() pair, so the page follows the
+   system setting even with JS off; data-theme (the toggle) pins one side. */
 
-:root,
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f7f5, #0f1113);
+  --bg-code: light-dark(#efefeb, #171a1d);
+  --text: light-dark(#15171a, #ecebe7);     /* 16.7:1, 15.9:1 */
+  --text-2: light-dark(#4a4f57, #b4b7bd);   /* 7.7:1, 9.4:1 */
+  --text-3: light-dark(#62666f, #8f949c);   /* 5.4:1, 6.2:1 */
+  --rule: light-dark(#dcdbd5, #2b2f34);     /* hairlines only, never meaning */
+  --accent: light-dark(#1238b0, #93a6ff);   /* 8.8:1, 8.2:1 */
+  --on-accent: light-dark(#ffffff, #0f1113);
+  --error: light-dark(#b3261e, #ff8f87);    /* 6.1:1, 8.6:1 */
+}
+
 [data-theme='light'] {
-  --bg: #f7f7f5;
-  --bg-code: #efefeb;
-  --text: #15171a;     /* 16.7:1 */
-  --text-2: #4a4f57;   /* 7.7:1 */
-  --text-3: #62666f;   /* 5.4:1 */
-  --rule: #dcdbd5;     /* hairlines only, never meaning */
-  --accent: #1238b0;   /* 8.8:1 */
-  --on-accent: #ffffff;
-  --error: #b3261e;    /* 6.1:1 */
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #0f1113;
-  --bg-code: #171a1d;
-  --text: #ecebe7;     /* 15.9:1 */
-  --text-2: #b4b7bd;   /* 9.4:1 */
-  --text-3: #8f949c;   /* 6.2:1 */
-  --rule: #2b2f34;
-  --accent: #93a6ff;   /* 8.2:1 */
-  --on-accent: #0f1113;
-  --error: #ff8f87;    /* 8.6:1 */
   color-scheme: dark;
 }
 

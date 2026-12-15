@@ -91,11 +91,7 @@
 
 /* scripts/highlight.mjs gives each token its two colors as variables. */
 .post-code .shiki span {
-  color: var(--shiki-light);
-}
-
-[data-theme='dark'] .post-code .shiki span {
-  color: var(--shiki-dark);
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
 /* The ask and the way back, under a hairline like the one between home
