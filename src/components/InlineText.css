@@ -13,3 +13,7 @@
 .inline-code--whole {
   white-space: nowrap;
 }
+
+.inline-code--tight {
+  margin-right: -0.15em;
+}

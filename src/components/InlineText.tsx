@@ -18,7 +18,13 @@ function InlineText({ text }: InlineTextProps) {
 function withInlineCode(text: string): ReactNode[] {
   const pieces = text.split('`');
   if (pieces.length % 2 === 0) return [text];
-  return pieces.map((piece, i) => (i % 2 === 1 ? <InlineCode key={i} code={piece} /> : piece));
+  return pieces.map((piece, i) =>
+    i % 2 === 1 ? (
+      <InlineCode key={i} code={piece} beforePunct={/^[.,;:)!?]/.test(pieces[i + 1])} />
+    ) : (
+      piece
+    ),
+  );
 }
 
 // A single name with no dot or paren to wrap at (`X-XSRF-TOKEN`) stays on
@@ -28,12 +34,15 @@ function withInlineCode(text: string): ReactNode[] {
 // code with spaces (SQL) wraps at the spaces.
 const MAX_UNBROKEN = 24;
 
-function InlineCode({ code }: { code: string }) {
+// Punctuation right after code (`go vet`, ...) would sit a padding's width
+// away, like a stray space, so the code gives back part of its right padding.
+function InlineCode({ code, beforePunct }: { code: string; beforePunct: boolean }) {
   const parts = breakAfterDots(code);
   const whole = parts.length === 1 && (code.length <= MAX_UNBROKEN || !/\s/.test(code));
-  return (
-    <code className={whole ? 'inline-code inline-code--whole' : 'inline-code'}>{parts}</code>
-  );
+  const className = ['inline-code', whole && 'inline-code--whole', beforePunct && 'inline-code--tight']
+    .filter(Boolean)
+    .join(' ');
+  return <code className={className}>{parts}</code>;
 }
 
 // Long identifiers like repository.findByPath(path) may wrap after a dot or
