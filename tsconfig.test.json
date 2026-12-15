@@ -1,0 +1,12 @@
+{
+  // Unit tests next to the code they test (src/**/*.test.ts). Node runs them
+  // directly by stripping the types, so imports keep their .ts extension and
+  // type-only imports must say `import type`.
+  "extends": "./tsconfig.node.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["src/**/*.test.ts"],
+  "exclude": []
+}

@@ -79,7 +79,8 @@ mevcaus.dev/
 │   │   ├── posts.ts            # Blog posts
 │   │   └── route.ts            # The route line's stops
 │   ├── utils/
-│   │   └── date.ts             # Date formatting
+│   │   ├── date.ts             # Date formatting
+│   │   └── date.test.ts        # Its unit tests (npm test)
 │   ├── styles/
 │   │   ├── tokens.css          # Colors, type steps, spacing
 │   │   ├── controls.css        # Shared buttons and links
@@ -100,6 +101,7 @@ mevcaus.dev/
 │   └── check-diagrams.mjs      # Checks the project diagrams' labels fit
 ├── tsconfig.json               # TypeScript for the site (browser)
 ├── tsconfig.node.json          # TypeScript for vite.config.ts and scripts (Node)
+├── tsconfig.test.json          # TypeScript for the unit tests (Node)
 └── package.json
 ```
 
@@ -141,10 +143,16 @@ npm run lint
 Runs ESLint with the TypeScript, React hooks, and jsx-a11y rules, then checks that every project diagram fits a 320px phone and no two of its labels overlap.
 
 ```bash
+npm test
+```
+
+Runs the unit tests (`src/**/*.test.ts`) with Node's built-in test runner. Node 22.18 and later run TypeScript directly, so the tests need no extra packages or build step. Right now they cover the date helpers: every format the site prints, plus malformed dates and days that don't exist (like Feb. 29, 2026), which must throw.
+
+```bash
 npm run build && npm run smoke
 ```
 
-Serves `build/` the way Cloudflare Pages does and loads it in Chromium with Playwright. It checks that every prerendered page hydrates in light and dark with no console errors and keeps its h1, that each one renders with its CSS when JS is off, that unknown paths get the 404 page, that the page rail only draws on the home page, that leaving a post restores the home title, and that text typed into the contact form before the JS loads is what gets sent (Formspree is stubbed). The first run needs `npx playwright install chromium`. It isn't part of the build, so Cloudflare never needs a browser. GitHub Actions runs lint, the build, and this test on every push and pull request (`.github/workflows/check.yml`).
+Serves `build/` the way Cloudflare Pages does and loads it in Chromium with Playwright. It checks that every prerendered page hydrates in light and dark with no console errors and keeps its h1, that each one renders with its CSS when JS is off, that unknown paths get the 404 page, that the page rail only draws on the home page, that leaving a post restores the home title, and that text typed into the contact form before the JS loads is what gets sent (Formspree is stubbed). The first run needs `npx playwright install chromium`. It isn't part of the build, so Cloudflare never needs a browser. GitHub Actions runs lint, the unit tests, the build, and this test on every push and pull request (`.github/workflows/check.yml`).
 
 ## Featured Projects
 

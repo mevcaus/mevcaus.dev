@@ -1,5 +1,5 @@
-# Runs what Cloudflare Pages runs (npm ci, npm run build), plus lint and the
-# browser smoke test, on every push and pull request.
+# Runs what Cloudflare Pages runs (npm ci, npm run build), plus lint, the unit
+# tests, and the browser smoke test, on every push and pull request.
 name: check
 
 on:
@@ -26,6 +26,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm test
       - run: npm run build
       # The headless shell for the pinned Playwright version is all smoke needs.
       - run: npx playwright install --with-deps --only-shell chromium
