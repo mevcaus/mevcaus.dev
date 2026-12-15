@@ -108,7 +108,7 @@ export const PROJECTS: Project[] = [
       ],
       full: '/encore-alert.png',
       alt: 'An encore restock alert in Discord showing the product, price, store, stock status, and add-to-cart buttons',
-      caption: 'An alert from the current version, built for one Discord server.',
+      caption: 'A restock alert from the current version.',
       width: 1336,
       height: 756,
     },
