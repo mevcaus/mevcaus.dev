@@ -140,6 +140,20 @@
   }
 }
 
+/* Code scrolls, but a comment is prose (and a post may quote it), so it
+   wraps at the box's edge and the rest hangs under its text, past the "// "
+   (--indent comes from scripts/highlight.mjs). The right padding keeps it
+   out from under the scroll fade, which is 48px wide. */
+.post-code .line-comment {
+  --hang: calc(var(--indent) + 3ch);
+  display: inline-block;
+  width: 100%;
+  white-space: pre-wrap;
+  padding-left: var(--hang);
+  padding-right: calc(var(--space-48) - var(--space-24));
+  text-indent: calc(var(--hang) * -1);
+}
+
 /* scripts/highlight.mjs gives each token its two colors as variables. */
 .post-code .shiki span {
   color: light-dark(var(--shiki-light), var(--shiki-dark));
@@ -210,6 +224,10 @@
     padding: var(--space-12) var(--gutter);
     border-radius: 0;
     font-size: 13px;
+  }
+
+  .post-code .line-comment {
+    padding-right: calc(var(--space-48) - var(--gutter));
   }
 
   .post-code-frame::after {
