@@ -72,17 +72,22 @@ export const PROJECTS: Project[] = [
     stack: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'React'],
   },
   {
-    id: 'goproxy',
-    name: 'GoProxy',
-    source: { repo: 'mevcaus/goproxy' },
-    summary:
-      'A Layer 7 HTTP load balancer written with only Go\'s standard library. It routes with round robin or least connections and runs active health checks on the backends.',
-    diagram: GOPROXY_DIAGRAM,
+    id: 'support-assistant',
+    name: 'Support assistant',
+    source: { note: 'Internal tool at Boise State' },
+    summary: 'A RAG assistant over past help desk tickets and KB articles.',
+    diagram: SUPPORT_ASSISTANT_DIAGRAM,
     decisions: [
-      'I kept the shared routing state in lock-free `sync/atomic` counters. 26 tests run under `go test -race`, including one that hits the counters from 1,000 goroutines and checks the exact totals.',
+      'I exported 20,000+ ServiceNow tickets and wrote a Python script that uses regex to strip phone numbers, emails, and other personal info from every ticket before indexing.',
+      'I built it on Claude Sonnet 5, which I picked after testing other LLMs.',
+      'I automated a weekly refresh: a ServiceNow scheduled job pulls the 100 most popular KB articles and updates its knowledge base through a REST API.',
     ],
+    next: {
+      label: 'What I\'d change',
+      text: 'The tickets were a one-time export, so newer tickets never reach it. Only the top 100 KB articles refresh. It also has no usage metrics, so I know about 20 coworkers use it but not which answers helped.',
+    },
     links: [],
-    stack: ['Go', 'standard library only'],
+    stack: ['Python', 'RAG', 'Claude Sonnet 5', 'ServiceNow', 'REST API'],
   },
   {
     id: 'encore',
@@ -117,21 +122,16 @@ export const PROJECTS: Project[] = [
     stack: ['Go', 'DigitalOcean', 'Linux (systemd)', 'Caddy', 'Discord API'],
   },
   {
-    id: 'support-assistant',
-    name: 'Support assistant',
-    source: { note: 'Internal tool at Boise State' },
-    summary: 'A RAG assistant over past help desk tickets and KB articles.',
-    diagram: SUPPORT_ASSISTANT_DIAGRAM,
+    id: 'goproxy',
+    name: 'GoProxy',
+    source: { repo: 'mevcaus/goproxy' },
+    summary:
+      'A Layer 7 HTTP load balancer written with only Go\'s standard library. It routes with round robin or least connections and runs active health checks on the backends.',
+    diagram: GOPROXY_DIAGRAM,
     decisions: [
-      'I exported 20,000+ ServiceNow tickets and wrote a Python script that uses regex to strip phone numbers, emails, and other personal info from every ticket before indexing.',
-      'I built it on Claude Sonnet 5, which I picked after testing other LLMs.',
-      'I automated a weekly refresh: a ServiceNow scheduled job pulls the 100 most popular KB articles and updates its knowledge base through a REST API.',
+      'I kept the shared routing state in lock-free `sync/atomic` counters. 26 tests run under `go test -race`, including one that hits the counters from 1,000 goroutines and checks the exact totals.',
     ],
-    next: {
-      label: 'What I\'d change',
-      text: 'The tickets were a one-time export, so newer tickets never reach it. Only the top 100 KB articles refresh. It also has no usage metrics, so I know about 20 coworkers use it but not which answers helped.',
-    },
     links: [],
-    stack: ['Python', 'RAG', 'Claude Sonnet 5', 'ServiceNow', 'REST API'],
+    stack: ['Go', 'standard library only'],
   },
 ];
