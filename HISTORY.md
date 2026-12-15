@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 20 · Dec 14, 5:56 PM · `04987b5`
+
+Route line, page rail, project diagrams, and the logo dot now draw in Windows High Contrast mode, and the Contact email link is a full 44px tap target.
+
+[Open this version live](https://e7ddc944.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-1756-04987b5/desktop.jpg" width="480" alt="Cycle 20 desktop, full page"> <img src="history/2026-12-14-1756-04987b5/mobile.jpg" width="195" alt="Cycle 20 mobile, top of page">
+
+
 ## Cycle 19 · Dec 14, 5:44 PM · `81b76c7`
 
 New Truckstop write-up, One Field, Eight Stops, with the route line and the load board tradeoff, linked from the Work entry.
