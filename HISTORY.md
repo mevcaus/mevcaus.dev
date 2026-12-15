@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 88 · Dec 15, 12:16 AM · `64de90d`
+
+App.css is gone: the section styles moved to their own file and the print rules to index.css; every page looks the same.
+
+[Open this version live](https://e598097e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0016-64de90d/desktop.jpg" width="480" alt="Cycle 88 desktop, full page"> <img src="history/2026-12-15-0016-64de90d/mobile.jpg" width="195" alt="Cycle 88 mobile, top of page">
+
+
 ## Cycle 87 · Dec 15, 12:14 AM · `2bd27eb`
 
 Every list on the site now says role=list so Safari keeps announcing them as lists, with a smoke check for it; the pages look the same.
