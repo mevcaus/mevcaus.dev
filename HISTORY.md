@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 111 · Dec 15, 2:59 AM · `b9ee29f`
+
+Projects now run JavaDropbox, Support assistant, encore, GoProxy, so the project with real users comes second and the thinnest one comes last.
+
+[Open this version live](https://cb2357ff.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0259-b9ee29f/desktop.jpg" width="480" alt="Cycle 111 desktop, full page"> <img src="history/2026-12-15-0259-b9ee29f/mobile.jpg" width="195" alt="Cycle 111 mobile, top of page">
+
+
 ## Cycle 110 · Dec 15, 2:55 AM · `6d8b71b`
 
 The Truckstop Work entry now names Kafka and GraphQL and gives the 6 weeks in Mev's own words, instead of repeating the hero's Salesforce to Angular line.
