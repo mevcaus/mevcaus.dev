@@ -21,7 +21,7 @@ export const JOBS: Job[] = [
     start: '2026-11',
     end: null,
     paragraphs: [
-      'I shipped a new phone field from Salesforce to Angular in about 6\u00a0weeks, and I updated the SQL for it. I\'ve also fixed bugs in the Angular frontend, and I\'ve had about 5 merge requests merged.',
+      'I shipped a new phone field on customer accounts through Kafka and GraphQL, and I updated the SQL for it. It took about 6\u00a0weeks from when it was introduced to done. I\'ve also fixed bugs in the Angular frontend, and I\'ve had about 5 merge requests merged.',
       'On the load board, Truckstop\'s public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join made the page load about 200\u00a0ms slower. Fewer than 20 active loads had the problem, so the team decided to keep showing them. Not ideal for users, but not worth slowing the page for everyone.',
     ],
     link: { href: '/writing/one-field-eight-stops', label: 'Write-up: the phone field and the 200\u00a0ms join' },
