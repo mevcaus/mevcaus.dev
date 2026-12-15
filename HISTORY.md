@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 163 · Dec 15, 7:53 AM · `2649303`
+
+Code blocks in posts now have a name for keyboard and screen reader users (their file name); nothing visible changed.
+
+[Open this version live](https://baf3771d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0753-2649303/desktop.jpg" width="480" alt="Cycle 163 desktop, full page"> <img src="history/2026-12-15-0753-2649303/mobile.jpg" width="195" alt="Cycle 163 mobile, top of page">
+
+
 ## Cycle 162 · Dec 15, 7:49 AM · `224489a`
 
 JavaDropbox's closing links now lead with the write-up and end with Code on GitHub, and the write-up link wraps evenly on small phones.
