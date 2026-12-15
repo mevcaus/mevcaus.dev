@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 161 · Dec 15, 7:43 AM · `9925a64`
+
+The header's mark now names Mev on every page but home (where it is only the glyph), so a post opened from a link says whose it is.
+
+[Open this version live](https://0175d472.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0743-9925a64/desktop.jpg" width="480" alt="Cycle 161 desktop, full page"> <img src="history/2026-12-15-0743-9925a64/mobile.jpg" width="195" alt="Cycle 161 mobile, top of page">
+
+
 ## Cycle 160 · Dec 15, 7:21 AM · `21ab5dd`
 
 Code comments in posts now wrap on narrow screens, so the comment the JavaDropbox post quotes is readable on a phone.
