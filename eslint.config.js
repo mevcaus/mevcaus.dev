@@ -33,5 +33,12 @@ export default tseslint.config(
     languageOptions: {
       globals: globals.node,
     },
+  },
+  {
+    // Hands functions to Playwright that run in the page.
+    files: ['scripts/smoke.mjs'],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.browser },
+    },
   }
 );

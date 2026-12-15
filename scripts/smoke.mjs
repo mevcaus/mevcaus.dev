@@ -1,0 +1,307 @@
+// Loads the built site in Chromium and checks what a unit test can't:
+//
+// - every prerendered page renders, with its CSS, when JS is off
+// - every prerendered page hydrates in light and dark with no console
+//   errors, keeps the h1 it was prerendered with, loads no stylesheet the
+//   prerendered HTML didn't already link, and names the theme toggle for
+//   the theme it's in
+// - unknown paths show the 404 page, and unknown posts go to /writing
+// - text typed into the contact form before the JS loads is what gets sent
+//   (Formspree is stubbed, nothing leaves the machine)
+//
+//   npm run build && npm run smoke
+//
+// Needs Playwright's Chromium (`npx playwright install chromium` once). Not
+// part of `npm run build`, so Cloudflare Pages never needs a browser.
+// Type checked with DOM types by tsconfig.smoke.json, since the functions
+// passed to evaluate and waitForFunction run in the page.
+// Exits 1 and lists what failed if any check fails.
+
+import { createServer } from 'node:http';
+import { readFile, readdir, stat } from 'node:fs/promises';
+import { extname, join, resolve, sep } from 'node:path';
+import { chromium } from 'playwright';
+
+const BUILD = resolve('build');
+const FORMSPREE = 'https://formspree.io/**';
+
+/** @type {Record<string, string>} */
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.pdf': 'application/pdf',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+/** @param {string} file */
+async function isFile(file) {
+  try {
+    return (await stat(file)).isFile();
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Finds the file Cloudflare Pages would serve for a path: the file itself,
+ * then the path plus .html, then a folder's index.html, then the SPA
+ * fallback (public/_redirects sends everything else to /index.html).
+ * @param {string} pathname
+ */
+async function resolveFile(pathname) {
+  const base = resolve(BUILD, `.${decodeURIComponent(pathname)}`);
+  if (base !== BUILD && !base.startsWith(BUILD + sep)) return join(BUILD, 'index.html');
+  for (const file of [base, `${base}.html`, join(base, 'index.html')]) {
+    if (await isFile(file)) return file;
+  }
+  return join(BUILD, 'index.html');
+}
+
+/** @returns {Promise<{ server: import('node:http').Server, origin: string }>} */
+function serve() {
+  const server = createServer(async (req, res) => {
+    const { pathname } = new URL(req.url ?? '/', 'http://localhost');
+    const file = await resolveFile(pathname);
+    res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' });
+    res.end(await readFile(file));
+  });
+  return new Promise((done, fail) => {
+    server.once('error', fail);
+    server.listen(0, '127.0.0.1', () => {
+      const address = server.address();
+      if (typeof address !== 'object' || address === null) {
+        fail(new Error(`expected a TCP address, got ${address}`));
+        return;
+      }
+      done({ server, origin: `http://127.0.0.1:${address.port}` });
+    });
+  });
+}
+
+/**
+ * The prerendered pages, read from the build itself: each HTML file whose
+ * root carries data-path (scripts/prerender.mjs) is one. Also returns the
+ * app's entry script, so the form check can hold back exactly that file.
+ * @returns {Promise<{ paths: string[], entry: string }>}
+ */
+async function readBuild() {
+  const files = await readdir(BUILD, { recursive: true });
+  const paths = [];
+  for (const file of files.filter((name) => name.endsWith('.html'))) {
+    const html = await readFile(join(BUILD, file), 'utf8');
+    const match = html.match(/<div id="root" data-path="([^"]+)"/);
+    if (match) paths.push(match[1]);
+  }
+  if (!paths.includes('/')) throw new Error("build/index.html isn't prerendered. Run npm run build first.");
+
+  const index = await readFile(join(BUILD, 'index.html'), 'utf8');
+  const entry = index.match(/<script type="module"[^>]*\ssrc="([^"]+)"/)?.[1];
+  if (!entry) throw new Error('build/index.html has no module script');
+  return { paths: paths.sort(), entry };
+}
+
+/** @type {string[]} */
+const failures = [];
+
+/** @param {string} name @param {() => Promise<void>} check */
+async function test(name, check) {
+  try {
+    await check();
+    console.log(`ok    ${name}`);
+  } catch (error) {
+    failures.push(name);
+    console.log(`FAIL  ${name}\n      ${error instanceof Error ? error.message : error}`);
+  }
+}
+
+/** @param {boolean} condition @param {string} message */
+function expect(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+/**
+ * Collects console errors and uncaught errors. In a production build React
+ * reports a text or structure mismatch during hydration as one of these
+ * (attribute mismatches are silent, so the theme check below covers those).
+ * @param {import('playwright').Page} page
+ */
+function watchErrors(page) {
+  /** @type {string[]} */
+  const errors = [];
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text());
+  });
+  page.on('pageerror', (error) => errors.push(error.message));
+  return errors;
+}
+
+/** @param {string[]} errors */
+function expectNoErrors(errors) {
+  expect(errors.length === 0, `console errors:\n      ${errors.join('\n      ')}`);
+}
+
+/**
+ * Waits until React owns the page's h1. Hydration (or a fresh render) tags
+ * each DOM node it takes over with a __reactFiber key; a lazy route's h1
+ * gets one only after its chunk loads.
+ * @param {import('playwright').Page} page
+ */
+async function waitForReact(page) {
+  await page.waitForFunction(() => {
+    const h1 = document.querySelector('h1');
+    return h1 !== null && Object.keys(h1).some((key) => key.startsWith('__reactFiber$'));
+  });
+}
+
+/** @param {import('playwright').Page} page */
+async function onlyH1(page) {
+  const h1 = page.locator('h1');
+  expect((await h1.count()) === 1, `expected one h1, found ${await h1.count()}`);
+  return ((await h1.textContent()) ?? '').trim();
+}
+
+/** @param {import('playwright').Page} page */
+function stylesheets(page) {
+  return page.evaluate(() => [...document.styleSheets].map((sheet) => sheet.href ?? 'inline'));
+}
+
+const { server, origin } = await serve();
+const browser = await chromium.launch();
+
+try {
+  const { paths, entry } = await readBuild();
+  /** @type {Record<string, { h1: string, css: string[] }>} */
+  const prerendered = {};
+
+  // JS off first: what the build wrote is what a reader without JS gets.
+  const noJs = await browser.newContext({ javaScriptEnabled: false });
+  for (const path of paths) {
+    await test(`${path} renders with JS off`, async () => {
+      const page = await noJs.newPage();
+      await page.goto(origin + path);
+      const h1 = await onlyH1(page);
+      expect(h1.length > 0, 'the h1 is empty');
+      const font = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+      expect(font.includes('IBM Plex Sans'), `CSS didn't load (body font is ${font})`);
+      prerendered[path] = { h1, css: await stylesheets(page) };
+      await page.close();
+    });
+  }
+  await noJs.close();
+
+  for (const colorScheme of /** @type {const} */ (['light', 'dark'])) {
+    const toggle = `Switch to ${colorScheme === 'light' ? 'dark' : 'light'} mode`;
+    const context = await browser.newContext({ colorScheme });
+    for (const path of paths) {
+      await test(`${path} hydrates in ${colorScheme}`, async () => {
+        const before = prerendered[path];
+        expect(before !== undefined, 'no JS off result to compare with');
+        const page = await context.newPage();
+        const errors = watchErrors(page);
+        await page.goto(origin + path, { waitUntil: 'networkidle' });
+        await waitForReact(page);
+
+        const h1 = await onlyH1(page);
+        expect(h1 === before.h1, `h1 is "${h1}", prerendered as "${before.h1}"`);
+        // A stylesheet that only shows up with JS means the prerendered page
+        // painted without it.
+        const added = (await stylesheets(page)).filter((href) => !before.css.includes(href));
+        expect(added.length === 0, `stylesheets missing from the HTML: ${added.join(', ')}`);
+        const toggles = await page.getByRole('button', { name: toggle, exact: true }).count();
+        expect(toggles === 1, `no theme toggle named "${toggle}"`);
+        expectNoErrors(errors);
+        await page.close();
+      });
+    }
+    await context.close();
+  }
+
+  const context = await browser.newContext();
+
+  await test('an unknown path shows the 404 page', async () => {
+    const page = await context.newPage();
+    const errors = watchErrors(page);
+    await page.goto(`${origin}/smoke-test-missing`, { waitUntil: 'networkidle' });
+    await waitForReact(page);
+    await onlyH1(page);
+    expect((await page.locator('#not-found-title').count()) === 1, 'no 404 heading');
+    expectNoErrors(errors);
+    await page.close();
+  });
+
+  await test('an unknown post goes to /writing', async () => {
+    const page = await context.newPage();
+    const errors = watchErrors(page);
+    await page.goto(`${origin}/writing/smoke-test-missing`, { waitUntil: 'networkidle' });
+    await waitForReact(page);
+    const { pathname } = new URL(page.url());
+    expect(pathname === '/writing', `ended at ${pathname}`);
+    expectNoErrors(errors);
+    await page.close();
+  });
+
+  await test('text typed before hydration is what the form sends', async () => {
+    const page = await context.newPage();
+    const errors = watchErrors(page);
+
+    // Hold the app's JS back until the fields are filled in.
+    let heldBack = false;
+    /** @type {() => void} */
+    let release = () => {};
+    const held = new Promise((done) => (release = () => done(undefined)));
+    await page.route(
+      (url) => url.pathname === entry,
+      async (route) => {
+        heldBack = true;
+        await held;
+        await route.continue();
+      }
+    );
+
+    /** @type {Record<string, string> | null} */
+    let sent = null;
+    await page.route(FORMSPREE, async (route) => {
+      sent = route.request().postDataJSON();
+      await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+    });
+
+    const typed = { name: 'Smoke Test', email: 'smoke@example.com', message: 'Typed early.' };
+    await page.goto(origin, { waitUntil: 'commit' });
+    const form = page.getByRole('form', { name: 'Contact form' });
+    await form.getByLabel('Name').fill(typed.name);
+    await form.getByLabel('Your email').fill(typed.email);
+    await form.getByLabel('Message').fill(typed.message);
+    expect(heldBack, `${entry} was never requested, so typing may have raced hydration`);
+
+    release();
+    await waitForReact(page);
+    await page.waitForLoadState('networkidle');
+    const kept = await form.getByLabel('Message').inputValue();
+    expect(kept === typed.message, `the message field reads "${kept}" after hydration`);
+    await form.getByRole('button', { name: 'Send message' }).click();
+    await page.getByRole('status').filter({ hasText: 'Sent' }).waitFor({ timeout: 5000 });
+
+    expect(JSON.stringify(sent) === JSON.stringify(typed), `sent ${JSON.stringify(sent)}`);
+    expectNoErrors(errors);
+    await page.close();
+  });
+
+  await context.close();
+} finally {
+  await browser.close();
+  server.close();
+}
+
+if (failures.length > 0) {
+  console.log(`\n${failures.length} failed`);
+  process.exit(1);
+}
+console.log('\nall passed');

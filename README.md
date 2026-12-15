@@ -95,6 +95,7 @@ mevcaus.dev/
 │   ├── encore_alert.py         # Makes the encore WebPs from the PNG
 │   ├── highlight.mjs           # Highlights code for posts with Shiki
 │   ├── prerender.mjs           # Renders each page to HTML after vite build
+│   ├── smoke.mjs               # Checks the built site in a real browser
 │   └── check-diagrams.mjs      # Checks the project diagrams' labels fit
 ├── tsconfig.json               # TypeScript for the site (browser)
 ├── tsconfig.node.json          # TypeScript for vite.config.ts and scripts (Node)
@@ -137,6 +138,12 @@ npm run lint
 ```
 
 Runs ESLint with the TypeScript, React hooks, and jsx-a11y rules, then checks that every project diagram fits a 320px phone and no two of its labels overlap.
+
+```bash
+npm run build && npm run smoke
+```
+
+Serves `build/` the way Cloudflare Pages does and loads it in Chromium with Playwright. It checks that every prerendered page hydrates in light and dark with no console errors and keeps its h1, that each one renders with its CSS when JS is off, that unknown paths get the 404 page, and that text typed into the contact form before the JS loads is what gets sent (Formspree is stubbed). The first run needs `npx playwright install chromium`. It isn't part of the build, so Cloudflare never needs a browser.
 
 ## Featured Projects
 

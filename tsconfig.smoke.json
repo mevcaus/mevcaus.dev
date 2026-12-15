@@ -1,0 +1,10 @@
+{
+  // scripts/smoke.mjs runs in Node but hands functions to the browser, so it
+  // gets DOM types. The other scripts don't, so they can't use document.
+  "extends": "./tsconfig.node.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"]
+  },
+  "include": ["scripts/smoke.mjs"],
+  "exclude": []
+}
