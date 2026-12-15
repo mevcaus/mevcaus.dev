@@ -1,4 +1,4 @@
-// Checks the project diagrams in src/data/diagrams.ts without a browser:
+// Checks the diagrams in src/data/diagrams.ts without a browser:
 // every diagram fits a 320px phone (288px), every label and stop stays
 // inside its drawing, no label overlaps another label, a stop, or a line,
 // and no label sits about as near two lines (so it can't be read as the
@@ -118,7 +118,9 @@ for (const [name, spec] of Object.entries(diagrams)) {
     }
   }
 
-  const lines = spec.lines.flatMap((path) => lineBoxes(path).map((line) => ({ path, line })));
+  const lines = [...spec.lines, ...(spec.dashed ?? [])].flatMap((path) =>
+    lineBoxes(path).map((line) => ({ path, line })),
+  );
   for (const { path, line } of lines) {
     for (const { label, box } of boxes) {
       if (overlaps(box, line)) fail(`"${label.text}" overlaps the line "${path}"`);

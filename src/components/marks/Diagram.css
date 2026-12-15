@@ -12,6 +12,12 @@
   stroke-width: 1.5;
 }
 
+/* A path weighed and not taken. Dashes of 4 with gaps of 4 keep it as
+   dark as a solid line, so it reads as dashed, not faint. */
+.diagram-dashed {
+  stroke-dasharray: 4 4;
+}
+
 .diagram-stop {
   fill: var(--bg);
   stroke: var(--text-2);

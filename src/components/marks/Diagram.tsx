@@ -11,12 +11,16 @@ function Diagram({ spec }: { spec: DiagramSpec }) {
       width={spec.width}
       height={spec.height}
       viewBox={`0 0 ${spec.width} ${spec.height}`}
-      role="img"
+      role={spec.description ? 'img' : undefined}
       aria-label={spec.description}
+      aria-hidden={spec.description ? undefined : true}
       focusable="false"
     >
       {spec.lines.map((d) => (
         <path key={d} className="diagram-line" d={d} />
+      ))}
+      {spec.dashed?.map((d) => (
+        <path key={d} className="diagram-line diagram-dashed" d={d} />
       ))}
       {spec.stops.map(({ x, y, filled }) => (
         <circle

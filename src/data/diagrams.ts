@@ -1,7 +1,9 @@
-// Small structure diagrams for the projects, drawn like the hero's route:
-// thin lines, open stops, and one filled dot on the hub, the part where
-// the drawing's paths split or meet (the API, the proxy, the poller, the
-// index). Every diagram is at most 288px wide, so it fits a 320px phone
+// Small diagrams drawn like the hero's route: thin lines, open stops, and
+// one filled dot. A project's structure fills its hub, the part where the
+// drawing's paths split or meet (the API, the proxy, the poller, the
+// index). A decision (the load board fork, after the projects) fills the
+// outcome that was chosen, the way the hero route fills the stop where it
+// ends, and draws the path not taken dashed. Every diagram is at most 288px wide, so it fits a 320px phone
 // unscaled. Labels are 12px Plex Mono, one step under --fs-label, because
 // 7.2px a character is what lets the longest labels fit that width. The
 // coordinates below are planned around it, and scripts/check-diagrams.mjs
@@ -19,10 +21,16 @@ export interface DiagramLabel {
 export interface DiagramSpec {
   width: number;
   height: number;
-  /** What a screen reader hears instead of the drawing. */
-  description: string;
+  /**
+   * What a screen reader hears instead of the drawing. Left out when the
+   * text right after the drawing says the same, so it isn't heard twice;
+   * the drawing is then hidden from screen readers.
+   */
+  description?: string;
   /** SVG path data for the lines. */
   lines: string[];
+  /** A path that was weighed and not taken, drawn dashed. */
+  dashed?: string[];
   stops: { x: number; y: number; filled?: boolean }[];
   labels: DiagramLabel[];
 }
@@ -99,6 +107,31 @@ export const ENCORE_DIAGRAM: DiagramSpec = {
     { x: 63, y: 62, text: 'with jitter', anchor: 'middle', note: true },
     { x: 177, y: 46, text: 'alerts', anchor: 'middle', note: true },
     { x: 132, y: 80, text: '/health' },
+  ],
+};
+
+// Truckstop's load board decision. The straight path (hide them) is
+// dashed because the team didn't take it; the detour is solid, ends on the
+// filled dot, and says what happened in the past tense. Labels sit right
+// of the two ends at x=100, so "fewer than 20 active loads" (the fact as
+// Mev gave it) ends at 287. No description: the paragraph under the
+// drawing tells the same story.
+export const LOAD_BOARD_DIAGRAM: DiagramSpec = {
+  width: 288,
+  height: 102,
+  lines: ['M6 26 V76 H88'],
+  dashed: ['M6 26 H88'],
+  stops: [
+    { x: 6, y: 26 },
+    { x: 88, y: 26 },
+    { x: 88, y: 76, filled: true },
+  ],
+  labels: [
+    { x: 0, y: 12, text: 'loads with no contact method' },
+    { x: 100, y: 30, text: 'hide them' },
+    { x: 100, y: 46, text: 'join: about 200 ms slower', note: true },
+    { x: 100, y: 80, text: 'kept showing them' },
+    { x: 100, y: 96, text: 'fewer than 20 active loads', note: true },
   ],
 };
 
