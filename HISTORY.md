@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 139 · Dec 15, 5:16 AM · `ee2a707`
+
+No visible change: a smoke check now fails if a post's project link breaks.
+
+[Open this version live](https://520df24c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0516-ee2a707/desktop.jpg" width="480" alt="Cycle 139 desktop, full page"> <img src="history/2026-12-15-0516-ee2a707/mobile.jpg" width="195" alt="Cycle 139 mobile, top of page">
+
+
 ## Cycle 138 · Dec 15, 5:13 AM · `997f83e`
 
 The Truckstop post's blurb is now two plain sentences, and the post drops a filler phrase about the SQL.

@@ -1140,3 +1140,9 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - The /writing and home blurb was one sentence that hung "which I learned on the job" between two objects. It is now "How I shipped a phone field at Truckstop in .NET and Angular, which I learned on the job. And the join we didn't ship, because it would have cost the load board about 200 ms." (the second half uses the post's own section heading, and "How I" matches the other post's "How JavaDropbox"). In the post, "I also updated the SQL along the way." is "I updated the SQL too." Kept: "It was a full lifecycle thing." (Mev's words) and the closing paragraph (the only place in the post with the bug fixes and merge requests).
 - Verified: lint and build pass with no warnings, smoke checks and 39 unit tests pass, no console errors, screenshots of /, /writing, and the post at 1440 and 390 in both themes. Dash check clean.
 - Review (fresh agent): both edits better, copy 8, ship. Noted, not changed: the blurb's second sentence is a fragment starting with "And" (fine for a list blurb); "I updated the SQL too" and "I wrote the SQL" in the next section are different SQL, which the section break makes clear.
+
+## Cycle 139 · 2026-12-15 05:16 · a smoke check for the post's repo link
+
+- Item: test the post to project link (low, from the Cycle 135 review). Commit `ee2a707` on `loop`. One check in `scripts/smoke.mjs`.
+- New smoke check: the JavaDropbox post's closing links include `https://github.com/mevcaus/JavaDropbox`, and the Truckstop post's include no GitHub link. A renamed project id used to drop the link without an error; the check fails on it (tried with a misspelled id, then restored).
+- Verified: typecheck, lint, and build pass with no warnings, all smoke checks pass. No page changed, so no reviewer, and the history entry reuses Cycle 138's screenshots.
