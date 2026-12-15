@@ -57,7 +57,7 @@
   --log-body: 680px;
   --log-gap: var(--space-48); /* between the two columns */
   --log-indent: calc(var(--log-rail) + var(--log-gap)); /* to the body column */
-  --section-gap: 96px;
+  --section-gap: var(--space-96);
   --radius: 4px;
   --ease: 120ms ease;
 
@@ -82,7 +82,7 @@
     --fs-body: 16px;
     --fs-small: 14px;
     --gutter: 20px;
-    --section-gap: 64px;
+    --section-gap: var(--space-64);
   }
 }
 
