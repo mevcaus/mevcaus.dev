@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 188 · Dec 15, 9:21 AM · `96595b9`
+
+Code blocks in posts now take their size from a new --fs-code token (14px, 13px on phones) instead of hard-coded numbers; every page is pixel-identical.
+
+[Open this version live](https://968f4127.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0921-96595b9/desktop.jpg" width="480" alt="Cycle 188 desktop, full page"> <img src="history/2026-12-15-0921-96595b9/mobile.jpg" width="195" alt="Cycle 188 mobile, top of page">
+
+
 ## Cycle 187 · Dec 15, 9:18 AM · `3cb28ab`
 
 The header mark now fades to the accent on hover over 120ms like the nav links beside it, instead of snapping.
