@@ -116,9 +116,10 @@
 /* Wide screens: the post sits on the log grid, like /writing. The date
    takes the left column and the title the right, so a title stays at the
    same x when you open it from the list. Prose, headings, and the closing
-   links indent to the same column. Code and the route keep the full frame
-   width. The body stays in block flow (an indent, not a grid) so its
-   margins still collapse and the spacing doesn't change. */
+   links indent to the same column, and so do code captions, so only the
+   code box and the route break out to the full frame width. The body
+   stays in block flow (an indent, not a grid) so its margins still
+   collapse and the spacing doesn't change. */
 @media (width > 860px) {
   .post-header {
     display: grid;
@@ -140,7 +141,8 @@
   }
 
   .post-body > :not(.post-code, .post-route),
-  .post-footer {
+  .post-footer,
+  .post-code figcaption {
     margin-left: var(--log-indent);
   }
 }
