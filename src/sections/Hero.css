@@ -61,6 +61,7 @@
 .hero-email {
   display: grid;
   grid-template-columns: auto minmax(calc(3.5 * var(--fs-small)), auto);
+  justify-content: start;
   justify-items: start;
   align-items: center;
   column-gap: var(--space-8);
@@ -79,5 +80,11 @@
      stay on the first screen. */
   .hero-lead + .hero-proof {
     margin-top: var(--space-16);
+  }
+
+  /* The email and Copy get their own row, so Resume and the profiles stay
+     together on the next one wherever the row would wrap. */
+  .hero-email {
+    flex-basis: 100%;
   }
 }

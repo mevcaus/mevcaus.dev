@@ -40,8 +40,9 @@ function Hero() {
               look="link"
             />
           </li>
+          {/* One button, the email. The resume is a link like the profiles. */}
           <li>
-            <a className="button" href={RESUME_URL}>
+            <a className="text-link" href={RESUME_URL}>
               Resume (PDF)
             </a>
           </li>
