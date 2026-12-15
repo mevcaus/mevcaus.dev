@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 197 · Dec 15, 10:14 AM · `8070da8`
+
+The hero's sentences moved from the component into a typed data file like the rest of the content; the page is pixel-identical.
+
+[Open this version live](https://cacd3f2e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1014-8070da8/desktop.jpg" width="480" alt="Cycle 197 desktop, full page"> <img src="history/2026-12-15-1014-8070da8/mobile.jpg" width="195" alt="Cycle 197 mobile, top of page">
+
+
 ## Cycle 196 · Dec 15, 10:12 AM · `73073f1`
 
 A code comment on the Languages line now says why JavaScript and C come last; the page is pixel-identical.

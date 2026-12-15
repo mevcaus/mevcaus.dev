@@ -1560,3 +1560,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Counted each Languages item in the prerendered home page: Java 11, Go 10, SQL 12, C# 3, TypeScript 3, Python 3, Bash 2 (the Boise State entry's scripts), JavaScript 1 and C 0 (only the stack line itself). So the order does follow "how much of the page shows each one in use, most first", but the comment read as if every item is shown. It now adds that JavaScript and C come last because they're from the skills list on `main` and no entry shows them in use yet. Nothing dropped from the list (they're his skills). Didn't say "on his resume", since the loop can't confirm what the PDF lists.
 - Verified: lint and build pass with no warnings, smoke checks pass, no console errors; prerendered home HTML identical to Cycle 195's apart from asset hashes, and screenshots of / and /writing at 1440 and 390 in both themes pixel-identical (8 of 8). Comment only, so no reviewer.
 - Next: hero copy lives in the component.
+
+## Cycle 197 · 2026-12-15 10:14 · the hero's copy lives in `src/data`
+
+- Item: backlog 1, hero copy lives in the component (from the Cycle 191 critique). Commit `8070da8` on `loop`.
+- The hero's three paragraphs were written into `Hero.tsx` while every other piece of content is typed data. New `src/data/hero.ts` exports `HERO` (`lead`, `proof`, `aside`, `as const`, with `\u00a0` where the JSX had `&nbsp;`), and `Hero.tsx` renders each through `InlineText` like the Work and Projects copy; the lead still ends with the shared `LOOKING_FOR`. None of the three strings has a hyphenated word or backticks, so `InlineText` adds no spans. README's tree says `data/` holds the hero too.
+- Verified: lint and build pass with no warnings, smoke checks (including hydration) pass, no console errors; the prerendered home HTML is byte-identical to Cycle 195's apart from asset hashes, and screenshots of / and /writing at 1440 and 390 in both themes are pixel-identical (8 of 8). No visible change, so no reviewer.
+- Next: GitHub and LinkedIn alone on a third hero row at 390 (low).
