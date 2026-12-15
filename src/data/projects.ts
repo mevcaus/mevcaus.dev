@@ -6,12 +6,7 @@ import {
   SUPPORT_ASSISTANT_DIAGRAM,
 } from './diagrams';
 import type { DiagramSpec } from './diagrams';
-
-export interface ProjectLink {
-  label: string;
-  /** Paths starting with "/" stay in the app. */
-  href: string;
-}
+import type { SiteLink } from './link';
 
 export interface Figure {
   src: string;
@@ -35,11 +30,11 @@ export interface Project {
   /** The honest gap, or what's changing. */
   next?: { label: string; text: string };
   figure?: Figure;
-  links: ProjectLink[];
+  links: SiteLink[];
   stack: string[];
 }
 
-export const GITHUB_PROFILE: ProjectLink = {
+export const GITHUB_PROFILE: SiteLink = {
   label: 'More on GitHub, including the code for this site',
   href: GITHUB_URL,
 };

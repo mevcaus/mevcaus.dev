@@ -1,6 +1,7 @@
 import { EDUCATION, JOBS, STACK } from '../data/experience';
 import type { Job, Month } from '../data/experience';
 import { formatMonth } from '../utils/date';
+import LinkTo from '../components/LinkTo';
 import './Work.css';
 
 function MonthTime({ value }: { value: Month }) {
@@ -26,9 +27,7 @@ function JobEntry({ job }: { job: Job }) {
       ))}
       {job.link && (
         <p className="log-link">
-          <a className="text-link" href={job.link.href}>
-            {job.link.label}
-          </a>
+          <LinkTo link={job.link} />
         </p>
       )}
       {job.stack && <p className="log-stack">{job.stack.join(', ')}</p>}

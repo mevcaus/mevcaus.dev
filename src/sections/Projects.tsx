@@ -1,20 +1,8 @@
-import { Link } from 'react-router-dom';
 import { GITHUB_PROFILE, PROJECTS } from '../data/projects';
-import type { Project, ProjectLink } from '../data/projects';
+import type { Project } from '../data/projects';
 import Diagram from '../components/marks/Diagram';
+import LinkTo from '../components/LinkTo';
 import './Projects.css';
-
-function LinkTo({ link }: { link: ProjectLink }) {
-  return link.href.startsWith('/') ? (
-    <Link className="text-link" to={link.href}>
-      {link.label}
-    </Link>
-  ) : (
-    <a className="text-link" href={link.href}>
-      {link.label}
-    </a>
-  );
-}
 
 function ProjectEntry({ project }: { project: Project }) {
   const { figure, next } = project;

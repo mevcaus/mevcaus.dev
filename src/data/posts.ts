@@ -1,3 +1,5 @@
+import { TRUCKSTOP_ROUTE } from './route';
+
 export interface PostCodeBlock {
   type: 'code';
   language: string;
@@ -10,7 +12,20 @@ export interface PostParagraph {
   content: string;
 }
 
-export type PostBlock = PostCodeBlock | PostParagraph;
+export interface PostHeading {
+  type: 'heading';
+  content: string;
+}
+
+/** The hero's route line, drawn again inside a post. */
+export interface PostRoute {
+  type: 'route';
+  stops: readonly string[];
+  /** What a screen reader hears before the stops. */
+  label: string;
+}
+
+export type PostBlock = PostCodeBlock | PostParagraph | PostHeading | PostRoute;
 
 export interface Post {
   slug: string;
@@ -21,7 +36,67 @@ export interface Post {
   body: PostBlock[];
 }
 
+// Newest first.
 export const POSTS: Post[] = [
+  {
+    slug: 'one-field-eight-stops',
+    title: 'One Field, Eight Stops',
+    date: '2026-12-14',
+    description:
+      'Shipping a phone field at Truckstop in .NET and Angular, which I learned on the job, and a join that would have cost the load board about 200 ms.',
+    tags: ['dotnet', 'angular', 'kafka', 'graphql'],
+    body: [
+      {
+        type: 'paragraph',
+        content:
+          'I started at Truckstop as a software engineering intern in November 2026. I didn\'t know .NET or Angular when I was hired. I learned both on the job.',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'The feature I shipped end to end was one new field: a phone number on customer accounts. It\'s one field, but it passes through eight stops before anyone sees it on screen. It was a full lifecycle thing.',
+      },
+      {
+        type: 'route',
+        stops: TRUCKSTOP_ROUTE,
+        label: 'The phone field\'s route, from Salesforce to the screen',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'The field starts in Salesforce. From there it gets copied into the company database. A producer publishes a Kafka event, and a consumer reads that event and saves it to the database. On the other end, the Angular frontend reads the field through GraphQL queries. I also updated the SQL along the way. (The stops are generic on purpose, since the names behind them are Truckstop\'s.)',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'The feature took about 6 weeks from when it was introduced to done.',
+      },
+      {
+        type: 'heading',
+        content: 'The join we didn\'t ship',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'On the load board, Truckstop\'s public product, the team wanted to hide loads that had no contact method showing. I wrote the SQL. Testing showed the extra join made the page load about 200 ms slower.',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Fewer than 20 active loads had the problem. So the team decided to keep showing them. That\'s not ideal for the people using the board, but slowing the page for everyone to hide fewer than 20 loads wasn\'t worth it.',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Besides those two, I\'ve fixed bugs in the Angular frontend and had about 5 merge requests merged.',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'I\'m looking for a new grad backend or full-stack role starting early 2027, anywhere in the US. If your team does this kind of work, email me at mev@mevcaus.dev.',
+      },
+    ],
+  },
   {
     slug: 'two-sources-of-truth-zero-reconciliation',
     title: 'Two Sources of Truth, Zero Reconciliation',

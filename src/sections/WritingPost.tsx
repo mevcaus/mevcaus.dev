@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
+import type { ReactElement } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { POSTS } from '../data/posts';
 import type { PostBlock } from '../data/posts';
 import { formatDate } from '../utils/date';
 import { SITE_NAME, SITE_TITLE } from '../data/site';
+import RouteLine from '../components/RouteLine';
 import './WritingPost.css';
 
 function WritingPost() {
@@ -48,19 +50,32 @@ function WritingPost() {
   );
 }
 
-function renderBlock(block: PostBlock, index: number) {
-  if (block.type === 'paragraph') {
-    return <p key={index}>{block.content}</p>;
+function renderBlock(block: PostBlock, index: number): ReactElement {
+  switch (block.type) {
+    case 'paragraph':
+      return <p key={index}>{block.content}</p>;
+    case 'heading':
+      return (
+        <h2 key={index} className="post-heading">
+          {block.content}
+        </h2>
+      );
+    case 'route':
+      return (
+        <div key={index} className="post-route">
+          <RouteLine stops={block.stops} label={block.label} />
+        </div>
+      );
+    case 'code':
+      // The code HTML is highlighted ahead of time from my own posts in
+      // data/posts.ts, never from user input, so injecting it is safe.
+      return (
+        <figure key={index} className="post-code">
+          <figcaption>{block.filename || block.language}</figcaption>
+          <div dangerouslySetInnerHTML={{ __html: block.content }} />
+        </figure>
+      );
   }
-
-  // The code HTML is highlighted ahead of time from my own posts in
-  // data/posts.ts, never from user input, so injecting it is safe.
-  return (
-    <figure key={index} className="post-code">
-      <figcaption>{block.filename || block.language}</figcaption>
-      <div dangerouslySetInnerHTML={{ __html: block.content }} />
-    </figure>
-  );
 }
 
 export default WritingPost;

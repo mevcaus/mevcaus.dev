@@ -1,3 +1,5 @@
+import type { SiteLink } from './link';
+
 /** A month as YYYY-MM, so it can go straight into <time dateTime>. */
 export type Month = `${number}-${number}`;
 
@@ -8,7 +10,7 @@ export interface Job {
   /** null while I still work there. */
   end: Month | null;
   paragraphs: string[];
-  link?: { href: string; label: string };
+  link?: SiteLink;
   stack?: string[];
 }
 
@@ -23,6 +25,7 @@ export const JOBS: Job[] = [
       'On the load board, Truckstop\'s public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join made the page load about 200 ms slower. Fewer than 20 active loads had the problem, so the team decided to keep showing them. Not ideal for users, but not worth slowing the page for everyone.',
       'I\'ve also fixed bugs in the Angular frontend, and I\'ve had about 5 merge requests merged.',
     ],
+    link: { href: '/writing/one-field-eight-stops', label: 'The write-up' },
     stack: ['Angular', 'TypeScript', 'C#', '.NET', 'Kafka', 'GraphQL', 'SQL', 'Salesforce'],
   },
   {

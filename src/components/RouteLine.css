@@ -13,8 +13,9 @@
   --dot-x1: 100%;
   --dot-y1: var(--dot-y0);
   position: relative;
-  /* Stop centers sit half a stop in, so the circles line up with the text. */
-  margin: var(--space-48) calc(var(--stop) / 2) 0;
+  /* Stop centers sit half a stop in, so the circles line up with the text.
+     Space above and below is up to the page that uses it. */
+  margin: 0 calc(var(--stop) / 2);
 }
 
 .route-stops {
@@ -110,7 +111,7 @@
     --dot-y0: calc(var(--row) / 2);
     --dot-x1: var(--dot-x0);
     --dot-y1: calc(100% - var(--row) / 2);
-    margin: var(--space-48) 0 0;
+    margin: 0;
   }
 
   .route-stops {

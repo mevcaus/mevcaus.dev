@@ -42,7 +42,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-12) var(--space-16);
-  margin-top: var(--space-32);
+  margin-block: var(--space-32) var(--space-48);
 }
 
 @media (max-width: 640px) {
