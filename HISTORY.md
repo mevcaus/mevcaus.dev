@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 46 · Dec 14, 8:06 PM · `5ddcc00`
+
+Each prerendered page now names its canonical address, posts are tagged as articles for link previews, and shared chunks' CSS is linked too; nothing on the page changed.
+
+[Open this version live](https://5b44bfa9.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-14-2006-5ddcc00/desktop.jpg" width="480" alt="Cycle 46 desktop, full page"> <img src="history/2026-12-14-2006-5ddcc00/mobile.jpg" width="195" alt="Cycle 46 mobile, top of page">
+
+
 ## Cycle 45 · Dec 14, 8:04 PM · `4537d31`
 
 Without JS, the theme toggle and the Copy button are hidden, since they would do nothing; with JS the page looks the same.
