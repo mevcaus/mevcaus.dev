@@ -23,7 +23,9 @@ export const JOBS: Job[] = [
     start: '2026-11',
     end: null,
     paragraphs: [
-      'I shipped a new phone field on customer accounts through Kafka and GraphQL, and I updated the SQL for it. It took about 6\u00a0weeks from when it was introduced to done. I\'ve also fixed bugs in the Angular frontend, and I\'ve had about 5 merge requests merged.',
+      // The hero and its route line say where the field goes, so this keeps
+      // the claim without repeating the route.
+      'I shipped the phone field on customer accounts and updated the SQL for it. It took about 6\u00a0weeks from when it was introduced to done. I\'ve also fixed bugs in the Angular frontend, and I\'ve had about 5 merge requests merged.',
       {
         // The same heading as this story's section in the post.
         label: 'The join we didn\'t ship',
