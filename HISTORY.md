@@ -6,6 +6,33 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 242 · Dec 15, 3:20 PM · `f8e526f`
+
+No visible change: screen readers now hear both Copy buttons as Copy email address.
+
+[Open this version live](https://76430219.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1520-f8e526f/desktop.jpg" width="480" alt="Cycle 242 desktop, full page"> <img src="history/2026-12-15-1520-f8e526f/mobile.jpg" width="195" alt="Cycle 242 mobile, top of page">
+
+
+## Cycle 241 · Dec 15, 3:17 PM · `f5f6db7`
+
+The hero has a Copy button next to the email, for visitors without a mail app.
+
+[Open this version live](https://4b61e2b9.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1517-f5f6db7/desktop.jpg" width="480" alt="Cycle 241 desktop, full page"> <img src="history/2026-12-15-1517-f5f6db7/mobile.jpg" width="195" alt="Cycle 241 mobile, top of page">
+
+
+## Cycle 240 · Dec 15, 3:12 PM · `056463b`
+
+No visible change: a CSS comment in the hero no longer calls the Boise State support assistant a side project.
+
+[Open this version live](https://b68e5227.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1512-056463b/desktop.jpg" width="480" alt="Cycle 240 desktop, full page"> <img src="history/2026-12-15-1512-056463b/mobile.jpg" width="195" alt="Cycle 240 mobile, top of page">
+
+
 ## Cycle 239 · Dec 15, 3:08 PM · `ea2ea79`
 
 The JavaDropbox post's description in the Writing lists and link previews now says the problem, that it weighs four designs, and what it built.
