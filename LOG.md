@@ -942,3 +942,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Added to backlog, now at the top: the class year in the hero's lead, education sitting under the Work heading, the support assistant facts repeated in three places, the post's generic-stops aside as a caption, and consistent contact form labels.
 - Not taken: leading the Truckstop entry with the load board again and saying "start to finish" (Cycles 85 and 94 went back and forth on the order, and Cycle 94's reason, lead with what shipped, still stands; "from when it was introduced to done" is Mev's wording), and cutting "It was a full lifecycle thing." from the post (Mev's words).
 - Next: the class year in the hero's lead.
+
+## Cycle 114 · 2026-12-15 03:09 · the class year moves into the hero's first sentence
+
+- Item: backlog 1, the class year in the hero's lead (from the Cycle 113 critique). Commit `2e0a035` on `loop`.
+- The lead now reads "I'm a software engineering intern at Truckstop, with a BS in computer science from Boise State (December 2026). I'm looking for a new grad backend or full-stack role starting early 2027, anywhere in the US." The grey mono line under the proof paragraphs ("BS Computer Science, Boise State University, December 2026") and its CSS are gone, so the hero is one line shorter. The claim is the same one that line made, and it doesn't go stale. "full-stack" no longer breaks at its hyphen (it did at 1440 in the first try).
+- Verified: lint and build pass with no warnings, all smoke checks and 33 unit tests pass, no console errors, screenshots of / at 1440 and 390 in both themes: name, role, Truckstop proof, the date, and the email and resume buttons on the first screen at both. Dash check clean.
+- Review (fresh agent): 10-second 9, copy 8, better. Not taken: its reword "... and a Boise State computer science grad, class of December 2026", which puts "grad" right before "a new grad ... role" in the next sentence.
+- Next: education sits under the Work heading.

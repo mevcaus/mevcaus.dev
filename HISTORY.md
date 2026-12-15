@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 114 · Dec 15, 3:09 AM · `2e0a035`
+
+The hero's first sentence now says BS in computer science from Boise State (December 2026), and the separate grey degree line is gone.
+
+[Open this version live](https://d272976d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-0309-2e0a035/desktop.jpg" width="480" alt="Cycle 114 desktop, full page"> <img src="history/2026-12-15-0309-2e0a035/mobile.jpg" width="195" alt="Cycle 114 mobile, top of page">
+
+
 ## Cycle 112 · Dec 15, 3:03 AM · `4d88ddf`
 
 The stack list splits Frontend from Infra and tools, and no tool name breaks across a line.
