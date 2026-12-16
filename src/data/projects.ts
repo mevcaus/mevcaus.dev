@@ -151,7 +151,7 @@ export const PROJECTS: Project[] = [
     ],
     note: {
       label: "What I'm changing",
-      text: "I'm rebuilding it to be self-serve, with automated deploys and encrypted nightly off-site database backups through GitHub Actions. It was built for one Discord server. After the rebuild, you add the bot to your own server, pay, and set up tracking yourself.",
+      text: "I built it for one Discord server. I'm rebuilding it to be self-serve, so you can add the bot to your own server, pay, and set up tracking yourself. I'm also adding automated deploys and encrypted nightly off-site database backups through GitHub Actions.",
     },
     figure: {
       // A sample alert (scripts/encore-alert.html), sized by scripts/encore_alert.py.
