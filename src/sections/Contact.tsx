@@ -26,13 +26,15 @@ function Contact() {
             shownIn={emailLink}
           />
         </p>
-        {/* Two things the page tells, so an engineer has something to ask.
+        <p className="log-text">
+          <InlineText text={LOOKING_FOR} /> Write if you're hiring for one.
+        </p>
+        {/* Two stories the page tells, so an engineer has something to ask.
             Plain text, since as mailto links they read as links into the
             page. */}
         <p className="log-text">
-          <InlineText text={LOOKING_FOR} /> Write if you're hiring for one. You
-          can also ask me about the join we didn't ship at Truckstop, or why
-          JavaDropbox moved its source of truth.
+          You can also ask me about the join we didn't ship at Truckstop, or
+          why every POST in JavaDropbox failed with 403.
         </p>
       </div>
 
