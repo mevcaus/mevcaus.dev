@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { githubRepoUrl } from '../data/contact';
 import { GITHUB_PROFILE, PROJECTS } from '../data/projects';
 import type { Project } from '../data/projects';
-import LinkTo from '../components/LinkTo';
+import TextLink from '../components/TextLink';
 import RepoLink from '../components/RepoLink';
 import InlineText from '../components/InlineText';
 import { closingLinks } from '../utils/closingLinks';
@@ -111,7 +111,7 @@ function ProjectEntry({ project }: { project: Project }) {
         <ul className="log-link project-links" role="list">
           {links.map((link) => (
             <li key={link.href}>
-              <LinkTo link={link} />
+              <TextLink href={link.href}>{link.label}</TextLink>
             </li>
           ))}
         </ul>
@@ -132,7 +132,7 @@ function Projects() {
       ))}
 
       <p className="section-more">
-        <LinkTo link={GITHUB_PROFILE} />
+        <TextLink href={GITHUB_PROFILE.href}>{GITHUB_PROFILE.label}</TextLink>
       </p>
     </section>
   );

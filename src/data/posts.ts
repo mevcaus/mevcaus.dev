@@ -1,6 +1,6 @@
 import { LOAD_BOARD_DIAGRAM } from './diagrams';
 import type { DiagramSpec } from './diagrams';
-import { TRUCKSTOP_ROUTE } from './route';
+import { TRUCKSTOP_ROUTE } from './truckstopRoute';
 import buildTreeRecursively from './snippets/build-tree-recursively.java?highlight';
 import populateNodeFromFileSystem from './snippets/populate-node-from-file-system.java?highlight';
 import populateNodeMetadata from './snippets/populate-node-metadata.java?highlight';

@@ -3,7 +3,7 @@ import type { Job, JobStory, Month } from '../data/experience';
 import { formatMonth } from '../utils/date';
 import Diagram from '../components/marks/Diagram';
 import InlineText from '../components/InlineText';
-import LinkTo from '../components/LinkTo';
+import TextLink from '../components/TextLink';
 import { stackList } from '../utils/stackList';
 import './Work.css';
 
@@ -62,7 +62,7 @@ function JobEntry({ job }: { job: Job }) {
       <LogText paragraphs={job.paragraphs} lead />
       {job.link && (
         <p className="log-link">
-          <LinkTo link={job.link} />
+          <TextLink href={job.link.href}>{job.link.label}</TextLink>
         </p>
       )}
       {job.stack && <p className="log-stack">{stackList(job.stack)}</p>}

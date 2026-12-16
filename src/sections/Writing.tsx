@@ -1,6 +1,6 @@
 import { POST_INDEX } from '../data/postIndex';
 import PostRow from '../components/PostRow';
-import LinkTo from '../components/LinkTo';
+import TextLink from '../components/TextLink';
 
 const ALL_WRITING = { label: 'All writing', href: '/writing' };
 
@@ -16,7 +16,7 @@ function Writing() {
         <PostRow key={post.slug} post={post} heading="h3" />
       ))}
       <p className="section-more">
-        <LinkTo link={ALL_WRITING} />
+        <TextLink href={ALL_WRITING.href}>{ALL_WRITING.label}</TextLink>
       </p>
     </section>
   );

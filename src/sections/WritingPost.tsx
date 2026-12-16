@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Link, Redirect } from '../router';
+import { Redirect } from '../router';
 import { POSTS, type Post } from '../data/posts';
 import { PROJECTS } from '../data/projects';
 import { githubRepoUrl } from '../data/contact';
@@ -10,6 +10,7 @@ import { useHashScroll } from '../hooks/useHashScroll';
 import HiringAsk from '../components/HiringAsk';
 import PostAside from '../components/PostAside';
 import PostBlocks from '../components/PostBlocks';
+import TextLink from '../components/TextLink';
 import './WritingPost.css';
 
 /** The next older post, or the newest after the oldest, so a reader who
@@ -60,22 +61,10 @@ function WritingPost({ slug }: { slug: string }) {
 
       <HiringAsk>
         <p className="post-links">
-          {code && (
-            <a className="text-link" href={githubRepoUrl(code.repo)}>
-              {code.name} on GitHub
-            </a>
-          )}
-          {next && (
-            <Link className="text-link" to={`/writing/${next.slug}`}>
-              Read next: {next.title}
-            </Link>
-          )}
-          <Link className="text-link" to="/writing">
-            All writing
-          </Link>
-          <Link className="text-link" to="/#contact">
-            Contact
-          </Link>
+          {code && <TextLink href={githubRepoUrl(code.repo)}>{code.name} on GitHub</TextLink>}
+          {next && <TextLink href={`/writing/${next.slug}`}>Read next: {next.title}</TextLink>}
+          <TextLink href="/writing">All writing</TextLink>
+          <TextLink href="/#contact">Contact</TextLink>
         </p>
       </HiringAsk>
     </article>

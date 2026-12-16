@@ -1,10 +1,11 @@
-import { Link, usePathname } from './router';
+import { usePathname } from './router';
 import { safeDecode } from './routes';
 import { EMAIL, MAILTO } from './data/contact';
 import { POST_INDEX, postLink } from './data/postIndex';
 import { pageTitle } from './data/site';
 import { useDocumentTitle } from './hooks/useDocumentTitle';
 import { useHydrated } from './hooks/useHydrated';
+import TextLink from './components/TextLink';
 import './NotFound.css';
 
 // Enough posts to get a lost reader somewhere, not the whole list.
@@ -38,14 +39,10 @@ function NotFound() {
       </p>
       <ul className="not-found-links" role="list">
         <li>
-          <Link className="text-link" to="/">
-            Home
-          </Link>
+          <TextLink href="/">Home</TextLink>
         </li>
         <li>
-          <a className="text-link" href={MAILTO}>
-            {EMAIL}
-          </a>
+          <TextLink href={MAILTO}>{EMAIL}</TextLink>
         </li>
       </ul>
       {/* The newest posts by name, so a reader who followed a stale link
@@ -59,9 +56,7 @@ function NotFound() {
           const { href, title } = postLink(slug);
           return (
             <li key={slug}>
-              <Link className="text-link" to={href}>
-                {title}
-              </Link>
+              <TextLink href={href}>{title}</TextLink>
             </li>
           );
         })}
