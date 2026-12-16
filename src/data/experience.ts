@@ -48,7 +48,7 @@ export const JOBS: Job[] = [
     paragraphs: [
       'I built our RAG support assistant on my own in about a month. About 20 coworkers use it.',
     ],
-    link: { href: '#support-assistant', label: 'How I built the support assistant' },
+    link: { href: '#support-assistant', label: 'Projects: how I built the support assistant' },
   },
   {
     org: 'Hack Reactor',

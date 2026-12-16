@@ -84,7 +84,7 @@ export const PROJECTS: Project[] = [
     summary:
       'Self-hosted file storage modeled on Dropbox: a Spring Boot REST API, PostgreSQL, and a React front end, with file versioning, signed share links, and an audit log.',
     decisions: [
-      'I made PostgreSQL the list of what exists. The file tree is one query instead of one per file, and deleting a folder removes the metadata and versions of everything inside it.',
+      'I made PostgreSQL decide which files and folders exist. The file tree is one query instead of one per file, and deleting a folder removes the metadata and versions of everything inside it.',
       'Files live in a folder on the server or in S3, and on startup the app cleans up what a crash leaves behind.',
       "Every POST was failing with 403. I traced it to Spring Security's deferred CSRF token loading, which a JSON-only SPA never triggers. I turned off the deferred loading and added an Axios interceptor that sends the token in the `X-XSRF-TOKEN` header.",
       'The tests (JUnit 5, MockMvc, Vitest, Playwright) run in GitHub Actions, and every database test runs on real PostgreSQL 15 through Testcontainers.',
@@ -131,7 +131,7 @@ export const PROJECTS: Project[] = [
     ],
     note: {
       label: "What I'd change",
-      text: "The tickets were a one-time export, so newer tickets never reach it. Only the top KB articles refresh. It also has no usage metrics. I know about 20 coworkers use it, but not which answers helped.",
+      text: "The tickets were a one-time export, so newer tickets never reach it. Only the top KB articles refresh. It also has no usage metrics, so I can't tell which answers helped.",
     },
     links: [],
     stack: ['Python', 'RAG', 'Claude Sonnet 5', 'ServiceNow', 'REST API'],
