@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 341 · Dec 16, 2:46 AM · `877507f`
+
+Paragraphs no longer end on one lone word at any width: CSS text-wrap rules replace hand-placed no-break spaces.
+
+[Open this version live](https://71696ee2.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0246-877507f/desktop.jpg" width="480" alt="Cycle 341 desktop, full page"> <img src="history/2026-12-16-0246-877507f/mobile.jpg" width="195" alt="Cycle 341 mobile, top of page">
+
+
 ## Cycle 338 · Dec 16, 2:11 AM · `c809599`
 
 No change on screen: the printed home page drops Copy and the form, keeps headings with their content, and prints the resume and profile addresses in Contact.
