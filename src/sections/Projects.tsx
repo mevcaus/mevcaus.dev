@@ -48,14 +48,8 @@ function ProjectEntry({ project }: { project: Project }) {
         <InlineText text={project.summary} />
       </p>
 
-      <ul className="project-decisions" role="list">
-        {project.decisions.map((text) => (
-          <li key={text}>
-            <InlineText text={text} />
-          </li>
-        ))}
-      </ul>
-
+      {/* A figure shows what the project does, so it comes before the
+          decisions, right under the summary it illustrates. */}
       {figure && (
         <figure
           className="project-figure"
@@ -98,6 +92,14 @@ function ProjectEntry({ project }: { project: Project }) {
           </figcaption>
         </figure>
       )}
+
+      <ul className="project-decisions" role="list">
+        {project.decisions.map((text) => (
+          <li key={text}>
+            <InlineText text={text} />
+          </li>
+        ))}
+      </ul>
 
       {note && (
         <div className="log-note">
