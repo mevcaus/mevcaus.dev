@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 393 · Dec 16, 12:04 PM · `bf3f56b`
+
+Trimmed the rest of the writing post's CSS comments; the built CSS is byte-identical.
+
+[Open this version live](https://b0da581e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1204-bf3f56b/desktop.jpg" width="480" alt="Cycle 393 desktop, full page"> <img src="history/2026-12-16-1204-bf3f56b/mobile.jpg" width="195" alt="Cycle 393 mobile, top of page">
+
+
 ## Cycle 392 · Dec 16, 11:58 AM · `e0f92e0`
 
 The 404 page's email link fills in a subject naming the broken path, so reporting a bad link takes one tap.

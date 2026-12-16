@@ -3138,3 +3138,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint, typecheck, build, unit tests (59) and smoke pass with no warnings, no console errors; screenshots of / and a missing page at 1440 and 390 in both themes. Dash check clean.
 - GitHub's `check` passed on `e0f92e0` (Cycle 392).
 - Next: Cycle 393, backlog 28 (the rest of WritingPost.css's comments; an engineering cycle is due after three visible ones).
+
+## Cycle 393 · 2026-12-16 12:04 · the post page's CSS comments, the rest
+
+- Item: backlog 28, next area (engineering; 390 to 392 were visible). Commit `bf3f56b` on `loop`. `WritingPost.css` from the route comment to the end: 66 lines out, 48 in. Shorter: the route, diagram zoom, code box, figcaption, scroll fade, forced colors, line wrap, `<wbr>`, "Read next", wide screen grid, post aside, and print comments. Kept in each: the constraint, browser quirk, or file it's coupled to.
+- The built CSS is byte-identical before and after (md5 of every CSS file), so Cycle 392's screenshots stand for this entry.
+- Review (fresh agent, code only): 6 on the first version. Must fix, both taken: the `<wbr>` comment had dropped where its numbers come from (from 375 the gutter is 20px and code 13px, tokens.css) and why 25em pairs with 400px (25em is 400px at 16px); and "It never drops below its default size" was false for a smaller reader font size (now "Fitting never takes it below its default size"). Also taken: the wrap's reason ("a post may quote any of it"), the print comment's cost, and "the figure's outline" for an ambiguous "its".
+- Verified: lint, typecheck, build, unit tests (59) pass with no warnings. Dash check clean.
+- GitHub's `check` passed on `bf3f56b` (Cycle 393).
+- Next: backlog 28's next areas (tokens.css, RouteLine.css, rail.css, then the TS comments) after three visible cycles; backlog 35 is the largest visible item.
