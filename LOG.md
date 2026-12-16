@@ -3089,3 +3089,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - GitHub's `check` failed on `178d137`, and so did Cloudflare's build: the review's height check passed `button.parentElement` (possibly null) to `getComputedStyle`, and `npm run build` typechecks `smoke.mjs` (`tsconfig.smoke.json`). After that last edit I had rerun lint and smoke but not the full build. Fixed in `71a2aef` (a missing paragraph gives a line height of 0, so the check fails instead of throwing); full build, unit tests, and smoke pass, smoke also with GitHub's unwrapped headless shell. The history entry for `178d137` (no preview) was replaced by one for `71a2aef`, whose site build is the same. Lesson: run `npm run build`, not only lint and smoke, after any edit to `scripts/smoke.mjs`.
 - GitHub's `check` passed on `71a2aef` (Cycle 387).
 - Next: backlog 33 (LinkedIn beside Source and Resume in the footer).
+
+## Cycle 388 · 2026-12-16 11:10 · LinkedIn in the footer
+
+- Item: backlog 33 (from the Cycle 386 critique: LinkedIn appeared only in the hero and Contact, so a reader on a post or /writing who wanted to connect had to go back home). Commit `a0efacc` on `loop`.
+- `Footer.tsx`: LinkedIn after "Source on GitHub" and "Resume (PDF)", from `LINKEDIN_URL`. The "Built with React and TypeScript, hosted on Cloudflare Pages." line stays (Cycle 353, question 27). One row at 390 (about 45px to spare) and at 1440.
+- Review (fresh agent): craft 8, reach-out 7; "slightly better for a recruiter", no must-fix. It noted the home page now shows LinkedIn in Contact and again in the footer about 250px below, normal for a site-wide footer (Resume already did). The post ending's "Contact" link stays.
+- Verified: lint, typecheck, build, unit tests (59) and smoke pass with no warnings, no console errors; screenshots of /, /writing, and the Truckstop post at 1440 and 390 in both themes, crops of the footer. Dash check clean.
+- GitHub's `check` passed on `a0efacc` (Cycle 388).
+- Next: backlog 28's next area (WritingPost.css comments; an engineering cycle is due after four visible ones).

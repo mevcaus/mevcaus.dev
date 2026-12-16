@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 388 · Dec 16, 11:14 AM · `a0efacc`
+
+The footer on every page links LinkedIn beside the source and the resume.
+
+[Open this version live](https://6700ce63.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1114-a0efacc/desktop.jpg" width="480" alt="Cycle 388 desktop, full page"> <img src="history/2026-12-16-1114-a0efacc/mobile.jpg" width="195" alt="Cycle 388 mobile, top of page">
+
+
 ## Cycle 387 · Dec 16, 11:08 AM · `71a2aef`
 
 The ask at the end of each post and on /writing has a Copy button after the email, like the hero and Contact.
