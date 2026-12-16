@@ -1,23 +1,34 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { EMAIL, LOOKING_FOR, MAILTO } from '../data/contact';
+import CopyButton from './CopyButton';
 import InlineText from './InlineText';
 import './HiringAsk.css';
 
 // The ask that ends every post and the /writing list, since someone who
 // read this far is the reader most likely to write. It asks for referrals
 // too: an engineer who read a post usually isn't the one hiring. Anything
-// passed in (a post's way back) goes under it.
+// passed in (a post's way back) goes under it. Copy follows the address,
+// as in the hero and Contact, since a mailto link does nothing for someone
+// who reads mail in a browser.
 function HiringAsk({ children }: { children?: ReactNode }) {
+  const emailLink = useRef<HTMLAnchorElement>(null);
+
   return (
     <footer className="hiring-ask">
       <p className="hiring-ask-text">
         {/* No-break spaces keep "team that is" together on narrow screens. */}
         <InlineText text={LOOKING_FOR} /> If you're hiring for one or know a
         team&nbsp;that&nbsp;is, email me at{' '}
-        <a className="link" href={MAILTO}>
+        <a className="link" href={MAILTO} ref={emailLink}>
           {EMAIL}
         </a>
-        .
+        .{' '}
+        <CopyButton
+          text={EMAIL}
+          what="email address"
+          copiedMessage="Email address copied"
+          shownIn={emailLink}
+        />
       </p>
       {children}
     </footer>

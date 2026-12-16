@@ -1227,6 +1227,40 @@ try {
     await page.close();
   });
 
+  // The Copy after the address where a post ends sits inside a sentence,
+  // so HiringAsk.css grows its tap area past the line instead.
+  await test("the post ending's Copy has a 44px tap area and copies the address", async () => {
+    const clip = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
+    const page = await clip.newPage();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${origin}/writing/shipping-a-feature-end-to-end`, { waitUntil: 'networkidle' });
+    await waitForReact(page);
+    const copy = page.locator('.hiring-ask button');
+    expect((await copy.count()) === 1, 'the post ending has no Copy button');
+    const { missed, height, line } = await copy.evaluate((button) => {
+      button.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const box = button.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      return {
+        missed: [-20, 20].filter((dy) => document.elementFromPoint(x, y + dy)?.closest('button') !== button),
+        height: box.height,
+        line: parseFloat(getComputedStyle(button.parentElement).lineHeight),
+      };
+    });
+    expect(height < line, `Copy is ${height}px tall, so it pushes its ${line}px line apart`);
+    expect(missed.length === 0, `Copy misses a tap ${missed.join(' and ')}px from its middle`);
+    await copy.click();
+    const copied = await copy
+      .filter({ hasText: /^Copied$/ })
+      .waitFor({ timeout: 1000 })
+      .then(() => true, () => false);
+    expect(copied, `a click says "${await copy.textContent()}"`);
+    const pasted = await page.evaluate(() => navigator.clipboard.readText());
+    expect(pasted === 'mev@mevcaus.dev', `Copy put "${pasted}" on the clipboard`);
+    await clip.close();
+  });
+
   await test('text typed before hydration is what the form sends', async () => {
     const page = await context.newPage();
     const errors = watchErrors(page);
