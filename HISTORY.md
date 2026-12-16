@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 316 · Dec 15, 11:51 PM · `2059e17`
+
+The Truckstop entry in Work says every database got the phone field before anything sent it, and the post's summary now names what the post adds instead of repeating that.
+
+[Open this version live](https://7a158cf4.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2351-2059e17/desktop.jpg" width="480" alt="Cycle 316 desktop, full page"> <img src="history/2026-12-15-2351-2059e17/mobile.jpg" width="195" alt="Cycle 316 mobile, top of page">
+
+
+## Cycle 315 · Dec 15, 11:39 PM · `62a04f7`
+
+The JavaDropbox post's summary says I ruled out four designs and built a fifth, and the Truckstop post mentions the bug fixes and merge requests up top so it ends on the join.
+
+[Open this version live](https://7a5f7b94.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2339-62a04f7/desktop.jpg" width="480" alt="Cycle 315 desktop, full page"> <img src="history/2026-12-15-2339-62a04f7/mobile.jpg" width="195" alt="Cycle 315 mobile, top of page">
+
+
 ## Cycle 313 · Dec 15, 11:16 PM · `c59b5b7`
 
 The hero's Resume, GitHub, and LinkedIn links sit 24px apart like every other row of links on the site.
