@@ -4,7 +4,8 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 
 ## Open
 
-(None right now.)
+30. **What you'd change in JavaDropbox now (optional).** Cycle 274 rewrote the JavaDropbox entry from your December design (question 23). Its old "What I'd change" named the N+1 and the orphaned rows, which you've fixed, so the line is gone for now, since the loop can't read your repo to find a current gap. Every other project has one, and engineers like them. One line on what you'd still change or haven't finished (for example something in the README's roadmap) would bring it back. The Contact link that used to say "what I'd change in JavaDropbox" now says "why JavaDropbox moved its source of truth": if you'd rather not be asked that, say so.
+   Answer:
 
 ## Answered
 

@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 274 · Dec 15, 6:44 PM · `dfe232d`
+
+The JavaDropbox entry now describes the December design (PostgreSQL is the list of what exists, storage can be S3) with a new diagram, and drops its out-of-date gap.
+
+[Open this version live](https://0bd5d6f2.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1844-dfe232d/desktop.jpg" width="480" alt="Cycle 274 desktop, full page"> <img src="history/2026-12-15-1844-dfe232d/mobile.jpg" width="195" alt="Cycle 274 mobile, top of page">
+
+
 ## Cycle 273 · Dec 15, 6:22 PM · `f3ea237`
 
 GoProxy now explains its concurrency choices (atomic counters, an RWMutex for each backend's alive flag) and says what Mev would change in its round robin.
