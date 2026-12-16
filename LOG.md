@@ -2735,3 +2735,9 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - `WritingPost.css` print: `.post-code` gets `break-inside: avoid`, and a paragraph right before a code block (`.post-body > p:has(+ .post-code)`) gets `break-after: avoid`, so "The branching lives in one method:" moves to the next page with its block. The JavaDropbox post prints on 7 Letter pages (was 6, with `populateNodeMetadata` split across pages 4 and 5); every block is whole and next to its intro. The Truckstop post is still 2 pages, the home page 7.
 - No reviewer: no change on screen (the post at 1440 is pixel-identical to Cycle 341's). Lint, typecheck, build, unit tests (56) and smoke (with axe) pass with no warnings, no console errors; screenshots of /, /writing, and the JavaDropbox post for history. Dash check clean.
 - GitHub's `check` passed on `fffa5c0` (Cycle 343).
+
+## Cycle 345 · 2026-12-16 03:11 · width sweep after this run's changes
+
+- An audit after Cycles 341 to 344 changed wrapping, the home Writing rows, and Contact: /, /writing, both posts, and /404 at 280, 320, 360, 768, 1024, 1199, 1200, and 1440 in both themes (80 loads), checking `scrollWidth` and any element past either edge. Nothing pushed to `loop`.
+- No page scrolls sideways at any width. The one flag is the JavaDropbox post at 280, where a code line runs past the screen inside its box; the box scrolls (`overflow-x: auto`), and the build from before this run shows the same, so it's by design. Looked at the title-only Writing rows and Contact's two paragraphs at 768 and 1200: both lay out like 390 and 1440.
+- Nothing for the backlog.
