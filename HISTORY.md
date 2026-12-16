@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 288 · Dec 15, 7:47 PM · `5f7fd97`
+
+The build now also writes a 404.html (kept out of search), ready for unknown paths to return a real 404 next; nothing changes on the live site yet.
+
+[Open this version live](https://bbc68bcb.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1947-5f7fd97/desktop.jpg" width="480" alt="Cycle 288 desktop, full page"> <img src="history/2026-12-15-1947-5f7fd97/mobile.jpg" width="195" alt="Cycle 288 mobile, top of page">
+
+
 ## Cycle 287 · Dec 15, 7:39 PM · `cc7b843`
 
 encore's polling bullet now leads with why it polls, and the untracked-stock bullet is shorter.

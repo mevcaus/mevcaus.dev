@@ -1,4 +1,4 @@
-"""Serve a built site with SPA fallback and screenshot pages with Playwright.
+"""Serve a built site the way Cloudflare Pages does and screenshot pages with Playwright.
 
 Usage:
   python3 shoot.py BUILD_DIR OUT_DIR [PATH ...]
@@ -8,6 +8,7 @@ Defaults to the paths "/" and "/writing". Takes full-page screenshots at
 errors or failed requests. Exits 1 if there were console errors.
 """
 import http.server
+import os
 import socketserver
 import sys
 import threading
@@ -22,7 +23,8 @@ THEMES = ("dark", "light")
 
 class SpaHandler(http.server.SimpleHTTPRequestHandler):
     # Like Cloudflare Pages: the file itself, then the path plus .html
-    # (prerendered pages like /writing), then the SPA fallback.
+    # (prerendered pages like /writing), then 404.html with status 404
+    # (since Cycle 289; builds without a 404.html fall back to index.html).
     def send_head(self):
         url = self.path.split("?", 1)[0].split("#", 1)[0]
         path = Path(self.translate_path(url))
@@ -30,6 +32,13 @@ class SpaHandler(http.server.SimpleHTTPRequestHandler):
             pass
         elif path.with_name(path.name + ".html").is_file():
             self.path = url + ".html"
+        elif (Path(self.directory) / "404.html").is_file():
+            f = open(Path(self.directory) / "404.html", "rb")
+            self.send_response(404)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(os.fstat(f.fileno()).st_size))
+            self.end_headers()
+            return f
         else:
             self.path = "/index.html"
         return super().send_head()
