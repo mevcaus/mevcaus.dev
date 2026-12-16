@@ -135,9 +135,9 @@ export const LOAD_BOARD_DIAGRAM: DiagramSpec = {
   ],
 };
 
-// Two ways into the index, like JavaDropbox: KB articles weekly from the
-// top, tickets through the scrub from the left. A question meets the index
-// at the model, which writes the answer. The column sits at x=166 so
+// Two ways into the vector store: KB articles weekly from the top,
+// tickets through the scrub from the left. A question meets the store at
+// the model, which writes the answer. The column sits at x=166 so
 // "Claude Sonnet 5" fits. The tickets label hangs under its line (the scrub
 // label is above it), so the question line sits 60px lower, far enough
 // that the label reads as the tickets line's and not the question's.
@@ -145,7 +145,7 @@ export const SUPPORT_ASSISTANT_DIAGRAM: DiagramSpec = {
   width: 288,
   height: 176,
   description:
-    'Past tickets go through a regex scrub before the index. The 100 most popular KB articles join the index every week. A question goes to Claude Sonnet 5, which answers from the index.',
+    'Past tickets go through a regex scrub before the vector store. The 100 most popular KB articles join the store every week. A question goes to Claude Sonnet 5, which answers from the store.',
   lines: ['M6 26 H166 V66', 'M6 66 H166', 'M166 66 V166', 'M6 126 H166'],
   stops: [
     { x: 6, y: 26 },
@@ -162,7 +162,7 @@ export const SUPPORT_ASSISTANT_DIAGRAM: DiagramSpec = {
     { x: 86, y: 52, text: 'regex scrub', anchor: 'middle' },
     { x: 0, y: 90, text: '20,000+ tickets' },
     { x: 0, y: 150, text: 'question' },
-    { x: 178, y: 70, text: 'index' },
+    { x: 178, y: 70, text: 'vector store' },
     { x: 178, y: 130, text: 'Claude Sonnet 5' },
     { x: 178, y: 170, text: 'answers' },
   ],
