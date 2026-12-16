@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 302 · Dec 15, 9:48 PM · `9da1523`
+
+The Truckstop post's summary (Writing list and link preview) names the join instead of retelling its numbers, which the Work entry already gives.
+
+[Open this version live](https://bb03d013.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2148-9da1523/desktop.jpg" width="480" alt="Cycle 302 desktop, full page"> <img src="history/2026-12-15-2148-9da1523/mobile.jpg" width="195" alt="Cycle 302 mobile, top of page">
+
+
 ## Cycle 301 · Dec 15, 9:39 PM · `34be400`
 
 JavaDropbox's tradeoff (outside files wait for an admin import) moved out of the first bullet into its own "What I gave up" note.
