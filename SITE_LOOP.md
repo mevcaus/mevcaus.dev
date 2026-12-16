@@ -149,3 +149,12 @@ Answers given in chat on Dec 15 and written into QUESTIONS.md by another Claude 
 ## Mev's notes
 
 (Mev's steering notes. These override everything above.)
+
+- **Dec 15: the route is overused. Fix this before anything else.** The Truckstop pipeline (Salesforce, database, producer, Kafka, consumer, GraphQL, Angular) shows up all over the site, and to anyone outside Truckstop those stop names mean nothing. It also makes the work sound small. In this order:
+  1. **Hero:** remove the route line. Keep the hero to who I am and what I've shipped, in plain words a recruiter understands, for example building features end to end at Truckstop, from Salesforce and Kafka to the Angular UI. No "eight stops" and no "phone field" in the hero. Describe the scope, not the field.
+  2. **The step by step pipeline lives only in the Truckstop write-up,** where engineers choose to read it. Work describes the feature once, plainly. Keep the load board decision (the 200 ms join) in Work.
+  3. **Retitle the write-up** to something plain that makes sense to someone outside Truckstop (not "One Field, Eight Stops"). Keep the old URL working with a redirect.
+  4. **Remove the project diagrams.** Their labels only make sense to whoever built the project, and the bullets already explain each one.
+  5. **Say each thing once.** The support assistant is described in the hero, Work, and Projects. Keep it in Work and Projects only.
+  The layout stays: the log grid, the page rail, and the section stops are good. Update DIRECTION.md so the route is no longer the signature detail, and delete `RouteLine`, `route.ts`, and the diagram code if nothing uses them anymore.
+- **Dec 15: what cycles are for.** Since Dec 14 most cycles have been tiny wording tweaks and invisible engineering (tests, CI, prerendering, comments). Put visible content and design first: things a recruiter or an engineer would actually notice. At most 1 in 4 cycles can be engineering only. Never spend a cycle on a one word, one comment, or "no change" edit; batch small copy fixes into one cycle. If nothing meaningful is left, do a critique pass as a busy recruiter and as a senior engineer, and only act on what they'd notice.
