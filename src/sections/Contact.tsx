@@ -3,6 +3,7 @@ import { EMAIL, LOOKING_FOR, MAILTO, PROFILE_LINKS } from '../data/contact';
 import ContactForm from '../components/ContactForm';
 import CopyButton from '../components/CopyButton';
 import InlineText from '../components/InlineText';
+import TextLink from '../components/TextLink';
 import './Contact.css';
 
 function Contact() {
@@ -40,9 +41,7 @@ function Contact() {
         <ul className="contact-links" role="list">
           {PROFILE_LINKS.map(({ label, href }) => (
             <li key={href}>
-              <a className="text-link" href={href}>
-                {label}
-              </a>
+              <TextLink href={href}>{label}</TextLink>
             </li>
           ))}
         </ul>

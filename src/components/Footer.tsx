@@ -1,5 +1,6 @@
 import { RESUME_URL } from '../data/contact';
 import { NAME, SOURCE_URL } from '../data/site';
+import TextLink from './TextLink';
 import './Footer.css';
 
 // One line on every page: who made it and how, plus the resume, since the
@@ -14,14 +15,10 @@ function Footer() {
         </p>
         <ul className="site-footer-links" role="list">
           <li>
-            <a className="text-link" href={SOURCE_URL}>
-              Source on GitHub
-            </a>
+            <TextLink href={SOURCE_URL}>Source on GitHub</TextLink>
           </li>
           <li>
-            <a className="text-link" href={RESUME_URL}>
-              Resume (PDF)
-            </a>
+            <TextLink href={RESUME_URL}>Resume (PDF)</TextLink>
           </li>
         </ul>
       </div>

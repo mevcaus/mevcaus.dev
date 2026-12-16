@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import CopyButton from '../components/CopyButton';
 import InlineText from '../components/InlineText';
+import TextLink from '../components/TextLink';
 import { EMAIL, MAILTO, PROFILE_LINKS, ROLE_WANTED } from '../data/contact';
 import { HERO } from '../data/hero';
 import { NAME } from '../data/site';
@@ -49,9 +50,7 @@ function Hero() {
             {/* One button, the email. The resume is a link like the profiles. */}
             {PROFILE_LINKS.map(({ label, href }) => (
               <li key={href}>
-                <a className="text-link" href={href}>
-                  {label}
-                </a>
+                <TextLink href={href}>{label}</TextLink>
               </li>
             ))}
           </ul>
