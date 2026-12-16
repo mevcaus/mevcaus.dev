@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 280 · Dec 15, 7:07 PM · `f844c79`
+
+Screen readers no longer hear the GoProxy and support assistant diagrams repeat the text beside them; nothing visible changed.
+
+[Open this version live](https://652a9f85.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1907-f844c79/desktop.jpg" width="480" alt="Cycle 280 desktop, full page"> <img src="history/2026-12-15-1907-f844c79/mobile.jpg" width="195" alt="Cycle 280 mobile, top of page">
+
+
 ## Cycle 279 · Dec 15, 7:05 PM · `d17d467`
 
 Two stale code comments in Projects now say what the code does; nothing visible changed.

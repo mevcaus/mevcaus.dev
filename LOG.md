@@ -2217,3 +2217,10 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 
 - Item: "RAG" and "REST API" in the support assistant's stack line read as ideas beside tools (from the Cycle 265 critique). Started 19:08, before the deadline. Closed without a change; nothing pushed to `loop`.
 - The other stack lines already mix in non-tools ("Discord API" in encore's, "standard library only" in GoProxy's), so these two don't stand out. "RAG" is the keyword a recruiter searches for, and "REST API" names how the weekly refresh writes to the vector store (Cycle 277). Cutting either trades a skimmer's keyword for a tidier line.
+
+## Cycle 282 · 2026-12-15 19:10 · critique pass on tonight's sections
+
+- Six copy cycles had landed in Projects and the Truckstop post, too little time was left for the 404 (piece (a) needs a full cycle), so a fresh agent read Projects and the post at 1440 and 390 in both themes, with tonight's diff, looking for seams piecemeal edits leave. Nothing pushed to `loop`.
+- Scores (these sections): depth 8, taste 8, copy 6, craft 8, reach-out 7. No layout bugs. It called the JavaDropbox reversal the strongest content on the page and the new Contact hook a good one.
+- Added to backlog, ranked first: "Besides those two" in the post now reads as the two headings above it; trim repeats in encore (lead with the cause, move the untracked-stock bullet last above the sample alert) and the support assistant ("100 most popular KB articles" three times). Added low: GoProxy's "overkill for one counter" beside a mutexed flag (Mev's own reason, so weigh a question first); "learned ... learning" in the post's opening.
+- Not taken: "transaction" to "write" and "addresses" to "emails" (Mev's words); cutting "It was a full lifecycle thing" (Mev's phrase); "the alert links a 15-second watch" (not a known fact); JavaDropbox's missing "What I'd change" (question 30 asks).
