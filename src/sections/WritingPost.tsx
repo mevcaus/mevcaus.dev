@@ -1,110 +1,68 @@
-import { useRef, type ReactElement } from 'react';
+import { useRef } from 'react';
 import { Link, Redirect } from '../router';
-import { POSTS } from '../data/posts';
+import { POSTS, type Post } from '../data/posts';
 import { PROJECTS } from '../data/projects';
-import type { PostBlock } from '../data/posts';
-import type { PostMeta } from '../data/postIndex';
-import { formatDate, formatMonth } from '../utils/date';
-import { labelCodeBlock } from '../utils/codeBlock';
-import { EMAIL, MAILTO, OPEN_TO, githubRepoUrl } from '../data/contact';
-import { NAME, SITE_TITLE, pageTitle } from '../data/site';
+import { githubRepoUrl } from '../data/contact';
+import { SITE_TITLE, pageTitle } from '../data/site';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useScrollStops } from '../hooks/useScrollStops';
 import { useHashScroll } from '../hooks/useHashScroll';
-import Diagram from '../components/marks/Diagram';
-import RouteLine from '../components/RouteLine';
-import InlineText from '../components/InlineText';
 import HiringAsk from '../components/HiringAsk';
-import RepoLink from '../components/RepoLink';
+import PostAside from '../components/PostAside';
+import PostBlocks from '../components/PostBlocks';
 import './WritingPost.css';
 
+/** The next older post, or the newest after the oldest, so a reader who
+    finishes one is pointed at another. None if there's only one. */
+function nextPost(post: Post): Post | null {
+  if (POSTS.length < 2) return null;
+  return POSTS[(POSTS.indexOf(post) + 1) % POSTS.length];
+}
+
+/** The post's project, if it has a public repo to link. */
+function projectRepo(post: Post): { name: string; repo: string } | null {
+  const project = PROJECTS.find((p) => p.id === post.project);
+  if (!project || !('repo' in project.source)) return null;
+  return { name: project.name, repo: project.source.repo };
+}
+
 function WritingPost({ slug }: { slug: string }) {
-  const at = POSTS.findIndex((p) => p.slug === slug);
-  const post = at === -1 ? undefined : POSTS[at];
-  // The next older post, or the newest from the oldest, so a reader who
-  // finishes one is pointed at another instead of only the list.
-  const next = POSTS.length > 1 ? POSTS[(at + 1) % POSTS.length] : null;
+  const post = POSTS.find((p) => p.slug === slug);
 
   // Hooks run before the early return; an unknown slug redirects to
   // /writing, which sets its own title.
   useDocumentTitle(post ? pageTitle(post.title) : SITE_TITLE);
   const body = useRef<HTMLDivElement>(null);
   useScrollStops(body, '.post-code pre', slug);
-  // A shared link to a spot in the post (its "Updated" line's target) jumps
-  // there on open instead of gliding through the whole post.
+  // A shared link to the update heading jumps there instead of gliding
+  // through the whole post.
   useHashScroll();
 
   if (!post) {
     return <Redirect to="/writing" />;
   }
 
-  const project = PROJECTS.find((p) => p.id === post.project);
-  const repo = project && 'repo' in project.source ? project.source.repo : null;
-  const { updated } = post;
+  const next = nextPost(post);
+  const code = projectRepo(post);
 
   return (
     <article className="section post">
       <header className="post-header">
         <h1 className="post-title">{post.title}</h1>
-        {/* What the post covers, the same line /writing shows, so a reader
-            who arrives from a link knows it too (and on the JavaDropbox
-            post, that its design has since changed). */}
+        {/* The same line /writing shows, for a reader who arrives from a link. */}
         <p className="post-dek">{post.description}</p>
-        {/* The date and what goes with it. On wide screens this sits in
-            the left column beside the title (see the CSS). */}
-        <div className="post-aside">
-          <p className="post-meta">
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            {/* A later update to the post, linked from the top so a reader
-                knows the post changed before reaching the end. */}
-            {updated && (
-              <>
-                <br />
-                <a className="link meta-link post-updated" href={`#${updateId(updated)}`}>
-                  Updated <time dateTime={updated}>{formatMonth(updated)}</time>
-                </a>
-              </>
-            )}
-            {/* On phones the header's mark is only its glyph, so a shared
-                post names its author here (see the CSS). */}
-            <span className="post-byline">
-              <br />
-              By {NAME}
-            </span>
-            {/* The code the post quotes, one click from the top. The closing
-                links name it again for a reader who got to the end. */}
-            {repo && (
-              <>
-                <br />
-                <RepoLink repo={repo} />
-              </>
-            )}
-          </p>
-          {/* What I'm looking for and where to write, before the ask at the
-              end, for someone who came for the post and may not get that
-              far. */}
-          <p className="post-open">
-            <InlineText text={OPEN_TO} />
-            <br />
-            {/* "Email" in plain text, so the address doesn't read as a
-                second repo link on posts that have one. */}
-            Email{' '}
-            <a className="link meta-link" href={MAILTO}>
-              {EMAIL}
-            </a>
-          </p>
-        </div>
+        <PostAside date={post.date} updated={post.updated} repo={code?.repo ?? null} />
       </header>
 
       <div className="post-body" ref={body}>
-        {post.body.map((block, i) => renderBlock(block, i, updated))}
+        <PostBlocks blocks={post.body} updated={post.updated} />
       </div>
 
       <HiringAsk>
         <p className="post-links">
-          {project && repo && (
-            <a className="text-link" href={githubRepoUrl(repo)}>
-              {project.name} on GitHub
+          {code && (
+            <a className="text-link" href={githubRepoUrl(code.repo)}>
+              {code.name} on GitHub
             </a>
           )}
           {next && (
@@ -122,67 +80,6 @@ function WritingPost({ slug }: { slug: string }) {
       </HiringAsk>
     </article>
   );
-}
-
-type Month = NonNullable<PostMeta['updated']>;
-
-/** "update-2026-12". */
-function updateId(month: Month): string {
-  return `update-${month}`;
-}
-
-function renderBlock(block: PostBlock, index: number, updated: Month | undefined): ReactElement {
-  switch (block.type) {
-    case 'paragraph':
-      return (
-        <p key={index}>
-          <InlineText text={block.content} />
-        </p>
-      );
-    case 'heading':
-      return (
-        <h2 key={index} className="post-heading">
-          {block.content}
-        </h2>
-      );
-    case 'update':
-      // posts.ts checks this on import; this keeps the type honest.
-      if (!updated) throw new Error('An update block needs the post to have an updated month.');
-      return (
-        <h2 key={index} id={updateId(updated)} className="post-heading">
-          Update, {formatMonth(updated, { long: true })}
-        </h2>
-      );
-    case 'route':
-      return (
-        <div key={index} className="post-route">
-          <RouteLine stops={block.stops} label={block.label} />
-        </div>
-      );
-    case 'diagram':
-      return (
-        <div key={index} className="post-diagram">
-          <Diagram spec={block.spec} />
-        </div>
-      );
-    case 'code': {
-      // The code HTML is highlighted at build time from my own snippets in
-      // data/snippets, never from user input, so injecting it is safe. Its
-      // tab stop (kept only while it scrolls, see useScrollStops) takes the
-      // caption as its name. A page shows one post, so the block's index is
-      // a unique id.
-      const captionId = `post-code-${index}`;
-      return (
-        <figure key={index} className="post-code">
-          <figcaption id={captionId}>{block.filename || block.language}</figcaption>
-          <div
-            className="post-code-frame"
-            dangerouslySetInnerHTML={{ __html: labelCodeBlock(block.content, captionId) }}
-          />
-        </figure>
-      );
-    }
-  }
 }
 
 export default WritingPost;

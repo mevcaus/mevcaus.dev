@@ -18,6 +18,15 @@ export interface PostMeta {
   project?: ProjectId;
 }
 
+/** A month a post was updated in. */
+export type UpdateMonth = NonNullable<PostMeta['updated']>;
+
+/** The id of a post's update heading ("update-2026-12"), which the
+    "Updated" link at the post's top points to. */
+export function updateId(month: UpdateMonth): string {
+  return `update-${month}`;
+}
+
 export const POST_INDEX = [
   {
     // Was "One Field, Eight Stops" at /writing/one-field-eight-stops until

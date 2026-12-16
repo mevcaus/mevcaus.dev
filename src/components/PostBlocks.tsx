@@ -1,0 +1,75 @@
+import type { ReactElement } from 'react';
+import type { PostBlock } from '../data/posts';
+import { updateId, type UpdateMonth } from '../data/postIndex';
+import { formatMonth } from '../utils/date';
+import { labelCodeBlock } from '../utils/codeBlock';
+import Diagram from './marks/Diagram';
+import RouteLine from './RouteLine';
+import InlineText from './InlineText';
+
+interface PostBlocksProps {
+  blocks: readonly PostBlock[];
+  /** The post's update month, which titles its update block. */
+  updated?: UpdateMonth;
+}
+
+/** A post's body, block by block. */
+function PostBlocks({ blocks, updated }: PostBlocksProps) {
+  return <>{blocks.map((block, i) => renderBlock(block, i, updated))}</>;
+}
+
+function renderBlock(block: PostBlock, index: number, updated: UpdateMonth | undefined): ReactElement {
+  switch (block.type) {
+    case 'paragraph':
+      return (
+        <p key={index}>
+          <InlineText text={block.content} />
+        </p>
+      );
+    case 'heading':
+      return (
+        <h2 key={index} className="post-heading">
+          {block.content}
+        </h2>
+      );
+    case 'update':
+      // posts.ts checks this on import; this keeps the type honest.
+      if (!updated) throw new Error('An update block needs the post to have an updated month.');
+      return (
+        <h2 key={index} id={updateId(updated)} className="post-heading">
+          Update, {formatMonth(updated, { long: true })}
+        </h2>
+      );
+    case 'route':
+      return (
+        <div key={index} className="post-route">
+          <RouteLine stops={block.stops} label={block.label} />
+        </div>
+      );
+    case 'diagram':
+      return (
+        <div key={index} className="post-diagram">
+          <Diagram spec={block.spec} />
+        </div>
+      );
+    case 'code': {
+      // The code HTML is highlighted at build time from my own snippets in
+      // data/snippets, never from user input, so injecting it is safe. Its
+      // tab stop (kept only while it scrolls, see useScrollStops) takes the
+      // caption as its name. A page shows one post, so the block's index is
+      // a unique id.
+      const captionId = `post-code-${index}`;
+      return (
+        <figure key={index} className="post-code">
+          <figcaption id={captionId}>{block.filename || block.language}</figcaption>
+          <div
+            className="post-code-frame"
+            dangerouslySetInnerHTML={{ __html: labelCodeBlock(block.content, captionId) }}
+          />
+        </figure>
+      );
+    }
+  }
+}
+
+export default PostBlocks;
