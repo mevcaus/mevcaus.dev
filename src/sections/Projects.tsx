@@ -32,6 +32,7 @@ function ProjectEntry({ project }: { project: Project }) {
   const links = closingLinks(
     project.links,
     'repo' in source ? githubRepoUrl(source.repo) : null,
+    project.name,
   );
 
   return (
@@ -111,7 +112,12 @@ function ProjectEntry({ project }: { project: Project }) {
         <ul className="log-link project-links" role="list">
           {links.map((link) => (
             <li key={link.href}>
-              <TextLink href={link.href}>{link.label}</TextLink>
+              <TextLink href={link.href}>
+                {link.label}
+                {link.hiddenContext && (
+                  <span className="visually-hidden">{link.hiddenContext}</span>
+                )}
+              </TextLink>
             </li>
           ))}
         </ul>

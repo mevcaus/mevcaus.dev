@@ -112,7 +112,7 @@ export const PROJECTS: Project[] = [
     ],
     note: {
       label: "What I'd change",
-      text: 'When a backend is down, round robin hands its whole share to the next one in line, so that backend gets double traffic. Picking only live backends would spread it evenly.',
+      text: 'When a backend is down, round robin hands its whole share to the next one in line, which then gets double traffic. Picking only among live backends would spread it evenly.',
     },
     links: [],
     stack: ['Go', 'standard library only'],
