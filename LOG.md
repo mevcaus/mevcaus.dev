@@ -2100,3 +2100,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent): copy 8, 10-second clarity 8, "ship"; the title alone is opaque to outsiders but the paragraph and hero place it within a second. Noted: `resume.pdf` still says "IT Help Desk" for this job (Mev keeps the PDF for now, Q29).
 - Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; crops of the entry at 1440 and 390 in both themes; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
 - Next: the load board baseline (about 1,200 ms) in Work and the Truckstop post.
+
+## Cycle 268 · 2026-12-15 17:58 · the load board story gives its baseline
+
+- Item: backlog 1, "200 ms out of what?" (Q11, answered Dec 15: the page takes about 1,200 ms). Commit `9a9b2e0` on `loop`. GitHub's `check` passed on `2bb7bfc` (Cycle 267).
+- `experience.ts` and `posts.ts`: "testing showed the extra join made the page load about 200 ms slower" is now "testing showed the extra join added about 200 ms to a page that takes about 1,200 ms to load", in the Work entry and the Truckstop post. No-break spaces keep each number with "ms". Nothing says who ran the test or whether other fixes were tried. The drawing's "join: about 200 ms slower" and the post's list summary stay (both still true and short).
+- Review (fresh agent): depth 7, copy 9, "ship"; it answers the engineer's question and stays inside Mev's facts. Noted: on phones the post's paragraph ends on "to load." (two words, fine).
+- Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; crops of the story in Work and the post at 1440 and 390 in both themes; full-page screenshots of /, /writing, and the Truckstop post at 1440 and 390 in both themes. Dash check clean.
+- Next: say what Truckstop is in the hero (Q25).

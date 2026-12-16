@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 268 · Dec 15, 6:01 PM · `9a9b2e0`
+
+The load board story in Work and the Truckstop post now gives the baseline: the join added about 200 ms to a page that takes about 1,200 ms to load.
+
+[Open this version live](https://8f717fde.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1801-9a9b2e0/desktop.jpg" width="480" alt="Cycle 268 desktop, full page"> <img src="history/2026-12-15-1801-9a9b2e0/mobile.jpg" width="195" alt="Cycle 268 mobile, top of page">
+
+
 ## Cycle 267 · Dec 15, 5:57 PM · `2bb7bfc`
 
 The Boise State job in Work now shows Mev's official title, Zone Support Analyst.
