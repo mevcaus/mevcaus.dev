@@ -47,6 +47,13 @@
   inset: 0 0 calc(1lh - 44px);
 }
 
+/* "Updated" sits right under the date with the repo below it, so its tap
+   area grows up over the date line (not a link) instead of down over the
+   repo's. */
+.post-aside .meta-link.post-updated::after {
+  inset: calc(1lh - 44px) 0 0;
+}
+
 /* A step apart from the meta lines and a step brighter. */
 .post-open {
   margin-top: var(--space-12);
@@ -86,6 +93,9 @@
   font-size: var(--fs-heading);
   font-weight: 600;
   line-height: 1.3;
+  /* A link to a heading (a post's "Updated" line) leaves a little room
+     above it instead of putting it on the window's edge. */
+  scroll-margin-top: var(--space-24);
 }
 
 .post-body > * + .post-heading {

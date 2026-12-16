@@ -55,10 +55,22 @@ describe('formatMonth', () => {
     });
   }
 
+  const long: [string, string][] = [
+    ['2026-12', 'December 2026'],
+    ['2026-01', 'January 2026'],
+    ['2026-05', 'May 2026'],
+  ];
+  for (const [input, expected] of long) {
+    test(`${input} is ${expected} with long`, () => {
+      assert.equal(formatMonth(input, { long: true }), expected);
+    });
+  }
+
   const bad = ['2026-00', '2026-13', '2026-1', '2026-11-01', 'Nov. 2026', ''];
   for (const input of bad) {
     test(`${JSON.stringify(input)} throws`, () => {
       assert.throws(() => formatMonth(input), { message: `Not a YYYY-MM month: ${input}` });
+      assert.throws(() => formatMonth(input, { long: true }), { message: `Not a YYYY-MM month: ${input}` });
     });
   }
 });

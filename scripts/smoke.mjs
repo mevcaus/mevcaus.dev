@@ -612,25 +612,93 @@ try {
     await page.close();
   });
 
+  // Each small link in a post's date column grows its tap area past its
+  // line with ::after (WritingPost.css). Measure those boxes, not the text.
+  const asideTapAreas = () =>
+    [...document.querySelectorAll('.post-aside .meta-link')].map((link) => {
+      const box = link.getBoundingClientRect();
+      const after = getComputedStyle(link, '::after');
+      return {
+        name: link.textContent ?? '',
+        top: box.top + parseFloat(after.top),
+        bottom: box.bottom - parseFloat(after.bottom),
+      };
+    });
+
   // On wide screens a post's date column hangs beside the body (see
   // WritingPost.css), which is safe only while it ends above the first code
   // box or route, since those run the full width. Its links' tap areas
-  // grow 44px tall down into the gap below their line, so they count too.
+  // reach past their lines, so they count too.
   await test("a post's date column clears the first full-width block", async () => {
     const page = await context.newPage();
     await page.setViewportSize({ width: 1440, height: 900 });
     for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
       await page.goto(`${origin}${post}`);
-      const gap = await page.evaluate(() => {
+      const gap = await page.evaluate(`(() => {
+        const areas = (${asideTapAreas})();
         const aside = document.querySelector('.post-aside > :last-child');
         const wide = document.querySelector('.post-body > :is(.post-code, .post-route)');
         if (!aside || !wide) return Infinity;
-        const bottoms = [...document.querySelectorAll('.post-aside .meta-link')].map(
-          (link) => link.getBoundingClientRect().top + 44,
-        );
-        return wide.getBoundingClientRect().top - Math.max(aside.getBoundingClientRect().bottom, ...bottoms);
-      });
+        return wide.getBoundingClientRect().top -
+          Math.max(aside.getBoundingClientRect().bottom, ...areas.map((area) => area.bottom));
+      })()`);
       expect(gap >= 24, `${post}: date column ends ${gap}px above the first full-width block`);
+    }
+    await page.close();
+  });
+
+  // "Updated" sits between the date and the repo, so its area grows up and
+  // the repo's grows down (WritingPost.css). Each must be 44px tall and
+  // neither may cover the other, at both widths.
+  await test("a post's date column links have their own 44px tap areas", async () => {
+    const page = await context.newPage();
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
+        await page.goto(`${origin}${post}`);
+        const areas = await page.evaluate(`(${asideTapAreas})()`);
+        for (const [i, a] of areas.entries()) {
+          const height = a.bottom - a.top;
+          // NaN (an inset that isn't a length) fails here instead of passing.
+          expect(height >= 43.5, `${post} at ${width}px: ${a.name} is ${height}px tall`);
+          for (const b of areas.slice(i + 1)) {
+            const apart = a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5;
+            expect(apart, `${post} at ${width}px: ${a.name} and ${b.name} overlap`);
+          }
+        }
+      }
+    }
+    await page.close();
+  });
+
+  // A link to a spot in the same post (the "Updated" line) must land on
+  // something, and a shared link to that spot must open there. The page
+  // scrolls smoothly, so without useHashScroll the browser glides through
+  // the whole post (about 1.4s at 390); the jump is done well before.
+  await test("a post's #links point at ids on the page, and open there", async () => {
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
+      await page.goto(`${origin}${post}`);
+      const hashes = await page.evaluate(() =>
+        [...new Set([...document.querySelectorAll('.post a[href^="#"]')].map((link) => link.getAttribute('href') ?? ''))],
+      );
+      for (const hash of hashes) {
+        const fresh = await context.newPage();
+        await fresh.setViewportSize({ width: 390, height: 844 });
+        await fresh.goto(`${origin}${post}${hash}`);
+        const id = hash.slice(1);
+        const landed = await fresh
+          .waitForFunction((target) => {
+            const at = document.getElementById(target)?.getBoundingClientRect().top;
+            return at !== undefined && at >= 0 && at < 100;
+          }, id, { timeout: 600 })
+          .then(() => true, () => false);
+        const at = await fresh.evaluate((target) => document.getElementById(target)?.getBoundingClientRect().top ?? null, id);
+        expect(at !== null, `${post}: no target for ${hash}`);
+        expect(landed, `${post}${hash} has its target at ${at}px 600ms after load`);
+        await fresh.close();
+      }
     }
     await page.close();
   });

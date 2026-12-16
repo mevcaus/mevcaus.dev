@@ -3,6 +3,20 @@
 // the browser always agree. A malformed date throws, which fails the
 // prerender at build time instead of shipping a bad <time dateTime>.
 const MONTHS = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'];
+const LONG_MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
 
 const DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
 const MONTH = /^(\d{4})-(\d{2})$/;
@@ -17,10 +31,10 @@ export function formatDate(date: string): string {
   return `${name} ${day}, ${year}`;
 }
 
-/** "2026-11" to "Nov. 2026". */
-export function formatMonth(month: string): string {
+/** "2026-11" to "Nov. 2026", or "November 2026" with `long`. */
+export function formatMonth(month: string, { long = false } = {}): string {
   const [year, m] = (MONTH.exec(month) ?? []).slice(1).map(Number);
-  const name = MONTHS[m - 1];
+  const name = (long ? LONG_MONTHS : MONTHS)[m - 1];
   if (!name) throw new Error(`Not a YYYY-MM month: ${month}`);
   return `${name} ${year}`;
 }

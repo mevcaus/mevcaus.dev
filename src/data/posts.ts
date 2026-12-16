@@ -27,6 +27,17 @@ export interface PostHeading {
   content: string;
 }
 
+/** The heading of a later update to the post, "Update, December 2026".
+    The post's top says "Updated Dec. 2026" and links to it, so a reader
+    learns of the update before reaching it. Both come from this one month,
+    so they can't disagree and the link can't point at a heading that's
+    gone. */
+export interface PostUpdate {
+  type: 'update';
+  /** YYYY-MM */
+  month: `${number}-${number}`;
+}
+
 /** A route line, the steps something takes in order, drawn inside a post. */
 export interface PostRoute {
   type: 'route';
@@ -41,7 +52,7 @@ export interface PostDiagram {
   spec: DiagramSpec;
 }
 
-export type PostBlock = PostCodeBlock | PostParagraph | PostHeading | PostRoute | PostDiagram;
+export type PostBlock = PostCodeBlock | PostParagraph | PostHeading | PostUpdate | PostRoute | PostDiagram;
 
 export interface Post extends PostMeta {
   body: PostBlock[];
@@ -219,8 +230,8 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
         'The right next step is probably a lightweight reconciliation on boot: walk the filesystem, flag any `FileMetadata` rows whose paths don\'t resolve to real files, create stub rows for files on disk that have no metadata. Not a full bidirectional sync, just enough to narrow the gap between the two sources over time. Unlike the scan I ruled out, it wouldn\'t be how the database learns about files, only a cleanup for what slips through, so it could run in the background instead of blocking the first request. I haven\'t built it because the current approach works well enough for one user on one machine. But "works well enough" is the kind of thing that ages poorly, and I\'d rather have written it down here than discover it later.',
     },
     {
-      type: 'heading',
-      content: 'Update, December 2026',
+      type: 'update',
+      month: '2026-12',
     },
     {
       type: 'paragraph',
