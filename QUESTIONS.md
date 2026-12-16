@@ -40,6 +40,12 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 42. **The join: what did testing look at? (optional)** A reviewer in Cycle 309 said the load board story leaves an engineer's first question open: why does one join cost about 200 ms, and was it the only way (an index, or the consumer storing a "has a contact method" flag when it writes the load)? If you remember what was checked or what you'd try next, one sentence in general terms (no table or query names) would turn "a slow query" into a decision. If it's off limits or you don't know, say so and the loop leaves it.
    Answer:
 
+43. **The Truckstop route shows "database" twice (optional).** A reviewer in Cycle 314 read the post's route (Salesforce, database, producer, Kafka, consumer, database, GraphQL, Angular) as a circle: is it one database or two? If they're two (for example a sync copy and the one the app reads), a generic label for each (no names) would fix it. Also, "I updated the SQL" is vague: in general terms, what did the SQL change do (a column, a stored procedure, a query)?
+   Answer:
+
+44. **Why the JavaDropbox redesign (optional, your text).** The same reviewer said the "Update, December 2026" note says what changed but not why, and that it now accepts the tradeoff the post argued against (outside files stay hidden until an admin import). One or two sentences from you on why you went database-first after all would answer the obvious engineer question. The loop won't touch your post without your words.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
