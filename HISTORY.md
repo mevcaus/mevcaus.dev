@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 275 · Dec 15, 6:50 PM · `5e6183f`
+
+The Truckstop post gains a Database first section (the rollout order and the null default) and says the languages came fast while the large codebase is the hard part.
+
+[Open this version live](https://31f9f1c3.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1850-5e6183f/desktop.jpg" width="480" alt="Cycle 275 desktop, full page"> <img src="history/2026-12-15-1850-5e6183f/mobile.jpg" width="195" alt="Cycle 275 mobile, top of page">
+
+
 ## Cycle 274 · Dec 15, 6:44 PM · `dfe232d`
 
 The JavaDropbox entry now describes the December design (PostgreSQL is the list of what exists, storage can be S3) with a new diagram, and drops its out-of-date gap.
