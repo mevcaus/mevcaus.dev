@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 367 · Dec 16, 7:12 AM · `d2b9b8b`
+
+Code in posts grows with the reader's browser font size from 768px wide, and its file name keeps pace; at the default size nothing changes.
+
+[Open this version live](https://dec5bf6c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0712-d2b9b8b/desktop.jpg" width="480" alt="Cycle 367 desktop, full page"> <img src="history/2026-12-16-0712-d2b9b8b/mobile.jpg" width="195" alt="Cycle 367 mobile, top of page">
+
+
 ## Cycle 366 · Dec 16, 7:02 AM · `d71f9ac`
 
 Every type size is in rem, so the site's text grows with the reader's browser font size setting; at the default size nothing changes.
