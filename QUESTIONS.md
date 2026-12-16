@@ -64,6 +64,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 50. **Where GoProxy's design came from (optional).** A critic in Cycle 353, playing a senior engineer, said the GoProxy entry's design (an atomic round robin index, an `RWMutex` alive flag, active health checks, and walking to the next live backend) is also the design of a widely shared "simple load balancer in Go" tutorial, so an engineer who knows it may wonder what was yours. If GoProxy started from a tutorial or guide, one honest clause on what you added (least connections, the race test, something else) would answer that before anyone asks. If it didn't, say so and nothing changes.
    Answer:
 
+51. **Section circles on phones (optional).** Two critics (Cycles 333 and 361) said that on phones the small open circle beside each section heading ("○ Work", "○ Projects") reads like a list bullet or a radio button, since it's nearly the same ring as the bullets under each project, and it pushes the headings 27px in from the left edge everything else shares. On desktop the circles sit on the page rail and nobody minded. Your Dec 15 note says the section stops are good, so the loop kept them. Do you want them on phones too, or only beside the rail on wide screens (headings would then start on the shared left edge at 390)? One word is enough: "keep" or "desktop only".
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

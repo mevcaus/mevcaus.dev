@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 362 · Dec 16, 6:06 AM · `649ae7b`
+
+The load board drawing's top label sits about 12px above its first circle (it was about 6px), matching the gap in the Truckstop post's route.
+
+[Open this version live](https://a266f171.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0606-649ae7b/desktop.jpg" width="480" alt="Cycle 362 desktop, full page"> <img src="history/2026-12-16-0606-649ae7b/mobile.jpg" width="195" alt="Cycle 362 mobile, top of page">
+
+
 ## Cycle 361 · Dec 16, 5:59 AM · `e46932d`
 
 The hero's Copy link sits 12px from the email button and the links after it are 24px apart, instead of 8px then 42px.
