@@ -17,19 +17,12 @@
   .mark { font-family: 'Plex Mono', monospace; font-size: 26px; color: #4a4f57; display: flex; align-items: center; gap: 14px; }
   h1 { margin-top: 40px; font-size: 104px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
   .lead { margin-top: 20px; font-size: 38px; line-height: 1.35; color: #4a4f57; max-width: 980px; }
-  /* Stops evenly spaced from the text's left edge to its right edge.
-     Labels alternate below and above the line so 26px mono (the same size
-     as the mark) fits, about 11px when a preview shows the card 500px
-     wide. */
-  .route { margin-top: auto; margin-bottom: 42px; position: relative; display: flex; justify-content: space-between; list-style: none; }
-  .route::before { content: ''; position: absolute; left: 8px; right: 8px; top: 7px; height: 2px; background: #4a4f57; }
-  .route li { position: relative; width: 16px; height: 16px; }
-  .stop { display: block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #4a4f57; background: #f7f7f5; }
-  .label { position: absolute; left: 50%; transform: translateX(-50%); top: 30px; font-family: 'Plex Mono', monospace; font-size: 26px; color: #4a4f57; white-space: nowrap; }
-  .route li:nth-child(even) .label { top: auto; bottom: 30px; }
-  .route li:first-child .label { left: 0; transform: none; }
-  .route li:last-child .label { left: auto; right: 0; transform: none; color: #15171a; }
-  .route li:last-child .stop { border-color: #1238b0; background: #1238b0; }
+  /* The foot, under a hairline in the mono of the mark: the proof in ink
+     on the left, the email a step quieter on the right. Not blue, since
+     nothing on an image can be clicked. 26px is about 11px when a preview
+     shows the card 500px wide. */
+  .foot { margin-top: auto; padding-top: 28px; border-top: 2px solid #dcdbd5; display: flex; justify-content: space-between; font-family: 'Plex Mono', monospace; font-size: 26px; color: #15171a; }
+  .foot span:last-child { color: #4a4f57; }
 </style>
 </head>
 <body>
@@ -44,16 +37,10 @@
     </p>
     <h1>Mev Causevic</h1>
     <p class="lead">Software engineering intern at Truckstop.<br>Looking for a new grad backend or full-stack role starting&nbsp;early&nbsp;2027, anywhere&nbsp;in&nbsp;the&nbsp;US.</p>
-    <ol class="route">
-      <li><span class="stop"></span><span class="label">Salesforce</span></li>
-      <li><span class="stop"></span><span class="label">database</span></li>
-      <li><span class="stop"></span><span class="label">producer</span></li>
-      <li><span class="stop"></span><span class="label">Kafka</span></li>
-      <li><span class="stop"></span><span class="label">consumer</span></li>
-      <li><span class="stop"></span><span class="label">database</span></li>
-      <li><span class="stop"></span><span class="label">GraphQL</span></li>
-      <li><span class="stop"></span><span class="label">Angular</span></li>
-    </ol>
+    <p class="foot">
+      <span>Shipped a feature to production end to end.</span>
+      <span>mev@mevcaus.dev</span>
+    </p>
   </div>
 </body>
 </html>
