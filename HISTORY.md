@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 311 · Dec 15, 11:11 PM · `408d889`
+
+The 404 page lists the posts by title under a Writing label, with Home and the email above.
+
+[Open this version live](https://b06095d8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2311-408d889/desktop.jpg" width="480" alt="Cycle 311 desktop, full page"> <img src="history/2026-12-15-2311-408d889/mobile.jpg" width="195" alt="Cycle 311 mobile, top of page">
+
+
 ## Cycle 310 · Dec 15, 11:04 PM · `1e329ea`
 
 The hero and Contact list Resume (PDF), GitHub, and LinkedIn in the same order, from one list.
