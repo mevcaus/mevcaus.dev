@@ -67,8 +67,9 @@ function CopyButton({ text, what, copiedMessage, shownIn }: CopyButtonProps) {
   };
 
   // "Failed", not "Copy failed": it replaces the word "Copy" that was just
-  // clicked, and it fits the room kept for "Copied", so nothing beside it
-  // moves. The text is selected instead, and the status line says so.
+  // clicked, and it's no wider than "Copied", so a failure moves the links
+  // beside it no further than a success does. The text is selected instead,
+  // and the status line says so.
   const label = { idle: 'Copy', copied: 'Copied', failed: 'Failed' }[state];
   // A live region speaks only when its text changes, so a second copy within
   // 2 seconds adds or drops a trailing no-break space to be heard again.

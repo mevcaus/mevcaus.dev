@@ -961,13 +961,14 @@ try {
     await clip.close();
   });
 
-  // When the clipboard refuses, the hero's Copy says "Failed" in the room
-  // kept for "Copied", so Resume and the links beside it don't move. In the
-  // hero and in Contact, the address is then selected, so Ctrl+C copies it
-  // as plain text (checked by pressing it), and the status says the address.
-  await test('a failed copy selects the address without moving the hero row', async () => {
+  // When the clipboard refuses, Copy says "Failed". In the hero and in
+  // Contact, the address is then selected, so Ctrl+C copies it as plain
+  // text (checked by pressing it), and the status says the address. At
+  // 861px, the narrowest width with two columns, the wider word must not
+  // wrap the hero's row (the links move over, but stay on its line).
+  await test('a failed copy selects the address', async () => {
     const denied = await browser.newContext({
-      viewport: { width: 1440, height: 900 },
+      viewport: { width: 861, height: 900 },
       permissions: ['clipboard-read', 'clipboard-write'],
     });
     await denied.addInitScript(() => {
@@ -1004,10 +1005,33 @@ try {
       expect(!types.includes('text/html'), `${place}: Ctrl+C copied ${types.join(', ')}`);
       if (place === '.hero-email') {
         const after = await resume.boundingBox();
-        expect(before?.x === after?.x && before?.y === after?.y, `Resume moved from ${JSON.stringify(before)} to ${JSON.stringify(after)}`);
+        expect(before?.y === after?.y, `Resume wrapped from y ${before?.y} to y ${after?.y}`);
       }
     }
     await denied.close();
+  });
+
+  // The hero's one row of actions: Copy sits 12px from the email button, so
+  // it reads as part of it, and the links after it are the row's usual 24px
+  // apart. Room kept for "Copied" once made the gap after Copy 42px.
+  await test("the hero's actions are 12px, then 24px apart", async () => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+    await waitForReact(page);
+    const boxes = await page
+      .locator('.hero-actions a, .hero-actions button.js-only')
+      .evaluateAll((els) => els.map((el) => {
+        const { left, right } = el.getBoundingClientRect();
+        return { name: el.textContent?.trim() ?? '', left, right };
+      }));
+    expect(boxes.length === 5, `found ${boxes.length} actions in the hero, not 5`);
+    boxes.slice(1).forEach((box, i) => {
+      const gap = box.left - boxes[i].right;
+      const want = i === 0 ? 12 : 24;
+      expect(Math.abs(gap - want) < 0.5, `${gap}px between "${boxes[i].name}" and "${box.name}", not ${want}px`);
+    });
+    await context.close();
   });
 
   // A rule in _redirects breaks with no error when its target goes away
