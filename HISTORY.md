@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 278 · Dec 15, 7:03 PM · `1247f37`
+
+A switch in the code adds a Live demo link to JavaDropbox when its demo is back up; it is off, so nothing visible changed.
+
+[Open this version live](https://5d5192c8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1903-1247f37/desktop.jpg" width="480" alt="Cycle 278 desktop, full page"> <img src="history/2026-12-15-1903-1247f37/mobile.jpg" width="195" alt="Cycle 278 mobile, top of page">
+
+
+## Cycle 277 · Dec 15, 7:00 PM · `8a3b265`
+
+The support assistant names its vector store and says how Mev checked the ticket scrub.
+
+[Open this version live](https://9555d69e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1900-8a3b265/desktop.jpg" width="480" alt="Cycle 277 desktop, full page"> <img src="history/2026-12-15-1900-8a3b265/mobile.jpg" width="195" alt="Cycle 277 mobile, top of page">
+
+
 ## Cycle 276 · Dec 15, 6:56 PM · `f0d2aac`
 
 The encore entry leads with Go and about 300 listings and gives the reasons for its 30 second jittered polling and for alerting on variants that don't track stock.

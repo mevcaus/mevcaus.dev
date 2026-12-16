@@ -2188,3 +2188,19 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent): depth 6, copy 6 for the first version, craft 8, accessibility 8, code 8, "ship after small fixes"; no invented facts, no dashes. Adopted before commit: the first check sentence said "Python", "scrub", and "other personal info" twice in one bullet (now the shorter sentence above); "its knowledge base" in the refresh bullet clashed with the new name. Not taken: changing "addresses" to "emails" (Mev's own word; the reviewer couldn't tell email from street addresses, and either reads fine). Noted: an engineer will ask what the check found; only Mev can say.
 - Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; the entry at 1440 and 390 in both themes; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
 - Next: the JavaDropbox live demo switch (question 16).
+
+## Cycle 278 · 2026-12-15 19:02 · a switch for the JavaDropbox demo link
+
+- Item: backlog 1, the live demo switch (question 16, answered Dec 15: don't link javadropbox.mevcaus.dev now, but add one flag that turns on a "Live demo" link). Commit `1247f37` on `loop`. GitHub's `check` passed on `8a3b265` (Cycle 277).
+- `projects.ts`: `JAVADROPBOX_DEMO_UP` (typed `boolean`, so either value type checks and lints) and `JAVADROPBOX_DEMO`; when the flag is true, "Live demo" leads the entry's links, before the write-up and "Code on GitHub". It ships as false. For Mev: flip that one line to `true` when the demo is back up.
+- Proved: built once with the flag on (the prerendered `/` has `<a class="text-link" href="https://javadropbox.mevcaus.dev">Live demo</a>`), then off (no mention of the host in `build/index.html`). No visible change, so no reviewer.
+- Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
+- Next: a real 404 (question 18).
+
+## Cycle 279 · 2026-12-15 19:05 · two stale comments in Projects
+
+- Started at 19:03 on backlog 1, a real 404 (question 18). Reading it through showed it needs two cycles: `NotFound` prints the requested path, so a prerendered `404.html` would mismatch on hydration at every other URL, and the smoke server, `shoot.py`, and the 404 smoke test all assume the SPA fallback. Wrote the two-piece plan into the backlog item and took a small one instead. Nothing from the 404 work was committed.
+- Item: stale comments in Projects (from the Cycle 265 critique). Commit `d17d467` on `loop`. GitHub's `check` passed on `1247f37` (Cycle 278).
+- `Projects.css`: the header said the file styles "the honest gap", which `log.css` styles (`.log-note`); it now lists what the file does style (summary, diagram, decisions, figure, links). `Projects.tsx`: `Source`'s comment said it names and links a public repo in the left column; it now says it's a linked repo or a short note, in the left column on wide screens and under the name on phones.
+- No visible change, so no reviewer. Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
+- Next: the real 404, piece (a), as a full cycle at the start of a run.
