@@ -69,6 +69,14 @@
   color: var(--text-3);
 }
 
+/* Stack items never break inside (stackList.ts), unless one is wider than
+   the whole line, as "Go (standard library only)" is with large text on a
+   280px screen. break-word, not anywhere, so it never changes a column's
+   minimum width. */
+.log-stack {
+  overflow-wrap: break-word;
+}
+
 .log-meta {
   text-wrap: balance;
 }
