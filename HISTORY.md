@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 307 · Dec 15, 10:23 PM · `8e4c3a0`
+
+Each post page shows its description under the title, so the JavaDropbox post says up front that the database decides since December.
+
+[Open this version live](https://6d0ce7df.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2223-8e4c3a0/desktop.jpg" width="480" alt="Cycle 307 desktop, full page"> <img src="history/2026-12-15-2223-8e4c3a0/mobile.jpg" width="195" alt="Cycle 307 mobile, top of page">
+
+
 ## Cycle 306 · Dec 15, 10:17 PM · `ddafda2`
 
 In the Truckstop post the load board drawing now comes after the join story instead of before it, like the Work entry.
