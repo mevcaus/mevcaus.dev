@@ -5,6 +5,7 @@
 // build/index.html (the home page) is also the fallback for any other route.
 // The root carries data-path, and an inline script in index.html empties it
 // when the path doesn't match, so the app renders that route from scratch.
+// build/404.html is the not found page, kept out of search.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { Writable } from 'node:stream';
@@ -25,7 +26,7 @@ const ROOT = '<div id="root"></div>';
 
 // Mirrors the Page interface in src/entry-server.tsx, which this Node-only
 // type check can't import (it's built for the browser).
-/** @typedef {{ url: string, file: string, title: string, description?: string, type?: 'article', lazy?: string }} Page */
+/** @typedef {{ url: string, file: string, title: string, description?: string, type?: 'article', lazy?: string, noindex?: boolean }} Page */
 /** @typedef {Record<string, { file: string, css?: string[], assets?: string[], imports?: string[], isEntry?: boolean }>} Manifest */
 
 /** @param {string} text */
@@ -34,21 +35,40 @@ function escapeHtml(text) {
 }
 
 /**
- * Replaces one tag's text. Fails loudly unless index.html has exactly one
- * match, so a missing or duplicated tag can't keep the home page's value.
+ * Fails loudly unless index.html has exactly one match, so a missing or
+ * duplicated tag can't keep the home page's value.
+ * @param {string} html @param {RegExp} pattern
+ */
+function expectOnce(html, pattern) {
+  const count = html.match(new RegExp(pattern, 'g'))?.length ?? 0;
+  if (count !== 1) throw new Error(`${pattern} matched ${count} times in index.html`);
+}
+
+/**
+ * Replaces the text between a pattern's two groups, which must match once.
  * @param {string} html @param {RegExp} pattern @param {string} value
  */
 function replaceOnce(html, pattern, value) {
-  const count = html.match(new RegExp(pattern, 'g'))?.length ?? 0;
-  if (count !== 1) throw new Error(`${pattern} matched ${count} times in index.html`);
+  expectOnce(html, pattern);
   // A function, so "$&" or "$1" in the value is never read as a pattern.
   return html.replace(pattern, (_, before, after) => before + escapeHtml(value) + after);
 }
 
+/** @param {string} key */
+function metaAttr(key) {
+  return key.startsWith('og:') ? 'property' : 'name';
+}
+
 /** @param {string} html @param {string} key @param {string} value */
 function setMeta(html, key, value) {
-  const attr = key.startsWith('og:') ? 'property' : 'name';
-  return replaceOnce(html, new RegExp(`(<meta\\s+${attr}="${key}"\\s+content=")[^"]*(")`), value);
+  return replaceOnce(html, new RegExp(`(<meta\\s+${metaAttr(key)}="${key}"\\s+content=")[^"]*(")`), value);
+}
+
+/** Removes one meta tag and the line it's on. @param {string} html @param {string} key */
+function dropMeta(html, key) {
+  const pattern = new RegExp(`\\n[ \\t]*<meta\\s+${metaAttr(key)}="${key}"\\s+content="[^"]*"\\s*/?>`);
+  expectOnce(html, pattern);
+  return html.replace(pattern, '');
 }
 
 /**
@@ -109,7 +129,7 @@ function pageHtml(template, page, app, manifest) {
   let html = replaceOnce(template, /(<title>)[^<]*(<\/title>)/, page.title);
   for (const key of ['og:title', 'twitter:title']) html = setMeta(html, key, page.title);
   const url = SITE_URL + (page.url === '/' ? '' : page.url);
-  html = setMeta(html, 'og:url', url);
+  html = page.noindex ? dropMeta(html, 'og:url') : setMeta(html, 'og:url', url);
   html = setMeta(html, 'og:type', page.type ?? 'website');
   if (page.description) {
     for (const key of ['description', 'og:description', 'twitter:description']) {
@@ -117,23 +137,26 @@ function pageHtml(template, page, app, manifest) {
     }
   }
   // One address per page, whatever query string or trailing slash it came by.
-  const links = [`<link rel="canonical" href="${escapeHtml(url)}">`];
+  // A page with no address of its own asks search engines to skip it instead.
+  const headTags = page.noindex
+    ? ['<meta name="robots" content="noindex">']
+    : [`<link rel="canonical" href="${escapeHtml(url)}">`];
   // The body and heading fonts are only found once the CSS is parsed, so the
   // first screen could paint in a fallback font and then swap. Ask for them
   // up front. Mono (dates and labels) waits for the CSS: on a 1.6 Mbps link
   // with 150 ms latency, preloading it too moved first paint from about 844
   // to 904 ms, and its late swap shifts the layout by under 0.001 (CLS).
   for (const font of bodyFonts(manifest)) {
-    links.push(`<link rel="preload" href="/${font}" as="font" type="font/woff2" crossorigin>`);
+    headTags.push(`<link rel="preload" href="/${font}" as="font" type="font/woff2" crossorigin>`);
   }
   if (page.lazy) {
     // Without these the page would paint unstyled until its chunk loads.
     for (const chunk of chunksFor(manifest, page.lazy)) {
-      for (const css of chunk.css ?? []) links.push(`<link rel="stylesheet" href="/${css}">`);
-      links.push(`<link rel="modulepreload" href="/${chunk.file}">`);
+      for (const css of chunk.css ?? []) headTags.push(`<link rel="stylesheet" href="/${css}">`);
+      headTags.push(`<link rel="modulepreload" href="/${chunk.file}">`);
     }
   }
-  html = html.replace('</head>', () => `${links.join('\n    ')}\n  </head>`);
+  html = html.replace('</head>', () => `${headTags.join('\n    ')}\n  </head>`);
   if (!html.includes(ROOT)) throw new Error(`${ROOT} not found in index.html`);
   return html.replace(ROOT, () => `<div id="root" data-path="${page.url}">${app}</div>`);
 }

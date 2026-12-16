@@ -29,6 +29,9 @@ export interface Page {
   type?: 'article';
   // The lazy route's source file, so its CSS can load with the page.
   lazy?: string;
+  // Kept out of search, with no canonical link or og:url: it's served at
+  // whatever path wasn't found, not at an address of its own.
+  noindex?: boolean;
 }
 
 export const PAGES: readonly Page[] = [
@@ -49,4 +52,7 @@ export const PAGES: readonly Page[] = [
     type: 'article' as const,
     lazy: 'src/sections/WritingPost.tsx',
   })),
+  // Only /404 reaches it for now: _redirects still sends unknown paths to
+  // index.html.
+  { url: '/404', file: '404.html', title: pageTitle('Not found'), noindex: true },
 ];
