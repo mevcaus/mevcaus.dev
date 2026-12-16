@@ -629,10 +629,11 @@ try {
     await page.close();
   });
 
-  // The load board fork is drawn only in the Truckstop post, right after
-  // the story it sums up (the Work entry tells that story in words alone).
-  // check-diagrams.mjs checks its shape; this checks where it's drawn.
-  await test('the load board fork is drawn in the Truckstop post only, after its story', async () => {
+  // The load board fork is drawn only in the Truckstop post, right under
+  // its heading, so a skimmer sees the decision before the story (the Work
+  // entry tells that story in words alone). check-diagrams.mjs checks its
+  // shape; this checks where it's drawn.
+  await test('the load board fork is drawn in the Truckstop post only, right under its heading', async () => {
     const page = await context.newPage();
     await page.goto(origin);
     const onHome = await page.locator('main svg.diagram').count();
@@ -646,14 +647,15 @@ try {
       return {
         heading: Boolean(heading),
         count: diagrams.length,
-        follows: diagrams.every(
-          (svg) => heading && heading.compareDocumentPosition(svg) & Node.DOCUMENT_POSITION_FOLLOWING,
+        under: Boolean(
+          heading?.nextElementSibling?.matches('svg.diagram') ||
+            heading?.nextElementSibling?.querySelector('svg.diagram'),
         ),
       };
     });
     expect(found.heading, 'the post has no "The join we didn\'t ship" heading');
     expect(found.count === 1, `the post draws ${found.count} diagram(s), not 1`);
-    expect(found.follows, 'the diagram comes before its story');
+    expect(found.under, 'the diagram isn\'t the first thing under "The join we didn\'t ship"');
     await page.close();
   });
 
