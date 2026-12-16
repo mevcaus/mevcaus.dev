@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 361 · Dec 16, 5:59 AM · `e46932d`
+
+The hero's Copy link sits 12px from the email button and the links after it are 24px apart, instead of 8px then 42px.
+
+[Open this version live](https://3f0d6e4b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0559-e46932d/desktop.jpg" width="480" alt="Cycle 361 desktop, full page"> <img src="history/2026-12-16-0559-e46932d/mobile.jpg" width="195" alt="Cycle 361 mobile, top of page">
+
+
 ## Cycle 360 · Dec 16, 5:43 AM · `6878b56`
 
 encore's last bullet says what its 15-second tools do (check a listing every 15 seconds), and its rebuild note names self-serve, the deploys, and the backups in its first sentence.
