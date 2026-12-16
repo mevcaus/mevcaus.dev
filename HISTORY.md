@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 276 · Dec 15, 6:56 PM · `f0d2aac`
+
+The encore entry leads with Go and about 300 listings and gives the reasons for its 30 second jittered polling and for alerting on variants that don't track stock.
+
+[Open this version live](https://d4fbeb4f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1856-f0d2aac/desktop.jpg" width="480" alt="Cycle 276 desktop, full page"> <img src="history/2026-12-15-1856-f0d2aac/mobile.jpg" width="195" alt="Cycle 276 mobile, top of page">
+
+
 ## Cycle 275 · Dec 15, 6:50 PM · `5e6183f`
 
 The Truckstop post gains a Database first section (the rollout order and the null default) and says the languages came fast while the large codebase is the hard part.

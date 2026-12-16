@@ -7,6 +7,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 30. **What you'd change in JavaDropbox now (optional).** Cycle 274 rewrote the JavaDropbox entry from your December design (question 23). Its old "What I'd change" named the N+1 and the orphaned rows, which you've fixed, so the line is gone for now, since the loop can't read your repo to find a current gap. Every other project has one, and engineers like them. One line on what you'd still change or haven't finished (for example something in the README's roadmap) would bring it back. The Contact link that used to say "what I'd change in JavaDropbox" now says "why JavaDropbox moved its source of truth": if you'd rather not be asked that, say so.
    Answer:
 
+31. **encore and Shopify webhooks (optional).** Cycle 276 put your reason for polling on the site: "I'd have made it event driven, but Shopify doesn't send me an event for these changes." Engineers know Shopify has webhooks (for example `products/update`), so a reviewer expects the question "why not webhooks?" Is the reason that webhooks only go to the store's own apps, and these are stores you don't own? If so, the loop can say that in one clause. If it's something else, say what.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
