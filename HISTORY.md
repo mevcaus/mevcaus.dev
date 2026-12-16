@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 380 · Dec 16, 10:01 AM · `5a74475`
+
+No visible change: the home page's CSS comments are trimmed to the constraints a maintainer needs, and the built CSS is byte-identical.
+
+[Open this version live](https://0571045a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1001-5a74475/desktop.jpg" width="480" alt="Cycle 380 desktop, full page"> <img src="history/2026-12-16-1001-5a74475/mobile.jpg" width="195" alt="Cycle 380 mobile, top of page">
+
+
 ## Cycle 379 · Dec 16, 9:55 AM · `c0c2fd0`
 
 encore's rebuild note now gives the reason first (built for one Discord server), then the self-serve rebuild, then the deploys and backups still being added.

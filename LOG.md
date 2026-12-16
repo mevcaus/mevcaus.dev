@@ -3020,3 +3020,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent, a senior engineer and a recruiter): 10-second 9, depth 8, taste 8, copy 8, craft 9, accessibility 8, performance 8, code 9, reach-out 8; "clearly better". Must fix, taken: my first version said "The rebuild also adds" (present tense for unfinished work, so the backups could read as done); now "I'm also adding". Also taken: "I built it" instead of the passive "It was built", to match the entry's "I run", "I added", "I poll".
 - Verified: lint, typecheck, build, unit tests (59) and smoke pass with no warnings, no console errors; screenshots of / at 1440 and 390 in both themes, crops of the note. Dash check clean.
 - Next: backlog 28, the home page's CSS comments (engineering; 377 was an audit, 378 and 379 visible).
+
+## Cycle 380 · 2026-12-16 09:56 · the home page's CSS comments, trimmed
+
+- Item: backlog 28, first area (the Cycle 378 critique: comments that explain one margin in full sentences can read as AI-assisted to an engineer browsing the repo). Engineering only (378 and 379 were visible). Commit `5a74475` on `loop`.
+- `Hero.css`, `Work.css`, `Projects.css`, `log.css`, `section.css`: 59 lines out, 30 in. Cut comments that restate the code or narrate a taste choice (the proof's extra space, the ask in ink, the margin under the ask, a balanced label). Kept and shortened the ones a maintainer could break without: the hero's three-class selector and load order, why the hero has no bottom padding, Copy saving no room for "Copied", the phone row split, the `:where` cap at 860px, the 44px link boxes, the proof link's 2ch for its parens (newly said).
+- The built CSS is byte-identical before and after (md5 of all three CSS files), and nothing else changed, so Cycle 379's screenshots stand for this entry.
+- Review (fresh agent, a senior engineer browsing the repo): code quality 6 before, 8 after. Must fix, taken: the project bullets' comment had lost its link to tokens.css (`--stroke`, shared with the route and the rail); "rail.css draws the line and stops" read as a verb. Also taken: the hero comment no longer counts the links, the 2ch note, one-line write-up links stay 44px, and three more cuts (a comment restating `text-wrap: balance`, a taste note in Projects.css, half a `.section-more` comment).
+- Verified: lint, typecheck, build pass with no warnings. Dash check clean.
+- Next: something visible (1 in 4); backlog 28 continues later with WritingPost.css (103 comment lines), tokens.css, RouteLine.css, and rail.css.
