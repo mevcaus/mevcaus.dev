@@ -629,6 +629,77 @@ try {
     await page.close();
   });
 
+  // The load board fork is drawn only in the Truckstop post, right after
+  // the story it sums up (the Work entry tells that story in words alone).
+  // check-diagrams.mjs checks its shape; this checks where it's drawn.
+  await test('the load board fork is drawn in the Truckstop post only, after its story', async () => {
+    const page = await context.newPage();
+    await page.goto(origin);
+    const onHome = await page.locator('main svg.diagram').count();
+    expect(onHome === 0, `the home page draws ${onHome} diagram(s)`);
+    await page.goto(`${origin}/writing/shipping-a-feature-end-to-end`);
+    const found = await page.evaluate(() => {
+      const heading = [...document.querySelectorAll('main h2')].find(
+        (h) => h.textContent === "The join we didn't ship",
+      );
+      const diagrams = [...document.querySelectorAll('main svg.diagram')];
+      return {
+        heading: Boolean(heading),
+        count: diagrams.length,
+        follows: diagrams.every(
+          (svg) => heading && heading.compareDocumentPosition(svg) & Node.DOCUMENT_POSITION_FOLLOWING,
+        ),
+      };
+    });
+    expect(found.heading, 'the post has no "The join we didn\'t ship" heading');
+    expect(found.count === 1, `the post draws ${found.count} diagram(s), not 1`);
+    expect(found.follows, 'the diagram comes before its story');
+    await page.close();
+  });
+
+  // Each line of a project's left column (the source, then the proof) is
+  // meant to fit one line of the 200px column. GoProxy's proof is 25
+  // characters, which fill it exactly in a browser that rounds Plex Mono to
+  // 8px a character (GitHub's headless shell), so this catches a longer one
+  // there. Measured once Plex Mono has loaded: the fallback is narrower.
+  await test("each line of a project's left column fits on one line", async () => {
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(origin);
+    await page.evaluate(() => document.fonts.ready);
+    const loaded = await page.evaluate(() => document.fonts.check('13px "IBM Plex Mono"'));
+    expect(loaded, 'IBM Plex Mono never loaded');
+    const lines = page.locator('#projects .log-meta p');
+    const count = await lines.count();
+    expect(count > 0, 'no left column lines in Projects');
+    const misfits = await lines.evaluateAll((elements) =>
+      elements.flatMap((line) => {
+        // Only the text that shows: a repo's " on GitHub" is for screen
+        // readers, and runs outside its 1px box.
+        const tops = new Set();
+        let right = 0;
+        let shown = '';
+        const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (node.parentElement?.closest('.visually-hidden')) continue;
+          shown += node.textContent;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          for (const rect of range.getClientRects()) {
+            tops.add(Math.round(rect.top));
+            right = Math.max(right, rect.right);
+          }
+        }
+        const over = right - line.getBoundingClientRect().right;
+        if (tops.size > 1) return [`"${shown}" wraps to ${tops.size} lines`];
+        if (over > 0.5) return [`"${shown}" runs ${over.toFixed(1)}px past its column`];
+        return [];
+      }),
+    );
+    expect(misfits.length === 0, misfits.join(', '));
+    await page.close();
+  });
+
   // The header's mark hides its text at 640px and below, and a post's byline
   // shows only there. The two breakpoints live in two CSS files, so check a
   // post names its author exactly once on each side of them. The home page's mark
