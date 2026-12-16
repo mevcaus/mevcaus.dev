@@ -2065,3 +2065,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Proved: with the Tab listener broken the test fails ("still not a stop after Tab"), and with the focus guard removed it fails ("the focused block lost its stop"); restored, it passes. Passed with the sandbox's Chromium (four runs) and with the unwrapped headless shell GitHub uses (a temporary copy of `smoke.mjs`, deleted).
 - No visible change, so no reviewer. Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
 - Next: the same hook's `slug` dependency, which the "Read next" link exercises (WritingPost stays mounted from one post to the next).
+
+## Cycle 264 · 2026-12-15 17:40 · code block stops: "Read next" is tested
+
+- Item: the rest of backlog 23: "Read next" moves from one post to the next without unmounting `WritingPost`, so `useScrollStops` has to re-run for the new post's blocks (its `slug` dependency), and nothing tested that. Commit `6efa948` on `loop`. GitHub's `check` passed on `cbc9636` (Cycle 263).
+- `scripts/smoke.mjs`: a new test at 390px opens each post, follows its "Read next" link, waits for the new h1, and, when the post it lands on has code, checks no block scrolls or is a stop at default size. Blocks rendered in the browser arrive from Shiki as stops, so this fails if the hook doesn't re-run. It fails its own run if no "Read next" leads to a post with code, so it can't pass by checking nothing.
+- Proved: with `page` dropped from the hook's dependency list, it fails (the Truckstop post to the JavaDropbox post: all four blocks still stops); restored, it passes, with the sandbox's Chromium and with the unwrapped headless shell GitHub uses (temporary copy, deleted).
+- No visible change, so no reviewer. Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
+- Next: a critique of the Projects section (most backlog items wait on Mev, and several "only if a later look agrees" items are in Projects).

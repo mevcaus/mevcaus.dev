@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 264 · Dec 15, 5:43 PM · `6efa948`
+
+The smoke test now follows Read next from one post to the next and checks the new post's code blocks are tab stops only when they scroll (no visible change).
+
+[Open this version live](https://38d452b6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1743-6efa948/desktop.jpg" width="480" alt="Cycle 264 desktop, full page"> <img src="history/2026-12-15-1743-6efa948/mobile.jpg" width="195" alt="Cycle 264 mobile, top of page">
+
+
 ## Cycle 263 · Dec 15, 5:39 PM · `cbc9636`
 
 The smoke test now checks that a code block which starts to scroll without changing size becomes a tab stop on the next Tab, and that a focused block keeps its stop (no visible change).
