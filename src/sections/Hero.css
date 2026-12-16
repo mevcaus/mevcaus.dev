@@ -17,11 +17,15 @@
   margin-bottom: var(--space-24);
 }
 
-/* The same measure as the log text below, so on tablets, where both start
-   at the text edge, they end on the same line too. */
-.hero-lead,
-.hero-proof {
-  max-width: var(--log-body);
+/* Each hero row is a log row (log.css): a mono label in the left
+   column, the text in the right, like every entry below. No hairline
+   between the two rows, since they're one introduction. The grid lines
+   each label up with its row's first line. Three classes, so this beats
+   log.css's .log-row + .log-row whatever order the stylesheets load in. */
+.log-row.hero-row + .hero-row {
+  margin-top: var(--space-24);
+  border-top: 0;
+  padding-top: 0;
 }
 
 .hero-lead {
@@ -29,10 +33,15 @@
   line-height: 1.5;
 }
 
-/* With the step down in size, a little more space sets the lead (who I am,
-   what I want) apart from the proof under it. */
+/* With the step down in size, a little more space sets the lead (who I am)
+   apart from the proof under it. */
 .hero-proof {
   margin-top: var(--space-24);
+}
+
+/* The ask reads in ink at body size, as the row's one line. */
+.hero-ask {
+  color: var(--text);
 }
 
 .hero-actions {
@@ -40,7 +49,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-12) var(--space-16);
-  margin-top: var(--space-32);
+  /* Close under the ask, so the ask and the email read as one unit. */
+  margin-top: var(--space-16);
 }
 
 /* The email and its Copy link, closer to each other than to the rest.
@@ -67,7 +77,8 @@
 
   /* On phones the size step is enough, and the buttons need the room to
      stay on the first screen. */
-  .hero-proof {
+  .hero-proof,
+  .log-row.hero-row + .hero-row {
     margin-top: var(--space-16);
   }
 
@@ -75,5 +86,13 @@
      together on the next one wherever the row would wrap. */
   .hero-email {
     flex-basis: 100%;
+  }
+}
+
+/* Where the log stacks (log.css, 860px and below), a label sits right on
+   its text, without the 4px entries use under their titles. */
+@media (max-width: 860px) {
+  .hero-row .log-meta {
+    margin-top: 0;
   }
 }
