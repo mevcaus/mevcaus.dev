@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 319 · Dec 16, 12:17 AM · `1c850ca`
+
+In Work, the reason every database got the phone field first is now part of the same sentence, and the support assistant's model name wraps without leaving a gap on phones.
+
+[Open this version live](https://e2837254.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0017-1c850ca/desktop.jpg" width="480" alt="Cycle 319 desktop, full page"> <img src="history/2026-12-16-0017-1c850ca/mobile.jpg" width="195" alt="Cycle 319 mobile, top of page">
+
+
 ## Cycle 318 · Dec 16, 12:08 AM · `5a2bc15`
 
 The hero says I learned .NET and Angular on the job and ends on the shipped feature, and encore's stock-tracking bullet is tighter.
