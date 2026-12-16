@@ -2204,3 +2204,16 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - `Projects.css`: the header said the file styles "the honest gap", which `log.css` styles (`.log-note`); it now lists what the file does style (summary, diagram, decisions, figure, links). `Projects.tsx`: `Source`'s comment said it names and links a public repo in the left column; it now says it's a linked repo or a short note, in the left column on wide screens and under the name on phones.
 - No visible change, so no reviewer. Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
 - Next: the real 404, piece (a), as a full cycle at the start of a run.
+
+## Cycle 280 · 2026-12-15 19:07 · the last two diagram descriptions
+
+- Item: project diagram descriptions that repeat the text beside them (from the Cycle 265 critique; Cycles 274 and 276 did JavaDropbox and encore). Commit `f844c79` on `loop`. GitHub's `check` passed on `d17d467` (Cycle 279).
+- `diagrams.ts`: GoProxy's description ("A client sends requests to GoProxy, which spreads them across health checked backends...") repeated the summary right before it, so it went and the drawing is `aria-hidden`, with a comment saying why. The support assistant's kept only what no text says: "A question goes to Claude Sonnet 5, which answers from the vector store." (the bullets after it cover the scrub and the weekly refresh; a comment says so). Every project diagram now follows `DiagramSpec`'s own rule.
+- Checked in the built `/`: the GoProxy SVG is `aria-hidden="true"`, the support assistant's is `role="img"` with the short label. No visible change, so no reviewer.
+- Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
+- Next: the real 404, piece (a).
+
+## Cycle 281 · 2026-12-15 19:09 · the support assistant's stack line (no change)
+
+- Item: "RAG" and "REST API" in the support assistant's stack line read as ideas beside tools (from the Cycle 265 critique). Started 19:08, before the deadline. Closed without a change; nothing pushed to `loop`.
+- The other stack lines already mix in non-tools ("Discord API" in encore's, "standard library only" in GoProxy's), so these two don't stand out. "RAG" is the keyword a recruiter searches for, and "REST API" names how the weekly refresh writes to the vector store (Cycle 277). Cutting either trades a skimmer's keyword for a tidier line.

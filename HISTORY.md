@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 279 · Dec 15, 7:05 PM · `d17d467`
+
+Two stale code comments in Projects now say what the code does; nothing visible changed.
+
+[Open this version live](https://76b0096f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1905-d17d467/desktop.jpg" width="480" alt="Cycle 279 desktop, full page"> <img src="history/2026-12-15-1905-d17d467/mobile.jpg" width="195" alt="Cycle 279 mobile, top of page">
+
+
 ## Cycle 278 · Dec 15, 7:03 PM · `1247f37`
 
 A switch in the code adds a Live demo link to JavaDropbox when its demo is back up; it is off, so nothing visible changed.
