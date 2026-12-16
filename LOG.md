@@ -3128,3 +3128,13 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint, typecheck, build, unit tests (59) and smoke pass with no warnings, no console errors; screenshots of /, /writing, the Truckstop post, and a missing page at 1440 and 390 in both themes, a crop of the Work entry. Dash check clean.
 - GitHub's `check` passed on `c4b17cd` (Cycle 391).
 - Next: Cycle 392, the 404 email's subject.
+
+## Cycle 392 · 2026-12-16 11:58 · the 404 email names the broken link
+
+- Item: from the Cycle 391 review: the 404 page now says "email me and I'll fix it", so its email link prefills the subject. Commit `e0f92e0` on `loop`.
+- `NotFound.tsx`: the link is `mailto:mev@mevcaus.dev?subject=Broken link on mevcaus.dev: /the-path` (encodeURIComponent, so spaces are %20 and a path can't add `cc=` or `body=`). The path is the raw one from the URL, still encoded, so it's the exact link to fix and can't carry a line break or a direction override. 404.html is one file for every path, so before hydration the subject leaves the path out and the first client render matches it. The visible page is unchanged.
+- `smoke.mjs`: the 404 test compares the raw href after hydration (so a subject encoded with + fails), and the before-the-JS test checks the prerendered href has no path.
+- Review (fresh agent, as an engineer reading the code): craft 9, accessibility 9, code 8; "better", no must-fix. Taken: the raw href comparison (the first version parsed the subject with `URL`, which reads + as a space), the raw path instead of the decoded one (`/a%2Fb%3Fc` decoded to the wrong link, and `%0D%0A` became a real line break), the pre-JS check, and one subject string instead of two. Not taken: a query or hash in the broken link isn't reported (the router's path has neither).
+- Verified: lint, typecheck, build, unit tests (59) and smoke pass with no warnings, no console errors; screenshots of / and a missing page at 1440 and 390 in both themes. Dash check clean.
+- GitHub's `check` passed on `e0f92e0` (Cycle 392).
+- Next: Cycle 393, backlog 28 (the rest of WritingPost.css's comments; an engineering cycle is due after three visible ones).

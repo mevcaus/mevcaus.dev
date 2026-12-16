@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 392 · Dec 16, 11:58 AM · `e0f92e0`
+
+The 404 page's email link fills in a subject naming the broken path, so reporting a bad link takes one tap.
+
+[Open this version live](https://942b918e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1158-e0f92e0/desktop.jpg" width="480" alt="Cycle 392 desktop, full page"> <img src="history/2026-12-16-1158-e0f92e0/mobile.jpg" width="195" alt="Cycle 392 mobile, top of page">
+
+
 ## Cycle 391 · Dec 16, 11:51 AM · `c4b17cd`
 
 The rollout story now says a transaction fails when it writes a field the database doesn't have yet, and the 404 page offers to fix a broken link instead of a joke.
