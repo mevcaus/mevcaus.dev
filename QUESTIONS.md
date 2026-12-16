@@ -13,6 +13,15 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 32. **GoProxy: why an RWMutex for the alive flag? (optional)** Your README says the counters are `sync/atomic` because "a mutex would be overkill for a single counter", and each backend's alive flag sits behind a `sync.RWMutex`. Two reviewers expect an engineer to ask why the flag isn't an `atomic.Bool` too, since it's also one value. If you remember the reason (for example, the flag guards more than one field, or atomic.Bool wasn't in the Go version you started on), one line would turn the question into a strong bullet. If there wasn't one, say so and the loop will leave it.
    Answer:
 
+34. **The Truckstop entry's numbers (optional).** A reviewer said "about 5 merge requests merged" reads small next to the rest of the entry, and "about 6 weeks from when it was introduced" is unclear (introduced to you, or to the team's plan?). Two choices: keep both as they are, or drop the merge request count from the Work entry (it would stay in the post) and say what the 6 weeks ran from (for example "from when I picked it up to production"). Which, and what did the 6 weeks measure?
+   Answer:
+
+35. **What the Boise State job is day to day (optional).** The Work entry for Zone Support Analyst mostly describes the support assistant, which Projects covers too. One plain line on the job itself (what you handle, who for) would let the entry stand on its own. Only what you're OK sharing.
+   Answer:
+
+36. **Would you walk an engineer through encore's code? (optional)** encore's repo is private, so an engineer can't read it. A reviewer suggested the entry say something like "Private repo. Happy to walk you through the code." as a reason to email. Only if you'd actually do that.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
@@ -109,9 +118,4 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
    Answer: (Dec 15, in chat) Use a different screenshot entirely: a mock alert with the encore logo as the bot's avatar and Radiohead's OK Computer as the product. Claude is making it in chat; install it only after Mev approves it (it will be noted here or under "Mev's notes"). The caption must say it's a sample alert, not a real one. Follow-up (Dec 15): Mev saw the draft and named the bot "encore". Install it: the 1336x756 PNG is `assets/encore-alert-mock.png` on this branch, and its source is `assets/encore-alert-mock.html` (render at 668x378, deviceScaleFactor 2). Move the source into the site repo (for example `scripts/encore-alert.html`, beside `encore_alert.py`, the way `og-image.html` sits beside `og_image.py`), replace `public/encore-alert.png`, rerun `scripts/encore_alert.py` (the old `PHONE_CROP` still frames Price, Store, and Stock), and update the alt text and caption to say it's a sample alert with a stand-in listing (the price and store.example.com are made up). The blue "e" avatar is a placeholder: Mev has an encore logo but hasn't sent the file, so swap it in when he does. Keep the `/shop-watch-alert.png` redirect working.
 
 33. **Which stops of the Truckstop route did you write code at? (optional)** A reviewer in Cycle 292 suggested the hero's route line (Salesforce, database, producer, Kafka, consumer, database, GraphQL, Angular) could fill the stops where you wrote code, with a caption like "I wrote code at N of 8", so the site's signature drawing becomes proof of your part. The site already says you shipped it end to end and wrote the SQL. Did you write code at every stop, or which ones? Skip if you'd rather not split it up.
-
-34. **The Truckstop entry's numbers (optional).** A reviewer said "about 5 merge requests merged" reads small next to the rest of the entry, and "about 6 weeks from when it was introduced" is unclear (introduced to you, or to the team's plan?). Two choices: keep both as they are, or drop the merge request count from the Work entry (it would stay in the post) and say what the 6 weeks ran from (for example "from when I picked it up to production"). Which, and what did the 6 weeks measure?
-
-35. **What the Boise State job is day to day (optional).** The Work entry for Zone Support Analyst mostly describes the support assistant, which Projects covers too. One plain line on the job itself (what you handle, who for) would let the entry stand on its own. Only what you're OK sharing.
-
-36. **Would you walk an engineer through encore's code? (optional)** encore's repo is private, so an engineer can't read it. A reviewer suggested the entry say something like "Private repo. Happy to walk you through the code." as a reason to email. Only if you'd actually do that.
+   Answer: (withdrawn in Cycle 297: your Dec 15 note took the route out of the hero, so this no longer applies)

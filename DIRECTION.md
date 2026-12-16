@@ -31,39 +31,22 @@ Looked at samwho.dev (load balancing), healeycodes.com, jim-nielsen.com, brittan
 
 ## The direction: follow the data
 
-Mev's best work is about data moving through systems. One phone field crossing eight stops at Truckstop. Requests spread across servers in GoProxy. Files and metadata kept in two places in JavaDropbox. Shopify listings polled every 30 seconds in encore. 20,000+ tickets scrubbed before indexing. The site should look like it was made by someone who thinks that way: a clean technical document, ink on paper, where the only drawings are thin lines with stops that show how data moves.
+Mev's best work is about data moving through systems. A feature shipped end to end at Truckstop. Requests spread across servers in GoProxy. Files and metadata kept in two places in JavaDropbox. Shopify listings polled every 30 seconds in encore. 20,000+ tickets scrubbed before indexing. The site should look like it was made by someone who thinks that way: a clean technical document, ink on paper, with very few drawings (since Dec 15, only the Truckstop post's route and the load board fork).
 
 Plain, precise, a little schematic. It should read like a good design doc, not a landing page.
 
-### Signature detail: the route line
+### Since Dec 15: the route is the Truckstop post's, not the site's signature
 
-One thin line with small open circles for stops, labeled in mono, tracing the Truckstop feature:
+Mev's Dec 15 note: the stop names (Salesforce, database, producer, Kafka, consumer, GraphQL, Angular) mean nothing outside Truckstop, and repeating them made the work sound small. Done in Cycles 294 to 297:
 
-`Salesforce → database → producer → Kafka → consumer → database → GraphQL → Angular`
+- **Hero:** no route line. It says who Mev is and what he's shipped in names a recruiter knows ("At Truckstop I work across the stack, from Salesforce and Kafka to the Angular UI, and I've shipped a feature to production end to end"). No "eight stops", no "phone field", no support assistant (that lives in Work and Projects).
+- **The route lives only in the Truckstop post** ("Shipping a Feature End to End at Truckstop", `/writing/shipping-a-feature-end-to-end`; the old `/writing/one-field-eight-stops` redirects there). `RouteLine` and `route.ts` stay for it. Work describes the feature once, in one sentence, and keeps the load board decision. The link preview image has no route.
+- **No project diagrams.** The bullets explain each project. The one drawing left is the load board fork (a decision, not a project), in the Work entry and the post: loads with no contact method fork into a dashed branch (hide them, the join, about 200 ms slower) and a solid one ending on the filled dot (kept showing them, fewer than 20 active loads). A dashed line is a path weighed and not taken.
+- **The layout stays:** the log grid, the page rail, and the section stops. The rail now starts at the Work heading's stop and ends on Contact's filled stop. It is static, desktop only (1200px and up); narrower screens keep only the stops beside each heading.
 
-- Drawn by us in SVG or HTML and CSS. Generic labels only (internal info rule).
-- In the hero it stays modest (about 72px tall on desktop) and sits under the text. The sentence about Truckstop carries the proof; the line shows it.
-- On load, one accent dot travels the line once (about 2 seconds) and stops at Angular, which fills in. Nothing loops. With `prefers-reduced-motion`, the dot starts at the end.
-- Desktop: horizontal across the full frame width (up to 976px, not the 680px text column), so eight 13px labels have room. If two labels would touch, alternate them above and below the line. Mobile (960px and below): folded into two rows that turn at the right edge, like a transit map (changed from a vertical list in Cycle 109, which took about 210px and read as a plain list). The hero shows the label as a small mono caption at every width.
-- Caption in mono: "One new field on customer accounts, from Salesforce to the screen." The two numbers (about 6 weeks for the feature, about 5 merge requests merged) are separate facts and go in the Work entry, not the caption.
-- Screen readers get the route as an ordered list, not an unlabeled SVG.
+What carries the "made by a person" feeling now: the log layout and rail, the open-stop bullets, specific decisions in plain first person, and the "What I'd change" notes. Don't bring the route back outside the post without Mev.
 
-### The route is the page, too
-
-The same idea runs down the whole page so it is structure, not decoration. On desktop the left rail carries one continuous 1px `--text-3` line from the hero to the footer, with an open stop at each section heading (Work, Projects, Writing, Contact). The page reads as a route you travel. It is static: no scroll-linked motion. On mobile the rail line is dropped and only the section stops remain, inline with the headings.
-
-### Project diagrams show real structure
-
-No abstract icon set. Each project gets a small labeled diagram of how it actually works, drawn in the same 1.5px line, open stop, and filled dot (about 64px tall, mono labels, every label traced to `src/data/projects.ts`):
-
-- **JavaDropbox:** files on disk and a PostgreSQL metadata table as two parallel lines, the filesystem marked as the source of truth for bytes, PostgreSQL for ownership, versions, and audit.
-- **GoProxy:** client to proxy, splitting to three backends, labeled round robin or least connections, with a health check tick on each backend.
-- **encore:** a poller hitting Shopify listings every 30 seconds with jitter, a change becoming a Discord alert, and the /health endpoint beside it.
-- **Support assistant:** 20,000+ tickets and KB articles, a regex scrub step for personal info, an index, answers. A weekly refresh of the 100 most popular KB articles joins at the index.
-
-Since Cycle 251 the same language draws one decision: with "The join we didn't ship" in the Truckstop entry (under its paragraph since Cycle 258, so the story sets it up; in the post, between the heading and the paragraphs), loads with no contact method fork into a dashed branch (hide them, the join, about 200 ms slower) and a solid one ending on the filled dot (kept showing them, fewer than 20 active loads). A dashed line means a path weighed and not taken; a decision fills the outcome chosen, the way the route fills its last stop, while a project's structure fills its hub. It has no screen reader description, since the paragraph under it says the same.
-
-The favicon is two stops joined by a line, one filled.
+The route itself, as drawn in the post: one thin line with small open circles for stops, labeled in mono, an accent dot that travels once and fills the last stop (it starts at the end under `prefers-reduced-motion`), folded into two rows at 960px and below, and an ordered list for screen readers. The favicon is two stops joined by a line, one filled.
 
 ### Type
 
@@ -109,10 +92,10 @@ Text on a solid accent: `#ffffff` in light (9.5:1), `--bg` in dark (8.2:1). No g
 
 ### Homepage, top to bottom
 
-1. **Hero.** Name. One line on what he builds. The Truckstop proof. What he's looking for. Contact actions. The route line. All of it above the fold at 1440x900. At 390x844 everything except the route line is above the fold.
+1. **Hero.** Name. Who he is and what he's looking for. The Truckstop proof in plain words (no route, no field, since Dec 15). Contact actions. All of it above the fold at 1440x900 and 390x844.
 2. **Work.** Truckstop first and longest: what shipped, the feature took about 6 weeks, about 5 merge requests merged, learned .NET and Angular on the job, Angular bug fixes. Then Boise State OIT (the support assistant, linking to its project entry), then Hack Reactor. Then one education line (Boise State University, BS in Computer Science, December 2026, Dean's List with Highest Honors four straight terms, 3.79 major GPA; the degree type is on his resume). Then a three line stack list in mono (languages, backend, frontend and infra). No chips.
-3. **Projects.** A list, not a grid. JavaDropbox, GoProxy, encore, then the support assistant. Each one: diagram, name, a one line outcome, two or three decisions written as "I did X because Y", links (code, demo, write-up), and the stack as one mono line. When Mev answers what he'd change in each, add one honest "What I'd change" line. The encore Discord screenshot stays as the only image, in a captioned figure. One GitHub link closes the section.
-4. **Writing.** A dated list with dates in the rail. The JavaDropbox post now, the Truckstop post later.
+3. **Projects.** A list, not a grid. JavaDropbox, GoProxy, encore, then the support assistant. Each one: name, a one line outcome, two or three decisions written as "I did X because Y", links (code, demo, write-up), and the stack as one mono line. When Mev answers what he'd change in each, add one honest "What I'd change" line. The encore Discord screenshot stays as the only image, in a captioned figure. One GitHub link closes the section.
+4. **Writing.** A dated list with dates in the rail. The Truckstop post and the JavaDropbox post.
 5. **Contact.** Lead with email: the address large, a copy button, then LinkedIn, GitHub, and the resume. The Formspree form sits below as the second option.
 6. **Footer.** One line: built with React and TypeScript, hosted on Cloudflare Pages, source on GitHub (the repo is public, checked Dec 14).
 
@@ -152,4 +135,4 @@ Text on a solid accent: `#ffffff` in light (9.5:1), `--bg` in dark (8.2:1). No g
 
 ## Reviewer notes on this direction (Cycle 2)
 
-A fresh reviewer expected roughly: 10-second test 8, depth 7, taste 6, copy 8, craft 7, accessibility 8, performance 8, code 6, reach-out 7. Its main worry was that Plex, a mono rail, and off-white paper are today's default "engineer doc" look. The answer is the route running through the page and the project diagrams showing real structure. If a later review still calls the page generic, fix that before anything else.
+A fresh reviewer expected roughly: 10-second test 8, depth 7, taste 6, copy 8, craft 7, accessibility 8, performance 8, code 6, reach-out 7. Its main worry was that Plex, a mono rail, and off-white paper are today's default "engineer doc" look. The answer then was the route running through the page and the project diagrams. Mev took both back out on Dec 15 (see above), so if a later review calls the page generic, the answer has to come from content and layout, not more drawings.

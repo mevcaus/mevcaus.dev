@@ -6,6 +6,42 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 297 · Dec 15, 9:07 PM · `59adddf`
+
+The four project diagrams are gone; each project now goes from its summary straight to its bullets.
+
+[Open this version live](https://af7e92a8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2107-59adddf/desktop.jpg" width="480" alt="Cycle 297 desktop, full page"> <img src="history/2026-12-15-2107-59adddf/mobile.jpg" width="195" alt="Cycle 297 mobile, top of page">
+
+
+## Cycle 296 · Dec 15, 9:01 PM · `e5d1d15`
+
+The link preview image drops the eight-stop route and ends on one proof line and the email.
+
+[Open this version live](https://81038b74.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2101-e5d1d15/desktop.jpg" width="480" alt="Cycle 296 desktop, full page"> <img src="history/2026-12-15-2101-e5d1d15/mobile.jpg" width="195" alt="Cycle 296 mobile, top of page">
+
+
+## Cycle 295 · Dec 15, 8:52 PM · `7b9c2cf`
+
+The Truckstop post is now "Shipping a Feature End to End at Truckstop" (the old URL redirects), and its Writing summary no longer lists the stops.
+
+[Open this version live](https://b06ca5d8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2052-7b9c2cf/desktop.jpg" width="480" alt="Cycle 295 desktop, full page"> <img src="history/2026-12-15-2052-7b9c2cf/mobile.jpg" width="195" alt="Cycle 295 mobile, top of page">
+
+
+## Cycle 294 · Dec 15, 8:41 PM · `92b2bbe`
+
+The hero drops the route line and the support assistant and says what the Truckstop work covers in plain words, and the page rail now starts at Work.
+
+[Open this version live](https://d7a04d84.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2041-92b2bbe/desktop.jpg" width="480" alt="Cycle 294 desktop, full page"> <img src="history/2026-12-15-2041-92b2bbe/mobile.jpg" width="195" alt="Cycle 294 mobile, top of page">
+
+
 ## Cycle 293 · Dec 15, 8:24 PM · `d10ab96`
 
 The hero's support assistant line says "by myself" instead of "on my own", in two sentences instead of three.
