@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 378 · Dec 16, 9:49 AM · `432d90e`
+
+The hero's Java and Go stacks now link to JavaDropbox and GoProxy, and a link to JavaDropbox no longer lands on the window's edge.
+
+[Open this version live](https://75d5f1d8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0949-432d90e/desktop.jpg" width="480" alt="Cycle 378 desktop, full page"> <img src="history/2026-12-16-0949-432d90e/mobile.jpg" width="195" alt="Cycle 378 mobile, top of page">
+
+
 ## Cycle 375 · Dec 16, 9:06 AM · `4e9895f`
 
 No visible change: the smoke test now checks that the load board drawing is in the Truckstop post only and that each project's left column fits one line.
