@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 385 · Dec 16, 10:43 AM · `8aeabc7`
+
+The load board fork in the Truckstop post moves under its heading, so the decision comes before the story, and its caption says freight loads.
+
+[Open this version live](https://61fd6569.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1043-8aeabc7/desktop.jpg" width="480" alt="Cycle 385 desktop, full page"> <img src="history/2026-12-16-1043-8aeabc7/mobile.jpg" width="195" alt="Cycle 385 mobile, top of page">
+
+
 ## Cycle 384 · Dec 16, 10:21 AM · `e619581`
 
 No visible change: a smoke check now makes sure the home page's links to a project or job entry leave its heading in view.
