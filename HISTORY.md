@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 324 · Dec 16, 12:58 AM · `461fda7`
+
+No visible change: the post page's code is split into its date column and its body blocks.
+
+[Open this version live](https://981dc5a4.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0058-461fda7/desktop.jpg" width="480" alt="Cycle 324 desktop, full page"> <img src="history/2026-12-16-0058-461fda7/mobile.jpg" width="195" alt="Cycle 324 mobile, top of page">
+
+
 ## Cycle 323 · Dec 16, 12:55 AM · `5b4d745`
 
 Work's Truckstop entry opens by naming the feature the hero mentions, so "end to end" isn't said twice in the first screen and a half.
