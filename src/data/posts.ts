@@ -81,7 +81,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     },
     {
       type: 'heading',
-      content: 'Database first',
+      content: 'Add the field, then send it',
     },
     {
       type: 'paragraph',

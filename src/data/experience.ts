@@ -36,7 +36,7 @@ export const JOBS: Job[] = [
       "The feature I shipped was a new phone field on customer accounts. It took about 6\u00a0weeks from when it was introduced to done. I've also fixed bugs in the Angular frontend and had about 5\u00a0merge requests merged.",
       {
         // Each story has the same heading as its section in the post.
-        label: 'Database first',
+        label: 'Add the field, then send it',
         text: "I made sure every database had the field before anything sent it, because a transaction fails if it has a field the database doesn't expect. Writes that leave the field out still work, since the database defaults it to null.",
       },
       {
