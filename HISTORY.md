@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 309 · Dec 15, 10:59 PM · `c2da766`
+
+The JavaDropbox post's row on the home page and on /writing now says Updated Dec. 2026 under its date.
+
+[Open this version live](https://c4bad97a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2259-c2da766/desktop.jpg" width="480" alt="Cycle 309 desktop, full page"> <img src="history/2026-12-15-2259-c2da766/mobile.jpg" width="195" alt="Cycle 309 mobile, top of page">
+
+
 ## Cycle 308 · Dec 15, 10:47 PM · `da8e291`
 
 The JavaDropbox post shows an Updated Dec. 2026 link under its date that jumps to the December update, and a shared link to the update opens right on it.

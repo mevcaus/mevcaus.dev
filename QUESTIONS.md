@@ -32,8 +32,13 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
    Answer:
 
 40. **JavaDropbox: why an admin import for outside files? (optional)** Cycle 301 gave the JavaDropbox entry a "What I gave up" note: since the database decides what exists, a file copied into an account's folder outside the app waits until an admin runs an import. A reviewer expects an engineer to ask why that's acceptable, or why not a scheduled scan. If you remember the reason (for example, outside copies are rare for a self-hosted single user, or a scan is what the startup cleanup avoids), one clause would answer it. If not, the note stays as it is.
+   Answer:
 
 41. **Two layout changes to your JavaDropbox post (optional).** A reviewer in Cycle 306 said (a) "What I ruled out" is five paragraphs with no labels, so a reader can't find the "four designs" the summary promises; short labels over each (for example "Database only", "Filesystem only", "Scan on boot", "WatchService") would fix that without changing a word of your text; and (b) all four code blocks are captioned "FileServingService.java", so they look alike; the method name in each caption (for example "FileServingService.java: buildTreeRecursively()", and "the upload's catch block" for the last) would tell them apart. It's your post, so the loop won't touch it unless you say which (or both).
+   Answer:
+
+42. **The join: what did testing look at? (optional)** A reviewer in Cycle 309 said the load board story leaves an engineer's first question open: why does one join cost about 200 ms, and was it the only way (an index, or the consumer storing a "has a contact method" flag when it writes the load)? If you remember what was checked or what you'd try next, one sentence in general terms (no table or query names) would turn "a slow query" into a decision. If it's off limits or you don't know, say so and the loop leaves it.
+   Answer:
 
 ## Answered
 
