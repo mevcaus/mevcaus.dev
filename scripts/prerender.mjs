@@ -2,10 +2,10 @@
 // into its own HTML file under build/, so it shows before the JS loads (and
 // without it). The browser then hydrates it (src/index.tsx).
 //
-// build/index.html (the home page) is also the fallback for any other route.
-// The root carries data-path, and an inline script in index.html empties it
-// when the path doesn't match, so the app renders that route from scratch.
-// build/404.html is the not found page, kept out of search.
+// build/404.html is the not found page, kept out of search. Cloudflare Pages
+// serves it with status 404 at any path no file matches. The root carries
+// data-path, and an inline script in index.html empties it when the path
+// doesn't match, so the app renders that route from scratch.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { Writable } from 'node:stream';

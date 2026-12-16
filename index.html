@@ -74,9 +74,9 @@
     <div id="root"></div>
     <script>
       // The build prerenders each page into the root and marks it with
-      // data-path. index.html is also the fallback for every other route, so
-      // if the HTML is for another path, empty it before paint and let the
-      // app render this one.
+      // data-path. Some HTML is served at other paths (404.html at every
+      // unknown one), so if the HTML is for another path, empty it before
+      // paint and let the app render this one.
       (function () {
         var root = document.getElementById('root');
         if (root.getAttribute('data-path') !== location.pathname) root.replaceChildren();

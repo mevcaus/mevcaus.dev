@@ -19,7 +19,8 @@ const app = (
 );
 
 // Prerendered pages (scripts/prerender.mjs) arrive with their HTML, so React
-// takes it over. The SPA fallback for any other path starts from an empty root.
+// takes it over. HTML served at another path (404.html at an unknown one)
+// arrives with an empty root, so the app renders from scratch.
 if (container.hasChildNodes()) {
   ReactDOM.hydrateRoot(container, app);
 } else {

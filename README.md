@@ -92,7 +92,7 @@ Starts the Vite dev server at [http://localhost:5173](http://localhost:5173). Th
 npm run build
 ```
 
-Type checks the site and the Node files (`npm run typecheck`), then writes the bundle to `build/`, which is what Cloudflare Pages serves. `npm run preview` serves that build locally.
+Type checks the site and the Node files (`npm run typecheck`), then writes the bundle to `build/`, which is what Cloudflare Pages serves. `npm run preview` serves that build locally, though it answers unknown paths with `index.html` and status 200, where Cloudflare answers 404 (the smoke test below serves it like Cloudflare).
 
 ```bash
 npm run lint
@@ -110,7 +110,7 @@ Runs the unit tests (`src/**/*.test.ts`) with Node's built-in test runner. Node 
 npm run build && npm run smoke
 ```
 
-Serves `build/` the way Cloudflare Pages does and loads it in Chromium with Playwright. It checks that every prerendered page hydrates in light and dark with no console errors and keeps its h1 and title, that the theme toggle still works when site storage is blocked, that the email copy button copies the address and says "Copied" for 2 seconds after the latest click, that each one renders with its CSS when JS is off, that unknown paths get the 404 page with its own title, that the page rail only draws on the home page, that leaving a post restores the home title, and that text typed into the contact form before the JS loads is what gets sent (Formspree is stubbed). The first run needs `npx playwright install chromium`. It isn't part of the build, so Cloudflare never needs a browser. GitHub Actions runs lint, the unit tests, the build, and this test on every push and pull request (`.github/workflows/check.yml`).
+Serves `build/` the way Cloudflare Pages does and loads it in Chromium with Playwright. It checks that every prerendered page hydrates in light and dark with no console errors and keeps its h1 and title, that the theme toggle still works when site storage is blocked, that the email copy button copies the address and says "Copied" for 2 seconds after the latest click, that each one renders with its CSS when JS is off, that unknown paths answer 404 and show the 404 page with the path and its own title, that the page rail only draws on the home page, that leaving a post restores the home title, and that text typed into the contact form before the JS loads is what gets sent (Formspree is stubbed). The first run needs `npx playwright install chromium`. It isn't part of the build, so Cloudflare never needs a browser. GitHub Actions runs lint, the unit tests, the build, and this test on every push and pull request (`.github/workflows/check.yml`).
 
 ## Featured Projects
 

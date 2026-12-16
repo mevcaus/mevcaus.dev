@@ -7,8 +7,9 @@
 //   stylesheet the prerendered HTML didn't already link, and names the
 //   theme toggle for the theme it's in
 // - the theme still works when site storage is blocked
-// - unknown paths show the 404 page with its own title, unknown posts go
-//   to /writing, and links inside the site open pages without a reload
+// - unknown paths answer 404 and show the 404 page with its own title,
+//   unknown posts go to /writing, and links inside the site open pages
+//   without a reload
 // - the page rail draws beside every home section and nowhere else
 // - text typed into the contact form before the JS loads is what gets sent
 //   (Formspree is stubbed, nothing leaves the machine)
@@ -54,27 +55,30 @@ async function isFile(file) {
   }
 }
 
+const NOT_FOUND = { file: join(BUILD, '404.html'), status: 404 };
+
 /**
  * Finds the file Cloudflare Pages would serve for a path: the file itself,
- * then the path plus .html, then a folder's index.html, then the SPA
- * fallback (public/_redirects sends everything else to /index.html).
+ * then the path plus .html, then a folder's index.html, then 404.html with
+ * status 404.
  * @param {string} pathname
+ * @returns {Promise<{ file: string, status: number }>}
  */
 async function resolveFile(pathname) {
   const base = resolve(BUILD, `.${decodeURIComponent(pathname)}`);
-  if (base !== BUILD && !base.startsWith(BUILD + sep)) return join(BUILD, 'index.html');
+  if (base !== BUILD && !base.startsWith(BUILD + sep)) return NOT_FOUND;
   for (const file of [base, `${base}.html`, join(base, 'index.html')]) {
-    if (await isFile(file)) return file;
+    if (await isFile(file)) return { file, status: 200 };
   }
-  return join(BUILD, 'index.html');
+  return NOT_FOUND;
 }
 
 /** @returns {Promise<{ server: import('node:http').Server, origin: string }>} */
 function serve() {
   const server = createServer(async (req, res) => {
     const { pathname } = new URL(req.url ?? '/', 'http://localhost');
-    const file = await resolveFile(pathname);
-    res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' });
+    const { file, status } = await resolveFile(pathname);
+    res.writeHead(status, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' });
     res.end(await readFile(file));
   });
   return new Promise((done, fail) => {
@@ -105,6 +109,7 @@ async function readBuild() {
     if (match) paths.push(match[1]);
   }
   if (!paths.includes('/')) throw new Error("build/index.html isn't prerendered. Run npm run build first.");
+  if (!paths.includes('/404')) throw new Error("build/404.html isn't prerendered. Run npm run build first.");
 
   const index = await readFile(join(BUILD, 'index.html'), 'utf8');
   const entry = index.match(/<script type="module"[^>]*\ssrc="([^"]+)"/)?.[1];
@@ -137,12 +142,16 @@ function expect(condition, message) {
  * (attribute mismatches are silent, so the checks below look at the page
  * after hydration, not just for errors).
  * @param {import('playwright').Page} page
+ * @param {string} [notFound] A URL the test expects to answer 404. Chromium
+ *   logs that as a failed load, which isn't an error here.
  */
-function watchErrors(page) {
+function watchErrors(page, notFound) {
   /** @type {string[]} */
   const errors = [];
   page.on('console', (msg) => {
-    if (msg.type() === 'error') errors.push(msg.text());
+    if (msg.type() !== 'error') return;
+    if (notFound && msg.location().url === notFound && msg.text().includes('status of 404')) return;
+    errors.push(msg.text());
   });
   page.on('pageerror', (error) => errors.push(error.message));
   return errors;
@@ -312,16 +321,19 @@ try {
 
   const context = await browser.newContext();
 
-  await test('an unknown path shows the 404 page', async () => {
+  await test('an unknown path answers 404 and shows the 404 page', async () => {
     const page = await context.newPage();
-    const errors = watchErrors(page);
-    await page.goto(`${origin}/smoke-test-missing`, { waitUntil: 'networkidle' });
+    const url = `${origin}/smoke-test-missing`;
+    const errors = watchErrors(page, url);
+    const response = await page.goto(url, { waitUntil: 'networkidle' });
+    expect(response?.status() === 404, `the status is ${response?.status()}, not 404`);
     await waitForReact(page);
     await onlyH1(page);
     expect((await page.locator('#not-found-title').count()) === 1, 'no 404 heading');
-    // Unknown paths are served the home page's HTML, so the 404 sets its
-    // title in an effect after hydration. Its title has the same shape as
-    // the prerendered /writing title. Wait for it rather than read once.
+    const shown = await page.locator('.not-found-code code').textContent();
+    expect(shown === '/smoke-test-missing', `the 404 page shows the path as "${shown}"`);
+    // The title has the same shape as the prerendered /writing title. The
+    // app sets it in an effect, so wait for it rather than read once.
     const writing = await readFile(join(BUILD, 'writing.html'), 'utf8');
     const writingTitle = writing.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
     const want = writingTitle.replace(/^Writing \| /, 'Not found | ');
@@ -336,8 +348,10 @@ try {
 
   await test('an unknown post goes to /writing', async () => {
     const page = await context.newPage();
-    const errors = watchErrors(page);
-    await page.goto(`${origin}/writing/smoke-test-missing`, { waitUntil: 'networkidle' });
+    const url = `${origin}/writing/smoke-test-missing`;
+    const errors = watchErrors(page, url);
+    const response = await page.goto(url, { waitUntil: 'networkidle' });
+    expect(response?.status() === 404, `the status is ${response?.status()}, not 404`);
     await waitForReact(page);
     const { pathname } = new URL(page.url());
     expect(pathname === '/writing', `ended at ${pathname}`);

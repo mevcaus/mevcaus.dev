@@ -52,7 +52,6 @@ export const PAGES: readonly Page[] = [
     type: 'article' as const,
     lazy: 'src/sections/WritingPost.tsx',
   })),
-  // Only /404 reaches it for now: _redirects still sends unknown paths to
-  // index.html.
+  // Cloudflare Pages serves it, with status 404, at any path no file matches.
   { url: '/404', file: '404.html', title: pageTitle('Not found'), noindex: true },
 ];
