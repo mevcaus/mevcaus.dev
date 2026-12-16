@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 396 · Dec 16, 1:05 PM · `2776420`
+
+A stack item wider than the whole line (GoProxy's, with large text on a 280px phone) now wraps instead of pushing the home page sideways; normal sizes are pixel-identical.
+
+[Open this version live](https://11defe20.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1305-2776420/desktop.jpg" width="480" alt="Cycle 396 desktop, full page"> <img src="history/2026-12-16-1305-2776420/mobile.jpg" width="195" alt="Cycle 396 mobile, top of page">
+
+
 ## Cycle 395 · Dec 16, 12:43 PM · `d1d2b8e`
 
 encore's sample alert now sits right under its summary, before the bullets, with a caption that says why it carries a warning.
