@@ -122,6 +122,26 @@ Each run keeps doing cycles until its deadline (Mev asked for this on Dec 14 so 
 - **Dec 14: DIRECTION.md looks good to Mev.** Build it.
 - **Dec 14: resume PDF.** "Boise, ID" and his phone number on `resume.pdf` are fine. He's open to relocating. The site itself still never shows a city or state (hard rule 4).
 
+Answers given in chat on Dec 15 and written into QUESTIONS.md by another Claude session (commit `0241387` on `loop-state`), copied here in Cycle 267:
+
+- **Dec 15: load board baseline (Q11).** The page takes about 1,200 ms; the extra join would have added about 200 ms. Don't state who ran the test or whether other fixes were tried.
+- **Dec 15: Boise State title (Q12).** Use "Zone Support Analyst".
+- **Dec 15: why, for encore and GoProxy (Q13).** encore polls every 30 seconds with jitter so it doesn't spam the store's server or create unnecessary traffic; he'd have made it event driven, but Shopify doesn't emit an event for this. No answer on the 15-minute dead-man switch. GoProxy (his public README, Concurrency Model table): the round robin index and the connection counts use `sync/atomic` because "a mutex would be overkill for a single counter"; each backend's alive flag is behind a `sync.RWMutex` because the health checker writes rarely and request handlers read constantly, so reads don't block each other.
+- **Dec 15: run overlap (Q14).** Nothing to change; runs start at :32 and end by :22.
+- **Dec 15: learning at Truckstop (Q15).** In his words: "C# is basically Java, everything was pretty easy to learn, but learning the whole codebase is really hard, I still don't know how everything works." Use it plainly: the languages came fast (C# is close to Java); the hard part is a large codebase. Frame it as a fact about the work, never as a weakness.
+- **Dec 15: JavaDropbox demo and GoProxy (Q16).** Don't link javadropbox.mevcaus.dev now, but add one flag in the code that turns on a "Live demo" link when he brings it back up. GoProxy's `GetNextBackend` was read on Dec 15 and still hands a down backend's whole share to the next live one, so add GoProxy's "What I'd change" line (above).
+- **Dec 15: why Sonnet 5 (Q17).** A good mix of cost and quality. It didn't need the biggest context window, because the whole KB was chunked for RAG.
+- **Dec 15: real 404 (Q18).** Build a real `404.html` and drop the catch-all, so unknown paths return 404. This replaces the SPA fallback in hard rule 5 (the 404 page stays).
+- **Dec 15: variants that don't track stock (Q20).** encore alerts with a warning instead of skipping them: activity on a listing usually means something will happen soon, so the alert lets you watch it more closely with one of encore's track-every-15-seconds tools.
+- **Dec 15: "hardened" (Q21).** He isn't sure; leave the line as it is until he answers (still open).
+- **Dec 15: support assistant (Q22).** The index is a vector store. He checked the scrub by searching the scrubbed tickets for addresses, phone numbers, and other personal info with Python.
+- **Dec 15: JavaDropbox (Q23, still open).** The N+1 and the orphaned rows are fixed in his public repo, and the README says the database is now the list of what exists and storage can be S3, so the entry's first bullet, diagram, and "What I'd change" are out of date. Don't rewrite the entry until Mev says the loop may rewrite it from his README.
+- **Dec 15: what Truckstop is (Q25).** "A freight marketplace for carriers and brokers" is right, but it also has factoring, a TMS, and other products; it's mostly all SaaS.
+- **Dec 15: rolling out the phone field (Q26).** He made sure the databases got the new field first, because transactions would fail if they were sent a field they didn't expect. When a write doesn't include the field, the database defaults it to null.
+- **Dec 15: who built the site (Q27).** Don't add anything about it.
+- **Dec 15: encore screenshot (Q28, still open).** Use a mock alert instead (encore logo avatar, Radiohead's OK Computer as the product), captioned as a sample, not a real alert. Install it only after Mev approves it.
+- **Dec 15: resume PDF (Q29).** Keep linking the current PDF.
+
 ## Mev's notes
 
 (Mev's steering notes. These override everything above.)
