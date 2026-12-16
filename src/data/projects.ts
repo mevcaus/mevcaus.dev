@@ -102,7 +102,7 @@ export const PROJECTS: Project[] = [
     diagram: SUPPORT_ASSISTANT_DIAGRAM,
     decisions: [
       'I exported 20,000+ ServiceNow tickets and wrote a Python script that uses regex to strip phone numbers, emails, and other personal info from every ticket before indexing.',
-      'I built it on Claude\u00a0Sonnet\u00a05, which I picked after testing other LLMs.',
+      'I tested other LLMs and picked Claude\u00a0Sonnet\u00a05 for its mix of cost and quality. The assistant didn\'t need the biggest context window, because the whole KB is chunked for retrieval.',
       'I automated a weekly refresh: a ServiceNow scheduled job pulls the 100 most popular KB articles and updates its knowledge base through a REST API.',
     ],
     next: {
