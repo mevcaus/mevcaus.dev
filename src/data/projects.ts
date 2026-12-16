@@ -156,8 +156,8 @@ export const PROJECTS: Project[] = [
     figure: {
       // A sample alert (scripts/encore-alert.html), sized by scripts/encore_alert.py.
       sources: [
-        { src: '/encore-alert-560.webp', width: 560 },
-        { src: '/encore-alert-1120.webp', width: 1120 },
+        { src: '/encore-alert-668.webp', width: 668 },
+        { src: '/encore-alert-1336.webp', width: 1336 },
       ],
       narrow: { src: '/encore-alert-phone.webp', width: 700, height: 890 },
       full: '/encore-alert.png',

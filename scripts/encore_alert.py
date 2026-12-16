@@ -4,8 +4,8 @@ The alert is a sample, not a real one: its listing, price, and store are
 stand-ins. This renders it twice with Playwright at deviceScaleFactor 2:
 
 - 668x378 CSS px as public/encore-alert.png (1336x756), the full size image
-  behind the caption's link. The page shows it at most 560 CSS px wide, so
-  it loads a WebP at 1x or 2x of that.
+  behind the caption's link. The page shows it at most 668 CSS px wide, its
+  drawn size, so it loads a WebP at 1x or 2x of that.
 - 350 CSS px wide as public/encore-alert-phone.webp. On phones the wide
   alert shrinks to about half its size and its text can't be read, so they
   get the same alert in the HTML's phone layout instead.
@@ -24,7 +24,7 @@ SCRIPTS = Path(__file__).resolve().parent
 PUBLIC = SCRIPTS.parent / "public"
 HTML = SCRIPTS / "encore-alert.html"
 WIDE = (668, 378)
-WIDTHS = (560, 1120)
+WIDTHS = (668, 1336)
 # The figure's width on a 390px phone (the page's 20px gutters on each
 # side), so the phone image shows at 1x there. The HTML switches to its
 # phone layout below 401px, and Projects.css caps the image at half its

@@ -37,8 +37,10 @@
   border-radius: 50%;
 }
 
+/* The alert's drawn width, so on wide screens its text shows at the size
+   it was drawn (scripts/encore_alert.py). */
 .project-figure {
-  max-width: 560px;
+  max-width: 668px;
   margin-top: var(--space-24);
 }
 

@@ -9,10 +9,19 @@ import { closingLinks } from '../utils/closingLinks';
 import { stackList } from '../utils/stackList';
 import './Projects.css';
 
-// The figure is at most 560px wide (Projects.css). On phones it's the full
-// width less the gutters (tokens.css): 20px each side, 16px at 374px and below.
-const FIGURE_SIZES =
-  '(max-width: 374px) calc(100vw - 32px), (max-width: 600px) calc(100vw - 40px), 560px';
+// The figure's width (Projects.css caps it at 668px, the alert's drawn
+// width). Up to 860px it's the page less the gutters (tokens.css: 16px a
+// side to 374px, 20px to 640px, then 32px). From 861px it's the log's
+// content column: the page less the gutters, the 200px label column, and the
+// 48px gap.
+const FIGURE_SIZES = [
+  '(max-width: 374px) calc(100vw - 32px)',
+  '(max-width: 640px) calc(100vw - 40px)',
+  '(max-width: 731px) calc(100vw - 64px)',
+  '(max-width: 860px) 668px',
+  '(max-width: 979px) calc(100vw - 312px)',
+  '668px',
+].join(', ');
 
 // Up to this width a figure shows its phone version (Figure.narrow), if it
 // has one. Below it the wide image's text drops under about 9px. Projects.css
