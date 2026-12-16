@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 287 · Dec 15, 7:39 PM · `cc7b843`
+
+encore's polling bullet now leads with why it polls, and the untracked-stock bullet is shorter.
+
+[Open this version live](https://2c847142.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1939-cc7b843/desktop.jpg" width="480" alt="Cycle 287 desktop, full page"> <img src="history/2026-12-15-1939-cc7b843/mobile.jpg" width="195" alt="Cycle 287 mobile, top of page">
+
+
 ## Cycle 285 · Dec 15, 7:18 PM · `5340aae`
 
 encore's bullet about variants that don't track stock now sits last, right above the sample alert that shows that warning.
