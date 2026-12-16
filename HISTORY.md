@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 350 · Dec 16, 4:00 AM · `9b84d02`
+
+No visible change: a unit test now fails if the meta tags, link preview, or README stop asking for the same role as the page.
+
+[Open this version live](https://c8dc5060.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0400-9b84d02/desktop.jpg" width="480" alt="Cycle 350 desktop, full page"> <img src="history/2026-12-16-0400-9b84d02/mobile.jpg" width="195" alt="Cycle 350 mobile, top of page">
+
+
 ## Cycle 349 · Dec 16, 3:55 AM · `2bd06bb`
 
 The Truckstop entry gives the database first rollout its own labeled story, with the full reason the order is safe.
