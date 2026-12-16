@@ -2082,3 +2082,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Closed after this second look (each said "only if a later look agrees"; the critic said no): a second phone crop of encore's buttons (the crop is legible and "Full size" covers the rest, and a second dark strip lengthens the longest section on phones); landing the Testing link on the tests bullet (it says "in JavaDropbox" and lands on that heading, one scroll from the bullet); replacing the parens around "(700+ tests in JavaDropbox)" (the parens mark a note about the whole line).
 - Not taken: deleting the Sonnet 5 bullet and the word "hardened" (both wait on Mev, questions 17 and 21; the critic's view is noted on those items).
 - Next: describe the whole encore alert in its alt text.
+
+## Cycle 266 · 2026-12-15 17:50 · the encore alt text describes the whole alert
+
+- Item: backlog 1 (from the Cycle 265 critique): `<picture>` shares one alt across the phone crop and the full screenshot, and the alt named only the crop's Price, Store, and Stock lines, so a screen reader never heard the product or the buttons that back the "one-tap cart links" bullet. Commit `96ea697` on `loop`. GitHub's `check` passed on `6efa948` (Cycle 264).
+- `projects.ts`: the alt now reads "An encore restock alert in Discord for a deluxe vinyl record: price $124.98, store shop.macmillerswebsite.com, stock preorder or backorder (stock not tracked), and three buttons: Add to cart (desktop), Open Shop app (phone), and Product page". Every word is in the image; the album title stays out (question 28 asks about that detail). `Figure.alt` has a doc comment: it describes the whole image, since the crop is only how a phone fits it.
+- Review (fresh agent, checked every word against the PNG): accessibility 8, copy 8, "ship as is". Noted: 241 characters, long but every clause is content; screen readers mostly skip the parens, which still reads fine.
+- Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; the alt in the built HTML; Projects section screenshots and full-page screenshots of / and /writing at 1440 and 390 in both themes (no visible change). Dash check clean.
+- Next: put Go and about 300 listings in the encore summary.

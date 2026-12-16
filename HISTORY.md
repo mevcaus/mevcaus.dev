@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 266 · Dec 15, 5:53 PM · `96ea697`
+
+The encore screenshot's alt text now describes the whole alert, including its three buttons, not just the lines the phone crop shows (no visible change).
+
+[Open this version live](https://a1ee3f45.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1753-96ea697/desktop.jpg" width="480" alt="Cycle 266 desktop, full page"> <img src="history/2026-12-15-1753-96ea697/mobile.jpg" width="195" alt="Cycle 266 mobile, top of page">
+
+
 ## Cycle 264 · Dec 15, 5:43 PM · `6efa948`
 
 The smoke test now follows Read next from one post to the next and checks the new post's code blocks are tab stops only when they scroll (no visible change).
