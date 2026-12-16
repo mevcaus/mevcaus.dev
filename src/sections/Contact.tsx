@@ -27,7 +27,9 @@ function Contact() {
           />
         </p>
         <p className="log-text">
-          <InlineText text={LOOKING_FOR} /> Write if you're hiring for one.
+          {/* No-break spaces, so "that is." never ends the line alone. */}
+          <InlineText text={LOOKING_FOR} /> Write if you're hiring for one or
+          know a team&nbsp;that&nbsp;is.
         </p>
         {/* Two stories the page tells, so an engineer has something to ask.
             Plain text, since as mailto links they read as links into the

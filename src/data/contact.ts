@@ -30,7 +30,7 @@ const WHERE = 'anywhere in the US';
 /** The role and where, with no sentence around it. */
 export const ROLE_PHRASE = `${ROLE}, ${WHERE}`;
 
-/** The full sentence: Contact and the hiring ask under the post lists. */
+/** The full sentence: Contact, and the ask that ends posts and /writing. */
 export const LOOKING_FOR = `I'm looking for a ${ROLE}, ${WHERE}.`;
 
 /** The role alone, beside the hero's "Looking for" label. */
