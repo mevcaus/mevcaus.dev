@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 321 · Dec 16, 12:45 AM · `3cebc43`
+
+The hiring ask in Contact and under the posts, and the Truckstop entry in Work, fill their lines instead of ending early.
+
+[Open this version live](https://a6a4e9c9.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0045-3cebc43/desktop.jpg" width="480" alt="Cycle 321 desktop, full page"> <img src="history/2026-12-16-0045-3cebc43/mobile.jpg" width="195" alt="Cycle 321 mobile, top of page">
+
+
 ## Cycle 320 · Dec 16, 12:22 AM · `de06cef`
 
 No visible change: code comments that named Mev in the third person now say me or my, or drop the aside.
