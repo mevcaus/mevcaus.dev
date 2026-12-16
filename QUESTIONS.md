@@ -67,6 +67,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 51. **Section circles on phones (optional).** Two critics (Cycles 333 and 361) said that on phones the small open circle beside each section heading ("○ Work", "○ Projects") reads like a list bullet or a radio button, since it's nearly the same ring as the bullets under each project, and it pushes the headings 27px in from the left edge everything else shares. On desktop the circles sit on the page rail and nobody minded. Your Dec 15 note says the section stops are good, so the loop kept them. Do you want them on phones too, or only beside the rail on wide screens (headings would then start on the shared left edge at 390)? One word is enough: "keep" or "desktop only".
    Answer:
 
+52. **Ready-to-paste resume text? (optional)** Three critics (Cycles 353 and 365, and the Cycle 365 one ranked it first) said the resume PDF is the weakest thing a recruiter forwards: it has no Truckstop, says "Expected Dec 2026", lists the Boise State job as Present, calls encore "shop-watch" with a subscriber count, and its JavaDropbox bullet describes the filesystem-first design the site says you replaced. The loop can't touch the PDF. If you'd like, one cycle can write the resume's text from the facts you've given (Truckstop with the phone field and the load board decision, Zone Support Analyst through Dec. 2026, encore, JavaDropbox as it works now) into a file on `loop-state`, so updating the PDF takes you a few minutes of pasting. "Yes" or "no" is enough.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
