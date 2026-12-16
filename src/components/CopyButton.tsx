@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type RefObject } from 'react';
 
 type CopyState = 'idle' | 'copied' | 'failed';
 
@@ -10,10 +10,26 @@ interface CopyButtonProps {
   copiedMessage: string;
   /** How it looks: an outline button, or a text link beside what it copies. */
   look?: 'button' | 'link';
+  /**
+   * The element showing the text. If the clipboard refuses, its text is
+   * selected, so Ctrl+C or Cmd+C copies it (a mailto link is hard to
+   * select by dragging).
+   */
+  shownIn: RefObject<HTMLElement>;
+}
+
+/** Selects an element's text, replacing any other selection. */
+function selectText(element: HTMLElement) {
+  const selection = window.getSelection();
+  if (!selection) return;
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  selection.removeAllRanges();
+  selection.addRange(range);
 }
 
 /** Copies text to the clipboard and says so, out loud too. */
-function CopyButton({ text, what, copiedMessage, look = 'button' }: CopyButtonProps) {
+function CopyButton({ text, what, copiedMessage, look = 'button', shownIn }: CopyButtonProps) {
   const [state, setState] = useState<CopyState>('idle');
   // A second click while it says "Copied" leaves state the same, so the
   // count is what restarts the 2 second reset from the latest click.
@@ -30,6 +46,7 @@ function CopyButton({ text, what, copiedMessage, look = 'button' }: CopyButtonPr
       await navigator.clipboard.writeText(text);
       setState('copied');
     } catch {
+      if (shownIn.current) selectText(shownIn.current);
       setState('failed');
     }
     setCopies((n) => n + 1);
@@ -37,7 +54,7 @@ function CopyButton({ text, what, copiedMessage, look = 'button' }: CopyButtonPr
 
   // "Failed", not "Copy failed": it replaces the word "Copy" that was just
   // clicked, and it fits the room kept for "Copied", so nothing beside it
-  // moves. The status line below says what to do instead.
+  // moves. The text is selected instead, and the status line says so.
   const label = { idle: 'Copy', copied: 'Copied', failed: 'Failed' }[state];
   // A live region speaks only when its text changes, so a second copy within
   // 2 seconds adds or drops a trailing no-break space to be heard again.
@@ -45,7 +62,10 @@ function CopyButton({ text, what, copiedMessage, look = 'button' }: CopyButtonPr
     {
       idle: '',
       copied: copiedMessage,
-      failed: 'Copy failed. Select the address to copy it.',
+      // Says the text itself: a screen reader on a phone has no keyboard,
+      // and a screen reader's own copy command may not see the page's
+      // selection.
+      failed: `Copy failed. The ${what} is ${text}, and it's selected.`,
     }[state] + (state !== 'idle' && copies % 2 === 0 ? '\u00a0' : '');
 
   return (

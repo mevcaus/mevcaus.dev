@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import CopyButton from '../components/CopyButton';
 import InlineText from '../components/InlineText';
 import RouteLine from '../components/RouteLine';
@@ -8,6 +9,8 @@ import { NAME } from '../data/site';
 import './Hero.css';
 
 function Hero() {
+  const emailLink = useRef<HTMLAnchorElement>(null);
+
   return (
     <section className="hero">
       <div className="hero-inner">
@@ -30,11 +33,12 @@ function Hero() {
               can be copied here too, like in Contact. Copy is a text link
               beside the email, so it reads as part of it, not a third box. */}
           <li className="hero-email">
-            <a className="button button--primary" href={`mailto:${EMAIL}`}>
+            <a className="button button--primary" href={`mailto:${EMAIL}`} ref={emailLink}>
               {EMAIL}
             </a>
             <CopyButton
               text={EMAIL}
+              shownIn={emailLink}
               what="email address"
               copiedMessage="Email address copied"
               look="link"

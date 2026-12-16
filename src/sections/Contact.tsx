@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import {
   EMAIL,
   GITHUB_URL,
@@ -12,6 +13,8 @@ import InlineText from '../components/InlineText';
 import './Contact.css';
 
 function Contact() {
+  const emailLink = useRef<HTMLAnchorElement>(null);
+
   return (
     <section className="section contact" id="contact">
       <h2 className="section-title">Contact</h2>
@@ -19,10 +22,15 @@ function Contact() {
       <div className="log-row">
         <p className="log-meta">Email</p>
         <p className="contact-email">
-          <a className="link" href={`mailto:${EMAIL}`}>
+          <a className="link" href={`mailto:${EMAIL}`} ref={emailLink}>
             {EMAIL}
           </a>
-          <CopyButton text={EMAIL} what="email address" copiedMessage="Email address copied" />
+          <CopyButton
+            text={EMAIL}
+            what="email address"
+            copiedMessage="Email address copied"
+            shownIn={emailLink}
+          />
         </p>
         {/* Two things the page tells, so an engineer has something to ask,
             each a mailto link with its subject filled in. The no-break space
