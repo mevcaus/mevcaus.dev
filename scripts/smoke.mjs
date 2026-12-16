@@ -584,6 +584,64 @@ try {
     await page.close();
   });
 
+  // A block can start to scroll without changing size (text spacing from an
+  // extension, say), which the ResizeObserver never sees, so useScrollStops
+  // checks again on every Tab press. A wide absolute ::after inside one block
+  // adds scroll width without moving anything (headless Chromium hides
+  // scrollbars, so the box keeps its height). Then the guard: a focused block
+  // that stops scrolling keeps its stop until focus leaves it.
+  await test('a block that starts to scroll is a stop by the next Tab', async () => {
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 390, height: 800 });
+    let checked = false;
+    for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
+      await page.goto(`${origin}${post}`, { waitUntil: 'networkidle' });
+      await waitForReact(page);
+      await page.evaluate(() => document.fonts.ready);
+      const block = page.locator('.post-code pre').first();
+      if ((await block.count()) === 0) continue;
+      checked = true;
+      const state = () =>
+        block.evaluate((pre) => ({
+          scrolls: pre.scrollWidth > pre.clientWidth,
+          stop: pre.getAttribute('tabindex') === '0',
+          focused: document.activeElement === pre,
+        }));
+      // Two frames, so a ResizeObserver callback would have run by then.
+      const settle = () =>
+        page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      const height = await block.evaluate((pre) => pre.getBoundingClientRect().height);
+      await page.addStyleTag({
+        content:
+          '[data-smoke-wide] { position: relative; } [data-smoke-wide]::after { content: ""; position: absolute; top: 0; left: 0; width: 200vw; height: 1px; }',
+      });
+      await block.evaluate((pre) => pre.setAttribute('data-smoke-wide', ''));
+      await settle();
+      const wide = await state();
+      const moved = (await block.evaluate((pre) => pre.getBoundingClientRect().height)) !== height;
+      expect(wide.scrolls && !moved, `${post}: the wide ::after didn't add scroll alone (${JSON.stringify(wide)}, height moved: ${moved}), so this check proves nothing`);
+      expect(!wide.stop, `${post}: a stop before any Tab, so the Tab check proves nothing`);
+      await page.keyboard.press('Tab');
+      const tabbed = await state();
+      expect(tabbed.stop, `${post}: still not a stop after Tab: ${JSON.stringify(tabbed)}`);
+
+      await block.focus();
+      await block.evaluate((pre) => pre.removeAttribute('data-smoke-wide'));
+      // A width change makes the ResizeObserver check every block.
+      await page.setViewportSize({ width: 388, height: 800 });
+      await settle();
+      const held = await state();
+      expect(!held.scrolls && held.stop && held.focused, `${post}: the focused block lost its stop: ${JSON.stringify(held)}`);
+      await block.evaluate((pre) => pre.blur());
+      await page.keyboard.press('Tab');
+      const left = await state();
+      expect(!left.stop, `${post}: still a stop after focus left and it stopped scrolling: ${JSON.stringify(left)}`);
+      break;
+    }
+    expect(checked, 'no post has a code block, so this check proves nothing');
+    await page.close();
+  });
+
   // The copy button says "Copied" for 2 seconds after the latest click, so
   // a second click doesn't flip it back while someone is still reading it.
   // Its status text changes on every copy, since a live region is only
