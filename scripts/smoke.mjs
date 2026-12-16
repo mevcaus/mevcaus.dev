@@ -10,6 +10,7 @@
 // - unknown paths answer 404 and show the 404 page with its own title,
 //   unknown posts go to /writing, and links inside the site open pages
 //   without a reload
+// - every redirect in _redirects lands on a page or file in the build
 // - the page rail draws beside every home section and nowhere else
 // - text typed into the contact form before the JS loads is what gets sent
 //   (Formspree is stubbed, nothing leaves the machine)
@@ -508,7 +509,7 @@ try {
     await page.goto(`${origin}/writing/two-sources-of-truth-zero-reconciliation`);
     const href = await repoLinks().getAttribute('href');
     expect(href === 'https://github.com/mevcaus/JavaDropbox', `JavaDropbox post links ${href}`);
-    await page.goto(`${origin}/writing/one-field-eight-stops`);
+    await page.goto(`${origin}/writing/shipping-a-feature-end-to-end`);
     const count = await repoLinks().count();
     expect(count === 0, `Truckstop post has ${count} repo link(s)`);
     await page.close();
@@ -525,7 +526,7 @@ try {
       page.evaluate((s) => (document.querySelector(s)?.getClientRects().length ?? 0) > 0, selector);
     for (const width of [640, 641]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(`${origin}/writing/one-field-eight-stops`);
+      await page.goto(`${origin}/writing/shipping-a-feature-end-to-end`);
       const mark = await shown('.site-mark-text');
       const byline = await shown('.post-byline');
       expect(mark !== byline, `at ${width}px: mark text ${mark}, byline ${byline}`);
@@ -825,6 +826,21 @@ try {
       }
     }
     await denied.close();
+  });
+
+  // A rule in _redirects breaks with no error when its target goes away
+  // (a renamed post or image), so each target must be in the build.
+  await test('every redirect lands on a built file', async () => {
+    const rules = (await readFile(join(BUILD, '_redirects'), 'utf8'))
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line !== '' && !line.startsWith('#'))
+      .map((line) => line.split(/\s+/));
+    expect(rules.length > 0, 'build/_redirects has no rules');
+    for (const [from, to] of rules) {
+      const { status } = await resolveFile(to);
+      expect(status === 200, `${from} redirects to ${to}, which isn't in the build`);
+    }
   });
 
   // The rail is scoped to sections that follow the hero, so a wrapper

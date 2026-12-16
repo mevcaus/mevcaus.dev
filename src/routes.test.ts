@@ -7,9 +7,9 @@ describe('matchRoute', () => {
     assert.deepEqual(matchRoute('/'), { page: 'home' });
     assert.deepEqual(matchRoute('/resume'), { page: 'resume' });
     assert.deepEqual(matchRoute('/writing'), { page: 'writing' });
-    assert.deepEqual(matchRoute('/writing/one-field-eight-stops'), {
+    assert.deepEqual(matchRoute('/writing/shipping-a-feature-end-to-end'), {
       page: 'post',
-      slug: 'one-field-eight-stops',
+      slug: 'shipping-a-feature-end-to-end',
     });
   });
 

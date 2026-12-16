@@ -51,7 +51,7 @@ export interface Post extends PostMeta {
 // postIndex.ts, so the home page can list posts without loading these.
 // Record<PostSlug, ...> makes a missing or extra body a type error.
 const BODIES: Record<PostSlug, PostBlock[]> = {
-  'one-field-eight-stops': [
+  'shipping-a-feature-end-to-end': [
     {
       type: 'paragraph',
       content:

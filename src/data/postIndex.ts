@@ -16,11 +16,14 @@ export interface PostMeta {
 
 export const POST_INDEX = [
   {
-    slug: 'one-field-eight-stops',
-    title: 'One Field, Eight Stops',
+    // Was "One Field, Eight Stops" at /writing/one-field-eight-stops until
+    // Dec 16, 2026. public/_redirects sends the old path here.
+    slug: 'shipping-a-feature-end-to-end',
+    // No-break spaces keep "End to End" on one line wherever the title wraps.
+    title: 'Shipping a Feature End\u00a0to\u00a0End at Truckstop',
     date: '2026-12-14',
     description:
-      "How a phone field I shipped at Truckstop gets from Salesforce through Kafka and GraphQL to Angular. And the join we didn't ship: it made the load board about 200\u00a0ms slower to hide fewer than 20 loads.",
+      "The phone field I shipped to production at Truckstop, and why every database had it before anything sent it. And the join we didn't ship: it made the load board about 200\u00a0ms slower to hide fewer than 20\u00a0loads.",
   },
   {
     slug: 'two-sources-of-truth-zero-reconciliation',
@@ -33,3 +36,11 @@ export const POST_INDEX = [
 ] as const satisfies readonly PostMeta[];
 
 export type PostSlug = (typeof POST_INDEX)[number]['slug'];
+
+/** A post's path and title, by slug, so a link elsewhere on the site can't
+    name a post that was renamed or removed (that's a type error). */
+export function postLink(slug: PostSlug): { href: string; title: string } {
+  const post = POST_INDEX.find((meta) => meta.slug === slug);
+  if (!post) throw new Error(`no post ${slug}`);
+  return { href: `/writing/${slug}`, title: post.title };
+}

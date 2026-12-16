@@ -1,5 +1,7 @@
 import { LOAD_BOARD_DIAGRAM } from './diagrams';
 import type { SiteLink } from './link';
+import { postLink } from './postIndex';
+import type { PostSlug } from './postIndex';
 import { JAVADROPBOX_TESTS } from './projects';
 import type { LabeledParagraph } from './note';
 import type { DiagramSpec } from './diagrams';
@@ -25,6 +27,12 @@ export interface Job {
   stack?: string[];
 }
 
+/** A link to a post, labeled with its title. */
+function writeUp(slug: PostSlug): SiteLink {
+  const { href, title } = postLink(slug);
+  return { href, label: `Write-up: "${title}"` };
+}
+
 export const JOBS: Job[] = [
   {
     org: 'Truckstop',
@@ -40,9 +48,8 @@ export const JOBS: Job[] = [
         text: "On the load board, Truckstop's public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join added about 200\u00a0ms to a page that takes about 1,200\u00a0ms to load. Fewer than 20 active loads had the problem, so the team decided to keep showing them. Not ideal for users, but not worth slowing the page for everyone.",
       },
     ],
-    // The post's own title: its route is one figure and one paragraph, so a
-    // label like "stop by stop" promised more of a walkthrough than it has.
-    link: { href: '/writing/one-field-eight-stops', label: 'Write-up: "One Field, Eight\u00a0Stops"' },
+    // The post's own title, so the link says where it goes.
+    link: writeUp('shipping-a-feature-end-to-end'),
     stack: ['Angular', 'TypeScript', 'C#', '.NET', 'Kafka', 'GraphQL', 'SQL', 'Salesforce'],
   },
   {

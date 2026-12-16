@@ -11,6 +11,8 @@
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.02em;
+  /* Even lines, so a title that just wraps doesn't leave one word below. */
+  text-wrap: balance;
 }
 
 .post-aside {
