@@ -12,7 +12,7 @@ This repo is the code for the site: my work, projects, writing, resume, and a wa
 
 ## What's in it
 
-- **Route line**: the hero draws the path one Truckstop feature took, from Salesforce to Angular, as an ordered list styled in CSS. On narrow screens it folds into two rows that turn at the right edge. One dot travels it once, and it sits still under `prefers-reduced-motion`.
+- **Route line**: the Truckstop post draws the path one feature took, from Salesforce to Angular, as an ordered list styled in CSS. On narrow screens it folds into two rows that turn at the right edge. One dot travels it once, and it sits still under `prefers-reduced-motion`.
 - **Project diagrams**: each project has a small SVG of how it works, drawn by one component from typed specs in `src/data/diagrams.ts`.
 - **Writing**: posts at `/writing`, loaded with `React.lazy()` so the home page doesn't carry them.
 - **Prerendered**: the build renders the home page, `/writing`, and each post to static HTML with their own titles and link previews, then React hydrates it. Pages show before the JS loads and read fine with JS off.
@@ -26,7 +26,7 @@ This repo is the code for the site: my work, projects, writing, resume, and a wa
 ## Decisions
 
 - **Prerender, then hydrate.** The build writes every page to plain HTML (`scripts/prerender.mjs`), and `src/index.tsx` hydrates it instead of rendering from scratch. The page shows before the JS loads and still reads with JS off. The smoke test checks both.
-- **The route is an `<ol>`.** The hero's route is an ordered list styled into a line, not an SVG, so a screen reader hears the eight stops in order.
+- **The route is an `<ol>`.** The Truckstop post's route is an ordered list styled into a line, not an SVG, so a screen reader hears the eight stops in order.
 - **The contact form keeps no React state for its fields.** It reads them with `FormData` on submit, so text typed before the JS loads is still what gets sent.
 - **Post bodies are a `Record<PostSlug, PostBlock[]>`.** A post in the index with no body, or a body with no post, is a type error instead of a broken page.
 - **Code in posts is plain files, highlighted at build time.** A post imports `src/data/snippets/*.java` with `?highlight`, and a small Vite plugin (`vite.config.ts`) runs Shiki on it. The browser gets colored HTML and never downloads a highlighter.

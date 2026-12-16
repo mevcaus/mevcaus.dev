@@ -67,8 +67,8 @@
   --radius: 4px;
 
   /* The route drawing: an open stop's diameter, and the stroke of the
-     route's line and every stop ring. The hero route, the page rail, and
-     the project lists' stops share them so they read as one drawing.
+     route's line and every stop ring. The Truckstop post's route, the page
+     rail, and the project lists' stops share them so they read as one drawing.
      (The project diagrams are SVG, so Diagram.css draws the same 1.5 in
      SVG units.) */
   --stop: 11px;

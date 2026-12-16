@@ -27,7 +27,7 @@ export interface PostHeading {
   content: string;
 }
 
-/** The hero's route line, drawn again inside a post. */
+/** A route line, the steps something takes in order, drawn inside a post. */
 export interface PostRoute {
   type: 'route';
   stops: readonly string[];

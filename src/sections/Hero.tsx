@@ -1,10 +1,8 @@
 import { useRef } from 'react';
 import CopyButton from '../components/CopyButton';
 import InlineText from '../components/InlineText';
-import RouteLine from '../components/RouteLine';
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, LOOKING_FOR, RESUME_URL, mailto } from '../data/contact';
 import { HERO } from '../data/hero';
-import { TRUCKSTOP_ROUTE } from '../data/route';
 import { NAME } from '../data/site';
 import './Hero.css';
 
@@ -20,12 +18,8 @@ function Hero() {
           <InlineText text={HERO.lead} /> <InlineText text={LOOKING_FOR} />
         </p>
 
-        <p className="hero-proof hero-proof--main">
-          <InlineText text={HERO.proof} />
-        </p>
-
         <p className="hero-proof">
-          <InlineText text={HERO.aside} />
+          <InlineText text={HERO.proof} />
         </p>
 
         <ul className="hero-actions" role="list">
@@ -61,8 +55,6 @@ function Hero() {
             </a>
           </li>
         </ul>
-
-        <RouteLine stops={TRUCKSTOP_ROUTE} label="The phone field's eight stops" />
       </div>
     </section>
   );

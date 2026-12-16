@@ -51,7 +51,7 @@ export interface Project {
   /** Where the code lives: a public GitHub repo ("owner/name"), or a short note. */
   source: { repo: string } | { note: string };
   summary: string;
-  /** How it's put together, drawn like the hero's route. */
+  /** How it's put together, drawn like the Truckstop post's route. */
   diagram: DiagramSpec;
   /** What I did and why, one per item. */
   decisions: string[];

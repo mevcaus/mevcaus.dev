@@ -29,21 +29,10 @@
   line-height: 1.5;
 }
 
-.hero-proof {
-  margin-top: var(--space-16);
-  color: var(--text-2);
-}
-
 /* With the step down in size, a little more space sets the lead (who I am,
    what I want) apart from the proof under it. */
-.hero-lead + .hero-proof {
+.hero-proof {
   margin-top: var(--space-24);
-}
-
-/* The Truckstop proof reads in ink, a step below the lead and above the
-   Boise State support assistant, so the strongest work leads. */
-.hero-proof--main {
-  color: var(--text);
 }
 
 .hero-actions {
@@ -51,7 +40,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-12) var(--space-16);
-  margin-block: var(--space-32) var(--space-48);
+  margin-top: var(--space-32);
 }
 
 /* The email and its Copy link, closer to each other than to the rest.
@@ -78,7 +67,7 @@
 
   /* On phones the size step is enough, and the buttons need the room to
      stay on the first screen. */
-  .hero-lead + .hero-proof {
+  .hero-proof {
     margin-top: var(--space-16);
   }
 

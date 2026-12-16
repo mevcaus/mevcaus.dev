@@ -1,8 +1,8 @@
-// Small diagrams drawn like the hero's route: thin lines, open stops, and
+// Small diagrams drawn like the Truckstop post's route: thin lines, open stops, and
 // one filled dot. A project's structure fills its hub, the part where the
 // drawing's paths split or meet (the API, the proxy, the poller, the
 // index). A decision (the load board fork, after the projects) fills the
-// outcome that was chosen, the way the hero route fills the stop where it
+// outcome that was chosen, the way a route fills the stop where it
 // ends, and draws the path not taken dashed. Every diagram is at most 288px wide, so it fits a 320px phone
 // unscaled. Labels are 12px Plex Mono, one step under --fs-label, because
 // 7.2px a character is what lets the longest labels fit that width. The
