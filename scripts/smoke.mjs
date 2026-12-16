@@ -1245,7 +1245,8 @@ try {
       return {
         missed: [-20, 20].filter((dy) => document.elementFromPoint(x, y + dy)?.closest('button') !== button),
         height: box.height,
-        line: parseFloat(getComputedStyle(button.parentElement).lineHeight),
+        // 0 with no paragraph around it, so the height check fails.
+        line: button.parentElement ? parseFloat(getComputedStyle(button.parentElement).lineHeight) : 0,
       };
     });
     expect(height < line, `Copy is ${height}px tall, so it pushes its ${line}px line apart`);
