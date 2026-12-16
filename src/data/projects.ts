@@ -130,15 +130,15 @@ export const PROJECTS: Project[] = [
       text: "It was built for one Discord server. I'm rebuilding it as a self-serve product: you add the bot to your own server, pay, and set up tracking yourself. The rebuild also adds automated deploys and encrypted nightly off-site database backups through GitHub Actions.",
     },
     figure: {
-      // Made from the PNG by scripts/encore_alert.py.
+      // A sample alert (scripts/encore-alert.html), sized by scripts/encore_alert.py.
       sources: [
         { src: '/encore-alert-560.webp', width: 560 },
         { src: '/encore-alert-1120.webp', width: 1120 },
       ],
       narrow: { src: '/encore-alert-phone.webp', width: 666, height: 135 },
       full: '/encore-alert.png',
-      alt: 'An encore restock alert in Discord for a deluxe vinyl record: price $124.98, store shop.macmillerswebsite.com, stock preorder or backorder (stock not tracked), and three buttons: Add to cart (desktop), Open Shop app (phone), and Product page',
-      caption: 'A restock alert from the current version.',
+      alt: 'A sample encore restock alert in Discord for a stand-in vinyl record: price $34.99, store store.example.com, stock preorder or backorder (stock not tracked), and three buttons: Add to cart (desktop), Open Shop app (phone), and Product page',
+      caption: 'A sample alert with a made-up listing, price, and store.',
       width: 1336,
       height: 756,
     },

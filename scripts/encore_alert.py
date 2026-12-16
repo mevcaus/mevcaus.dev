@@ -1,4 +1,8 @@
-"""Make the encore screenshot's display sizes from the full PNG.
+"""Make the encore alert's display sizes from the full PNG.
+
+The PNG is a sample alert, not a real one: scripts/encore-alert.html drawn
+at 668x378 with deviceScaleFactor 2 (1336x756). Its listing, price, and
+store are stand-ins.
 
 The page shows the screenshot at most 560 CSS px wide, so it loads a WebP
 at 1x or 2x of that. The PNG stays as the full size image behind the link.
