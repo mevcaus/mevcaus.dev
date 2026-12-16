@@ -61,6 +61,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 49. **Your path in the hero? (optional)** A critic in Cycle 349, playing a hiring manager skimming 30 portfolios, said the most memorable human detail on the page is your path (economics, a mentor, teaching yourself, Hack Reactor, then computer science at Boise State), and that it sits in gray in the Education entry, below the fold. You said your story is low priority, so the loop left it there. If you'd like one plain clause of it in the hero (for example "I started in economics and taught myself to code before computer science at Boise State"), say so; otherwise nothing changes.
    Answer:
 
+50. **Where GoProxy's design came from (optional).** A critic in Cycle 353, playing a senior engineer, said the GoProxy entry's design (an atomic round robin index, an `RWMutex` alive flag, active health checks, and walking to the next live backend) is also the design of a widely shared "simple load balancer in Go" tutorial, so an engineer who knows it may wonder what was yours. If GoProxy started from a tutorial or guide, one honest clause on what you added (least connections, the race test, something else) would answer that before anyone asks. If it didn't, say so and nothing changes.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

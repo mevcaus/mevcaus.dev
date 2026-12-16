@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 354 · Dec 16, 4:53 AM · `241398f`
+
+The Boise State Work entry now says about 20 coworkers use the support assistant, and its Projects entry shows 20,000+ tickets indexed in the left column.
+
+[Open this version live](https://bc0d6d1f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0453-241398f/desktop.jpg" width="480" alt="Cycle 354 desktop, full page"> <img src="history/2026-12-16-0453-241398f/mobile.jpg" width="195" alt="Cycle 354 mobile, top of page">
+
+
+## Cycle 353 · Dec 16, 4:48 AM · `c105565`
+
+JavaDropbox now opens with how it works today (PostgreSQL decides what exists), its first design moves to What I gave up, and the footer and the Projects GitHub link no longer say who built the site.
+
+[Open this version live](https://b9a1ef81.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0448-c105565/desktop.jpg" width="480" alt="Cycle 353 desktop, full page"> <img src="history/2026-12-16-0448-c105565/mobile.jpg" width="195" alt="Cycle 353 mobile, top of page">
+
+
 ## Cycle 351 · Dec 16, 4:04 AM · `c04bfc8`
 
 The link preview image adds my backend stack (Java, Spring Boot, PostgreSQL, Go) as a mono line under the ask; the page itself is unchanged.
