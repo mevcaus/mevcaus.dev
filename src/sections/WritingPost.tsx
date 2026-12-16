@@ -5,7 +5,7 @@ import { PROJECTS } from '../data/projects';
 import type { PostBlock } from '../data/posts';
 import { formatDate } from '../utils/date';
 import { labelCodeBlock } from '../utils/codeBlock';
-import { EMAIL, OPEN_TO, githubRepoUrl } from '../data/contact';
+import { EMAIL, OPEN_TO, githubRepoUrl, mailto } from '../data/contact';
 import { NAME, SITE_TITLE, pageTitle } from '../data/site';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useScrollStops } from '../hooks/useScrollStops';
@@ -69,7 +69,7 @@ function WritingPost({ slug }: { slug: string }) {
             {/* "Email" in plain text, so the address doesn't read as a
                 second repo link on posts that have one. */}
             Email{' '}
-            <a className="link meta-link" href={`mailto:${EMAIL}`}>
+            <a className="link meta-link" href={mailto()}>
               {EMAIL}
             </a>
           </p>

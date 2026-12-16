@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { EMAIL } from '../data/contact';
+import { EMAIL, mailto } from '../data/contact';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mqeogppb';
 
@@ -111,7 +111,7 @@ function ContactForm() {
       {status === 'error' && (
         <p className="form-error" role="alert">
           That didn't send. Try again, or email me at{' '}
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+          <a href={mailto()}>{EMAIL}</a>.
         </p>
       )}
     </form>

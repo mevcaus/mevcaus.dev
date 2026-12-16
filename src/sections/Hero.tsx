@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import CopyButton from '../components/CopyButton';
 import InlineText from '../components/InlineText';
 import RouteLine from '../components/RouteLine';
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, LOOKING_FOR, RESUME_URL } from '../data/contact';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, LOOKING_FOR, RESUME_URL, mailto } from '../data/contact';
 import { HERO } from '../data/hero';
 import { TRUCKSTOP_ROUTE } from '../data/route';
 import { NAME } from '../data/site';
@@ -33,7 +33,7 @@ function Hero() {
               can be copied here too, like in Contact. Copy is a text link
               beside the email, so it reads as part of it, not a third box. */}
           <li className="hero-email">
-            <a className="button button--primary" href={`mailto:${EMAIL}`} ref={emailLink}>
+            <a className="button button--primary" href={mailto()} ref={emailLink}>
               {EMAIL}
             </a>
             <CopyButton

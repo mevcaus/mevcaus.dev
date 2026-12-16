@@ -5,7 +5,7 @@ import {
   LINKEDIN_URL,
   LOOKING_FOR,
   RESUME_URL,
-  mailtoWithSubject,
+  mailto,
 } from '../data/contact';
 import ContactForm from '../components/ContactForm';
 import CopyButton from '../components/CopyButton';
@@ -22,7 +22,7 @@ function Contact() {
       <div className="log-row">
         <p className="log-meta">Email</p>
         <p className="contact-email">
-          <a className="link" href={`mailto:${EMAIL}`} ref={emailLink}>
+          <a className="link" href={mailto()} ref={emailLink}>
             {EMAIL}
           </a>
           <CopyButton
@@ -38,11 +38,11 @@ function Contact() {
         <p className="log-text">
           <InlineText text={LOOKING_FOR} /> Write if you're hiring for one. You
           can also ask me about{' '}
-          <a className="link" href={mailtoWithSubject('Question about the Truckstop join')}>
+          <a className="link" href={mailto('Question about the Truckstop join')}>
             the join we didn't ship at Truckstop
           </a>
           , or{' '}
-          <a className="link" href={mailtoWithSubject('Question about JavaDropbox')}>
+          <a className="link" href={mailto('Question about JavaDropbox')}>
             what I'd change in&nbsp;JavaDropbox
           </a>
           .
