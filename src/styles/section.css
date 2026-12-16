@@ -1,10 +1,7 @@
-/* A home page section (Work, Projects, Writing, Contact) and its heading.
-   Sections are one --section-gap apart, not two: each pads only its top,
-   and main pads the page's bottom once (index.css). The rail (rail.css)
-   adds the line and the heading stops. The heading is well above an entry
-   title (--fs-title), so a reader scrolling a long page can find where
-   each section starts. The /writing page's h1 uses it too, since that page
-   is the home Writing section in full. */
+/* A home page section and its heading (also the /writing h1). Each pads
+   only its top, so sections are one --section-gap apart; main pads the
+   page's bottom (index.css). rail.css adds the rail and each heading's
+   stop. */
 
 .section {
   padding: var(--section-gap) var(--gutter) 0;

@@ -1,6 +1,5 @@
 .hero {
-  /* No bottom padding: Work's own top padding is the gap, so the hero ends
-     one section gap above Work like every other section break. */
+  /* No bottom padding: Work's top padding is the gap. */
   padding: var(--space-48) var(--gutter) 0;
 }
 
@@ -17,11 +16,8 @@
   margin-bottom: var(--space-24);
 }
 
-/* Each hero row is a log row (log.css): a mono label in the left
-   column, the text in the right, like every entry below. No hairline
-   between the two rows, since they're one introduction. The grid lines
-   each label up with its row's first line. Three classes, so this beats
-   log.css's .log-row + .log-row whatever order the stylesheets load in. */
+/* Hero rows are log rows (log.css) without the hairline between them.
+   Three classes, so this beats .log-row + .log-row in any load order. */
 .log-row.hero-row + .hero-row {
   margin-top: var(--space-24);
   border-top: 0;
@@ -33,13 +29,10 @@
   line-height: 1.5;
 }
 
-/* With the step down in size, a little more space sets the lead (who I am)
-   apart from the proof under it. */
 .hero-proof {
   margin-top: var(--space-24);
 }
 
-/* The ask reads in ink at body size, as the row's one line. */
 .hero-ask {
   color: var(--text);
 }
@@ -48,18 +41,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  /* 24px between items (the email group and each link), like every other
-     row of links on the site: Contact, Projects, a post's closing links,
-     the 404 page, the footer. */
+  /* 24px, like every row of links on the site. */
   gap: var(--space-12) var(--space-24);
-  /* Close under the ask, so the ask and the email read as one unit. */
   margin-top: var(--space-16);
 }
 
-/* The email and its Copy link, closer to each other than to the rest.
-   Copy keeps no extra room for "Copied", so the gap to Resume is the
-   row's usual 24px. After a click the links move over for 2 seconds;
-   everyone sees the row, only someone who clicked sees that. */
+/* Copy saves no room for "Copied", so after a click the links beside
+   it shift for 2 seconds instead of every visitor seeing a wider gap. */
 .hero-email {
   display: flex;
   flex-wrap: wrap; /* Copy drops under the email with large text on a small phone */
@@ -76,15 +64,14 @@
     margin-bottom: var(--space-16);
   }
 
-  /* On phones the size step is enough, and the buttons need the room to
-     stay on the first screen. */
+  /* Tighter, so the email stays on a phone's first screen. */
   .hero-proof,
   .log-row.hero-row + .hero-row {
     margin-top: var(--space-16);
   }
 
-  /* The email and Copy get their own row, so Resume and the profiles stay
-     together on the next one wherever the row would wrap. */
+  /* The email and Copy fill a row, so Resume and the profiles start the
+     next one together. */
   .hero-email {
     flex-basis: 100%;
   }

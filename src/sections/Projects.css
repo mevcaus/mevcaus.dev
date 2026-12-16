@@ -1,9 +1,6 @@
-/* Projects use the shared log layout (styles/log.css), which also styles
-   the "What I'd change" note. This file adds the summary, the
-   decision list, the one figure, and the links. */
+/* Additions to the log layout (styles/log.css), which also styles the
+   notes. */
 
-/* The number under the source is the point of the column, so it reads a
-   step darker than the source. */
 .project-proof {
   margin-top: var(--space-8);
   color: var(--text-2);
@@ -27,7 +24,8 @@
   margin-top: var(--space-12);
 }
 
-/* An open stop, like the route, centered on the first line. */
+/* An open stop like the route's (--stroke, tokens.css), centered on the
+   first line. */
 .project-decisions li::before {
   content: '';
   position: absolute;
@@ -78,10 +76,9 @@
   column-gap: var(--space-24);
 }
 
-/* On small phones the write-up's label takes two lines, which fill the 44px
-   target and leave it tight against the text above. Padding keeps the gaps
-   the same as a one-line link's (the box is still 44px for one line), and
-   balancing keeps the last word from sitting alone. */
+/* On small phones the write-up's label wraps to two lines, which fill the
+   44px target. The padding keeps a one-line link's gaps and leaves
+   one-line links at 44px. */
 .project-links .text-link {
   padding-block: var(--link-pad);
   text-wrap: balance;

@@ -1,9 +1,5 @@
-/* Work uses the shared log layout (styles/log.css). This file only adds
-   each job's lead paragraph and the stack list, whose labels sit in the
-   date column. */
-
-/* A job's first paragraph says what I did there, so it reads in ink, like
-   a project's summary and the hero's proof. The rest stays muted. */
+/* Additions to the log layout (styles/log.css). A job's lead reads in
+   ink, like a project's summary; the rest stays muted. */
 .log-lead {
   color: var(--text);
 }
@@ -30,9 +26,9 @@
   color: var(--text-2);
 }
 
-/* With large text on a narrow phone, the proof link is wider than the
-   line, so it wraps inside its box instead of running off screen. At the
-   default size it fits on one line. */
+/* With large text on a narrow phone the proof link is wider than the
+   line, so it wraps inside its box, 2ch narrower for the parens around it
+   (Work.tsx). */
 .stack .meta-link {
   white-space: normal;
   max-width: calc(100% - 2ch);
