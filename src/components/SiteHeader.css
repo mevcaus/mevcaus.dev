@@ -108,6 +108,22 @@
   }
 }
 
+/* Under 320px (a folded phone is 280): the row needs about 305px, so the
+   links take a second row under the glyph and the toggle instead of
+   pushing the toggle off screen. */
+@media (max-width: 319px) {
+  .site-header-inner {
+    flex-wrap: wrap;
+  }
+
+  /* Pulled left by the links' padding, so "Work" starts under the glyph. */
+  .site-nav {
+    order: 1;
+    flex-basis: 100%;
+    margin-left: calc(-1 * var(--space-4));
+  }
+}
+
 /* Forced colors: the glyph's line follows the link color already. Its dot
    uses the user's highlight color, like the route. */
 @media (forced-colors: active) {
