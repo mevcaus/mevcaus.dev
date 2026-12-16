@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 334 · Dec 16, 1:52 AM · `1c2b331`
+
+GoProxy now ends on its own Code on GitHub link like JavaDropbox, and its What I'd change says the next backend gets the double traffic.
+
+[Open this version live](https://d1e9824c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0152-1c2b331/desktop.jpg" width="480" alt="Cycle 334 desktop, full page"> <img src="history/2026-12-16-0152-1c2b331/mobile.jpg" width="195" alt="Cycle 334 mobile, top of page">
+
+
+## Cycle 333 · Dec 16, 1:45 AM · `dc21a0d`
+
+Projects now lists both public repos first: JavaDropbox, GoProxy, the support assistant, then encore.
+
+[Open this version live](https://97296126.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0145-dc21a0d/desktop.jpg" width="480" alt="Cycle 333 desktop, full page"> <img src="history/2026-12-16-0145-dc21a0d/mobile.jpg" width="195" alt="Cycle 333 mobile, top of page">
+
+
 ## Cycle 332 · Dec 16, 1:21 AM · `8b69b37`
 
 No visible change: every text link is built by one component, which keeps the resume PDF out of the router.
