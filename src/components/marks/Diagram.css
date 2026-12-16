@@ -3,6 +3,7 @@
 .diagram {
   display: block;
   max-width: 100%;
+  height: auto; /* from the viewBox, as the width follows the text */
   overflow: visible;
 }
 

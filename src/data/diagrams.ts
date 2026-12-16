@@ -2,7 +2,8 @@
 // stops, and one filled dot. A decision fills the outcome that was chosen,
 // the way a route fills the stop where it ends, and draws the path not
 // taken dashed. The one diagram today is the load board fork, in the Work
-// entry and the Truckstop post. A diagram is at most 288px wide, so it
+// entry and the Truckstop post. A diagram is at most 288px wide (at the
+// default font size; Diagram.tsx grows it with the reader's), so it
 // fits a 320px phone unscaled. Labels are 12px Plex Mono, one step under
 // --fs-label's default 13px, because 7.2px a character is what lets the
 // longest labels fit that width. The coordinates below are planned around
