@@ -2126,3 +2126,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent, checked each edit character for character against question 24): "ship", nothing to fix; the headings match the Truckstop post's.
 - Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors (the code-block checks still pass); full-page screenshots of /, /writing, and the post at 1440 and 390 in both themes. Dash check clean.
 - Next: install the mock encore alert (question 28).
+
+## Cycle 271 · 2026-12-15 18:10 · a sample encore alert replaces the real one
+
+- Item: backlog 1, install the mock encore alert Mev approved (question 28; the old screenshot named a real store and album). Commit `8c29b82` on `loop`. GitHub's `check` passed on `a74acd2` (Cycle 270).
+- `public/encore-alert.png` is the approved mock (`assets/encore-alert-mock.png` on `loop-state`, 1336x756: a bot named "encore", a stand-in Radiohead OK Computer vinyl, $34.99, store.example.com). Its source moved to `scripts/encore-alert.html`, and `encore_alert.py`'s docstring says the PNG is that page at 668x378, 2x. Reran `encore_alert.py`: the WebPs are 11 KB and 27 KB (were 14 and 33), the phone crop 8 KB; the old `PHONE_CROP` still frames Price, Store, and Stock with 16px above and 12px below (checked row by row: no text in rows 458 to 473).
+- `projects.ts`: caption "A sample alert with a made-up listing, price, and store." (one line at 1440; a first try, "A sample alert with a stand-in listing. The price and store are made up.", wrapped with "up." alone); the alt starts "A sample encore restock alert in Discord for a stand-in vinyl record" and lists what the image shows. The `/shop-watch-alert.png` redirect still points at `/encore-alert.png`, which still exists.
+- Review (fresh agent): copy 9, accessibility 8, "ship"; nothing invented reads as real. Noted: the blue "e" avatar is a placeholder until Mev sends his logo.
+- Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; the figure at 1440 and 390 in both themes; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean (src, public, scripts). Cycle 270's copy change also settled the old "one-word last lines in the JavaDropbox post" item: at 1440 both paragraphs now end on full lines, so it was closed.
+- Next: rewrite the JavaDropbox entry from Mev's answer (question 23).

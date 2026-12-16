@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 271 · Dec 15, 6:14 PM · `8c29b82`
+
+The encore entry now shows a sample alert with a made-up listing, price, and store instead of a real store's alert.
+
+[Open this version live](https://7fcfe01c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1814-8c29b82/desktop.jpg" width="480" alt="Cycle 271 desktop, full page"> <img src="history/2026-12-15-1814-8c29b82/mobile.jpg" width="195" alt="Cycle 271 mobile, top of page">
+
+
 ## Cycle 270 · Dec 15, 6:09 PM · `a74acd2`
 
 The JavaDropbox post has Mev's approved edits: three headings, clearer openers, the OVERFLOW fix, a sentence on the boot cleanup, and an Update, December 2026 note.
