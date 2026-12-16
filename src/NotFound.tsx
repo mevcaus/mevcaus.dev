@@ -12,13 +12,19 @@ import './NotFound.css';
 const POSTS_SHOWN = 3;
 
 function NotFound() {
+  const rawPath = usePathname();
   // Show /café, not /caf%C3%A9. React still escapes it as text.
-  const pathname = safeDecode(usePathname());
+  const pathname = safeDecode(rawPath);
   // 404.html is one file for every unknown path, so its HTML leaves the
   // path out (without JS it would always read /404). It shows once React
   // takes over.
   const hydrated = useHydrated();
   useDocumentTitle(pageTitle('Not found'));
+  // The email names the broken path, so reporting it takes one tap. The
+  // path stays encoded, so it's the exact link to fix (and can't carry a
+  // line break). The prerendered HTML can't know it, so it leaves it out.
+  const subject = `Broken link on mevcaus.dev${hydrated ? `: ${rawPath}` : ''}`;
+  const reportHref = `${MAILTO}?subject=${encodeURIComponent(subject)}`;
 
   return (
     <section className="section not-found" aria-labelledby="not-found-title">
@@ -42,7 +48,7 @@ function NotFound() {
           <TextLink href="/">Home</TextLink>
         </li>
         <li>
-          <TextLink href={MAILTO}>{EMAIL}</TextLink>
+          <TextLink href={reportHref}>{EMAIL}</TextLink>
         </li>
       </ul>
       {/* The newest posts by name, so a reader who followed a stale link

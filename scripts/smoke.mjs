@@ -62,6 +62,8 @@ async function isFile(file) {
 }
 
 const NOT_FOUND = { file: join(BUILD, '404.html'), status: 404 };
+// The 404's email link before it knows the path (NotFound.tsx).
+const REPORT_HREF = 'mailto:mev@mevcaus.dev?subject=Broken%20link%20on%20mevcaus.dev';
 
 /**
  * Finds the file Cloudflare Pages would serve for a path: the file itself,
@@ -421,6 +423,13 @@ try {
     expect((await page.locator('#not-found-title').count()) === 1, 'no 404 heading');
     const shown = await page.locator('.not-found-code code').textContent();
     expect(shown === '/smoke-test-missing', `the 404 page shows the path as "${shown}"`);
+    // "Email me and I'll fix it": the link's subject names the broken path.
+    // Compared raw, so spaces encoded as + (which mail apps show) fail.
+    const report = await page.locator('.not-found-links a[href^="mailto:"]').getAttribute('href');
+    expect(
+      report === `${REPORT_HREF}%3A%20%2Fsmoke-test-missing`,
+      `the 404's email link is ${report}`
+    );
     // The title has the same shape as the prerendered /writing title. The
     // app sets it in an effect, so wait for it rather than read once.
     const writing = await readFile(join(BUILD, 'writing.html'), 'utf8');
@@ -458,6 +467,9 @@ try {
       expect(heldBack, `${entry} was never requested, so the JS may have run already`);
       const heading = page.locator('#not-found-title');
       expect((await heading.count()) === 1, 'no 404 heading before the JS runs');
+      // The HTML can't know the path, so its email subject leaves it out.
+      const report = await page.locator('.not-found-links a[href^="mailto:"]').getAttribute('href');
+      expect(report === REPORT_HREF, `before the JS, the 404's email link is ${report}`);
       await heading.evaluate((h1) => h1.setAttribute('data-smoke', 'kept'));
     } finally {
       release();
