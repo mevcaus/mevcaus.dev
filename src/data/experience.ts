@@ -47,7 +47,7 @@ export const JOBS: Job[] = [
   },
   {
     org: 'Boise State University',
-    role: 'IT Help Desk Technician',
+    role: 'Zone Support Analyst',
     start: '2025-02',
     end: '2026-12',
     paragraphs: [
