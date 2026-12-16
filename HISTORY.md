@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 343 · Dec 16, 3:04 AM · `fffa5c0`
+
+Contact's ask is its own paragraph and points at the JavaDropbox 403 bug instead of repeating the source of truth story.
+
+[Open this version live](https://87e02607.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0304-fffa5c0/desktop.jpg" width="480" alt="Cycle 343 desktop, full page"> <img src="history/2026-12-16-0304-fffa5c0/mobile.jpg" width="195" alt="Cycle 343 mobile, top of page">
+
+
 ## Cycle 342 · Dec 16, 2:58 AM · `087a6c5`
 
 The home page's Writing section lists each post by title and date only, since the Work and Projects entries above already tell both stories.
