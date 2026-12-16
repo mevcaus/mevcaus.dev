@@ -20,10 +20,11 @@ export const PROFILE_LINKS = [
 // What I'm looking for, built from one phrase so every place that asks
 // uses the same words. The meta descriptions in index.html, the link
 // preview (scripts/og-image.html), and README.md word it differently;
-// keep them in step. No-break spaces keep "early 2027" and "in the US"
-// together.
+// keep them in step. No-break spaces keep "early 2027" and "the US"
+// together, and nothing longer, so a line can still break inside the
+// phrase instead of ending early.
 const ROLE = 'new grad backend or full-stack role starting early\u00a02027';
-const WHERE = 'anywhere\u00a0in\u00a0the\u00a0US';
+const WHERE = 'anywhere in the\u00a0US';
 
 /** The full sentence: Contact and the hiring ask under the post lists. */
 export const LOOKING_FOR = `I'm looking for a ${ROLE}, ${WHERE}.`;
