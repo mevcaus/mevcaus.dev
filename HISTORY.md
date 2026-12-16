@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 360 · Dec 16, 5:43 AM · `6878b56`
+
+encore's last bullet says what its 15-second tools do (check a listing every 15 seconds), and its rebuild note names self-serve, the deploys, and the backups in its first sentence.
+
+[Open this version live](https://086bce74.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0543-6878b56/desktop.jpg" width="480" alt="Cycle 360 desktop, full page"> <img src="history/2026-12-16-0543-6878b56/mobile.jpg" width="195" alt="Cycle 360 mobile, top of page">
+
+
 ## Cycle 359 · Dec 16, 5:15 AM · `2f16b56`
 
 JavaDropbox's storage bullet says files live in a folder on the server or in S3, instead of the code's name, the serving directory.
