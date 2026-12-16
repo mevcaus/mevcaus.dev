@@ -43,9 +43,8 @@ export interface Project {
   name: string;
   /** Where the code lives: a public GitHub repo ("owner/name"), or a short note. */
   source: { repo: string } | { note: string };
-  /** One number that backs the project up, as a short noun phrase. It sits
-      under the source, so the left column compares the projects the way
-      Work's dates compare jobs. */
+  /** One number that backs the project up, as a short noun phrase, shown
+      under the source in the left column. */
   proof: string;
   summary: string;
   /** What I did and why, one per item. */

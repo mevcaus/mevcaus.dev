@@ -27,9 +27,7 @@ export const POST_INDEX = [
     title: 'Shipping a Feature End\u00a0to\u00a0End at Truckstop',
     date: '2026-12-14',
     description:
-      // The home page's Work entry tells the join with its numbers, so this
-      // only names it. It's also the post's link preview, so it keeps the
-      // proof ("shipped to production") up front.
+      // Also the post's meta description and link preview.
       "The phone field I shipped to production, why every database got it before anything sent it, and the join we didn't\u00a0ship.",
   },
   {
