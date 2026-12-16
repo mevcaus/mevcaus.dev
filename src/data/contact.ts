@@ -39,3 +39,8 @@ export const ROLE_WANTED = `A ${ROLE}, ${WHERE}.`;
 /** The short form, on a post's first screen beside its date (WritingPost),
     for someone who lands on a post from a shared link. */
 export const OPEN_TO = `Looking for a ${ROLE}.`;
+
+/** The lead on each post's link preview card, under its title (drawn by
+    scripts/og_image.py), and in that card's alt text: the home card's
+    lead (scripts/og-image.html), for a recruiter who only sees the card. */
+export const CARD_LEAD = `Software engineering intern at Truckstop. Looking for a ${ROLE_PHRASE}.`;

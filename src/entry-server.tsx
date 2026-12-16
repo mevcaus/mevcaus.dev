@@ -5,6 +5,7 @@ import { AppRoutes } from './App';
 import { POST_INDEX } from './data/postIndex';
 import { NOT_FOUND_PATH } from './routes';
 import { SITE_TITLE, pageTitle } from './data/site';
+import { CARD_LEAD, EMAIL } from './data/contact';
 
 // Used only at build time (scripts/prerender.mjs), which renders each page
 // below into its own HTML file, so it shows before any JS runs.
@@ -33,6 +34,9 @@ export interface Page {
   // Kept out of search, with no canonical link or og:url: it's served at
   // whatever path wasn't found, not at an address of its own.
   noindex?: boolean;
+  // The link preview, a 1200x630 PNG under public/ (scripts/og_image.py),
+  // and alt text that says what it says. Left out, it's the home card.
+  image?: { path: string; alt: string };
 }
 
 export const PAGES: readonly Page[] = [
@@ -52,6 +56,10 @@ export const PAGES: readonly Page[] = [
     description: post.description,
     type: 'article' as const,
     lazy: 'src/sections/WritingPost.tsx',
+    image: {
+      path: `/og/${post.slug}.png`,
+      alt: `${post.title}, by Mev Causevic, mevcaus.dev. ${CARD_LEAD} ${EMAIL}.`.replace(/\u00a0/g, ' '),
+    },
   })),
   // Cloudflare Pages serves it, with status 404, at any path no file matches.
   { url: NOT_FOUND_PATH, file: '404.html', title: pageTitle('Not found'), noindex: true },

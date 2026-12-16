@@ -8,6 +8,7 @@
 // doesn't match, so the app renders that route from scratch. 404.html is
 // the exception: it reads the same at any path, so it stays, and
 // src/index.tsx hydrates it wherever the app shows the 404 page too.
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { Writable } from 'node:stream';
@@ -28,7 +29,7 @@ const ROOT = '<div id="root"></div>';
 
 // Mirrors the Page interface in src/entry-server.tsx, which this Node-only
 // type check can't import (it's built for the browser).
-/** @typedef {{ url: string, file: string, title: string, description?: string, type?: 'article', lazy?: string, noindex?: boolean }} Page */
+/** @typedef {{ url: string, file: string, title: string, description?: string, type?: 'article', lazy?: string, noindex?: boolean, image?: { path: string, alt: string } }} Page */
 /** @typedef {Record<string, { file: string, css?: string[], assets?: string[], imports?: string[], isEntry?: boolean }>} Manifest */
 
 /** @param {string} text */
@@ -114,6 +115,24 @@ function chunksFor(manifest, key, seen = new Set()) {
   return [chunk, ...(chunk.imports ?? []).flatMap((dep) => chunksFor(manifest, dep, seen))];
 }
 
+// The link preview every page without its own shows (index.html's alt
+// text describes it).
+const HOME_IMAGE = '/og-image.png';
+
+/**
+ * A link preview's address, with a hash of the PNG as its ?v=, so LinkedIn
+ * and Slack fetch a card again whenever it changes. Fails the build if the
+ * PNG is missing (scripts/og_image.py draws them).
+ * @param {string} path
+ */
+async function imageUrl(path) {
+  const png = await readFile(resolve(out, path.slice(1))).catch(() => {
+    throw new Error(`${path} is missing: run python3 scripts/og_image.py`);
+  });
+  const hash = createHash('sha256').update(png).digest('hex').slice(0, 8);
+  return `${SITE_URL}${path}?v=${hash}`;
+}
+
 const BODY_FONT = /\/ibm-plex-sans-latin-(400|600)-normal-[\w-]+\.woff2$/;
 
 /**
@@ -126,10 +145,17 @@ function bodyFonts(manifest) {
   return fonts;
 }
 
-/** @param {string} template @param {Page} page @param {string} app @param {Manifest} manifest */
-function pageHtml(template, page, app, manifest) {
+/**
+ * @param {string} template @param {Page} page @param {string} app
+ * @param {Manifest} manifest @param {string} image the preview's address
+ */
+function pageHtml(template, page, app, manifest, image) {
   let html = replaceOnce(template, /(<title>)[^<]*(<\/title>)/, page.title);
   for (const key of ['og:title', 'twitter:title']) html = setMeta(html, key, page.title);
+  for (const key of ['og:image', 'twitter:image']) html = setMeta(html, key, image);
+  if (page.image) {
+    for (const key of ['og:image:alt', 'twitter:image:alt']) html = setMeta(html, key, page.image.alt);
+  }
   const url = SITE_URL + (page.url === '/' ? '' : page.url);
   html = page.noindex ? dropMeta(html, 'og:url') : setMeta(html, 'og:url', url);
   html = setMeta(html, 'og:type', page.type ?? 'website');
@@ -178,7 +204,8 @@ try {
   for (const page of PAGES) {
     const file = resolve(out, page.file);
     await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, pageHtml(template, page, await renderPage(app(page.url)), manifest));
+    const image = await imageUrl(page.image?.path ?? HOME_IMAGE);
+    await writeFile(file, pageHtml(template, page, await renderPage(app(page.url)), manifest, image));
     console.log(`prerendered ${page.url} into build/${page.file}`);
   }
 } finally {

@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>og-image</title>
-<!-- The 1200x630 link preview. Regenerate public/og-image.png with
-     python3 scripts/og_image.py after npm ci, then bump the ?v= on og:image
-     and twitter:image in index.html so LinkedIn and Slack fetch it again.
-     The alt text there says what this card says. -->
+<!-- The 1200x630 link preview for every page but the posts (each has its
+     own, scripts/og-post.html). Regenerate public/og-image.png with
+     python3 scripts/og_image.py after npm ci. The prerender adds a ?v= from
+     the PNG's hash, so LinkedIn and Slack fetch it again when it changes.
+     The alt text in index.html says what this card says. -->
 <style>
   @font-face { font-family: 'Plex Sans'; font-weight: 400; src: url('../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); }
   @font-face { font-family: 'Plex Sans'; font-weight: 600; src: url('../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); }

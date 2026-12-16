@@ -10,6 +10,7 @@
 // - unknown paths answer 404 and show the 404 page with its own title,
 //   unknown posts go to /writing, and links inside the site open pages
 //   without a reload
+// - every page names a 1200x630 link preview PNG that the build serves
 // - every redirect in _redirects lands on a page or file in the build, and
 //   the old and published URLs still open with the right status (the
 //   server applies exact-path _redirects rules the way Cloudflare does)
@@ -1204,6 +1205,28 @@ try {
       expect(location === to, `${from} redirects to ${location}, not ${to}`);
       const end = await fetch(`${origin}${to}`, { redirect: 'manual' });
       expect(end.status === 200, `${to} answered ${end.status}`);
+    }
+  });
+
+  // A broken link preview fails quietly: LinkedIn and Slack just show no
+  // card. Each page's og:image and twitter:image name one PNG in the build,
+  // drawn at the 1200x630 its meta tags promise.
+  await test('every page has a 1200x630 link preview', async () => {
+    for (const path of paths) {
+      const html = await (await fetch(origin + path)).text();
+      /** @param {string} key */
+      const meta = (key) => html.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`))?.[1];
+      const image = meta('og:image');
+      expect(!!image, `${path} has no og:image`);
+      expect(meta('twitter:image') === image, `${path}'s twitter:image isn't its og:image`);
+      const url = new URL(image ?? '');
+      expect(/^[0-9a-f]{8}$/.test(url.searchParams.get('v') ?? ''), `${path}'s og:image has no ?v= hash`);
+      const res = await fetch(origin + url.pathname);
+      expect(res.status === 200, `${path}'s og:image ${url.pathname} answered ${res.status}`);
+      // A PNG's width and height are the first two numbers in its header.
+      const png = Buffer.from(await res.arrayBuffer());
+      const size = `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`;
+      expect(size === '1200x630', `${url.pathname} is ${size}, not 1200x630`);
     }
   });
 

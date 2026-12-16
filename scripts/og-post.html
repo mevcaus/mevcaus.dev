@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>og-post</title>
+<!-- A post's 1200x630 link preview: the home card's frame, with the post's
+     title where the name was. scripts/og_image.py fills the title (from
+     src/data/postIndex.ts) and the lead (CARD_LEAD, src/data/contact.ts)
+     and writes public/og/<slug>.png for each post. The alt text
+     (src/entry-server.tsx) says what this card says. -->
+<style>
+  @font-face { font-family: 'Plex Sans'; font-weight: 400; src: url('../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Plex Sans'; font-weight: 600; src: url('../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Plex Mono'; font-weight: 400; src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; background: #f7f7f5; color: #15171a; font-family: 'Plex Sans', sans-serif; }
+  .frame { position: absolute; inset: 56px 88px 64px; display: flex; flex-direction: column; }
+  .mark { font-family: 'Plex Mono', monospace; font-size: 26px; color: #4a4f57; display: flex; align-items: center; gap: 14px; }
+  /* About 32px when a preview shows the card 500px wide. Two lines of
+     title fit with the lead; og_image.py fails if a longer one overflows. */
+  h1 { margin-top: 44px; font-size: 76px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; max-width: 1000px; text-wrap: balance; }
+  /* Who wrote it and what he's looking for, which a recruiter who only
+     sees the card would otherwise miss. */
+  .lead { margin-top: 24px; font-size: 30px; line-height: 1.35; color: #4a4f57; white-space: pre-line; }
+  .foot { margin-top: auto; padding-top: 28px; border-top: 2px solid #dcdbd5; display: flex; justify-content: space-between; font-family: 'Plex Mono', monospace; font-size: 26px; color: #15171a; }
+  .foot span:last-child { color: #4a4f57; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <p class="mark">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <line x1="10.5" y1="21.5" x2="19" y2="13" stroke="#15171a" stroke-width="3"/>
+        <circle cx="8" cy="24" r="4.5" fill="none" stroke="#15171a" stroke-width="3"/>
+        <circle cx="23" cy="9" r="6" fill="#1238b0"/>
+      </svg>
+      mevcaus.dev
+    </p>
+    <h1 id="title">Post title</h1>
+    <p class="lead" id="lead">Lead</p>
+    <p class="foot">
+      <span>Mev Causevic</span>
+      <span>mev@mevcaus.dev</span>
+    </p>
+  </div>
+</body>
+</html>
