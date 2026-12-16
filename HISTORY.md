@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 374 · Dec 16, 8:52 AM · `6d8b732`
+
+GoProxy's left column shows its 1,000-goroutine race test instead of a test count that sat right under JavaDropbox's 700+, and its stack line reads Go (standard library only).
+
+[Open this version live](https://8d034cac.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0852-6d8b732/desktop.jpg" width="480" alt="Cycle 374 desktop, full page"> <img src="history/2026-12-16-0852-6d8b732/mobile.jpg" width="195" alt="Cycle 374 mobile, top of page">
+
+
 ## Cycle 373 · Dec 16, 8:44 AM · `cf5d81c`
 
 The load board drawing is gone from the Truckstop entry on the home page, so the story is told once there; the drawing stays in the Truckstop post.

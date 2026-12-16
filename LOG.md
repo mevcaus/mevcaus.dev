@@ -2973,3 +2973,13 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint (with the diagram check), typecheck, build, unit tests (59) and smoke pass with no warnings, no console errors; screenshots of /, /writing, and the Truckstop post at 1440 and 390 in both themes. Dash check clean.
 - GitHub's `check` passed on `cf5d81c` (Cycle 373).
 - Next: backlog 16 (GoProxy's left column).
+
+## Cycle 374 · 2026-12-16 08:47 · GoProxy's left column shows its race test
+
+- Item: backlog 16 (GoProxy's "26 tests" sat right under JavaDropbox's "700+ tests"; the Cycle 316 critic and Cycle 373's both said 26 reads as small there). Commit `6d8b732` on `loop`.
+- First try: "Standard library only" in the left column, the summary trimmed to "in Go" so the two didn't sit side by side, and the stack line "Go". The review (fresh agent, a senior Go engineer and a recruiter) called it neutral to slightly worse: depth 7, code 7; a constraint isn't proof the way "700+ tests", "20,000+ tickets indexed", and "Running since Sep. 2026" are, a Go reviewer reads "standard library only" as normal, the lone "Go" stack line looked thin, and the new comments read as hiding the number. Not taken.
+- Shipped, its suggestion, from facts already on the page: `projects.ts` GoProxy `proof` is "1,000-goroutine race test" (from the second bullet), the summary is unchanged ("written with only Go's standard library"), and the stack line is "Go (standard library only)", the README's own wording and the "Linux (systemd)" pattern, instead of "Go, standard library only", which read as two tools. No comment added.
+- Fit: 25 characters of 13px Plex Mono are 195px of the 200px column in the sandbox's Chromium and exactly 200px in the headless shell that rounds to 8px a character (GitHub's), measured at 1440, 1024, 861, 390, and 320; one line everywhere. Cycle 375 adds a smoke check for it.
+- Verified: lint, typecheck, build, unit tests (59) and smoke pass with no warnings, no console errors; screenshots of / at 1440 and 390 in both themes (page heights unchanged), crops of GoProxy at 1440 light and 390 dark. Dash check clean.
+- GitHub's `check` passed on `6d8b732` (Cycle 374).
+- Next: a smoke check that guards Cycles 373 and 374 (backlog 32 and the left column's fit).
