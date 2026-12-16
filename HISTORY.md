@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 305 · Dec 15, 10:07 PM · `c0d2d54`
+
+Each project's left column now has one number under where its code lives (700+ tests, about 20 users, running since Sep. 2026, 26 tests), said once.
+
+[Open this version live](https://e99bf76b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2207-c0d2d54/desktop.jpg" width="480" alt="Cycle 305 desktop, full page"> <img src="history/2026-12-15-2207-c0d2d54/mobile.jpg" width="195" alt="Cycle 305 mobile, top of page">
+
+
 ## Cycle 303 · Dec 15, 9:57 PM · `dfbaa96`
 
 On phones the encore figure shows the whole sample alert (title, stock warning, cart buttons) rendered for a phone's width, instead of a crop of three rows.
