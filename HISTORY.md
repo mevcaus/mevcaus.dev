@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 384 · Dec 16, 10:21 AM · `e619581`
+
+No visible change: a smoke check now makes sure the home page's links to a project or job entry leave its heading in view.
+
+[Open this version live](https://c598ff49.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1021-e619581/desktop.jpg" width="480" alt="Cycle 384 desktop, full page"> <img src="history/2026-12-16-1021-e619581/mobile.jpg" width="195" alt="Cycle 384 mobile, top of page">
+
+
 ## Cycle 382 · Dec 16, 10:11 AM · `9b82e3f`
 
 The Truckstop post opens on the feature so the route drawing is on a phone's first screen, the internship context follows the route, and the join paragraph no longer says fewer than 20 twice.
