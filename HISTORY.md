@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 347 · Dec 16, 3:18 AM · `76c6991`
+
+The support assistant's summary says it's a RAG assistant over KB articles and 20,000+ ServiceNow tickets.
+
+[Open this version live](https://c4036216.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0318-76c6991/desktop.jpg" width="480" alt="Cycle 347 desktop, full page"> <img src="history/2026-12-16-0318-76c6991/mobile.jpg" width="195" alt="Cycle 347 mobile, top of page">
+
+
 ## Cycle 344 · Dec 16, 3:08 AM · `e2541b0`
 
 Printing a post keeps each code block whole on one page, with the sentence that introduces it (screen unchanged).

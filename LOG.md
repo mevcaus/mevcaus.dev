@@ -2746,3 +2746,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 
 - An audit of the two pages this run's screenshots skipped, after Cycle 341 moved `balance` and `pretty` into one global rule: /404 and /writing at 1440 and 390 in both themes. Nothing pushed to `loop`.
 - /404's heading, line, links, and post list read as before; /writing keeps its summaries (only the home page dropped them in Cycle 342), each ending on two or more words, and its closing ask keeps the email. No console errors. Nothing for the backlog.
+
+## Cycle 347 · 2026-12-16 03:18 · the support assistant's summary says what it is and how big
+
+- Item: a short critique pass of Projects (nothing unblocked was left in the backlog). A fresh critic's one change: the support assistant, the only project with real users at a real employer, had the vaguest summary ("An assistant that answers help desk questions from past tickets and KB articles."), while the other three show scale. Commit `76c6991` on `loop`.
+- `projects.ts`: the summary is "A RAG assistant that answers help desk questions from KB articles and 20,000+ ServiceNow tickets." (RAG was in the stack line and the Work entry; the count was in the first bullet), and the first bullet starts "I exported the tickets", so the number appears once. 3 lines at 320 and 390, 2 at 1440, each ending on two words.
+- Review (fresh agent, on "from 20,000+ past ServiceNow tickets and KB articles"): 10-second 8, depth 8, taste 8, copy 8, craft 8, accessibility 8, performance 9, code 9, reach-out 7; better for both readers, no rule broken. Adopted: the count could read as covering the KB articles too (the articles now come first), and "past" was padding.
+- Verified: lint, typecheck, build, unit tests (56) and smoke (with axe) pass with no warnings, no console errors; screenshots of / and /writing at 1440 and 390 in both themes, and the entry at 1440 and 390 in both themes. Dash check clean.
+- GitHub's `check` passed on `e2541b0` (Cycle 344).
