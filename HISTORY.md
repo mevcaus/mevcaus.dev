@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 306 · Dec 15, 10:17 PM · `ddafda2`
+
+In the Truckstop post the load board drawing now comes after the join story instead of before it, like the Work entry.
+
+[Open this version live](https://92ee1eb1.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2217-ddafda2/desktop.jpg" width="480" alt="Cycle 306 desktop, full page"> <img src="history/2026-12-15-2217-ddafda2/mobile.jpg" width="195" alt="Cycle 306 mobile, top of page">
+
+
 ## Cycle 305 · Dec 15, 10:07 PM · `c0d2d54`
 
 Each project's left column now has one number under where its code lives (700+ tests, about 20 users, running since Sep. 2026, 26 tests), said once.

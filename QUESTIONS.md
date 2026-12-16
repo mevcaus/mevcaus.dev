@@ -33,6 +33,8 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 
 40. **JavaDropbox: why an admin import for outside files? (optional)** Cycle 301 gave the JavaDropbox entry a "What I gave up" note: since the database decides what exists, a file copied into an account's folder outside the app waits until an admin runs an import. A reviewer expects an engineer to ask why that's acceptable, or why not a scheduled scan. If you remember the reason (for example, outside copies are rare for a self-hosted single user, or a scan is what the startup cleanup avoids), one clause would answer it. If not, the note stays as it is.
 
+41. **Two layout changes to your JavaDropbox post (optional).** A reviewer in Cycle 306 said (a) "What I ruled out" is five paragraphs with no labels, so a reader can't find the "four designs" the summary promises; short labels over each (for example "Database only", "Filesystem only", "Scan on boot", "WatchService") would fix that without changing a word of your text; and (b) all four code blocks are captioned "FileServingService.java", so they look alike; the method name in each caption (for example "FileServingService.java: buildTreeRecursively()", and "the upload's catch block" for the last) would tell them apart. It's your post, so the loop won't touch it unless you say which (or both).
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
