@@ -85,6 +85,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 57. **Shorter entries for encore and the support assistant? (optional)** Two critics (Cycles 390 and 395) said all four projects use one layout (summary, bullets, a note, a stack line), so by encore the pattern shows, and Projects is about 4,500px of the 8,600px phone page. Cycle 395 moved encore's sample alert up under its summary, which helped a little. The bigger fix is shorter entries for the two private projects (an engineer can't read their code anyway), but every bullet there is yours, so the loop won't cut without you. The proposal, cutting no facts you'd miss: encore merges its two operations bullets (droplet, systemd, Caddy, scripts, plus the dead-man switch and `/health`) into one, and the support assistant drops the Sonnet 5 bullet unless you answer question 39. "Yes", "no", or say which. Separately, if you'd rather the sample alert sit after encore's bullets as it did before Cycle 395, say so and the loop will move it back.
    Answer:
 
+58. **How you know about 20 coworkers use the support assistant (optional).** Work says "About 20 coworkers use it." and its Projects entry says it has no usage metrics, so you can't tell which answers helped. A reviewer in Cycle 398 expects an engineer to ask how you know the 20 (for example, that's how many have access, or a team count, or you asked around). If you say where it comes from, the loop can make the Work line exact (for example "About 20 coworkers have access."). If it's fine as is, nothing changes.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

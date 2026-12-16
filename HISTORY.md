@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 398 · Dec 16, 1:57 PM · `f8b4bca`
+
+JavaDropbox says PostgreSQL decides which files and folders exist, the Boise State link says it goes to Projects, and the support assistant note no longer repeats the user count.
+
+[Open this version live](https://d482514c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1357-f8b4bca/desktop.jpg" width="480" alt="Cycle 398 desktop, full page"> <img src="history/2026-12-16-1357-f8b4bca/mobile.jpg" width="195" alt="Cycle 398 mobile, top of page">
+
+
+## Cycle 397 · Dec 16, 1:50 PM · `0b5b67c`
+
+encore's sample alert shows at its drawn size (668px) on wide screens, so its smaller lines are readable.
+
+[Open this version live](https://c6c858c9.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1350-0b5b67c/desktop.jpg" width="480" alt="Cycle 397 desktop, full page"> <img src="history/2026-12-16-1350-0b5b67c/mobile.jpg" width="195" alt="Cycle 397 mobile, top of page">
+
+
 ## Cycle 396 · Dec 16, 1:05 PM · `2776420`
 
 A stack item wider than the whole line (GoProxy's, with large text on a 280px phone) now wraps instead of pushing the home page sideways; normal sizes are pixel-identical.
