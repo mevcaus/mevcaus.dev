@@ -329,3 +329,17 @@
     border-radius: 0;
   }
 }
+
+/* On paper a code block prints whole on one page, its file name with it,
+   and the sentence that introduces it ("The branching lives in one
+   method:") moves with it. The longest block is about 25 lines, so the
+   cost is some white space at a page's foot. */
+@media print {
+  .post-code {
+    break-inside: avoid;
+  }
+
+  .post-body > p:has(+ .post-code) {
+    break-after: avoid;
+  }
+}
