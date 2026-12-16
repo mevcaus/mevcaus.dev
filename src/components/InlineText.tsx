@@ -42,23 +42,22 @@ function keepCompounds(prose: string, at: number): ReactNode[] {
   );
 }
 
-// A single name with no dot or paren to wrap at (`X-XSRF-TOKEN`) stays on
-// one line instead of breaking at a hyphen, and so does a command up to
-// MAX_UNBROKEN characters (`go test -race`), about 200px, well inside a
-// phone's text column. Identifiers keep their breaks after dots, and longer
-// code with spaces (SQL) wraps at the spaces. Hyphenated words in prose use
-// the same limit (keepCompounds).
+// Code up to MAX_UNBROKEN characters (`go test -race`, `sync.RWMutex`),
+// about 200px, well inside a phone's text column, stays on one line, and so
+// does a longer single name with no dot or paren to wrap at
+// (`X-XSRF-TOKEN`), instead of breaking at a hyphen. Longer identifiers
+// keep their breaks after dots, and longer code with spaces (SQL) wraps at
+// the spaces. Hyphenated words in prose use the same limit (keepCompounds).
 const MAX_UNBROKEN = 24;
 
 // Punctuation right after code (`go vet`, ...) would sit a padding's width
 // away, like a stray space, so the code gives back part of its right padding.
 function InlineCode({ code, beforePunct }: { code: string; beforePunct: boolean }) {
-  const parts = breakAfterDots(code);
-  const whole = parts.length === 1 && (code.length <= MAX_UNBROKEN || !/\s/.test(code));
+  const whole = code.length <= MAX_UNBROKEN || !/[.(\s]/.test(code);
   const className = ['inline-code', whole && 'inline-code--whole', beforePunct && 'inline-code--tight']
     .filter(Boolean)
     .join(' ');
-  return <code className={className}>{parts}</code>;
+  return <code className={className}>{whole ? code : breakAfterDots(code)}</code>;
 }
 
 // Long identifiers like repository.findByPath(path) may wrap after a dot or

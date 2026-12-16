@@ -32,7 +32,7 @@ function Contact() {
         <p className="log-text">
           <InlineText text={LOOKING_FOR} /> Write if you're hiring for one. You
           can also ask me about the join we didn't ship at Truckstop, or why
-          JavaDropbox moved its source of&nbsp;truth.
+          JavaDropbox moved its source of truth.
         </p>
       </div>
 

@@ -36,6 +36,27 @@ body {
   overflow-x: hidden;
 }
 
+/* How text wraps by default. Headings split into even lines. Prose keeps
+   the browser's breaks except near the end, where `pretty` moves a word
+   down so a paragraph doesn't end on one short word (Firefox ignores it
+   and wraps as usual). Short labels and links that wrap in a narrow column
+   balance instead (log.css, Projects.css). So a no-break space in the data
+   files binds a name or a number to the word it belongs with ("200 ms",
+   "Sonnet 5", "End to End"), never just a last word to the line. */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+figcaption {
+  text-wrap: pretty;
+}
+
 a {
   color: inherit;
   text-decoration: none;

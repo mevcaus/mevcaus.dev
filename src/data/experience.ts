@@ -33,7 +33,7 @@ export const JOBS: Job[] = [
     start: '2026-11',
     end: null,
     paragraphs: [
-      "The feature I shipped was a new phone field on customer accounts. I made sure every database had the field before anything sent it, because a transaction fails if it has a field the database doesn't expect. It took about 6\u00a0weeks from when it was introduced to done. I've also fixed bugs in the Angular frontend and had about\u00a05 merge requests\u00a0merged.",
+      "The feature I shipped was a new phone field on customer accounts. I made sure every database had the field before anything sent it, because a transaction fails if it has a field the database doesn't expect. It took about 6\u00a0weeks from when it was introduced to done. I've also fixed bugs in the Angular frontend and had about 5\u00a0merge requests merged.",
       {
         // The same heading as this story's section in the post.
         label: "The join we didn't ship",
@@ -50,7 +50,7 @@ export const JOBS: Job[] = [
     start: '2025-02',
     end: '2026-12',
     paragraphs: [
-      "I built our RAG support assistant on my own in about a\u00a0month.",
+      "I built our RAG support assistant on my own in about a month.",
     ],
     link: { href: '#support-assistant', label: 'How I built the support assistant' },
   },
@@ -80,7 +80,7 @@ export const EDUCATION: Degree = {
   end: '2026-12',
   paragraphs: [
     "Dean's List with Highest Honors four straight terms, Fall\u00a02024 to Spring\u00a02026.",
-    "I started in economics, where a mentor got me into coding. I taught myself, went through Hack Reactor, and then made computer science my major. I'm a first-generation college\u00a0student.",
+    "I started in economics, where a mentor got me into coding. I taught myself, went through Hack Reactor, and then made computer science my major. I'm a first-generation college student.",
   ],
 };
 

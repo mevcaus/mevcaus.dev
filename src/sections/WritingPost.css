@@ -11,8 +11,6 @@
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  /* Even lines, so a title that just wraps doesn't leave one word below. */
-  text-wrap: balance;
 }
 
 /* The post's description, a step under the title and in the hero lead's
@@ -24,7 +22,6 @@
   font-size: var(--fs-lead);
   line-height: 1.5;
   color: var(--text-2);
-  text-wrap: pretty;
 }
 
 /* On phones the date column comes after the description, a step further
@@ -74,14 +71,12 @@
   margin-top: var(--space-48);
 }
 
-/* Prose stops short of the title's column (tokens.css says why), and
-   the last lines are balanced so a paragraph doesn't end on one word. */
+/* Prose stops short of the title's column (tokens.css says why). */
 .post-body > p {
   max-width: var(--measure);
   color: var(--text);
   line-height: 1.7;
   overflow-wrap: break-word; /* long identifiers like fileMetadataRepository.findByPath(...) */
-  text-wrap: pretty;
 }
 
 .post-body > * + * {

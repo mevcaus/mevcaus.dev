@@ -1,6 +1,6 @@
 /* Work uses the shared log layout (styles/log.css). This file only adds
-   each job's lead paragraph, a story's drawing, the stack list, whose
-   labels sit in the date column, and one rule for the education row. */
+   each job's lead paragraph, a story's drawing, and the stack list, whose
+   labels sit in the date column. */
 
 /* A job's first paragraph says what I did there, so it reads in ink, like
    a project's summary and the hero's proof. The rest stays muted. */
@@ -13,13 +13,6 @@
    reads as the story's figure. */
 .log-note-diagram {
   margin-top: var(--space-12);
-}
-
-/* The education row's last paragraph ended on "college student." alone.
-   Only this row: on the longer job paragraphs, `pretty` moves words that
-   read fine. */
-.education .log-text {
-  text-wrap: pretty;
 }
 
 .log-row > .stack {
@@ -42,8 +35,6 @@
 
 .stack dd {
   color: var(--text-2);
-  /* No lone last item on a line of its own. */
-  text-wrap: pretty;
 }
 
 @media (max-width: 860px) {

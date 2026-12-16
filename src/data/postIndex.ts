@@ -38,7 +38,7 @@ export const POST_INDEX = [
     date: '2026-12-14',
     description:
       // Also the post's meta description and link preview.
-      "The phone field I shipped to production, every system it passes through, and the join we didn't\u00a0ship.",
+      "The phone field I shipped to production, every system it passes through, and the join we didn't ship.",
   },
   {
     slug: 'two-sources-of-truth-zero-reconciliation',
@@ -46,7 +46,7 @@ export const POST_INDEX = [
     date: '2026-07-01',
     updated: '2026-12',
     description:
-      'Files can land on disk with no database row. I ruled out four designs and built a fifth: the filesystem decides what exists, and PostgreSQL adds owners and history. Since December, the database\u00a0decides.',
+      'Files can land on disk with no database row. I ruled out four designs and built a fifth: the filesystem decides what exists, and PostgreSQL adds owners and history. Since December, the database decides.',
     project: 'javadropbox',
   },
 ] as const satisfies readonly PostMeta[];

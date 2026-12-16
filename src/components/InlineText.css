@@ -5,7 +5,13 @@
   font-size: 0.88em;
   background: var(--bg-code);
   border-radius: var(--radius);
-  /* A wrapped identifier keeps its padding and corners on each line. */
+}
+
+/* Code that may wrap keeps its padding and corners on each line. Only
+   that code: Chromium skips `text-wrap: pretty` (index.css) on any
+   paragraph holding a cloned box, so cloning code that never wraps left
+   the posts' paragraphs ending on one word. */
+.inline-code:not(.inline-code--whole) {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
