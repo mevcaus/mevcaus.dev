@@ -6,6 +6,33 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 338 · Dec 16, 2:11 AM · `c809599`
+
+No change on screen: the printed home page drops Copy and the form, keeps headings with their content, and prints the resume and profile addresses in Contact.
+
+[Open this version live](https://5d93f1b2.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0211-c809599/desktop.jpg" width="480" alt="Cycle 338 desktop, full page"> <img src="history/2026-12-16-0211-c809599/mobile.jpg" width="195" alt="Cycle 338 mobile, top of page">
+
+
+## Cycle 336 · Dec 16, 2:01 AM · `b5c8402`
+
+No visible change: the smoke test now runs axe-core on every page at both widths in both themes.
+
+[Open this version live](https://c4eb5e05.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0201-b5c8402/desktop.jpg" width="480" alt="Cycle 336 desktop, full page"> <img src="history/2026-12-16-0201-b5c8402/mobile.jpg" width="195" alt="Cycle 336 mobile, top of page">
+
+
+## Cycle 335 · Dec 16, 1:57 AM · `e484cc6`
+
+encore's stock bullet is a line shorter, and the sample alert's alt text names the record and the stock warning the image shows.
+
+[Open this version live](https://a849ee08.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0157-e484cc6/desktop.jpg" width="480" alt="Cycle 335 desktop, full page"> <img src="history/2026-12-16-0157-e484cc6/mobile.jpg" width="195" alt="Cycle 335 mobile, top of page">
+
+
 ## Cycle 334 · Dec 16, 1:52 AM · `1c2b331`
 
 GoProxy now ends on its own Code on GitHub link like JavaDropbox, and its What I'd change says the next backend gets the double traffic.
