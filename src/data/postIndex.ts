@@ -2,6 +2,7 @@
 // from the post bodies (posts.ts) so the home page can list the posts
 // without loading them.
 
+import type { SiteLink } from './link';
 import type { ProjectId } from './projects';
 
 export interface PostMeta {
@@ -58,4 +59,10 @@ export function postLink(slug: PostSlug): { href: string; title: string } {
   const post = POST_INDEX.find((meta) => meta.slug === slug);
   if (!post) throw new Error(`no post ${slug}`);
   return { href: `/writing/${slug}`, title: post.title };
+}
+
+/** A link to a post from the entry it's about. The label says what the
+    post adds, since the title is already in the Writing list. */
+export function writeUpLink(slug: PostSlug, covers: string): SiteLink {
+  return { label: `Write-up: ${covers}`, href: postLink(slug).href };
 }

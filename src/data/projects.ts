@@ -1,6 +1,7 @@
 import { GITHUB_URL } from './contact';
 import type { LabeledParagraph } from './note';
 import type { SiteLink } from './link';
+import { writeUpLink } from './postIndex';
 
 export interface FigureSource {
   src: string;
@@ -94,7 +95,7 @@ export const PROJECTS: Project[] = [
     },
     links: [
       ...(JAVADROPBOX_DEMO_UP ? [JAVADROPBOX_DEMO] : []),
-      { label: 'Write-up: the first design, its gaps, and what replaced it', href: '/writing/two-sources-of-truth-zero-reconciliation' },
+      writeUpLink('two-sources-of-truth-zero-reconciliation', 'the first design, its gaps, and what replaced it'),
     ],
     stack: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'S3', 'React'],
   },
