@@ -62,11 +62,6 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "I started at Truckstop as a software engineering intern in November 2026, without knowing .NET or Angular. I learned both on the job, and they came fast (C# is close to Java). The hard part is learning a large codebase. So far I've fixed bugs in the Angular frontend and had about 5 merge requests merged.",
-    },
-    {
-      type: 'paragraph',
-      content:
         "The feature I shipped end to end was one new field: a phone number on customer accounts. It's one field, but it passes through eight stops before anyone sees it on screen. It was a full lifecycle thing.",
     },
     {
@@ -78,6 +73,11 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
       type: 'paragraph',
       content:
         'The field starts in Salesforce. From there it gets copied into the company database. A producer publishes a Kafka event, and a consumer reads that event and saves it to the database. On the other end, the Angular frontend reads the field through GraphQL queries. I updated the SQL too. The whole feature took about 6\u00a0weeks from when it was introduced to done.',
+    },
+    {
+      type: 'paragraph',
+      content:
+        "I did this as a software engineering intern. I started at Truckstop in November 2026, without knowing .NET or Angular. I learned both on the job, and they came fast (C# is close to Java). The hard part is learning a large codebase. So far I've fixed bugs in the Angular frontend and had about 5 merge requests merged.",
     },
     {
       type: 'heading',
@@ -100,7 +100,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "Fewer than 20 active loads had the problem. So the team decided to keep showing them. That's not ideal for the people using the board, but slowing the page for everyone to hide fewer than 20 loads wasn't worth it.",
+        "Fewer than 20 active loads had the problem. So the team decided to keep showing them. That's not ideal for the people using the board, but slowing the page for everyone to hide them wasn't worth it.",
     },
     // After the story it sums up.
     {
