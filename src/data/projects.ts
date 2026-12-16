@@ -129,9 +129,9 @@ export const PROJECTS: Project[] = [
     diagram: ENCORE_DIAGRAM,
     decisions: [
       "I poll every 30\u00a0seconds with jitter so encore doesn't spam the stores' servers or add traffic they don't need. I'd have made it event driven, but Shopify doesn't send me an event for these changes.",
-      "Some variants don't track stock, so they always read as available. I alert on them with a warning instead of skipping them. Activity on a listing usually means something will happen soon, so the alert lets you watch that listing with one of encore's tools that checks every 15\u00a0seconds.",
       'I run it on a DigitalOcean droplet under a hardened systemd unit behind Caddy TLS, with Bash and PowerShell scripts for `go vet`, cross-compiling, health checks, and rollback.',
       'I added a 15-minute dead-man switch for failed polls and a `/health` endpoint that returns 503 when the service is degraded.',
+      "Some variants don't track stock, so they always read as available. I alert on them with a warning instead of skipping them. Activity on a listing usually means something will happen soon, so the alert lets you watch that listing with one of encore's tools that checks every 15\u00a0seconds.",
     ],
     next: {
       label: "What I'm changing",
