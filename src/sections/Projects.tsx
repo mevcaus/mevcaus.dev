@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { githubRepoUrl } from '../data/contact';
 import { GITHUB_PROFILE, PROJECTS } from '../data/projects';
 import type { Project } from '../data/projects';
@@ -13,9 +14,10 @@ import './Projects.css';
 const FIGURE_SIZES =
   '(max-width: 374px) calc(100vw - 32px), (max-width: 600px) calc(100vw - 40px), 560px';
 
-// Up to this width a figure shows its crop (Figure.narrow), if it has one.
-// Below it the whole image's text drops under about 9px, and above it the
-// crop's text would be larger than the body text.
+// Up to this width a figure shows its phone version (Figure.narrow), if it
+// has one. Below it the wide image's text drops under about 9px. Projects.css
+// keeps the phone version at its 1x width (--narrow-max) up to here, so its
+// text never grows past the body text.
 const NARROW_SCREEN = '(max-width: 519px)';
 
 // Where the code lives: a public repo, linked, or a short note. It sits in
@@ -51,12 +53,20 @@ function ProjectEntry({ project }: { project: Project }) {
       </ul>
 
       {figure && (
-        <figure className="project-figure">
+        <figure
+          className="project-figure"
+          // Projects.css keeps a phone version at its 1x width.
+          style={
+            figure.narrow
+              ? ({ '--narrow-max': `${figure.narrow.width / 2}px` } as CSSProperties)
+              : undefined
+          }
+        >
           <picture>
             {figure.narrow && (
               <source
                 media={NARROW_SCREEN}
-                srcSet={figure.narrow.src}
+                srcSet={`${figure.narrow.src} 2x`}
                 width={figure.narrow.width}
                 height={figure.narrow.height}
               />
@@ -74,9 +84,8 @@ function ProjectEntry({ project }: { project: Project }) {
               decoding="async"
             />
           </picture>
-          {/* A visible link, not a link around the image: a phone shows
-              only part of the image, and a wrapped image says nothing
-              about opening a bigger one. */}
+          {/* A visible link, not a link around the image: a wrapped
+              image says nothing about opening a bigger one. */}
           <figcaption>
             {figure.caption}{' '}
             <a className="link meta-link" href={figure.full}>

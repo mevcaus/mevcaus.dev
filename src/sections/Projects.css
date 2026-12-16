@@ -49,6 +49,15 @@
   border-radius: var(--radius);
 }
 
+/* A phone version (Projects.tsx, NARROW_SCREEN) stays at its 1x width,
+   set from its size as --narrow-max, so on wider phones its text doesn't
+   scale up. Figures without one fill the column. */
+@media (max-width: 519px) {
+  .project-figure img {
+    max-width: var(--narrow-max, 100%);
+  }
+}
+
 .project-figure figcaption {
   margin-top: var(--space-8);
   font-family: var(--font-mono);

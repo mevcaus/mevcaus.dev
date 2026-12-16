@@ -23,6 +23,24 @@
   .btn { position: absolute; height: 31px; background: #323237; border: 1px solid #3a3a40; border-radius: 6px; display: flex; align-items: center; gap: 6px; padding: 0 10px; font-size: 13.5px; font-weight: 500; color: #efeff1; }
   .btn svg { flex: none; }
   .b1 { left: 13px; top: 225px; } .b2 { left: 219px; top: 225px; } .b3 { left: 13px; top: 265px; }
+
+  /* Phones: scripts/encore_alert.py renders this at the figure's phone
+     width. The same alert flows instead of being placed, so it can grow
+     as tall as it needs, and the text stays at full size. */
+  @media (max-width: 400px) {
+    html, body { width: auto; height: auto; overflow: visible; }
+    body { padding: 8px 8px 10px 62px; }
+    .head, .mention, .in, .fields, .note, .rule, .btn { position: static; }
+    .mention { display: inline-block; margin-top: 3px; }
+    .embed { position: relative; left: auto; top: auto; width: auto; height: auto; margin-top: 8px; padding: 12px 13px 14px; }
+    .in { min-height: 66px; padding-right: 76px; }
+    .thumb { top: 12px; }
+    .fields { margin-top: 14px; }
+    .note { margin-top: 4px; }
+    .rule { margin: 10px 0 12px; }
+    .btn { width: fit-content; }
+    .btn + .btn { margin-top: 8px; }
+  }
 </style></head><body>
   <div class="avatar" aria-hidden="true"><span>e</span></div>
   <div class="head"><span class="name">encore</span><span class="badge">APP</span><span class="time">12/12/26, 10:04 AM</span></div>

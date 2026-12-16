@@ -1,49 +1,69 @@
-"""Make the encore alert's display sizes from the full PNG.
+"""Render the encore alert's images from scripts/encore-alert.html.
 
-The PNG is a sample alert, not a real one: scripts/encore-alert.html drawn
-at 668x378 with deviceScaleFactor 2 (1336x756). Its listing, price, and
-store are stand-ins.
+The alert is a sample, not a real one: its listing, price, and store are
+stand-ins. This renders it twice with Playwright at deviceScaleFactor 2:
 
-The page shows the screenshot at most 560 CSS px wide, so it loads a WebP
-at 1x or 2x of that. The PNG stays as the full size image behind the link.
+- 668x378 CSS px as public/encore-alert.png (1336x756), the full size image
+  behind the caption's link. The page shows it at most 560 CSS px wide, so
+  it loads a WebP at 1x or 2x of that.
+- 350 CSS px wide as public/encore-alert-phone.webp. On phones the wide
+  alert shrinks to about half its size and its text can't be read, so they
+  get the same alert in the HTML's phone layout instead.
 
-On phones the whole alert shrinks to about a quarter of its size and its
-text can't be read, so phones get a crop instead: the alert's price,
-store, and stock lines, at the PNG's own resolution.
-
-Usage (from the repo root, needs Pillow):
+Usage (from the repo root, needs Pillow, Playwright with Chromium, and the
+Inter font installed):
   python3 scripts/encore_alert.py
 """
+import io
 from pathlib import Path
 
 from PIL import Image
+from playwright.sync_api import sync_playwright
 
-PUBLIC = Path(__file__).resolve().parent.parent / "public"
-SOURCE = PUBLIC / "encore-alert.png"
+SCRIPTS = Path(__file__).resolve().parent
+PUBLIC = SCRIPTS.parent / "public"
+HTML = SCRIPTS / "encore-alert.html"
+WIDE = (668, 378)
 WIDTHS = (560, 1120)
-# (left, top, right, bottom) in the PNG: from the alert's green edge to the
-# end of the stock line, and from above the price line to below the stock
-# line. Starting higher would take in the empty band beside the thumbnail.
-PHONE_CROP = (124, 335, 790, 470)
+# The figure's width on a 390px phone (the page's 20px gutters on each
+# side), so the phone image shows at 1x there. The HTML switches to its
+# phone layout below 401px, and Projects.css caps the image at half its
+# pixel width.
+PHONE_WIDTH = 350
+
+
+def render(page, width: int, height: int) -> Image.Image:
+    page.set_viewport_size({"width": width, "height": height})
+    page.goto(HTML.as_uri())
+    page.evaluate("document.fonts.ready")
+    # Without Inter the alert would quietly render in a fallback font.
+    if not page.evaluate("document.fonts.check('16px Inter')"):
+        raise SystemExit("Inter isn't installed; the alert would render in a fallback font")
+    # For the phone, the viewport is short, so the full page is just the alert.
+    png = page.screenshot(full_page=True)
+    return Image.open(io.BytesIO(png)).convert("RGB")
+
+
+def save_webp(image: Image.Image, name: str) -> None:
+    out = PUBLIC / name
+    image.save(out, "WEBP", quality=80, method=6)
+    print(f"{out.name}: {image.width}x{image.height}, {out.stat().st_size // 1024} KB")
 
 
 def main() -> None:
-    image = Image.open(SOURCE)
-    # Dropping alpha is only safe while the PNG is fully opaque.
-    if "A" in image.getbands() and image.getchannel("A").getextrema() != (255, 255):
-        raise SystemExit(f"{SOURCE.name} has transparent pixels; keep alpha")
-    image = image.convert("RGB")
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(device_scale_factor=2)
+        wide = render(page, *WIDE)
+        phone = render(page, PHONE_WIDTH, 100)
+        browser.close()
+
+    wide.save(PUBLIC / "encore-alert.png", optimize=True)
+    print(f"encore-alert.png: {wide.width}x{wide.height}")
     for width in WIDTHS:
-        height = round(image.height * width / image.width)
-        out = PUBLIC / f"encore-alert-{width}.webp"
-        image.resize((width, height), Image.LANCZOS).save(
-            out, "WEBP", quality=80, method=6
-        )
-        print(f"{out.name}: {width}x{height}, {out.stat().st_size // 1024} KB")
-    crop = image.crop(PHONE_CROP)
-    out = PUBLIC / "encore-alert-phone.webp"
-    crop.save(out, "WEBP", quality=80, method=6)
-    print(f"{out.name}: {crop.width}x{crop.height}, {out.stat().st_size // 1024} KB")
+        height = round(wide.height * width / wide.width)
+        save_webp(wide.resize((width, height), Image.LANCZOS), f"encore-alert-{width}.webp")
+    save_webp(phone, "encore-alert-phone.webp")
 
 
 if __name__ == "__main__":

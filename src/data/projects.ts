@@ -8,11 +8,11 @@ export interface FigureSource {
   width: number;
 }
 
-/** Part of the image for phones, where the whole image's text would be
-    too small to read. Projects.tsx picks the screen width. */
-export interface FigureCrop {
+/** The same image laid out for a phone, where the wide one's text would
+    be too small to read. Projects.tsx picks the screen width. */
+export interface NarrowImage {
   src: string;
-  /** The crop's size, so the page saves the right space for it. */
+  /** Its size at 2x, so the page saves the right space for it. */
   width: number;
   height: number;
 }
@@ -20,12 +20,12 @@ export interface FigureCrop {
 export interface Figure {
   /** Display sizes, smallest first. At least one. */
   sources: [FigureSource, ...FigureSource[]];
-  narrow?: FigureCrop;
+  narrow?: NarrowImage;
   /** The full size image, linked from the caption. */
   full: string;
   /**
-   * Describes the whole image. One alt serves the crop too, which is only
-   * how a phone fits it, with the rest one tap away.
+   * Describes the whole image. One alt serves the phone version too,
+   * which shows the same thing laid out narrower.
    */
   alt: string;
   caption: string;
@@ -135,9 +135,9 @@ export const PROJECTS: Project[] = [
         { src: '/encore-alert-560.webp', width: 560 },
         { src: '/encore-alert-1120.webp', width: 1120 },
       ],
-      narrow: { src: '/encore-alert-phone.webp', width: 666, height: 135 },
+      narrow: { src: '/encore-alert-phone.webp', width: 700, height: 890 },
       full: '/encore-alert.png',
-      alt: 'A sample encore restock alert in Discord for a stand-in vinyl record: price $34.99, store store.example.com, stock preorder or backorder (stock not tracked), and three buttons: Add to cart (desktop), Open Shop app (phone), and Product page',
+      alt: 'A sample encore restock alert in Discord for a stand-in vinyl record: price $34.99, store store.example.com, stock preorder or backorder (stock not tracked), a note that checkout may still refuse, and three buttons: Add to cart (desktop), Open Shop app (phone), and Product page',
       caption: 'A sample alert with a made-up listing, price, and store.',
       width: 1336,
       height: 756,
