@@ -35,6 +35,22 @@ function CopyButton({ text, what, copiedMessage, look = 'button', shownIn }: Cop
   // count is what restarts the 2 second reset from the latest click.
   const [copies, setCopies] = useState(0);
 
+  // Copying the selected address by hand (after a refused copy, or by
+  // dragging) would put the link's HTML on the clipboard too, and on the
+  // hero that's a styled button pasted into an email body. Plain text only.
+  useEffect(() => {
+    const onCopy = (event: ClipboardEvent) => {
+      const element = shownIn.current;
+      const selection = window.getSelection();
+      if (!element || !selection?.anchorNode || !element.contains(selection.anchorNode)) return;
+      if (selection.toString().trim() !== text || !event.clipboardData) return;
+      event.clipboardData.setData('text/plain', text);
+      event.preventDefault();
+    };
+    document.addEventListener('copy', onCopy);
+    return () => document.removeEventListener('copy', onCopy);
+  }, [shownIn, text]);
+
   useEffect(() => {
     if (state === 'idle') return;
     const timer = window.setTimeout(() => setState('idle'), 2000);

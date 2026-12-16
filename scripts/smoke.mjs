@@ -622,7 +622,7 @@ try {
   // When the clipboard refuses, the hero's Copy says "Failed" in the room
   // kept for "Copied", so Resume and the links beside it don't move. In the
   // hero and in Contact, the address is then selected, so Ctrl+C copies it
-  // (checked by pressing it), and the status says the address.
+  // as plain text (checked by pressing it), and the status says the address.
   await test('a failed copy selects the address without moving the hero row', async () => {
     const denied = await browser.newContext({
       viewport: { width: 1440, height: 900 },
@@ -655,6 +655,11 @@ try {
       await page.keyboard.press('ControlOrMeta+C');
       const pasted = await page.evaluate(() => navigator.clipboard.readText());
       expect(pasted.trim() === address, `${place}: Ctrl+C copied "${pasted}", not "${address}"`);
+      // Plain text only, so the hero's button styles don't paste into an email.
+      const types = await page.evaluate(async () =>
+        (await navigator.clipboard.read()).flatMap((item) => [...item.types])
+      );
+      expect(!types.includes('text/html'), `${place}: Ctrl+C copied ${types.join(', ')}`);
       if (place === '.hero-email') {
         const after = await resume.boundingBox();
         expect(before?.x === after?.x && before?.y === after?.y, `Resume moved from ${JSON.stringify(before)} to ${JSON.stringify(after)}`);
