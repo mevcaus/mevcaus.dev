@@ -55,7 +55,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "I started at Truckstop as a software engineering intern in November 2026, without knowing .NET or Angular. I learned both on the job. The feature I shipped end to end was one new field: a phone number on customer accounts. It's one field, but it passes through eight stops before anyone sees it on screen. It was a full lifecycle thing.",
+        "I started at Truckstop as a software engineering intern in November 2026, without knowing .NET or Angular. I learned both on the job, and they came fast (C# is close to Java). The hard part is learning a large codebase. The feature I shipped end to end was one new field: a phone number on customer accounts. It's one field, but it passes through eight stops before anyone sees it on screen. It was a full lifecycle thing.",
     },
     {
       type: 'route',
@@ -66,6 +66,15 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
       type: 'paragraph',
       content:
         'The field starts in Salesforce. From there it gets copied into the company database. A producer publishes a Kafka event, and a consumer reads that event and saves it to the database. On the other end, the Angular frontend reads the field through GraphQL queries. I updated the SQL too. The whole feature took about 6\u00a0weeks from when it was introduced to done.',
+    },
+    {
+      type: 'heading',
+      content: 'Database first',
+    },
+    {
+      type: 'paragraph',
+      content:
+        "I made sure every database got the new field before anything sent it. A transaction that sends a database a field it doesn't expect fails. A write that leaves the field out still works: the database defaults it to null.",
     },
     {
       type: 'heading',
