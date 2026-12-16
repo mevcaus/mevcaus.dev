@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 318 · Dec 16, 12:08 AM · `5a2bc15`
+
+The hero says I learned .NET and Angular on the job and ends on the shipped feature, and encore's stock-tracking bullet is tighter.
+
+[Open this version live](https://9951963f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0008-5a2bc15/desktop.jpg" width="480" alt="Cycle 318 desktop, full page"> <img src="history/2026-12-16-0008-5a2bc15/mobile.jpg" width="195" alt="Cycle 318 mobile, top of page">
+
+
 ## Cycle 317 · Dec 15, 11:59 PM · `6c29cf1`
 
 Contact's two ask-me-about topics are plain text instead of mail links, and the Boise State entry names the RAG assistant once and leaves the model to Projects.

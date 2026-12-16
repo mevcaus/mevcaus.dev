@@ -46,6 +46,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 44. **Why the JavaDropbox redesign (optional, your text).** The same reviewer said the "Update, December 2026" note says what changed but not why, and that it now accepts the tradeoff the post argued against (outside files stay hidden until an admin import). One or two sentences from you on why you went database-first after all would answer the obvious engineer question. The loop won't touch your post without your words.
    Answer:
 
+45. **encore: what sets off an alert for a variant that doesn't track stock? (optional)** The encore entry says these variants "always read as available" and that you still alert on them, with a warning, because "activity on a listing usually means something will happen soon." A reviewer in Cycle 318 asked the obvious engineer question: if the stock reading never changes, what activity does encore see (for example a price change, the listing being edited, the variant appearing or being republished)? One clause would answer it. If you'd rather not, the bullet stays as it is.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

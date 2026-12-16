@@ -82,6 +82,10 @@ def main():
                     # Lazy images never load in a full-page capture; load them now.
                     page.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; })")
                     page.wait_for_load_state("networkidle")
+                    # A picture source that switched from lazy can still be
+                    # undecoded, and a full-page capture then draws an empty
+                    # box (the encore figure at 390). Wait for every decode.
+                    page.evaluate("Promise.all([...document.images].map(i => i.decode().catch(() => null)))")
                     # The hero's route dot finishes about 2.5 s after load
                     # (RouteLine.css: 300 ms delay, 2 s travel, 240 ms
                     # arrive). Wait it out so every shot shows the end state.
