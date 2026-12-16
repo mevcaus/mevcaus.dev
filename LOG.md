@@ -2135,3 +2135,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent): copy 9, accessibility 8, "ship"; nothing invented reads as real. Noted: the blue "e" avatar is a placeholder until Mev sends his logo.
 - Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; the figure at 1440 and 390 in both themes; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean (src, public, scripts). Cycle 270's copy change also settled the old "one-word last lines in the JavaDropbox post" item: at 1440 both paragraphs now end on full lines, so it was closed.
 - Next: rewrite the JavaDropbox entry from Mev's answer (question 23).
+
+## Cycle 272 · 2026-12-15 18:15 · the support assistant's model bullet gives the reason
+
+- Item: the Sonnet 5 bullet (question 17, answered Dec 15). The top item, rewriting the JavaDropbox entry, needs a full cycle (summary, two decisions, the diagram, and a new "What I'd change", all from his README), and a part of it would leave the entry contradicting itself, so it stays first for the next run. Commit `6ee4d34` on `loop`. GitHub's `check` passed on `8c29b82` (Cycle 271).
+- `projects.ts`: "I built it on Claude Sonnet 5, which I picked after testing other LLMs." is now "I tested other LLMs and picked Claude Sonnet 5 for its mix of cost and quality. The assistant didn't need the biggest context window, because the whole KB is chunked for retrieval."
+- Review (fresh agent): copy 8, depth 7, "ship after one fix". Adopted: the first version said "It didn't need...", which reads as the model right after "Claude Sonnet 5" (now "The assistant").
+- Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; the entry at 1440 and 390 in both themes; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
+- Next: rewrite the JavaDropbox entry (question 23); it needs a full cycle.

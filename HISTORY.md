@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 272 · Dec 15, 6:18 PM · `6ee4d34`
+
+The support assistant's model bullet now gives Mev's reason: Sonnet 5 for its mix of cost and quality, with no need for the biggest context window.
+
+[Open this version live](https://cf173386.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1818-6ee4d34/desktop.jpg" width="480" alt="Cycle 272 desktop, full page"> <img src="history/2026-12-15-1818-6ee4d34/mobile.jpg" width="195" alt="Cycle 272 mobile, top of page">
+
+
 ## Cycle 271 · Dec 15, 6:14 PM · `8c29b82`
 
 The encore entry now shows a sample alert with a made-up listing, price, and store instead of a real store's alert.
