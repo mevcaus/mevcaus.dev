@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 375 · Dec 16, 9:06 AM · `4e9895f`
+
+No visible change: the smoke test now checks that the load board drawing is in the Truckstop post only and that each project's left column fits one line.
+
+[Open this version live](https://809538a8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0906-4e9895f/desktop.jpg" width="480" alt="Cycle 375 desktop, full page"> <img src="history/2026-12-16-0906-4e9895f/mobile.jpg" width="195" alt="Cycle 375 mobile, top of page">
+
+
 ## Cycle 374 · Dec 16, 8:52 AM · `6d8b732`
 
 GoProxy's left column shows its 1,000-goroutine race test instead of a test count that sat right under JavaDropbox's 700+, and its stack line reads Go (standard library only).
