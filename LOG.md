@@ -2073,3 +2073,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Proved: with `page` dropped from the hook's dependency list, it fails (the Truckstop post to the JavaDropbox post: all four blocks still stops); restored, it passes, with the sandbox's Chromium and with the unwrapped headless shell GitHub uses (temporary copy, deleted).
 - No visible change, so no reviewer. Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
 - Next: a critique of the Projects section (most backlog items wait on Mev, and several "only if a later look agrees" items are in Projects).
+
+## Cycle 265 · 2026-12-15 17:43 · critique pass on Projects
+
+- Most backlog items wait on Mev or on "a later look agrees", and several of those are in Projects, so a fresh agent read the Projects section as a 5-minute engineer and a 10-second recruiter, with section screenshots at 1440 and 390 in both themes, the source, and the built HTML. Nothing pushed to `loop`.
+- Scores (Projects only): 10-second 7, depth 8, taste 8, copy 7, craft 9, accessibility 8, code 8, reach-out 7. No layout, contrast, or broken-link bugs.
+- Added to backlog, ranked first: the encore figure's alt names only the phone crop's three lines (a screen reader never hears the product or the buttons); the encore summary hides Go and about 300 listings (the first bullet has them). Added low: the encore diagram's description repeats its first bullet; two stale comments in Projects; "RAG" and "REST API" in the support assistant's stack line.
+- Closed after this second look (each said "only if a later look agrees"; the critic said no): a second phone crop of encore's buttons (the crop is legible and "Full size" covers the rest, and a second dark strip lengthens the longest section on phones); landing the Testing link on the tests bullet (it says "in JavaDropbox" and lands on that heading, one scroll from the bullet); replacing the parens around "(700+ tests in JavaDropbox)" (the parens mark a note about the whole line).
+- Not taken: deleting the Sonnet 5 bullet and the word "hardened" (both wait on Mev, questions 17 and 21; the critic's view is noted on those items).
+- Next: describe the whole encore alert in its alt text.
