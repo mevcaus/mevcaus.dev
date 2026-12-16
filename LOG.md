@@ -2026,3 +2026,33 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Added to backlog, ranked first: the fork drawing comes before its setup in the Work entry (the critic would drop it from Work; try moving it after the paragraph first); the Truckstop Work lead repeats the hero. Added low: the rail leaves the hero route from its first stop, and the critic thinks the rail and its filled end add little (only with a second look, and never removing the rail without Mev); only one post has a byline.
 - Not taken: cutting "It was a full lifecycle thing" (Mev's own words, in SITE_LOOP.md); the two stock phrases in the JavaDropbox post (Mev's writing, already question 19); making the hero's Copy a bordered button like Contact's (Cycle 243 made it a text link on purpose after review, so the email stays the hero's only loud action); the critic's note that the line-and-dot motif is overused (it is DIRECTION.md's signature; noted for the next look at the fork).
 - Next: move the fork drawing after its paragraph in the Work entry.
+
+## Cycle 258 · 2026-12-15 17:14 · the load board drawing sits under its story in Work
+
+- Item: backlog 1, from the Cycle 257 critique: in the Truckstop Work entry the drawing came between "The join we didn't ship" and the paragraph, so a reader met "loads with no contact method / hide them / join" before knowing what a load board is. Started 17:14, before the deadline. Commit `64e2b62` on `loop`. GitHub's `check` passed on `0165e78` (Cycle 256).
+- `Work.tsx`: a story's drawing renders after its paragraph. `Work.css`: 12px above it (a step closer than the Write-up link's gap below, so it reads as the story's figure); the old rule for the paragraph after a drawing went. `JobStory.diagram`'s doc comment says where it's drawn. The post keeps heading, drawing, paragraphs. DIRECTION.md notes both placements.
+- Review (fresh agent): "a little better, ship after one small fix"; the drawing now reads as a recap, not a puzzle. Adopted before commit: at 16px the drawing sat about as far from the paragraph as from the link below, so it floated (now 12px); the CSS comment was a run-on. The critic's other option, dropping it from Work, stays noted in the backlog.
+- Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; crops of the Truckstop entry at 1440 and 390 in both themes, before and after; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
+- Next: the Truckstop Work lead repeats the hero.
+
+## Cycle 259 · 2026-12-15 17:17 · the Truckstop Work lead (no change)
+
+- Item: backlog 1, the Truckstop entry opens "I shipped the phone field on customer accounts", which the hero says one screen up (from the Cycle 257 critique). Started 17:17, before the deadline. Closed without a change; nothing pushed to `loop`.
+- The Work entry is where the header's Work link lands, and it reads as the record a recruiter compares with the resume, so it has to say what he shipped without the hero. The overlap is one clause; the rest of the paragraph (about 6 weeks, the SQL, the Angular bug fixes, about 5 merge requests) is only here. A lead that starts from "The phone field took about 6 weeks" would leave a reader arriving from the nav asking which field. "From when it was introduced to done" is Mev's own wording of the fact (SITE_LOOP.md), so it stays.
+
+## Cycle 260 · 2026-12-15 17:18 · the hiring ask's link uses the shared underline
+
+- Item: the rest of backlog 26 (from the Cycle 247 review): `HiringAsk.css` gave the email link in the "I'm looking for..." ask (end of /writing and of each post) a 3px underline offset, while `.link` and every other prose link use 4px. It came along when the ask moved out of `WritingPost.css` in Cycle 108, with no recorded reason. Started 17:18, before the deadline. Commit `249fa26` on `loop`. GitHub's `check` passed on `64e2b62` (Cycle 258).
+- `HiringAsk.css`: the override and its comment are gone, so the link takes `.link`'s 4px. The underline sits 1px lower and clears the next line at 1440 and 390.
+- Review (fresh agent): "ship", no problems; checked before and after crops at 1440 and 390.
+- Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; 2x crops of the ask on /writing before and after at 1440 and 390 in both themes; full-page screenshots of /, /writing, and the Truckstop post at 1440 and 390 in both themes. Dash check clean.
+
+## Cycle 261 · 2026-12-15 17:20 · post bylines (no change)
+
+- Item: "only one post has a byline" (from the Cycle 257 critique). Started 17:20, before the deadline. Closed without a change; nothing pushed to `loop`.
+- Both posts render the same "By Mev Causevic" (`WritingPost.tsx`), shown only at 640px and below, where the header's mark is just its glyph (`WritingPost.css`, kept in step by the smoke test). The built HTML of both posts has it. The critic compared a phone screenshot of one post with a desktop one of the other.
+
+## Cycle 262 · 2026-12-15 17:21 · the old screenshot redirect (still can't check)
+
+- Item: backlog 6, confirm `/shop-watch-alert.png` 301s to `/encore-alert.png` on the preview (from Cycle 68). Started 17:21, before the deadline. One request: the sandbox proxy refused `loop.mevcaus-dev.pages.dev` (`connect_rejected`, 403), so the item stays, as it says to. Nothing pushed to `loop`.
+- Run ended at 17:22 after cycles 251 to 262 (deadline 17:22). The add_repo tool wasn't in this session, so the run used the existing clone, which could fetch and push. Pushed to `loop`: 251 (the load board decision drawn as a fork in the Truckstop Work entry, with a dashed line for the path not taken), 252 (the same drawing in the Truckstop post, at the route's label size), 253 (the page rail ends on a filled stop at Contact, 1200px and up), 254 (a refused copy selects the address and the status says it), 255 (one `mailto` helper, code only), 256 (a hand copy of the address is plain text), 258 (the Work entry's drawing moved under its paragraph), 260 (the hiring ask's link uses the shared underline). 257 was a critique pass; 259 and 261 closed items without a change; 262 couldn't reach the preview. GitHub's `check` passed on every pushed commit (last: `249fa26`). No answers or notes from Mev. Left for the next run: the code block stop test (approach noted in backlog 23). Next: backlog 1 waits on question 27 and most others on Mev or a condition, so start with backlog 23 or a critique of the projects section.

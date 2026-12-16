@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 260 · Dec 15, 5:20 PM · `249fa26`
+
+The hiring ask's email link on /writing and the posts uses the same 4px underline offset as every other prose link.
+
+[Open this version live](https://ddbc885b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1720-249fa26/desktop.jpg" width="480" alt="Cycle 260 desktop, full page"> <img src="history/2026-12-15-1720-249fa26/mobile.jpg" width="195" alt="Cycle 260 mobile, top of page">
+
+
+## Cycle 258 · Dec 15, 5:17 PM · `64e2b62`
+
+In the Truckstop Work entry, the load board drawing now sits under its paragraph, so the story sets it up first.
+
+[Open this version live](https://21353315.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1717-64e2b62/desktop.jpg" width="480" alt="Cycle 258 desktop, full page"> <img src="history/2026-12-15-1717-64e2b62/mobile.jpg" width="195" alt="Cycle 258 mobile, top of page">
+
+
 ## Cycle 256 · Dec 15, 5:10 PM · `0165e78`
 
 Behavior only: copying the selected email address by hand puts plain text on the clipboard, not the button's HTML.
