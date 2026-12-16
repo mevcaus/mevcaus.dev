@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 312 · Dec 15, 11:13 PM · `5656b30`
+
+No visible change: comments in the data files that argued for word choices are trimmed to what a maintainer needs.
+
+[Open this version live](https://bd6e4530.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2313-5656b30/desktop.jpg" width="480" alt="Cycle 312 desktop, full page"> <img src="history/2026-12-15-2313-5656b30/mobile.jpg" width="195" alt="Cycle 312 mobile, top of page">
+
+
 ## Cycle 311 · Dec 15, 11:11 PM · `408d889`
 
 The 404 page lists the posts by title under a Writing label, with Home and the email above.
