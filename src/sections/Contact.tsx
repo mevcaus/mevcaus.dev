@@ -28,7 +28,7 @@ function Contact() {
         </p>
         {/* Two things the page tells, so an engineer has something to ask.
             Plain text, since as mailto links they read as links into the
-            page. The no-break space keeps "truth." off a line of its own. */}
+            page. */}
         <p className="log-text">
           <InlineText text={LOOKING_FOR} /> Write if you're hiring for one. You
           can also ask me about the join we didn't ship at Truckstop, or why

@@ -2,11 +2,17 @@ import { Link } from '../router';
 import type { PostMeta } from '../data/postIndex';
 import { formatDate, formatMonth } from '../utils/date';
 
+interface PostRowProps {
+  post: PostMeta;
+  /** h2 on /writing, h3 under the home page's Writing heading. */
+  heading: 'h2' | 'h3';
+  /** Whether the post's description shows under its title. */
+  showDescription?: boolean;
+}
+
 // One post in a log list: the title (a link to the post) and its
 // description, with the date moved to the left column on wide screens.
-// The heading level depends on the page: h2 on /writing, h3 under the
-// home page's Writing heading.
-function PostRow({ post, heading: Heading }: { post: PostMeta; heading: 'h2' | 'h3' }) {
+function PostRow({ post, heading: Heading, showDescription = true }: PostRowProps) {
   return (
     <article className="log-row">
       <Heading className="log-title">
@@ -24,7 +30,7 @@ function PostRow({ post, heading: Heading }: { post: PostMeta; heading: 'h2' | '
           </>
         )}
       </p>
-      <p className="log-text">{post.description}</p>
+      {showDescription && <p className="log-text">{post.description}</p>}
     </article>
   );
 }
