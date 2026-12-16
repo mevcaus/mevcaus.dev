@@ -6,6 +6,51 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 359 · Dec 16, 5:15 AM · `2f16b56`
+
+JavaDropbox's storage bullet says files live in a folder on the server or in S3, instead of the code's name, the serving directory.
+
+[Open this version live](https://9f04627b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0515-2f16b56/desktop.jpg" width="480" alt="Cycle 359 desktop, full page"> <img src="history/2026-12-16-0515-2f16b56/mobile.jpg" width="195" alt="Cycle 359 mobile, top of page">
+
+
+## Cycle 358 · Dec 16, 5:12 AM · `9b3cd7a`
+
+The Truckstop Work entry now opens with "I shipped a new phone field on customer accounts to production", so it stands on its own without the hero.
+
+[Open this version live](https://fcf7b22e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0512-9b3cd7a/desktop.jpg" width="480" alt="Cycle 358 desktop, full page"> <img src="history/2026-12-16-0512-9b3cd7a/mobile.jpg" width="195" alt="Cycle 358 mobile, top of page">
+
+
+## Cycle 357 · Dec 16, 5:09 AM · `c8f75ce`
+
+The Truckstop post's description opens with "A new phone field", and its rollout section says plainly why a transaction fails.
+
+[Open this version live](https://36751121.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0509-c8f75ce/desktop.jpg" width="480" alt="Cycle 357 desktop, full page"> <img src="history/2026-12-16-0509-c8f75ce/mobile.jpg" width="195" alt="Cycle 357 mobile, top of page">
+
+
+## Cycle 356 · Dec 16, 5:04 AM · `2e87831`
+
+No visible change: the smoke test now fails if a Work story's label stops matching its section heading in the linked write-up.
+
+[Open this version live](https://d07e248b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0504-2e87831/desktop.jpg" width="480" alt="Cycle 356 desktop, full page"> <img src="history/2026-12-16-0504-2e87831/mobile.jpg" width="195" alt="Cycle 356 mobile, top of page">
+
+
+## Cycle 355 · Dec 16, 4:59 AM · `6bf9a60`
+
+The Truckstop rollout story is now called "Add the field, then send it" in Work and the post, so .NET readers don't take it for EF's Database First.
+
+[Open this version live](https://a21e387a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0459-6bf9a60/desktop.jpg" width="480" alt="Cycle 355 desktop, full page"> <img src="history/2026-12-16-0459-6bf9a60/mobile.jpg" width="195" alt="Cycle 355 mobile, top of page">
+
+
 ## Cycle 354 · Dec 16, 4:53 AM · `241398f`
 
 The Boise State Work entry now says about 20 coworkers use the support assistant, and its Projects entry shows 20,000+ tickets indexed in the left column.

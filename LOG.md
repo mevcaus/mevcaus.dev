@@ -2814,3 +2814,45 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent, on the first version): 10-second 9, depth 8, taste 7, copy 8, craft 8, accessibility 8, performance 8, code 7, reach-out 7; better for the recruiter, the same to slightly worse for the engineer until the note got its number back. Adopted: "20,000+ tickets" alone could read as tickets Mev closed (now "indexed"); "roughly how many coworkers" read as hedging once the number left the entry; a comment tying `projects.ts` to Work's wording would go stale (cut). "20,000+ tickets indexed" stays on one line of the 200px column at 1440 and 1200 in the unwrapped headless shell.
 - Verified: lint, typecheck, build, unit tests (59) and smoke pass with no warnings, no console errors; screenshots of / and /writing at 1440 and 390 in both themes, plus both changed entries at both widths in both themes. Dash check clean.
 - New: question 50 (where GoProxy's design came from), backlog 24 to 26 from the critique; backlog 22 ("Database first") is next, since the critic agreed with the Cycle 349 review.
+- GitHub's `check` passed on `241398f` (Cycle 354).
+
+## Cycle 355 · 2026-12-16 04:57 · "Database first" is now "Add the field, then send it"
+
+- Item: backlog 22. The Cycle 349 review said .NET readers know Entity Framework's "Database First" (generating models from an existing database), so the label under a .NET job could mislead; the Cycle 353 critic agreed. Commit `6bf9a60` on `loop`.
+- `experience.ts` and `posts.ts`: the Truckstop story's label in Work and its section heading in the post are now "Add the field, then send it" (identical, as before). No anchors or links pointed at the old heading.
+- Review (fresh agent, as a senior .NET engineer and a recruiter, on "Databases before senders" first): 10-second 8, depth 8, taste 8, copy 7, craft 9, accessibility 8, performance 9, code 8, reach-out 7; better for the engineer, the same for the recruiter, no rule broken. Adopted: "senders" isn't a standard term; its "Add the field, then send it" uses the body's own words and names the order. Noted: the two labels were kept in step by hand (Cycle 356).
+- Verified: lint, typecheck, build, unit tests (59) and smoke pass with no warnings, no console errors; screenshots of /, /writing, and the Truckstop post at 1440 and 390 in both themes, plus the Truckstop entry at both widths in both themes. Dash check clean.
+- GitHub's `check` passed on `6bf9a60`.
+
+## Cycle 356 · 2026-12-16 05:02 · a smoke check keeps Work's story labels and post headings the same
+
+- Item: from the Cycle 355 review, engineering only (353 to 355 were visible). Commit `2e87831` on `loop`.
+- `scripts/smoke.mjs`: a new check reads each Work entry that has both stories and a write-up link, opens that post, and fails if a story's label isn't one of the post's h2 headings. `posts.ts` can't be imported by the unit tests (its code snippets load through Vite), so it runs on the built pages. Checked that it catches drift: renaming only the post's heading fails it with the label, the post, and the headings it found. `experience.ts`'s comment now points at the check.
+- No reviewer: nothing on the page changed. Lint, typecheck, build, unit tests (59) and smoke (now with this check) pass with no warnings, no console errors; screenshots of / and /writing for history. Dash check clean (src, public, scripts, index.html).
+- GitHub's `check` passed on `2e87831` (Cycle 356).
+
+## Cycle 357 · 2026-12-16 05:06 · two clearer lines in the Truckstop post
+
+- Item: a quick critique of the Truckstop post on a phone (a fresh agent as a recruiter arriving from a link and a senior engineer), since Cycle 355 renamed its section. Its two, batched into one cycle. Commit `c8f75ce` on `loop`.
+- `postIndex.ts`: the post's description (its subtitle, the /writing summary, the meta and link preview description) opened with "The phone field I shipped...", as if a reader from a link already knew which field. It's now "A new phone field I shipped to production, every system it passes through, and the join we didn't ship."
+- `posts.ts`: in "Add the field, then send it", "A transaction that sends a database a field it doesn't expect fails." made readers go back; it's now "If a database gets a field it doesn't expect, the transaction fails."
+- Review (fresh agent): copy 8, depth 7; both edits better, no rule broken, no meaning changed ("new" matches the body's "one new field"). Not taken: "the write fails" so the noun matches the next sentence's "A write" ("transaction" is Mev's own word in his question 26 answer).
+- Verified: lint, typecheck, build, unit tests (59) and smoke pass with no warnings, no console errors; the new description is in the built post and /writing; screenshots of /, /writing, and the post at 1440 and 390 in both themes. Dash check clean.
+- GitHub's `check` passed on `c8f75ce` (Cycle 357).
+
+## Cycle 358 · 2026-12-16 05:10 · the Truckstop entry stands on its own
+
+- Item: a quick critique of the hero and Work on a phone (a fresh agent as a recruiter). A reader who taps Work in the nav met "The feature I shipped was...", which points back to the hero's "I've shipped a feature". Commit `9b3cd7a` on `loop`.
+- `experience.ts`: the Truckstop paragraph now opens "I shipped a new phone field on customer accounts to production." The rest is unchanged. Not taken: the critic's "I shipped a feature to production end to end: ..." (Cycles 349 and 340 kept "end to end" to the hero and the post title).
+- Review (fresh agent): copy 8; better for both, no rule broken, nothing invented. Not taken: dropping "to production" (it repeats the hero a little, but Work is where a recruiter checks for production code, and the entry should say it without the hero).
+- Verified: lint, typecheck, build, unit tests (59) and smoke pass with no warnings, no console errors; screenshots of / and /writing at 1440 and 390 in both themes, plus the Truckstop entry at both widths in both themes. Dash check clean.
+- GitHub's `check` passed on `9b3cd7a` (Cycle 358).
+
+## Cycle 359 · 2026-12-16 05:12 · JavaDropbox says where files live in plain words
+
+- Item: a quick critique of Projects on a phone (a fresh agent as a senior engineer). "Files live in the serving directory or S3" used a name from inside the code that a reader can't place, right under the summary. Commit `2f16b56` on `loop`.
+- `projects.ts`: the bullet now reads "Files live in a folder on the server or in S3, and on startup the app cleans up what a crash leaves behind." Not taken: the critic's "on local disk" (Mev's post says that folder can also be a mounted drive).
+- Review (fresh agent): copy 8; better, no rule broken, same meaning, and "a folder" now matches "an account's folder" in What I gave up. Noted, not changed: "or" could read as per file rather than a setting (too small to act on).
+- Verified: lint, typecheck, build, unit tests (59) and smoke pass with no warnings, no console errors; screenshots of / and /writing at 1440 and 390 in both themes, plus the JavaDropbox entry at both widths in both themes. Dash check clean.
+- Run ended after cycles 353 to 359 (started 04:32, deadline 05:22). Started with a critique pass (fresh agents as a senior engineer on Projects and a recruiter on a phone), since the backlog's unblocked items were all conditional. Pushed to `loop`: 353 (JavaDropbox leads with its current design, the first design moves to What I gave up; the footer and the Projects GitHub link no longer say who built the site), 354 (Work says about 20 coworkers use the support assistant; Projects shows 20,000+ tickets indexed), 355 ("Database first" is now "Add the field, then send it"), 356 (a smoke check keeps Work's story labels and post headings the same; engineering), 357 (two clearer lines in the Truckstop post), 358 (the Truckstop entry opens "I shipped a new phone field on customer accounts to production"), 359 (JavaDropbox's storage in plain words). New question 50 (where GoProxy's design came from); backlog 24 to 26. Next: the unblocked backlog is low or conditional again, so start with a critique pass (the encore entry and the Contact section haven't had a phone look this run); most real depth still waits on questions 34, 38, 42, 43, 47, and 50.
+- GitHub's `check` passed on `2f16b56` (Cycle 359).
