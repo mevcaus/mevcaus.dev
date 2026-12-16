@@ -17,10 +17,11 @@ const BREAKS = [
   /(?<=\))(?=\.)/g,
   /(?<=[\w>] )(?<!new )(?=\w+\()/g,
 ];
-// More places, used only on phones narrower than 400px and only inside a
-// part too wide to fit there on its own: before a dot on a name (a call, a
-// field, `.class`), between a declared type and its variable, before a
-// ==, !=, && or ||, and at the spaces of a long string.
+// More places, used only on phones narrower than 400px (or 25em, with
+// larger text; WritingPost.css) and only inside a part too wide to fit
+// there on its own: before a dot on a name (a call, a field, `.class`),
+// between a declared type and its variable, before a ==, !=, && or ||,
+// and at the spaces of a long string.
 const TIGHT_BREAKS = [
   /(?<=\w)(?=\.[A-Za-z_])/g,
   /(?<=[\w>] )(?=\w+ = )/g,
@@ -72,7 +73,7 @@ const WBR = { type: 'element', tagName: 'wbr', properties: {}, children: [] };
  * Regroups a code line's tokens so it wraps only at its break points. Each
  * stretch between two breaks is a span.part that doesn't wrap, with a
  * <wbr> between parts. Parts split only by tight breaks sit together in a
- * span.run, whose own <wbr>s count only on phones under 400px
+ * span.run, whose own <wbr>s count only on phones under 400px (or 25em)
  * (WritingPost.css). A <wbr> adds no text, so copied code is unchanged.
  * @param {Element} node @param {string} text
  */

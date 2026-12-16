@@ -41,12 +41,11 @@
   --fs-body: 1.0625rem;    /* 17px */
   --fs-small: 0.9375rem;   /* 15px */
   --fs-label: 0.8125rem;   /* 13px */
-  /* Code stays px below 768px: scripts/highlight.mjs picks where its lines
-     wrap for these sizes, and larger code would run past a narrower box.
-     From 768px it grows with the text (the media query below). Its file
-     name stays px with it, or with large text it would tower over the code. */
-  --fs-code: 14px;
-  --fs-code-label: 13px;
+  /* Code: --fs-code-min at the default font size, where
+     scripts/highlight.mjs fits every line inside its box. With larger text
+     it grows toward --fs-code as far as its box allows (WritingPost.css). */
+  --fs-code: 0.875rem;     /* 14px */
+  --fs-code-min: 14px;
 
   /* 4px base */
   --space-4: 4px;
@@ -91,15 +90,6 @@
   --accent-hover: color-mix(in srgb, var(--accent) 80%, var(--text));
 }
 
-/* From 768px the code box has room for its longest unbreakable part even
-   at 150% text, so code follows the reader's font size there too. */
-@media (width >= 768px) {
-  :root {
-    --fs-code: 0.875rem; /* 14px */
-    --fs-code-label: var(--fs-label);
-  }
-}
-
 @media (max-width: 640px) {
   :root {
     --fs-name: 2.5rem;       /* 40px */
@@ -111,7 +101,8 @@
     --fs-title: 1.0625rem;   /* 17px */
     --fs-body: 1rem;         /* 16px */
     --fs-small: 0.875rem;    /* 14px */
-    --fs-code: 13px;
+    --fs-code: 0.8125rem;    /* 13px */
+    --fs-code-min: 13px;
     /* Too narrow for a section heading's stop to hang in, so rail.css
        keeps it inline at this same 640px breakpoint. */
     --gutter: 20px;
@@ -122,6 +113,7 @@
 @media (max-width: 374px) {
   :root {
     --gutter: 16px;
-    --fs-code: 12px; /* at least 40 characters across, so no code line runs past its box */
+    --fs-code: 0.75rem;      /* 12px */
+    --fs-code-min: 12px;     /* at least 40 characters across at 320, so no code line runs past its box */
   }
 }

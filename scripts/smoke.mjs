@@ -768,37 +768,44 @@ try {
   // Code lines wrap only at the break points scripts/highlight.mjs picks,
   // and which ones count depends on the width (WritingPost.css), so check
   // that none runs past its box at any even width from 320 to 860px (wider
-  // screens give the box more room). Name the first character past the
-  // box's content edge. Spaces don't count: a soft wrap hangs them there.
-  await test('code lines fit their box from 320px up', async () => {
+  // screens give the box more room). Code also follows the browser's
+  // default font size, so check smaller and larger defaults too, every
+  // 6px. Name the first character past the box's content edge. Spaces
+  // don't count: a soft wrap hangs them there.
+  await test('code lines fit their box from 320px up, at 12 to 24px text', async () => {
     const page = await context.newPage();
-    for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
-      await page.goto(`${origin}${post}`);
-      await page.evaluate(() => document.fonts.ready);
-      for (let width = 320; width <= 860; width += 2) {
-        await page.setViewportSize({ width, height: 900 });
-        const cut = await page.evaluate(() => {
-          const range = document.createRange();
-          for (const pre of document.querySelectorAll('.post-code pre')) {
-            const edge =
-              pre.getBoundingClientRect().left + pre.clientWidth - parseFloat(getComputedStyle(pre).paddingRight);
-            const walker = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT);
-            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-              const text = /** @type {Text} */ (node).data;
-              for (let i = 0; i < text.length; i++) {
-                if (/\s/.test(text[i])) continue;
-                range.setStart(node, i);
-                range.setEnd(node, i + 1);
-                const right = Math.max(...[...range.getClientRects()].map((rect) => rect.right));
-                if (right <= edge + 0.5) continue;
-                const line = node.parentElement?.closest('.line')?.textContent?.trim() ?? text;
-                return `"${text[i]}" in "${line}" ends ${Math.round(right - edge)}px past the box`;
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Page.enable');
+    for (const fontSize of [16, 12, 20, 24]) {
+      await cdp.send('Page.setFontSizes', { fontSizes: { standard: fontSize, fixed: fontSize } });
+      for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
+        await page.goto(`${origin}${post}`);
+        await page.evaluate(() => document.fonts.ready);
+        for (let width = 320; width <= 860; width += fontSize === 16 ? 2 : 6) {
+          await page.setViewportSize({ width, height: 900 });
+          const cut = await page.evaluate(() => {
+            const range = document.createRange();
+            for (const pre of document.querySelectorAll('.post-code pre')) {
+              const edge =
+                pre.getBoundingClientRect().left + pre.clientWidth - parseFloat(getComputedStyle(pre).paddingRight);
+              const walker = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT);
+              for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                const text = /** @type {Text} */ (node).data;
+                for (let i = 0; i < text.length; i++) {
+                  if (/\s/.test(text[i])) continue;
+                  range.setStart(node, i);
+                  range.setEnd(node, i + 1);
+                  const right = Math.max(...[...range.getClientRects()].map((rect) => rect.right));
+                  if (right <= edge + 0.5) continue;
+                  const line = node.parentElement?.closest('.line')?.textContent?.trim() ?? text;
+                  return `"${text[i]}" in "${line}" ends ${Math.round(right - edge)}px past the box`;
+                }
               }
             }
-          }
-          return null;
-        });
-        expect(cut === null, `${post} at ${width}px: ${cut}`);
+            return null;
+          });
+          expect(cut === null, `${post} at ${width}px with ${fontSize}px text: ${cut}`);
+        }
       }
     }
     await page.close();
