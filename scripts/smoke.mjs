@@ -10,7 +10,9 @@
 // - unknown paths answer 404 and show the 404 page with its own title,
 //   unknown posts go to /writing, and links inside the site open pages
 //   without a reload
-// - every redirect in _redirects lands on a page or file in the build
+// - every redirect in _redirects lands on a page or file in the build, and
+//   the old and published URLs still open with the right status (the
+//   server applies exact-path _redirects rules the way Cloudflare does)
 // - the page rail draws beside every home section and nowhere else
 // - text typed into the contact form before the JS loads is what gets sent
 //   (Formspree is stubbed, nothing leaves the machine)
@@ -74,10 +76,59 @@ async function resolveFile(pathname) {
   return NOT_FOUND;
 }
 
-/** @returns {Promise<{ server: import('node:http').Server, origin: string }>} */
-function serve() {
+/** @typedef {Map<string, { to: string, status: number }>} Redirects */
+
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+
+/**
+ * The rules in build/_redirects, by source path. Each line is
+ * "source target [status]", and Cloudflare's default status is 302. The
+ * test server only handles exact paths, so a splat, a :placeholder, a 200
+ * rewrite, or a repeated source (Cloudflare uses the first) is an error
+ * here rather than a rule the tests quietly get wrong.
+ * @returns {Promise<Redirects>}
+ */
+async function readRedirects() {
+  /** @type {string} */
+  let text;
+  try {
+    text = await readFile(join(BUILD, '_redirects'), 'utf8');
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+      throw new Error('build/_redirects is missing. Run npm run build first.');
+    }
+    throw error;
+  }
+  /** @type {Redirects} */
+  const rules = new Map();
+  for (const line of text.split('\n')) {
+    const rule = line.trim();
+    if (rule === '' || rule.startsWith('#')) continue;
+    const [from, to, code = '302'] = rule.split(/\s+/);
+    const status = Number(code);
+    if (/[*:]/.test(from)) throw new Error(`_redirects: the smoke server can't match "${from}"`);
+    if (!REDIRECT_STATUSES.has(status)) throw new Error(`_redirects: "${rule}" isn't a redirect`);
+    if (rules.has(from)) throw new Error(`_redirects: "${from}" has two rules`);
+    rules.set(from, { to, status });
+  }
+  return rules;
+}
+
+/**
+ * @param {Redirects} redirects
+ * @returns {Promise<{ server: import('node:http').Server, origin: string }>}
+ */
+function serve(redirects) {
   const server = createServer(async (req, res) => {
-    const { pathname } = new URL(req.url ?? '/', 'http://localhost');
+    const { pathname, search } = new URL(req.url ?? '/', 'http://localhost');
+    // Like Cloudflare Pages for exact-path rules: a match answers before
+    // any file, and keeps the query string when the target has none.
+    const rule = redirects.get(pathname);
+    if (rule) {
+      res.writeHead(rule.status, { Location: rule.to.includes('?') ? rule.to : rule.to + search });
+      res.end();
+      return;
+    }
     const { file, status } = await resolveFile(pathname);
     res.writeHead(status, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' });
     res.end(await readFile(file));
@@ -205,7 +256,8 @@ function railParts(page) {
   );
 }
 
-const { server, origin } = await serve();
+const REDIRECTS = await readRedirects();
+const { server, origin } = await serve(REDIRECTS);
 const browser = await chromium.launch();
 
 try {
@@ -831,15 +883,38 @@ try {
   // A rule in _redirects breaks with no error when its target goes away
   // (a renamed post or image), so each target must be in the build.
   await test('every redirect lands on a built file', async () => {
-    const rules = (await readFile(join(BUILD, '_redirects'), 'utf8'))
-      .split('\n')
-      .map((line) => line.trim())
-      .filter((line) => line !== '' && !line.startsWith('#'))
-      .map((line) => line.split(/\s+/));
-    expect(rules.length > 0, 'build/_redirects has no rules');
-    for (const [from, to] of rules) {
+    expect(REDIRECTS.size > 0, 'build/_redirects has no rules');
+    for (const [from, { to }] of REDIRECTS) {
       const { status } = await resolveFile(to);
       expect(status === 200, `${from} redirects to ${to}, which isn't in the build`);
+    }
+  });
+
+  // URLs that are out in the world (shared links, the resume, old posts):
+  // each answers with this status, and a redirect points at a page or file
+  // that answers 200. A typo in a rule's source, a rename with no rule, or
+  // a permanent move turned temporary fails here. Fetched, not opened in a
+  // page, since a PDF would start a download.
+  await test('old and published URLs still open', async () => {
+    /** @type {[string, number, string?][]} */
+    const urls = [
+      ['/', 200],
+      ['/writing', 200],
+      ['/writing/two-sources-of-truth-zero-reconciliation', 200],
+      ['/writing/shipping-a-feature-end-to-end', 200],
+      ['/resume', 302, '/resume.pdf'],
+      ['/writing/one-field-eight-stops', 301, '/writing/shipping-a-feature-end-to-end'],
+      ['/writing/one-field-eight-stops/', 301, '/writing/shipping-a-feature-end-to-end'],
+      ['/shop-watch-alert.png', 301, '/encore-alert.png'],
+    ];
+    for (const [from, status, to] of urls) {
+      const res = await fetch(`${origin}${from}`, { redirect: 'manual' });
+      expect(res.status === status, `${from} answered ${res.status}, not ${status}`);
+      if (!to) continue;
+      const location = res.headers.get('location');
+      expect(location === to, `${from} redirects to ${location}, not ${to}`);
+      const end = await fetch(`${origin}${to}`, { redirect: 'manual' });
+      expect(end.status === 200, `${to} answered ${end.status}`);
     }
   });
 
