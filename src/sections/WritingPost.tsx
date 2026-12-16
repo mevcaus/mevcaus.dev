@@ -40,6 +40,10 @@ function WritingPost({ slug }: { slug: string }) {
     <article className="section post">
       <header className="post-header">
         <h1 className="post-title">{post.title}</h1>
+        {/* What the post covers, the same line /writing shows, so a reader
+            who arrives from a link knows it too (and on the JavaDropbox
+            post, that its design has since changed). */}
+        <p className="post-dek">{post.description}</p>
         {/* The date and what goes with it. On wide screens this sits in
             the left column beside the title (see the CSS). */}
         <div className="post-aside">
