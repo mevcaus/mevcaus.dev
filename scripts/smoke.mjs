@@ -97,7 +97,7 @@ function serve() {
 /**
  * The prerendered pages, read from the build itself: each HTML file whose
  * root carries data-path (scripts/prerender.mjs) is one. Also returns the
- * app's entry script, so the form check can hold back exactly that file.
+ * app's entry script, so a check can hold back exactly that file.
  * @returns {Promise<{ paths: string[], entry: string }>}
  */
 async function readBuild() {
@@ -342,6 +342,43 @@ try {
       .waitForFunction((title) => document.title === title, want, { timeout: 2000 })
       .then(() => true, () => false);
     expect(titled, `the 404 tab reads "${await page.title()}", not "${want}"`);
+    expectNoErrors(errors);
+    await page.close();
+  });
+
+  await test('an unknown path shows the 404 HTML before the JS, then keeps it', async () => {
+    const page = await context.newPage();
+    const url = `${origin}/smoke-test-missing`;
+    const errors = watchErrors(page, url);
+    let heldBack = false;
+    let release = () => {};
+    const held = new Promise((done) => (release = () => done(undefined)));
+    await page.route(
+      (u) => u.pathname === entry,
+      async (route) => {
+        heldBack = true;
+        await held;
+        await route.continue();
+      }
+    );
+    try {
+      await page.goto(url, { waitUntil: 'commit' });
+      // Parsing is done (and the inline script has run) once the state
+      // leaves "loading"; the held module script runs after that.
+      await page.waitForFunction(() => document.readyState !== 'loading');
+      expect(heldBack, `${entry} was never requested, so the JS may have run already`);
+      const heading = page.locator('#not-found-title');
+      expect((await heading.count()) === 1, 'no 404 heading before the JS runs');
+      await heading.evaluate((h1) => h1.setAttribute('data-smoke', 'kept'));
+    } finally {
+      release();
+    }
+    // The path shows only once hydration is done.
+    await page
+      .locator('.not-found-code code', { hasText: '/smoke-test-missing' })
+      .waitFor({ timeout: 2000 });
+    const kept = await page.locator('#not-found-title[data-smoke="kept"]').count();
+    expect(kept === 1, 'the app rendered the 404 page again instead of taking over its HTML');
     expectNoErrors(errors);
     await page.close();
   });

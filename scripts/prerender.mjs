@@ -5,7 +5,9 @@
 // build/404.html is the not found page, kept out of search. Cloudflare Pages
 // serves it with status 404 at any path no file matches. The root carries
 // data-path, and an inline script in index.html empties it when the path
-// doesn't match, so the app renders that route from scratch.
+// doesn't match, so the app renders that route from scratch. 404.html is
+// the exception: it reads the same at any path, so it stays, and
+// src/index.tsx hydrates it wherever the app shows the 404 page too.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { Writable } from 'node:stream';

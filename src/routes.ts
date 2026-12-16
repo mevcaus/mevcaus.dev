@@ -7,6 +7,10 @@ export type Route =
   | { page: 'post'; slug: string }
   | { page: 'notFound' };
 
+/** Where the 404 page is prerendered (build/404.html). Cloudflare Pages
+    serves that file at every path no other file matches. */
+export const NOT_FOUND_PATH = '/404';
+
 /**
  * A trailing slash and the case of the section don't matter, so /Writing/
  * still opens /writing, and the slug arrives decoded. Whether the slug is a

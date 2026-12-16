@@ -10,6 +10,7 @@ import './styles/rail.css';
 import './styles/log.css';
 import './styles/section.css';
 import App from './App';
+import { NOT_FOUND_PATH, matchRoute } from './routes';
 
 const container = document.getElementById('root')!;
 const app = (
@@ -19,10 +20,18 @@ const app = (
 );
 
 // Prerendered pages (scripts/prerender.mjs) arrive with their HTML, so React
-// takes it over. HTML served at another path (404.html at an unknown one)
-// arrives with an empty root, so the app renders from scratch.
-if (container.hasChildNodes()) {
+// takes it over. 404.html arrives at every unknown path, and React takes it
+// over wherever the app shows the 404 page too. Where the app shows
+// something else (/Writing, or an unknown post, which goes to /writing), it
+// renders from scratch.
+const served = container.dataset.path;
+const { pathname } = window.location;
+const canHydrate =
+  served === pathname || (served === NOT_FOUND_PATH && matchRoute(pathname).page === 'notFound');
+
+if (container.hasChildNodes() && canHydrate) {
   ReactDOM.hydrateRoot(container, app);
 } else {
+  container.replaceChildren();
   ReactDOM.createRoot(container).render(app);
 }

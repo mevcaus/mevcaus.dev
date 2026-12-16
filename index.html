@@ -74,12 +74,15 @@
     <div id="root"></div>
     <script>
       // The build prerenders each page into the root and marks it with
-      // data-path. Some HTML is served at other paths (404.html at every
-      // unknown one), so if the HTML is for another path, empty it before
-      // paint and let the app render this one.
+      // data-path. If the HTML is for another path, empty it before paint
+      // and let the app render this one. The 404 page (served at every
+      // unknown path) reads the same at any of them, so it stays, and
+      // src/index.tsx decides whether React can take it over. Paths the app
+      // routes elsewhere (like /Writing) show it until the JS loads.
       (function () {
         var root = document.getElementById('root');
-        if (root.getAttribute('data-path') !== location.pathname) root.replaceChildren();
+        var path = root.getAttribute('data-path');
+        if (path !== location.pathname && path !== '/404') root.replaceChildren();
       })();
     </script>
     <script type="module" src="/src/index.tsx"></script>

@@ -3,6 +3,7 @@ import type { ReactElement } from 'react';
 import { StaticRouter } from './router';
 import { AppRoutes } from './App';
 import { POST_INDEX } from './data/postIndex';
+import { NOT_FOUND_PATH } from './routes';
 import { SITE_TITLE, pageTitle } from './data/site';
 
 // Used only at build time (scripts/prerender.mjs), which renders each page
@@ -53,5 +54,5 @@ export const PAGES: readonly Page[] = [
     lazy: 'src/sections/WritingPost.tsx',
   })),
   // Cloudflare Pages serves it, with status 404, at any path no file matches.
-  { url: '/404', file: '404.html', title: pageTitle('Not found'), noindex: true },
+  { url: NOT_FOUND_PATH, file: '404.html', title: pageTitle('Not found'), noindex: true },
 ];
