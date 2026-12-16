@@ -86,7 +86,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "I made sure every database got the new field before anything sent it. A transaction that sends a database a field it doesn't expect fails. A write that leaves the field out still works: the database defaults it to null.",
+        "I made sure every database got the new field before anything sent it. If a database gets a field it doesn't expect, the transaction fails. A write that leaves the field out still works: the database defaults it to null.",
     },
     {
       type: 'heading',
