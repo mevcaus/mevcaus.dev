@@ -110,6 +110,10 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
         'This worked fine until I needed to know who uploaded a file. The filesystem can tell you when a file was created and when it was last modified, but it has no concept of "who." I needed a `file_metadata` table for ownership, audit history, and eventually version tracking. What I didn\'t have was a migration path for the files already sitting on disk.',
     },
     {
+      type: 'heading',
+      content: 'What I ruled out',
+    },
+    {
       type: 'paragraph',
       content:
         'The straightforward approach would be to make the database the sole source of truth. Every file listing comes from `SELECT * FROM file_metadata`. One source, clean queries (you can make this work with `findAll` and build the tree in memory, or use recursive CTEs). But this breaks immediately for a self-hosted file storage app. Users can drop files into the serving directory through their OS file manager, through scp, through a mounted drive. Any file placed on disk without going through the upload API has no metadata row. Under a database-only model, that file is invisible. It exists on disk but never shows up in the UI.',
@@ -127,12 +131,16 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "Startup reconciliation scan. Walk the entire directory tree when the application boots, compare it against `file_metadata`, create rows for anything missing. This handles pre-existing files, but it means the first request after boot blocks on a potentially slow scan. Worse, it doesn't handle files added while the app is running. You'd need periodic re-scans, which is polling the filesystem and hoping nothing slips through between intervals. For a side project with one user, the complexity wasn't justified.",
+        "The first was a startup reconciliation scan: walk the entire directory tree when the application boots, compare it against `file_metadata`, and create rows for anything missing. This handles pre-existing files, but it means the first request after boot blocks on a potentially slow scan. Worse, it doesn't handle files added while the app is running. You'd need periodic re-scans, which is polling the filesystem and hoping nothing slips through between intervals. For a side project with one user, the complexity wasn't justified.",
     },
     {
       type: 'paragraph',
       content:
-        "Java `WatchService` for real-time sync. Register a filesystem watcher on the serving directory, react to create/modify/delete events by updating the database. In theory this keeps the two systems in lockstep. In practice, `WatchService` on macOS uses polling under the hood, not native filesystem events. It's unreliable for large directory trees and has documented issues with overflow events where changes get dropped silently. I didn't want to build the core metadata system on a notification mechanism I couldn't trust to deliver every event.",
+        "The second was Java's `WatchService` for real-time sync: register a filesystem watcher on the serving directory and react to create/modify/delete events by updating the database. In theory this keeps the two systems in lockstep. In practice, `WatchService` on macOS uses polling under the hood, not native filesystem events. It's unreliable for large directory trees, and when its queue overflows it drops events and only sends an `OVERFLOW` event, so you'd need a full rescan anyway. I didn't want to build the core metadata system on a notification mechanism I couldn't trust to deliver every event.",
+    },
+    {
+      type: 'heading',
+      content: 'What I built',
     },
     {
       type: 'paragraph',
@@ -166,6 +174,10 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
         'This design means no file is ever invisible. Anything on disk shows up. Files uploaded through the API get full metadata. Files placed externally get degraded metadata, owner shows "system" instead of a username, but they still render. The two populations look identical in the UI except for that one field.',
     },
     {
+      type: 'heading',
+      content: "What I don't love",
+    },
+    {
       type: 'paragraph',
       content:
         "The part I'm least satisfied with is what happens when the database write fails during upload. A file can be successfully copied to disk and then fail to get a metadata row. The user sees a successful upload. The file appears in the tree on the next refresh. But it has no owner, no history record, no version tracking. It just silently falls into the filesystem-only fallback path. The code catches the exception and continues:",
@@ -189,12 +201,21 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "There's also an N+1 query problem hiding in plain sight. `populateNodeMetadata` calls `fileMetadataRepository.findByPath(currentPath)` once per node. A directory with 200 files fires 200 individual SELECT queries during a single tree build. A batch query, something like `findByPathIn(Set<String> paths)`, would collapse that to one round trip. I haven't done it because the current query count hasn't caused visible latency at the scale I use the app. It will if the directory grows.",
+        "There's also an N+1 query problem. `populateNodeMetadata` calls `fileMetadataRepository.findByPath(currentPath)` once per node. A directory with 200 files fires 200 individual SELECT queries during a single tree build. A batch query, something like `findByPathIn(Set<String> paths)`, would collapse that to one round trip. I haven't done it because the current query count hasn't caused visible latency at the scale I use the app. It will if the directory grows.",
     },
     {
       type: 'paragraph',
       content:
-        'The right next step is probably a lightweight reconciliation on boot: walk the filesystem, flag any `FileMetadata` rows whose paths don\'t resolve to real files, create stub rows for files on disk that have no metadata. Not a full bidirectional sync, just enough to narrow the gap between the two sources over time. I haven\'t built it because the current approach works well enough for one user on one machine. But "works well enough" is the kind of thing that ages poorly, and I\'d rather have written it down here than discover it later.',
+        'The right next step is probably a lightweight reconciliation on boot: walk the filesystem, flag any `FileMetadata` rows whose paths don\'t resolve to real files, create stub rows for files on disk that have no metadata. Not a full bidirectional sync, just enough to narrow the gap between the two sources over time. Unlike the scan I ruled out, it wouldn\'t be how the database learns about files, only a cleanup for what slips through, so it could run in the background instead of blocking the first request. I haven\'t built it because the current approach works well enough for one user on one machine. But "works well enough" is the kind of thing that ages poorly, and I\'d rather have written it down here than discover it later.',
+    },
+    {
+      type: 'heading',
+      content: 'Update, December 2026',
+    },
+    {
+      type: 'paragraph',
+      content:
+        "I went a different way. The database is now the list of what exists: the file tree comes from the account's rows in one query, so the N+1 above is gone. Deleting a folder removes the metadata and versions of everything inside it, so rows no longer outlive their files. Files copied into an account's folder outside the app come in when an admin runs an import, and on startup the app cleans up what a crash leaves behind.",
     },
   ],
 };
