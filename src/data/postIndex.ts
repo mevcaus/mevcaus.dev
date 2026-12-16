@@ -28,7 +28,7 @@ export const POST_INDEX = [
     date: '2026-12-14',
     description:
       // Also the post's meta description and link preview.
-      "The phone field I shipped to production, why every database got it before anything sent it, and the join we didn't\u00a0ship.",
+      "The phone field I shipped to production, every system it passes through, and the join we didn't\u00a0ship.",
   },
   {
     slug: 'two-sources-of-truth-zero-reconciliation',
