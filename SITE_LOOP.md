@@ -141,6 +141,10 @@ Answers given in chat on Dec 15 and written into QUESTIONS.md by another Claude 
 - **Dec 15: who built the site (Q27).** Don't add anything about it.
 - **Dec 15: encore screenshot (Q28, still open).** Use a mock alert instead (encore logo avatar, Radiohead's OK Computer as the product), captioned as a sample, not a real alert. Install it only after Mev approves it.
 - **Dec 15: resume PDF (Q29).** Keep linking the current PDF.
+- **Dec 15, later: the JavaDropbox post (Q19 and Q24).** Mev approved exact edits to "Two Sources of Truth, Zero Reconciliation" (two fragment openers, cut "hiding in plain sight" only, the `OVERFLOW` sentence, one sentence on the boot cleanup, three headings, and an "Update, December 2026" note). The wording is in QUESTIONS.md, question 24; use it as written and change nothing else in his text. Keep the post's July 1 date.
+- **Dec 15, later: "hardened" (Q21).** He can't check right now. Leave the encore line as it is.
+- **Dec 15, later: rewrite JavaDropbox (Q23).** Mev said OK. Rewrite the Projects entry (summary, decisions, diagram, "What I'd change") from his public README and code: the database is the list of what exists, the tree is one query, deleting a folder removes its metadata and versions, outside files come in through an admin import, storage can be the serving directory or S3, and on startup the app cleans up what a crash leaves behind. Re-read the README first if the run can (the sandbox's GitHub access covers only this repo). Don't link the live demo.
+- **Dec 15, later: the encore screenshot (Q28).** Mev approved a mock alert from a bot named "encore". Install `assets/encore-alert-mock.png` (source `assets/encore-alert-mock.html`, render at 668x378, deviceScaleFactor 2) as `public/encore-alert.png`, move the source into the site repo beside `encore_alert.py`, rerun `scripts/encore_alert.py`, and make the alt and caption say it's a sample alert with a stand-in listing (the price and store.example.com are made up). The blue "e" avatar is a placeholder until Mev sends his logo. Keep the `/shop-watch-alert.png` redirect working.
 
 ## Mev's notes
 
