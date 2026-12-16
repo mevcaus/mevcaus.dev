@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 373 · Dec 16, 8:44 AM · `cf5d81c`
+
+The load board drawing is gone from the Truckstop entry on the home page, so the story is told once there; the drawing stays in the Truckstop post.
+
+[Open this version live](https://31edfdd0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0844-cf5d81c/desktop.jpg" width="480" alt="Cycle 373 desktop, full page"> <img src="history/2026-12-16-0844-cf5d81c/mobile.jpg" width="195" alt="Cycle 373 mobile, top of page">
+
+
 ## Cycle 371 · Dec 16, 8:14 AM · `43496f5`
 
 Code blocks in posts get a border in Windows High Contrast mode, where they used to lose their edge and run into the prose.
