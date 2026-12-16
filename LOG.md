@@ -3118,3 +3118,13 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint, typecheck, build, unit tests (59) and smoke pass with no warnings, no console errors; screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean. DIRECTION.md's hero note updated.
 - GitHub's `check` passed on `1a1268f` (Cycle 390).
 - Next: Cycle 391, the rollout sentence and the 404's joke (backlog 34).
+
+## Cycle 391 · 2026-12-16 11:51 · the rollout sentence and the 404's joke
+
+- Item: the Cycle 390 critique's (3) and backlog 34, batched as small copy fixes. Commit `c4b17cd` on `loop`. Copy checked against the my-writing-style skill, read aloud.
+- "Add the field, then send it" (Work entry and the same section of the Truckstop post): "because a transaction fails if it has a field the database doesn't expect" is now "If a transaction writes a field the database doesn't have yet, it fails." From Mev's "transactions would fail if they were sent a field they didn't expect" (question 26); "yet" restates the heading's order and adds no fact. The rest of each version stands.
+- `NotFound.tsx`: "Maybe it's on a branch I forgot to merge." (a stock dev joke) is now "If a link brought you here, email me and I'll fix it." The email link sits right under it.
+- Review (fresh agent): copy 8, craft 8, reach-out 7; both edits "better", the sentence technically accurate and faithful, no must-fix. Not taken: "it fails" could be read as the database (the if clause's subject is the transaction; repeating "the transaction" reads worse aloud); the Work and post versions differ by "had" and "got the new" (harmless, each fits its paragraph). Taken next cycle: prefill the 404 email's subject with the broken path.
+- Verified: lint, typecheck, build, unit tests (59) and smoke pass with no warnings, no console errors; screenshots of /, /writing, the Truckstop post, and a missing page at 1440 and 390 in both themes, a crop of the Work entry. Dash check clean.
+- GitHub's `check` passed on `c4b17cd` (Cycle 391).
+- Next: Cycle 392, the 404 email's subject.
