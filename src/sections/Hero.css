@@ -46,11 +46,14 @@
   margin-top: var(--space-16);
 }
 
-/* Copy saves no room for "Copied", so after a click the links beside
-   it shift for 2 seconds instead of every visitor seeing a wider gap. */
+/* The email and Copy fill a row, so Resume and the profiles start the
+   next one together, apart from the email like in Contact. On one row,
+   Copy read as a fourth link. Copy saves no room for "Copied", which
+   only grows into the row. */
 .hero-email {
   display: flex;
   flex-wrap: wrap; /* Copy drops under the email with large text on a small phone */
+  flex-basis: 100%;
   align-items: center;
   gap: var(--space-12);
 }
@@ -68,12 +71,6 @@
   .hero-proof,
   .log-row.hero-row + .hero-row {
     margin-top: var(--space-16);
-  }
-
-  /* The email and Copy fill a row, so Resume and the profiles start the
-     next one together. */
-  .hero-email {
-    flex-basis: 100%;
   }
 }
 

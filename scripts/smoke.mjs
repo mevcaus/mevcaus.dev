@@ -1078,7 +1078,7 @@ try {
   // Contact, the address is then selected, so Ctrl+C copies it as plain
   // text (checked by pressing it), and the status says the address. At
   // 861px, the narrowest width with two columns, the wider word must not
-  // wrap the hero's row (the links move over, but stay on its line).
+  // move the hero's links.
   await test('a failed copy selects the address', async () => {
     const denied = await browser.newContext({
       viewport: { width: 861, height: 900 },
@@ -1124,27 +1124,37 @@ try {
     await denied.close();
   });
 
-  // The hero's one row of actions: Copy sits 12px from the email button, so
-  // it reads as part of it, and the links after it are the row's usual 24px
-  // apart. Room kept for "Copied" once made the gap after Copy 42px.
-  await test("the hero's actions are 12px, then 24px apart", async () => {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    const page = await context.newPage();
-    await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
-    await waitForReact(page);
-    const boxes = await page
-      .locator('.hero-actions a, .hero-actions button.js-only')
-      .evaluateAll((els) => els.map((el) => {
-        const { left, right } = el.getBoundingClientRect();
-        return { name: el.textContent?.trim() ?? '', left, right };
-      }));
-    expect(boxes.length === 5, `found ${boxes.length} actions in the hero, not 5`);
-    boxes.slice(1).forEach((box, i) => {
-      const gap = box.left - boxes[i].right;
-      const want = i === 0 ? 12 : 24;
-      expect(Math.abs(gap - want) < 0.5, `${gap}px between "${boxes[i].name}" and "${box.name}", not ${want}px`);
-    });
-    await context.close();
+  // The hero's actions: Copy sits 12px after the email button, on its row,
+  // so it reads as part of it. Resume and the profiles start the next row,
+  // 12px under the email and 24px apart. On one row at 1440, Copy read as
+  // a fourth link.
+  await test("the hero's email and Copy share a row, and the links start the next", async () => {
+    for (const width of [1440, 390]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 } });
+      const page = await context.newPage();
+      await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+      await waitForReact(page);
+      const boxes = await page
+        .locator('.hero-actions a, .hero-actions button.js-only')
+        .evaluateAll((els) => els.map((el) => {
+          const { left, right, top, bottom } = el.getBoundingClientRect();
+          return { name: el.textContent?.trim() ?? '', left, right, top, bottom, middle: (top + bottom) / 2 };
+        }));
+      expect(boxes.length === 5, `${width}px: found ${boxes.length} actions in the hero, not 5`);
+      const [email, copy, ...links] = boxes;
+      const copyGap = copy.left - email.right;
+      expect(Math.abs(copyGap - 12) < 0.5, `${width}px: ${copyGap}px between the email and Copy, not 12px`);
+      expect(Math.abs(copy.middle - email.middle) < 1, `${width}px: Copy isn't on the email's row`);
+      expect(Math.abs(links[0].left - email.left) < 0.5, `${width}px: "${links[0].name}" starts at ${links[0].left}, not under the email at ${email.left}`);
+      const rowGap = links[0].top - email.bottom;
+      expect(Math.abs(rowGap - 12) < 0.5, `${width}px: "${links[0].name}" is ${rowGap}px under the email, not 12px`);
+      links.slice(1).forEach((box, i) => {
+        const gap = box.left - links[i].right;
+        expect(Math.abs(gap - 24) < 0.5, `${width}px: ${gap}px between "${links[i].name}" and "${box.name}", not 24px`);
+        expect(Math.abs(box.middle - links[0].middle) < 1, `${width}px: "${box.name}" isn't on "${links[0].name}"'s row`);
+      });
+      await context.close();
+    }
   });
 
   // A rule in _redirects breaks with no error when its target goes away
