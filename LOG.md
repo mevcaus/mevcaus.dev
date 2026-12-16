@@ -2090,3 +2090,13 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent, checked every word against the PNG): accessibility 8, copy 8, "ship as is". Noted: 241 characters, long but every clause is content; screen readers mostly skip the parens, which still reads fine.
 - Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; the alt in the built HTML; Projects section screenshots and full-page screenshots of / and /writing at 1440 and 390 in both themes (no visible change). Dash check clean.
 - Next: put Go and about 300 listings in the encore summary.
+
+## Cycle 267 · 2026-12-15 17:54 · Mev's Dec 15 answers, and the Boise State title
+
+- While Cycle 266's state push was in flight, another Claude session pushed `0241387` to `loop-state`: answers Mev gave in chat on Dec 15 to questions 11 to 18, 20 to 23, and 25 to 29. Merged it (no conflicts; my commits only touched the log, backlog, and history).
+- Applied the answers (step 5): copied each fact into "Answers from Mev" in SITE_LOOP.md; moved the 14 answered questions to Answered in QUESTIONS.md, leaving 19, 21 ("hardened", he'll check), 23 (may the loop rewrite JavaDropbox from his README?), 24, and 28 (approve the mock encore alert first) open. Backlog: the "including this site's code" item closed (Q27: add nothing); ten items the answers unblock are now on top (title, load board baseline, what Truckstop is, the post's rollout and learning sections, the Sonnet 5 reason, GoProxy's gap and concurrency reason, encore's reasons, the vector store and scrub check, a demo switch, a real 404); the JavaDropbox rewrite and the screenshot swap wait on Mev.
+- Item: backlog 1, the Boise State role. Mev says use "Zone Support Analyst" (Q12). Commit `2bb7bfc` on `loop`. GitHub's `check` passed on `96ea697` (Cycle 266).
+- `experience.ts`: the role is "Zone Support Analyst". The hero's "Boise State's IT help desk" stays (it names the place, not a title), and the entry's paragraph says "the help desk's support assistant", so the job still reads clearly.
+- Review (fresh agent): copy 8, 10-second clarity 8, "ship"; the title alone is opaque to outsiders but the paragraph and hero place it within a second. Noted: `resume.pdf` still says "IT Help Desk" for this job (Mev keeps the PDF for now, Q29).
+- Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; crops of the entry at 1440 and 390 in both themes; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
+- Next: the load board baseline (about 1,200 ms) in Work and the Truckstop post.

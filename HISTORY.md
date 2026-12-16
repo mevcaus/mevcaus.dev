@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 267 · Dec 15, 5:57 PM · `2bb7bfc`
+
+The Boise State job in Work now shows Mev's official title, Zone Support Analyst.
+
+[Open this version live](https://6dad19b2.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1757-2bb7bfc/desktop.jpg" width="480" alt="Cycle 267 desktop, full page"> <img src="history/2026-12-15-1757-2bb7bfc/mobile.jpg" width="195" alt="Cycle 267 mobile, top of page">
+
+
 ## Cycle 266 · Dec 15, 5:53 PM · `96ea697`
 
 The encore screenshot's alt text now describes the whole alert, including its three buttons, not just the lines the phone crop shows (no visible change).
