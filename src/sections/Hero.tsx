@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import CopyButton from '../components/CopyButton';
 import InlineText from '../components/InlineText';
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL, ROLE_WANTED, mailto } from '../data/contact';
+import { EMAIL, PROFILE_LINKS, ROLE_WANTED, mailto } from '../data/contact';
 import { HERO } from '../data/hero';
 import { NAME } from '../data/site';
 import './Hero.css';
@@ -48,21 +48,13 @@ function Hero() {
               />
             </li>
             {/* One button, the email. The resume is a link like the profiles. */}
-            <li>
-              <a className="text-link" href={RESUME_URL}>
-                Resume (PDF)
-              </a>
-            </li>
-            <li>
-              <a className="text-link" href={GITHUB_URL}>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a className="text-link" href={LINKEDIN_URL}>
-                LinkedIn
-              </a>
-            </li>
+            {PROFILE_LINKS.map(({ label, href }) => (
+              <li key={href}>
+                <a className="text-link" href={href}>
+                  {label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

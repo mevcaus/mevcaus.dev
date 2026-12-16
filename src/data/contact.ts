@@ -10,6 +10,15 @@ export const GITHUB_URL = `${GITHUB}/mevcaus`;
 export const githubRepoUrl = (repo: string) => `${GITHUB}/${repo}`;
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/mevcaus';
 
+/** The resume and profiles, in the one order the hero and Contact both
+    list them: the resume first, since every reader wants it, then GitHub,
+    where the code behind the page is, then LinkedIn. */
+export const PROFILE_LINKS = [
+  { label: 'Resume (PDF)', href: RESUME_URL },
+  { label: 'GitHub', href: GITHUB_URL },
+  { label: 'LinkedIn', href: LINKEDIN_URL },
+] as const;
+
 // What I'm looking for, built from one phrase so every place that asks
 // uses the same words. The meta descriptions in index.html, the link
 // preview (scripts/og-image.html), and README.md word it differently;

@@ -1,12 +1,5 @@
 import { useRef } from 'react';
-import {
-  EMAIL,
-  GITHUB_URL,
-  LINKEDIN_URL,
-  LOOKING_FOR,
-  RESUME_URL,
-  mailto,
-} from '../data/contact';
+import { EMAIL, LOOKING_FOR, PROFILE_LINKS, mailto } from '../data/contact';
 import ContactForm from '../components/ContactForm';
 import CopyButton from '../components/CopyButton';
 import InlineText from '../components/InlineText';
@@ -52,21 +45,13 @@ function Contact() {
       <div className="log-row">
         <p className="log-meta">Resume and profiles</p>
         <ul className="contact-links" role="list">
-          <li>
-            <a className="text-link" href={RESUME_URL}>
-              Resume (PDF)
-            </a>
-          </li>
-          <li>
-            <a className="text-link" href={LINKEDIN_URL}>
-              LinkedIn
-            </a>
-          </li>
-          <li>
-            <a className="text-link" href={GITHUB_URL}>
-              GitHub
-            </a>
-          </li>
+          {PROFILE_LINKS.map(({ label, href }) => (
+            <li key={href}>
+              <a className="text-link" href={href}>
+                {label}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
 

@@ -124,8 +124,9 @@ Serves `build/` the way Cloudflare Pages does and loads it in Chromium with Play
 ## Contact
 
 - **Email:** [mev@mevcaus.dev](mailto:mev@mevcaus.dev)
-- **LinkedIn:** [linkedin.com/in/mevcaus](https://www.linkedin.com/in/mevcaus)
+- **Resume:** [mevcaus.dev/resume](https://mevcaus.dev/resume) (PDF)
 - **GitHub:** [github.com/mevcaus](https://github.com/mevcaus)
+- **LinkedIn:** [linkedin.com/in/mevcaus](https://www.linkedin.com/in/mevcaus)
 
 ## License
 
