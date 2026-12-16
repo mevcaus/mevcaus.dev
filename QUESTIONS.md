@@ -31,6 +31,8 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 39. **Which LLMs did the support assistant's test compare? (optional)** The bullet says "I tested other LLMs and picked Claude Sonnet 5 for its mix of cost and quality." A reviewer in Cycle 299 called it the weakest bullet on the page, because it names no other models and no test. If you remember which models you tried and how you compared them (for example the same set of past tickets), one line would make it concrete. If not, the loop can cut the bullet and let the scrub and refresh bullets carry the entry.
    Answer:
 
+40. **JavaDropbox: why an admin import for outside files? (optional)** Cycle 301 gave the JavaDropbox entry a "What I gave up" note: since the database decides what exists, a file copied into an account's folder outside the app waits until an admin runs an import. A reviewer expects an engineer to ask why that's acceptable, or why not a scheduled scan. If you remember the reason (for example, outside copies are rare for a self-hosted single user, or a scan is what the startup cleanup avoids), one clause would answer it. If not, the note stays as it is.
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

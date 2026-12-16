@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 301 · Dec 15, 9:39 PM · `34be400`
+
+JavaDropbox's tradeoff (outside files wait for an admin import) moved out of the first bullet into its own "What I gave up" note.
+
+[Open this version live](https://44fbd427.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2139-34be400/desktop.jpg" width="480" alt="Cycle 301 desktop, full page"> <img src="history/2026-12-15-2139-34be400/mobile.jpg" width="195" alt="Cycle 301 mobile, top of page">
+
+
 ## Cycle 300 · Dec 15, 9:26 PM · `02fb6db`
 
 The hero sits on the same log grid as the sections below, with a Now row and a Looking for row right above the email.
