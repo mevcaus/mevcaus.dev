@@ -33,6 +33,20 @@
   margin-top: var(--space-24);
 }
 
+/* "Go" is about 20px wide, so its tap area grows evenly to 44px, over the
+   space before it and the period after. Not up or down, where it would
+   cover the lines around it. It stays inline (not inline-block), so the
+   period can't wrap away from it. */
+.hero-word-link {
+  position: relative;
+}
+
+.hero-word-link::after {
+  content: '';
+  position: absolute;
+  inset: 0 min(0px, calc(50% - 22px));
+}
+
 .hero-ask {
   color: var(--text);
 }

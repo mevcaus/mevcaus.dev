@@ -70,10 +70,13 @@ function Hero() {
 // A stack named in the hero, linked to the project built with it, so a
 // reader matching "Java" or "Go" reaches that project in one tap. Screen
 // readers also hear the project's name, since the label is the stack.
+// A one-word label ("Go") is a small target with nowhere to wrap, so its
+// tap area can safely grow sideways (Hero.css).
 function ProjectLink({ label, project }: ProjectMention) {
   const { name } = projectById(project);
+  const oneWord = !/[\s/-]/.test(label);
   return (
-    <a className="link" href={`#${project}`}>
+    <a className={oneWord ? 'link hero-word-link' : 'link'} href={`#${project}`}>
       {label}
       <span className="visually-hidden">{` (${name})`}</span>
     </a>

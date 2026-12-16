@@ -1249,6 +1249,34 @@ try {
     await page.close();
   });
 
+  // The hero's "Go" link is one short word in a sentence, so Hero.css
+  // grows its tap area sideways to 44px. A tap 21px left or right of its
+  // middle must land on it, and one 13px above or below (a line's height
+  // away) must not, so it never covers the lines around it.
+  await test("the hero's one-word link is 44px wide to a tap", async () => {
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin, { waitUntil: 'networkidle' });
+    const links = page.locator('.hero-word-link');
+    expect((await links.count()) === 1, `found ${await links.count()} one-word links in the hero`);
+    const result = await links.first().evaluate((a) => {
+      const box = a.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      /** @param {number} dx @param {number} dy */
+      const hits = (dx, dy) => document.elementFromPoint(x + dx, y + dy)?.closest('a') === a;
+      return {
+        width: box.width,
+        missed: [-21, 21].filter((dx) => !hits(dx, 0)),
+        over: [-13, 13].filter((dy) => hits(0, dy)),
+      };
+    });
+    expect(result.width < 44, `the link is ${result.width}px wide, so the test proves nothing`);
+    expect(result.missed.length === 0, `a tap ${result.missed.join(' and ')}px from its middle misses it`);
+    expect(result.over.length === 0, `a tap ${result.over.join(' and ')}px above or below lands on it`);
+    await page.close();
+  });
+
   // The Copy after the address where a post ends sits inside a sentence,
   // so HiringAsk.css grows its tap area past the line instead.
   await test("the post ending's Copy has a 44px tap area and copies the address", async () => {
