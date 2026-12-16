@@ -49,6 +49,15 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 45. **encore: what sets off an alert for a variant that doesn't track stock? (optional)** The encore entry says these variants "always read as available" and that you still alert on them, with a warning, because "activity on a listing usually means something will happen soon." A reviewer in Cycle 318 asked the obvious engineer question: if the stock reading never changes, what activity does encore see (for example a price change, the listing being edited, the variant appearing or being republished)? One clause would answer it. If you'd rather not, the bullet stays as it is.
    Answer:
 
+46. **Support assistant: names in the tickets? (optional)** A critic in Cycle 342 said the scrub bullet ("regex to strip phone numbers, emails, and other personal info", checked by searching for leftover addresses and phone numbers) invites a skeptic's question: regex can't catch people's names, the most common personal info in help desk tickets. Were names handled (a name list, a library, left in because the tool is internal), and what exactly did the regex strip? One line, only what you're OK sharing. If names stayed in, the loop can say that plainly in "What I'd change".
+   Answer:
+
+47. **JavaDropbox: a failed database write after the redesign (optional).** The post's catch was a file that lands on disk when its database row fails to save ("or should i?"). With the database now deciding what exists, that file would be invisible, the reason the post first ruled the design out. A critic in Cycle 342 expects a reader who reaches the Update to ask what happens now. Does the upload delete the file when the row fails, or does the startup cleanup or the admin import pick it up? One sentence in your words could join the Update (same rule as question 44: the loop won't touch your post without them).
+   Answer:
+
+48. **encore's 15-second tools (optional).** The bullet ends "The alert lets you watch it with one of encore's 15-second tools." A critic in Cycle 342 said nobody outside encore knows what those tools are. What are they called or what does one do (for example a command that tracks a listing every 15 seconds until it changes)? A few words would replace "15-second tools".
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

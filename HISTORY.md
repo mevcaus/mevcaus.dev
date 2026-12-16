@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 342 · Dec 16, 2:58 AM · `087a6c5`
+
+The home page's Writing section lists each post by title and date only, since the Work and Projects entries above already tell both stories.
+
+[Open this version live](https://564282d3.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0258-087a6c5/desktop.jpg" width="480" alt="Cycle 342 desktop, full page"> <img src="history/2026-12-16-0258-087a6c5/mobile.jpg" width="195" alt="Cycle 342 mobile, top of page">
+
+
 ## Cycle 341 · Dec 16, 2:46 AM · `877507f`
 
 Paragraphs no longer end on one lone word at any width: CSS text-wrap rules replace hand-placed no-break spaces.
