@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 325 · Dec 16, 1:05 AM · `dec8c61`
+
+Contact's Copy is the same small text link as the hero's, instead of an outline button.
+
+[Open this version live](https://c8a30f3e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0105-dec8c61/desktop.jpg" width="480" alt="Cycle 325 desktop, full page"> <img src="history/2026-12-16-0105-dec8c61/mobile.jpg" width="195" alt="Cycle 325 mobile, top of page">
+
+
 ## Cycle 324 · Dec 16, 12:58 AM · `461fda7`
 
 No visible change: the post page's code is split into its date column and its body blocks.
