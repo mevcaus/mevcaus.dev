@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 389 · Dec 16, 11:17 AM · `73b475c`
+
+Comments in the post page's CSS trimmed, and one out of date comment fixed. The page looks the same.
+
+[Open this version live](https://1196624a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1117-73b475c/desktop.jpg" width="480" alt="Cycle 389 desktop, full page"> <img src="history/2026-12-16-1117-73b475c/mobile.jpg" width="195" alt="Cycle 389 mobile, top of page">
+
+
 ## Cycle 388 · Dec 16, 11:14 AM · `a0efacc`
 
 The footer on every page links LinkedIn beside the source and the resume.
