@@ -58,6 +58,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 48. **encore's 15-second tools (optional).** The bullet ends "The alert lets you watch it with one of encore's 15-second tools." A critic in Cycle 342 said nobody outside encore knows what those tools are. What are they called or what does one do (for example a command that tracks a listing every 15 seconds until it changes)? A few words would replace "15-second tools".
    Answer:
 
+49. **Your path in the hero? (optional)** A critic in Cycle 349, playing a hiring manager skimming 30 portfolios, said the most memorable human detail on the page is your path (economics, a mentor, teaching yourself, Hack Reactor, then computer science at Boise State), and that it sits in gray in the Education entry, below the fold. You said your story is low priority, so the loop left it there. If you'd like one plain clause of it in the hero (for example "I started in economics and taught myself to code before computer science at Boise State"), say so; otherwise nothing changes.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

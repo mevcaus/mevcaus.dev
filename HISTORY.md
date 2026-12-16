@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 351 · Dec 16, 4:04 AM · `c04bfc8`
+
+The link preview image adds my backend stack (Java, Spring Boot, PostgreSQL, Go) as a mono line under the ask; the page itself is unchanged.
+
+[Open this version live](https://d21117e0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0404-c04bfc8/desktop.jpg" width="480" alt="Cycle 351 desktop, full page"> <img src="history/2026-12-16-0404-c04bfc8/mobile.jpg" width="195" alt="Cycle 351 mobile, top of page">
+
+
 ## Cycle 350 · Dec 16, 4:00 AM · `9b84d02`
 
 No visible change: a unit test now fails if the meta tags, link preview, or README stop asking for the same role as the page.
