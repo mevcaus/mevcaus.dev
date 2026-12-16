@@ -30,6 +30,10 @@ export interface Figure {
   narrow?: FigureCrop;
   /** The full size image, linked from the caption. */
   full: string;
+  /**
+   * Describes the whole image. One alt serves the crop too, which is only
+   * how a phone fits it, with the rest one tap away.
+   */
   alt: string;
   caption: string;
   /** The full image's size, so the page saves the right space for it. */
@@ -133,7 +137,7 @@ export const PROJECTS: Project[] = [
       ],
       narrow: { src: '/encore-alert-phone.webp', width: 666, height: 135 },
       full: '/encore-alert.png',
-      alt: 'An encore restock alert in Discord: price $124.98, store shop.macmillerswebsite.com, stock preorder or backorder (stock not tracked)',
+      alt: 'An encore restock alert in Discord for a deluxe vinyl record: price $124.98, store shop.macmillerswebsite.com, stock preorder or backorder (stock not tracked), and three buttons: Add to cart (desktop), Open Shop app (phone), and Product page',
       caption: 'A restock alert from the current version.',
       width: 1336,
       height: 756,
