@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 323 · Dec 16, 12:55 AM · `5b4d745`
+
+Work's Truckstop entry opens by naming the feature the hero mentions, so "end to end" isn't said twice in the first screen and a half.
+
+[Open this version live](https://7e2b0f3a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0055-5b4d745/desktop.jpg" width="480" alt="Cycle 323 desktop, full page"> <img src="history/2026-12-16-0055-5b4d745/mobile.jpg" width="195" alt="Cycle 323 mobile, top of page">
+
+
 ## Cycle 322 · Dec 16, 12:50 AM · `759db6a`
 
 The Boise State entry in Work says the job is the IT help desk, beside the title Zone Support Analyst.
