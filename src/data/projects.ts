@@ -103,7 +103,7 @@ export const PROJECTS: Project[] = [
     id: 'goproxy',
     name: 'GoProxy',
     source: { repo: 'mevcaus/goproxy' },
-    proof: '26 tests',
+    proof: '1,000-goroutine race test',
     summary:
       "A Layer 7 HTTP load balancer written with only Go's standard library. It routes with round robin or least connections and runs active health checks on the backends.",
     decisions: [
@@ -115,7 +115,7 @@ export const PROJECTS: Project[] = [
       text: 'When a backend is down, round robin hands its whole share to the next one in line, which then gets double traffic. Picking only among live backends would spread it evenly.',
     },
     links: [],
-    stack: ['Go', 'standard library only'],
+    stack: ['Go (standard library only)'],
   },
   {
     id: 'support-assistant',
