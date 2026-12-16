@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 332 · Dec 16, 1:21 AM · `8b69b37`
+
+No visible change: every text link is built by one component, which keeps the resume PDF out of the router.
+
+[Open this version live](https://b18aaab6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0121-8b69b37/desktop.jpg" width="480" alt="Cycle 332 desktop, full page"> <img src="history/2026-12-16-0121-8b69b37/mobile.jpg" width="195" alt="Cycle 332 mobile, top of page">
+
+
+## Cycle 331 · Dec 16, 1:19 AM · `95428e4`
+
+Under 320px the header's links take a second row, so the theme toggle no longer falls off screen on folded phones.
+
+[Open this version live](https://3c557a38.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0119-95428e4/desktop.jpg" width="480" alt="Cycle 331 desktop, full page"> <img src="history/2026-12-16-0119-95428e4/mobile.jpg" width="195" alt="Cycle 331 mobile, top of page">
+
+
 ## Cycle 328 · Dec 16, 1:13 AM · `3ddd1a2`
 
 No visible change: every text link is built by one component, and the Truckstop route's data file has a name that says so.
