@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 283 · Dec 15, 7:12 PM · `1049e14`
+
+The Truckstop post's last line names the field and the join instead of saying those two.
+
+[Open this version live](https://a2361228.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1912-1049e14/desktop.jpg" width="480" alt="Cycle 283 desktop, full page"> <img src="history/2026-12-15-1912-1049e14/mobile.jpg" width="195" alt="Cycle 283 mobile, top of page">
+
+
 ## Cycle 280 · Dec 15, 7:07 PM · `f844c79`
 
 Screen readers no longer hear the GoProxy and support assistant diagrams repeat the text beside them; nothing visible changed.
