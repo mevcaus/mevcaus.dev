@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 300 · Dec 15, 9:26 PM · `02fb6db`
+
+The hero sits on the same log grid as the sections below, with a Now row and a Looking for row right above the email.
+
+[Open this version live](https://c04eda31.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2126-02fb6db/desktop.jpg" width="480" alt="Cycle 300 desktop, full page"> <img src="history/2026-12-15-2126-02fb6db/mobile.jpg" width="195" alt="Cycle 300 mobile, top of page">
+
+
 ## Cycle 298 · Dec 15, 9:15 PM · `bdf01d8`
 
 No visible change: the smoke test now applies the redirects and checks that old and published URLs still open with the right status.
