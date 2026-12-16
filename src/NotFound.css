@@ -1,10 +1,8 @@
-/* The 404 sits on the page frame like a post: a mono line with the path,
-   a plain heading, one line, and somewhere to go. */
+/* The 404 sits on the log grid like a post (log.css): the status and path
+   beside the heading, then one line and somewhere to go, then the posts
+   with their label in the left column. One column on phones. */
 
 .not-found-code {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  color: var(--text-3);
   overflow-wrap: anywhere;
 }
 
@@ -13,7 +11,6 @@
 }
 
 .not-found-title {
-  margin-top: var(--space-12);
   font-size: var(--fs-page);
   font-weight: 600;
   line-height: 1.15;
@@ -21,7 +18,6 @@
 }
 
 .not-found-text {
-  max-width: var(--log-body);
   margin-top: var(--space-16);
   color: var(--text-2);
 }
@@ -33,18 +29,8 @@
   margin-top: var(--space-16);
 }
 
-/* The posts, their own group under the links above, labeled in mono like
-   the log's left column. The label sits close to the list it names. */
 .not-found-label {
-  margin-top: var(--space-32);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
   font-weight: 400;
-  color: var(--text-3);
-}
-
-.not-found-posts {
-  margin-top: var(--space-4);
 }
 
 /* A title may take two lines on a small phone: padding keeps a one-line
@@ -52,4 +38,21 @@
 .not-found-posts .text-link {
   padding-block: var(--link-pad);
   text-wrap: balance;
+}
+
+/* Trim the first link's 44px padding above it, so the row's top gap
+   matches the other rows, and the list sits close under its label on
+   phones. */
+.not-found-posts {
+  margin-top: calc(var(--link-pad) * -1);
+}
+
+@media (max-width: 860px) {
+  .not-found-code {
+    margin-top: var(--space-8);
+  }
+
+  .not-found-posts {
+    margin-top: calc(var(--space-4) - var(--link-pad));
+  }
 }

@@ -28,45 +28,52 @@ function NotFound() {
 
   return (
     <section className="section not-found" aria-labelledby="not-found-title">
-      <p className="not-found-code">
-        404
-        {hydrated && (
-          <>
-            {' '}
-            <code>{pathname}</code>
-          </>
-        )}
-      </p>
-      <h1 className="not-found-title" id="not-found-title">
-        Nothing here.
-      </h1>
-      <p className="not-found-text">
-        This page doesn't exist. If a link brought you here, email me and I'll fix it.
-      </p>
-      <ul className="not-found-links" role="list">
-        <li>
-          <TextLink href="/">Home</TextLink>
-        </li>
-        <li>
-          <TextLink href={reportHref}>{EMAIL}</TextLink>
-        </li>
-      </ul>
+      {/* On the log grid, like a post: the status and path in the left
+          column beside the heading, where a post's date sits. */}
+      <div className="log-row">
+        <h1 className="not-found-title" id="not-found-title">
+          Nothing here.
+        </h1>
+        <p className="log-meta not-found-code">
+          404
+          {hydrated && (
+            <>
+              {' '}
+              <code>{pathname}</code>
+            </>
+          )}
+        </p>
+        <p className="not-found-text">
+          This page doesn't exist. If a link brought you here, email me and I'll fix it.
+        </p>
+        <ul className="not-found-links" role="list">
+          <li>
+            <TextLink href="/">Home</TextLink>
+          </li>
+          <li>
+            <TextLink href={reportHref}>{EMAIL}</TextLink>
+          </li>
+        </ul>
+      </div>
       {/* The newest posts by name, so a reader who followed a stale link
           (an unknown /writing/ path already goes to /writing) gets to the
-          writing in one tap. The index only, not the post bodies. */}
-      <h2 className="not-found-label" id="not-found-writing">
-        Writing
-      </h2>
-      <ul className="not-found-posts" role="list" aria-labelledby="not-found-writing">
-        {POST_INDEX.slice(0, POSTS_SHOWN).map(({ slug }) => {
-          const { href, title } = postLink(slug);
-          return (
-            <li key={slug}>
-              <TextLink href={href}>{title}</TextLink>
-            </li>
-          );
-        })}
-      </ul>
+          writing in one tap. The index only, not the post bodies. Labeled
+          in the left column, like the log's other labels. */}
+      <div className="log-row">
+        <h2 className="log-meta not-found-label" id="not-found-writing">
+          Writing
+        </h2>
+        <ul className="not-found-posts" role="list" aria-labelledby="not-found-writing">
+          {POST_INDEX.slice(0, POSTS_SHOWN).map(({ slug }) => {
+            const { href, title } = postLink(slug);
+            return (
+              <li key={slug}>
+                <TextLink href={href}>{title}</TextLink>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }
