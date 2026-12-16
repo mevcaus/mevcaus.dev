@@ -66,6 +66,15 @@ export interface Project {
     (experience.ts), so the two can't drift apart. */
 export const JAVADROPBOX_TESTS = '700+';
 
+/**
+ * JavaDropbox's public demo is down for now, so the entry doesn't link it.
+ * When it's back up, set this to true and the entry's links lead with
+ * "Live demo".
+ */
+const JAVADROPBOX_DEMO_UP: boolean = false;
+
+const JAVADROPBOX_DEMO: SiteLink = { label: 'Live demo', href: 'https://javadropbox.mevcaus.dev' };
+
 export const GITHUB_PROFILE: SiteLink = {
   label: "More on GitHub, including this site's code",
   href: GITHUB_URL,
@@ -86,6 +95,7 @@ export const PROJECTS: Project[] = [
       `It has ${JAVADROPBOX_TESTS} automated tests (JUnit 5, MockMvc, Vitest, Playwright) running in GitHub Actions, and every database test runs on real PostgreSQL 15 through Testcontainers.`,
     ],
     links: [
+      ...(JAVADROPBOX_DEMO_UP ? [JAVADROPBOX_DEMO] : []),
       { label: 'Write-up: the first design, its gaps, and what replaced it', href: '/writing/two-sources-of-truth-zero-reconciliation' },
     ],
     stack: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'S3', 'React'],
