@@ -82,6 +82,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 56. **Dean's List or your GPA in the hero? (optional)** A critic in Cycle 390, playing a recruiter screening new grads, said many screens filter on GPA and honors, and yours sit in the Education row below three jobs, under the Work heading. It suggested adding them to the hero's first paragraph. The loop held off: "3.79 major GPA" in the hero may invite the question of your overall GPA, which you've asked the site never to bring up, while "Dean's List with Highest Honors four straight terms" doesn't. Options: leave it as is, add the Dean's List line to the hero (for example "I have a BS in computer science from Boise State (December 2026), with Dean's List highest honors four straight terms."), or add the GPA too.
    Answer:
 
+57. **Shorter entries for encore and the support assistant? (optional)** Two critics (Cycles 390 and 395) said all four projects use one layout (summary, bullets, a note, a stack line), so by encore the pattern shows, and Projects is about 4,500px of the 8,600px phone page. Cycle 395 moved encore's sample alert up under its summary, which helped a little. The bigger fix is shorter entries for the two private projects (an engineer can't read their code anyway), but every bullet there is yours, so the loop won't cut without you. The proposal, cutting no facts you'd miss: encore merges its two operations bullets (droplet, systemd, Caddy, scripts, plus the dead-man switch and `/health`) into one, and the support assistant drops the Sonnet 5 bullet unless you answer question 39. "Yes", "no", or say which.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

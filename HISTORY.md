@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 395 · Dec 16, 12:43 PM · `d1d2b8e`
+
+encore's sample alert now sits right under its summary, before the bullets, with a caption that says why it carries a warning.
+
+[Open this version live](https://ff62f952.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1243-d1d2b8e/desktop.jpg" width="480" alt="Cycle 395 desktop, full page"> <img src="history/2026-12-16-1243-d1d2b8e/mobile.jpg" width="195" alt="Cycle 395 mobile, top of page">
+
+
 ## Cycle 394 · Dec 16, 12:17 PM · `6850ac9`
 
 The hero's one-word Go link has a 44px wide tap area, so it's easy to hit on a phone; nothing on the page moved.
