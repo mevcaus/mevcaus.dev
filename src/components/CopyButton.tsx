@@ -8,8 +8,6 @@ interface CopyButtonProps {
   what: string;
   /** What screen readers hear after a copy, e.g. "Email address copied". */
   copiedMessage: string;
-  /** How it looks: an outline button, or a text link beside what it copies. */
-  look?: 'button' | 'link';
   /**
    * The element showing the text. If the clipboard refuses, its text is
    * selected, so Ctrl+C or Cmd+C copies it (a mailto link is hard to
@@ -29,7 +27,7 @@ function selectText(element: HTMLElement) {
 }
 
 /** Copies text to the clipboard and says so, out loud too. */
-function CopyButton({ text, what, copiedMessage, look = 'button', shownIn }: CopyButtonProps) {
+function CopyButton({ text, what, copiedMessage, shownIn }: CopyButtonProps) {
   const [state, setState] = useState<CopyState>('idle');
   // A second click while it says "Copied" leaves state the same, so the
   // count is what restarts the 2 second reset from the latest click.
@@ -88,7 +86,7 @@ function CopyButton({ text, what, copiedMessage, look = 'button', shownIn }: Cop
     <>
       <button
         type="button"
-        className={`${look === 'link' ? 'text-link' : 'button'} js-only`}
+        className="text-link js-only"
         data-state={state}
         onClick={copy}
       >

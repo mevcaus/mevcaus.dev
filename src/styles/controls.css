@@ -67,7 +67,7 @@
   font-size: var(--fs-small);
 }
 
-/* A Copy button drawn as a link (CopyButton's link look) reads as a status
+/* The Copy button (drawn as a text link, CopyButton.tsx) reads as a status
    while it says "Copied" or "Failed", not as a link with that name.
    One selector more specific than :hover, so hovering doesn't bring the
    accent back. */

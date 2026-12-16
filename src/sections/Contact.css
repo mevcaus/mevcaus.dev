@@ -5,8 +5,8 @@
 .contact-email {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-12) var(--space-24);
+  align-items: baseline;
+  gap: var(--space-12) var(--space-16);
 }
 
 .contact-email a {
@@ -17,11 +17,6 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   text-underline-offset: 6px;
-}
-
-/* Room for "Copied" and "Failed" so the button doesn't change width. */
-.contact-email .button {
-  min-width: 96px;
 }
 
 .contact-links {

@@ -44,7 +44,6 @@ function Hero() {
                 shownIn={emailLink}
                 what="email address"
                 copiedMessage="Email address copied"
-                look="link"
               />
             </li>
             {/* One button, the email. The resume is a link like the profiles. */}
