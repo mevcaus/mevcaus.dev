@@ -41,9 +41,12 @@
   --fs-body: 1.0625rem;    /* 17px */
   --fs-small: 0.9375rem;   /* 15px */
   --fs-label: 0.8125rem;   /* 13px */
-  /* Code stays in px: scripts/highlight.mjs picks where its lines wrap for
-     these sizes, and larger code would run past the box on phones. */
+  /* Code stays px below 768px: scripts/highlight.mjs picks where its lines
+     wrap for these sizes, and larger code would run past a narrower box.
+     From 768px it grows with the text (the media query below). Its file
+     name stays px with it, or with large text it would tower over the code. */
   --fs-code: 14px;
+  --fs-code-label: 13px;
 
   /* 4px base */
   --space-4: 4px;
@@ -86,6 +89,15 @@
 
   /* Hover for anything in --accent: a step toward --text keeps AA. */
   --accent-hover: color-mix(in srgb, var(--accent) 80%, var(--text));
+}
+
+/* From 768px the code box has room for its longest unbreakable part even
+   at 150% text, so code follows the reader's font size there too. */
+@media (width >= 768px) {
+  :root {
+    --fs-code: 0.875rem; /* 14px */
+    --fs-code-label: var(--fs-label);
+  }
 }
 
 @media (max-width: 640px) {

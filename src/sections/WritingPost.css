@@ -128,7 +128,7 @@
 .post-code figcaption {
   padding: var(--space-16) var(--code-pad) 0;
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
+  font-size: var(--fs-code-label);
   color: var(--text-3);
 }
 
