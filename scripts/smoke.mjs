@@ -603,6 +603,32 @@ try {
     await page.close();
   });
 
+  // A Work entry's stories have the same headings as their sections in the
+  // write-up it links (experience.ts says so, but the two files can't share
+  // the strings: posts.ts only loads with the post). So every story label in
+  // an entry with a write-up link must be a heading in that post.
+  await test("Work's story labels match the headings in their write-ups", async () => {
+    const page = await context.newPage();
+    await page.goto(`${origin}/`);
+    const entries = await page.locator('#work article').evaluateAll((articles) =>
+      articles.map((article) => ({
+        title: article.querySelector('h3')?.textContent ?? '',
+        post: article.querySelector('.log-link a[href^="/writing/"]')?.getAttribute('href') ?? null,
+        labels: [...article.querySelectorAll('.log-note h4')].map((h) => h.textContent ?? ''),
+      })),
+    );
+    const linked = entries.filter((entry) => entry.post && entry.labels.length > 0);
+    expect(linked.length > 0, 'no Work entry has both stories and a write-up link');
+    for (const { title, post, labels } of linked) {
+      await page.goto(`${origin}${post}`);
+      const headings = await page.locator('main h2').allTextContents();
+      for (const label of labels) {
+        expect(headings.includes(label), `${title}'s "${label}" isn't a heading in ${post} (${headings.join(', ')})`);
+      }
+    }
+    await page.close();
+  });
+
   // The header's mark hides its text at 640px and below, and a post's byline
   // shows only there. The two breakpoints live in two CSS files, so check a
   // post names its author exactly once on each side of them. The home page's mark
