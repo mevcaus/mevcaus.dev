@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 401 · Dec 16, 3:00 PM · `93fc3fb`
+
+The 404 page sits on the same two-column grid as the posts, with the path beside the heading and the post links as a labeled row.
+
+[Open this version live](https://259844fa.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1500-93fc3fb/desktop.jpg" width="480" alt="Cycle 401 desktop, full page"> <img src="history/2026-12-16-1500-93fc3fb/mobile.jpg" width="195" alt="Cycle 401 mobile, top of page">
+
+
 ## Cycle 400 · Dec 16, 2:53 PM · `ff09c9b`
 
 Shorter comments in tokens.css and RouteLine.css (code only; the page looks exactly the same).
