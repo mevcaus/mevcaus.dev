@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 371 · Dec 16, 8:14 AM · `43496f5`
+
+Code blocks in posts get a border in Windows High Contrast mode, where they used to lose their edge and run into the prose.
+
+[Open this version live](https://a1c04ca1.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0814-43496f5/desktop.jpg" width="480" alt="Cycle 371 desktop, full page"> <img src="history/2026-12-16-0814-43496f5/mobile.jpg" width="195" alt="Cycle 371 mobile, top of page">
+
+
 ## Cycle 369 · Dec 16, 8:00 AM · `65c77d3`
 
 Code in posts grows with a larger browser font size as far as its box allows, so it no longer stays 12 to 14px beside large text on phones and tablets.
