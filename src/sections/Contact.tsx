@@ -34,7 +34,7 @@ function Contact() {
         </p>
         {/* Two things the page tells, so an engineer has something to ask,
             each a mailto link with its subject filled in. The no-break space
-            keeps "JavaDropbox." off a line of its own. */}
+            keeps "truth." off a line of its own. */}
         <p className="log-text">
           <InlineText text={LOOKING_FOR} /> Write if you're hiring for one. You
           can also ask me about{' '}
@@ -43,7 +43,7 @@ function Contact() {
           </a>
           , or{' '}
           <a className="link" href={mailto('Question about JavaDropbox')}>
-            what I'd change in&nbsp;JavaDropbox
+            why JavaDropbox moved its source of&nbsp;truth
           </a>
           .
         </p>

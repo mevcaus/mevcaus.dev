@@ -35,30 +35,29 @@ export interface DiagramSpec {
   labels: DiagramLabel[];
 }
 
-// Two ways in: uploads go through the API, but scp and a mounted drive
-// write straight to the filesystem. That second path is why the
-// filesystem is the source of truth for files.
+// Two ways in, both through the app: an upload, and an admin's import of
+// files copied in outside it. The app records each file in PostgreSQL,
+// the list of what exists, and writes its bytes to storage. No
+// description, since the decisions right after say all of it.
 export const JAVADROPBOX_DIAGRAM: DiagramSpec = {
   width: 288,
   height: 136,
-  description:
-    'An upload goes through the Spring Boot API to two places: the file bytes to the filesystem, the source of truth, and owners, versions, and audit history to PostgreSQL. Files added over scp or a mounted drive go straight to the filesystem, without the API.',
-  lines: ['M6 26 H104 V66', 'M6 66 H104', 'M56 66 V110 H104'],
+  lines: ['M6 26 H56 V106 H6', 'M56 66 H104', 'M104 26 V106'],
   stops: [
     { x: 6, y: 26 },
-    { x: 6, y: 66 },
+    { x: 6, y: 106 },
     { x: 56, y: 66, filled: true },
-    { x: 104, y: 66 },
-    { x: 104, y: 110 },
+    { x: 104, y: 26 },
+    { x: 104, y: 106 },
   ],
   labels: [
-    { x: 0, y: 12, text: 'scp, mounted drive' },
-    { x: 0, y: 90, text: 'upload' },
-    { x: 56, y: 52, text: 'API', anchor: 'middle' },
-    { x: 116, y: 70, text: 'filesystem' },
-    { x: 116, y: 86, text: 'bytes, source of truth', note: true },
-    { x: 116, y: 114, text: 'PostgreSQL' },
-    { x: 116, y: 130, text: 'owners, versions, audit', note: true },
+    { x: 0, y: 12, text: 'upload' },
+    { x: 0, y: 126, text: 'admin import' },
+    { x: 64, y: 54, text: 'app' },
+    { x: 116, y: 30, text: 'PostgreSQL' },
+    { x: 116, y: 46, text: 'list of what exists', note: true },
+    { x: 116, y: 110, text: 'storage' },
+    { x: 116, y: 126, text: 'serving directory or S3', note: true },
   ],
 };
 

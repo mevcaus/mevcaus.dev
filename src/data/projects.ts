@@ -80,19 +80,15 @@ export const PROJECTS: Project[] = [
       'Self-hosted file storage modeled on Dropbox: a Spring Boot REST API, PostgreSQL, and a React front end, with file versioning, signed share links, and an audit log.',
     diagram: JAVADROPBOX_DIAGRAM,
     decisions: [
-      'I kept the filesystem as the source of truth for files and PostgreSQL for ownership, versions, and audit history, so files added outside the app (scp, a mounted drive) still show up.',
-      "If the metadata write fails after the file is on disk, the upload still looks successful, but the file has no owner or history. I chose that because losing a file is worse than losing its record. It's the part of the design I'm least satisfied with.",
+      "I first made the filesystem the source of truth, so files copied in outside the app would show up on their own. I've since made PostgreSQL the list of what exists: the file tree is one query instead of one per file, and deleting a folder no longer leaves rows behind. The cost is that a file copied in outside the app waits for an admin to run an import.",
+      'Storage can be the serving directory or S3, and on startup the app cleans up what a crash leaves behind.',
       "Every POST was failing with 403. I traced it to Spring Security's deferred CSRF token loading, which a JSON-only SPA never triggers. I turned off the deferred loading and added an Axios interceptor that sends the token in the `X-XSRF-TOKEN` header.",
       `It has ${JAVADROPBOX_TESTS} automated tests (JUnit 5, MockMvc, Vitest, Playwright) running in GitHub Actions, and every database test runs on real PostgreSQL 15 through Testcontainers.`,
     ],
-    next: {
-      label: "What I'd change",
-      text: 'The tree view runs one SELECT per file, so a folder of 200 files fires 200 queries. A batch lookup would make it one. Deleting a directory also leaves metadata rows behind for the files that were inside it, and nothing reconciles them yet. A light reconciliation on boot would narrow that gap and give files with no record a stub row.',
-    },
     links: [
-      { label: 'Write-up: the designs I weighed and the gaps I left', href: '/writing/two-sources-of-truth-zero-reconciliation' },
+      { label: 'Write-up: the first design, its gaps, and what replaced it', href: '/writing/two-sources-of-truth-zero-reconciliation' },
     ],
-    stack: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'React'],
+    stack: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'S3', 'React'],
   },
   {
     id: 'support-assistant',
