@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { EMAIL, LOOKING_FOR, mailto } from '../data/contact';
+import { EMAIL, LOOKING_FOR, MAILTO } from '../data/contact';
 import InlineText from './InlineText';
 import './HiringAsk.css';
 
@@ -12,7 +12,7 @@ function HiringAsk({ children }: { children?: ReactNode }) {
       <p className="hiring-ask-text">
         <InlineText text={LOOKING_FOR} /> If you're hiring for one, email me
         at{' '}
-        <a className="link" href={mailto()}>
+        <a className="link" href={MAILTO}>
           {EMAIL}
         </a>
         .

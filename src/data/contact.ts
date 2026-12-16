@@ -1,8 +1,6 @@
 // One place for how to reach Mev, so every section links the same way.
 export const EMAIL = 'mev@mevcaus.dev';
-/** A mailto link to Mev, with the subject line filled in if one is given. */
-export const mailto = (subject?: string) =>
-  subject ? `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}` : `mailto:${EMAIL}`;
+export const MAILTO = `mailto:${EMAIL}`;
 export const RESUME_URL = '/resume.pdf';
 const GITHUB = 'https://github.com';
 export const GITHUB_URL = `${GITHUB}/mevcaus`;

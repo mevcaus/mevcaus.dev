@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import CopyButton from '../components/CopyButton';
 import InlineText from '../components/InlineText';
-import { EMAIL, PROFILE_LINKS, ROLE_WANTED, mailto } from '../data/contact';
+import { EMAIL, MAILTO, PROFILE_LINKS, ROLE_WANTED } from '../data/contact';
 import { HERO } from '../data/hero';
 import { NAME } from '../data/site';
 import './Hero.css';
@@ -36,7 +36,7 @@ function Hero() {
                 can be copied here too, like in Contact. Copy is a text link
                 beside the email, so it reads as part of it, not a third box. */}
             <li className="hero-email">
-              <a className="button button--primary" href={mailto()} ref={emailLink}>
+              <a className="button button--primary" href={MAILTO} ref={emailLink}>
                 {EMAIL}
               </a>
               <CopyButton

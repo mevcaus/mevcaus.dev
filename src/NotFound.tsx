@@ -1,6 +1,6 @@
 import { Link, usePathname } from './router';
 import { safeDecode } from './routes';
-import { EMAIL, mailto } from './data/contact';
+import { EMAIL, MAILTO } from './data/contact';
 import { POST_INDEX, postLink } from './data/postIndex';
 import { pageTitle } from './data/site';
 import { useDocumentTitle } from './hooks/useDocumentTitle';
@@ -43,7 +43,7 @@ function NotFound() {
           </Link>
         </li>
         <li>
-          <a className="text-link" href={mailto()}>
+          <a className="text-link" href={MAILTO}>
             {EMAIL}
           </a>
         </li>

@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { EMAIL, LOOKING_FOR, PROFILE_LINKS, mailto } from '../data/contact';
+import { EMAIL, LOOKING_FOR, MAILTO, PROFILE_LINKS } from '../data/contact';
 import ContactForm from '../components/ContactForm';
 import CopyButton from '../components/CopyButton';
 import InlineText from '../components/InlineText';
@@ -15,7 +15,7 @@ function Contact() {
       <div className="log-row">
         <p className="log-meta">Email</p>
         <p className="contact-email">
-          <a className="link" href={mailto()} ref={emailLink}>
+          <a className="link" href={MAILTO} ref={emailLink}>
             {EMAIL}
           </a>
           <CopyButton
@@ -25,20 +25,13 @@ function Contact() {
             shownIn={emailLink}
           />
         </p>
-        {/* Two things the page tells, so an engineer has something to ask,
-            each a mailto link with its subject filled in. The no-break space
-            keeps "truth." off a line of its own. */}
+        {/* Two things the page tells, so an engineer has something to ask.
+            Plain text, since as mailto links they read as links into the
+            page. The no-break space keeps "truth." off a line of its own. */}
         <p className="log-text">
           <InlineText text={LOOKING_FOR} /> Write if you're hiring for one. You
-          can also ask me about{' '}
-          <a className="link" href={mailto('Question about the Truckstop join')}>
-            the join we didn't ship at Truckstop
-          </a>
-          , or{' '}
-          <a className="link" href={mailto('Question about JavaDropbox')}>
-            why JavaDropbox moved its source of&nbsp;truth
-          </a>
-          .
+          can also ask me about the join we didn't ship at Truckstop, or why
+          JavaDropbox moved its source of&nbsp;truth.
         </p>
       </div>
 
