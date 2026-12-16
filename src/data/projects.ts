@@ -147,7 +147,7 @@ export const PROJECTS: Project[] = [
       "Shopify doesn't send me an event for these changes, so I poll instead, every 30\u00a0seconds with jitter so encore doesn't spam the stores' servers.",
       'I run it on a DigitalOcean droplet under a hardened systemd unit behind Caddy TLS, with Bash and PowerShell scripts for `go vet`, cross-compiling, health checks, and rollback.',
       'I added a 15-minute dead-man switch for failed polls and a `/health` endpoint that returns 503 when the service is degraded.',
-      "Variants that don't track stock always read as available. I still alert on them, with a warning, because activity on a listing usually means something will happen soon. The alert lets you watch the listing more closely with one of encore's tools that check every 15\u00a0seconds.",
+      "Variants that don't track stock always read as available. I still alert on them, with a warning, because activity on a listing usually means something will happen soon. The alert lets you watch it with one of encore's 15-second\u00a0tools.",
     ],
     note: {
       label: "What I'm changing",
@@ -161,7 +161,7 @@ export const PROJECTS: Project[] = [
       ],
       narrow: { src: '/encore-alert-phone.webp', width: 700, height: 890 },
       full: '/encore-alert.png',
-      alt: 'A sample encore restock alert in Discord for a stand-in vinyl record: price $34.99, store store.example.com, stock preorder or backorder (stock not tracked), a note that checkout may still refuse, and three buttons: Add to cart (desktop), Open Shop app (phone), and Product page',
+      alt: "A sample encore restock alert in Discord for Radiohead's OK Computer on vinyl: price $34.99, store store.example.com, stock preorder or backorder (stock not tracked), a warning that the variant reads as available whether or not stock exists and checkout may still refuse, and three buttons: Add to cart (desktop), Open Shop app (phone), and Product page",
       caption: 'A sample alert with a made-up listing, price, and store.',
       width: 1336,
       height: 756,
