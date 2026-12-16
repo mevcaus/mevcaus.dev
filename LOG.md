@@ -2232,3 +2232,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent): copy 8, "ship as is"; wraps cleanly at 1440 (2 lines) and 390 (3 lines). Noted again: the line sits under the join's heading (already in the backlog, low).
 - Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; crops of the line at 1440 and 390; full-page screenshots of /, /writing, and the post at 1440 and 390 in both themes. Dash check clean.
 - Next: trim repeats in encore and the support assistant.
+
+## Cycle 284 · 2026-12-15 19:16 · the support assistant's gap note stops repeating "100 most popular"
+
+- Item: the support assistant half of backlog 1 (from the Cycle 282 critique): the entry named "the 100 most popular KB articles" in its diagram, a bullet, and its "What I'd change". Started 19:12, before the deadline. Commit `b6681e4` on `loop`. GitHub's `check` passed on `1049e14` (Cycle 283).
+- `projects.ts`: the note now says "Only the top KB articles refresh." A first try, "Only the KB articles refresh.", was dropped before review: it could read as every KB article refreshing, and only the top 100 do. "top" matches the diagram's "top 100, weekly".
+- Review (fresh agent): copy 9, craft 9, "ship as is"; still accurate, wraps cleanly at 1440 and 390.
+- Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; the entry at 1440 and 390 in both themes; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
+- Next: the encore half (lead the polling bullet with its cause; move the untracked-stock bullet last).

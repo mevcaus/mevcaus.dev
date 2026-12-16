@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 284 · Dec 15, 7:16 PM · `b6681e4`
+
+The support assistant's What I'd change note says the top KB articles refresh instead of naming the 100 most popular a third time.
+
+[Open this version live](https://37c56d14.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1916-b6681e4/desktop.jpg" width="480" alt="Cycle 284 desktop, full page"> <img src="history/2026-12-15-1916-b6681e4/mobile.jpg" width="195" alt="Cycle 284 mobile, top of page">
+
+
 ## Cycle 283 · Dec 15, 7:12 PM · `1049e14`
 
 The Truckstop post's last line names the field and the join instead of saying those two.
