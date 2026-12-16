@@ -1,10 +1,14 @@
 import { Link, usePathname } from './router';
 import { safeDecode } from './routes';
 import { EMAIL, mailto } from './data/contact';
+import { POST_INDEX, postLink } from './data/postIndex';
 import { pageTitle } from './data/site';
 import { useDocumentTitle } from './hooks/useDocumentTitle';
 import { useHydrated } from './hooks/useHydrated';
 import './NotFound.css';
+
+// Enough posts to get a lost reader somewhere, not the whole list.
+const POSTS_SHOWN = 3;
 
 function NotFound() {
   // Show /café, not /caf%C3%A9. React still escapes it as text.
@@ -39,15 +43,28 @@ function NotFound() {
           </Link>
         </li>
         <li>
-          <Link className="text-link" to="/writing">
-            Writing
-          </Link>
-        </li>
-        <li>
           <a className="text-link" href={mailto()}>
             {EMAIL}
           </a>
         </li>
+      </ul>
+      {/* The newest posts by name, so a reader who followed a stale link
+          (an unknown /writing/ path already goes to /writing) gets to the
+          writing in one tap. The index only, not the post bodies. */}
+      <h2 className="not-found-label" id="not-found-writing">
+        Writing
+      </h2>
+      <ul className="not-found-posts" role="list" aria-labelledby="not-found-writing">
+        {POST_INDEX.slice(0, POSTS_SHOWN).map(({ slug }) => {
+          const { href, title } = postLink(slug);
+          return (
+            <li key={slug}>
+              <Link className="text-link" to={href}>
+                {title}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
