@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 263 · Dec 15, 5:39 PM · `cbc9636`
+
+The smoke test now checks that a code block which starts to scroll without changing size becomes a tab stop on the next Tab, and that a focused block keeps its stop (no visible change).
+
+[Open this version live](https://1ca0081b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1739-cbc9636/desktop.jpg" width="480" alt="Cycle 263 desktop, full page"> <img src="history/2026-12-15-1739-cbc9636/mobile.jpg" width="195" alt="Cycle 263 mobile, top of page">
+
+
 ## Cycle 260 · Dec 15, 5:20 PM · `249fa26`
 
 The hiring ask's email link on /writing and the posts uses the same 4px underline offset as every other prose link.
