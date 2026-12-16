@@ -3,9 +3,11 @@ import CopyButton from '../components/CopyButton';
 import InlineText from '../components/InlineText';
 import TextLink from '../components/TextLink';
 import { EMAIL, MAILTO, PROFILE_LINKS, ROLE_WANTED } from '../data/contact';
-import { HERO, type ProjectMention } from '../data/hero';
+import { HERO, type PostMention, type ProjectMention } from '../data/hero';
+import { postLink } from '../data/postIndex';
 import { projectById } from '../data/projects';
 import { NAME } from '../data/site';
+import { Link } from '../router';
 import './Hero.css';
 
 function Hero() {
@@ -27,6 +29,8 @@ function Hero() {
             {HERO.proof.map((piece, i) =>
               typeof piece === 'string' ? (
                 <InlineText key={i} text={piece} />
+              ) : 'post' in piece ? (
+                <PostLink key={i} {...piece} />
               ) : (
                 <ProjectLink key={i} {...piece} />
               ),
@@ -80,6 +84,18 @@ function ProjectLink({ label, project }: ProjectMention) {
       {label}
       <span className="visually-hidden">{` (${name})`}</span>
     </a>
+  );
+}
+
+// The hero's production claim, linked to the post that walks through it,
+// so the proof is one tap from the claim. Screen readers also hear that
+// it opens a write-up.
+function PostLink({ label, post }: PostMention) {
+  return (
+    <Link className="link" to={postLink(post).href}>
+      {label}
+      <span className="visually-hidden"> (write-up)</span>
+    </Link>
   );
 }
 
