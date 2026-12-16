@@ -117,9 +117,9 @@ Serves `build/` the way Cloudflare Pages does and loads it in Chromium with Play
 | Project | Description | Stack |
 | ------- | ----------- | ----- |
 | [JavaDropbox](https://github.com/mevcaus/JavaDropbox) | Self-hosted file storage modeled on Dropbox: a Spring Boot REST API, PostgreSQL, and a React front end, with file versioning, signed share links, and an audit log. 700+ automated tests run in GitHub Actions. | Java, Spring Boot, Spring Security, PostgreSQL, React |
+| [GoProxy](https://github.com/mevcaus/goproxy) | A Layer 7 HTTP load balancer in Go using only the standard library. Round-robin and least-connections routing, health checks, and lock-free counters with sync/atomic. | Go (standard library only) |
 | Support assistant (Boise State OIT, internal tool) | A RAG assistant I built for Boise State's IT help desk, on my own, in about a month. I exported 20,000+ ServiceNow tickets, stripped personal info with a Python script, and set up a weekly refresh of the top 100 KB articles. It runs on Claude Sonnet 5, and about 20 coworkers use it. | Python, RAG, Claude Sonnet 5, ServiceNow, REST API |
 | encore (private repo) | A Go service I wrote that watches about 300 Shopify listings and posts restock and price-drop alerts to Discord. It runs on a DigitalOcean droplet behind Caddy TLS with health checks, a dead-man switch, and scripted deploys and rollback. I'm rebuilding it as a self-serve product. | Go, DigitalOcean, Linux (systemd), Caddy, Discord API |
-| [GoProxy](https://github.com/mevcaus/goproxy) | A Layer 7 HTTP load balancer in Go using only the standard library. Round-robin and least-connections routing, health checks, and lock-free counters with sync/atomic. | Go (standard library only) |
 
 ## Contact
 

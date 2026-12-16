@@ -36,7 +36,7 @@ export interface Figure {
 }
 
 /** Each project's anchor on the page, and how a post names its project. */
-export type ProjectId = 'javadropbox' | 'support-assistant' | 'encore' | 'goproxy';
+export type ProjectId = 'javadropbox' | 'goproxy' | 'support-assistant' | 'encore';
 
 export interface Project {
   /** Anchor for links from elsewhere on the page. */
@@ -100,6 +100,24 @@ export const PROJECTS: Project[] = [
     stack: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'S3', 'React'],
   },
   {
+    id: 'goproxy',
+    name: 'GoProxy',
+    source: { repo: 'mevcaus/goproxy' },
+    proof: '26 tests',
+    summary:
+      "A Layer 7 HTTP load balancer written with only Go's standard library. It routes with round robin or least connections and runs active health checks on the backends.",
+    decisions: [
+      "I made the round robin index and the connection counts `sync/atomic` counters, since a mutex would be overkill for one counter. Each backend's alive flag sits behind a `sync.RWMutex`. The health checker writes it rarely and every request reads it, so reads don't block each other.",
+      'The tests run under `go test -race`, and one hits the counters from 1,000 goroutines and checks the exact totals.',
+    ],
+    note: {
+      label: "What I'd change",
+      text: 'When a backend is down, round robin hands its whole share to the next one in line, so that backend gets double traffic. Picking only live backends would spread it evenly.',
+    },
+    links: [],
+    stack: ['Go', 'standard library only'],
+  },
+  {
     id: 'support-assistant',
     name: 'Support assistant',
     // Short enough for one line of the 200px column.
@@ -150,23 +168,5 @@ export const PROJECTS: Project[] = [
     },
     links: [],
     stack: ['Go', 'DigitalOcean', 'Linux (systemd)', 'Caddy', 'Discord API'],
-  },
-  {
-    id: 'goproxy',
-    name: 'GoProxy',
-    source: { repo: 'mevcaus/goproxy' },
-    proof: '26 tests',
-    summary:
-      "A Layer 7 HTTP load balancer written with only Go's standard library. It routes with round robin or least connections and runs active health checks on the backends.",
-    decisions: [
-      "I made the round robin index and the connection counts `sync/atomic` counters, since a mutex would be overkill for one counter. Each backend's alive flag sits behind a `sync.RWMutex`. The health checker writes it rarely and every request reads it, so reads don't block each other.",
-      'The tests run under `go test -race`, and one hits the counters from 1,000 goroutines and checks the exact totals.',
-    ],
-    note: {
-      label: "What I'd change",
-      text: 'When a backend is down, round robin hands its whole share to the next one in line, so that backend gets double traffic. Picking only live backends would spread it evenly.',
-    },
-    links: [],
-    stack: ['Go', 'standard library only'],
   },
 ];
