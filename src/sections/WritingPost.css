@@ -207,10 +207,25 @@
   }
 }
 
-/* System colors would paint the fade as a solid bar. */
+/* System colors would paint the fade as a solid bar. They also drop the
+   box's background, which leaves code running straight into the prose
+   around it, so the box gets a border in the text color instead. Not an
+   outline: container-type makes the figure its own stacking context, and
+   the positioned code frame inside it paints over the figure's outline.
+   The side padding gives back the border's 1px, so the code keeps the
+   width it's planned for (40 characters at 320). */
 @media (forced-colors: active) {
   .post-code-frame::after {
     display: none;
+  }
+
+  .post-code {
+    border: 1px solid CanvasText;
+  }
+
+  .post-code figcaption,
+  .post-code pre {
+    padding-inline: calc(var(--code-pad) - 1px);
   }
 }
 
