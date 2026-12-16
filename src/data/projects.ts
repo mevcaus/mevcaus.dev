@@ -153,8 +153,13 @@ export const PROJECTS: Project[] = [
       "A Layer 7 HTTP load balancer written with only Go's standard library. It routes with round robin or least connections and runs active health checks on the backends.",
     diagram: GOPROXY_DIAGRAM,
     decisions: [
-      'I kept the shared routing state in lock-free `sync/atomic` counters. 26 tests run under `go test -race`, including one that hits the counters from 1,000 goroutines and checks the exact totals.',
+      "I made the round robin index and the connection counts `sync/atomic` counters, since a mutex would be overkill for one counter. Each backend's alive flag sits behind a `sync.RWMutex`. The health checker writes it rarely and every request reads it, so reads don't block each other.",
+      '26 tests run under `go test -race`, including one that hits the counters from 1,000 goroutines and checks the exact totals.',
     ],
+    next: {
+      label: "What I'd change",
+      text: 'When a backend is down, round robin hands its whole share to the next one in line, so that backend gets double traffic. Picking only live backends would spread it evenly.',
+    },
     links: [],
     stack: ['Go', 'standard library only'],
   },
