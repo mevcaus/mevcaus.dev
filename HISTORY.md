@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 399 · Dec 16, 2:48 PM · `e9ab676`
+
+The hero's claim that Mev shipped a feature to production end to end now links to the Truckstop write-up that walks through it.
+
+[Open this version live](https://919ae33d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1448-e9ab676/desktop.jpg" width="480" alt="Cycle 399 desktop, full page"> <img src="history/2026-12-16-1448-e9ab676/mobile.jpg" width="195" alt="Cycle 399 mobile, top of page">
+
+
 ## Cycle 398 · Dec 16, 1:57 PM · `f8b4bca`
 
 JavaDropbox says PostgreSQL decides which files and folders exist, the Boise State link says it goes to Projects, and the support assistant note no longer repeats the user count.
