@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 322 · Dec 16, 12:50 AM · `759db6a`
+
+The Boise State entry in Work says the job is the IT help desk, beside the title Zone Support Analyst.
+
+[Open this version live](https://3f5223a8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0050-759db6a/desktop.jpg" width="480" alt="Cycle 322 desktop, full page"> <img src="history/2026-12-16-0050-759db6a/mobile.jpg" width="195" alt="Cycle 322 mobile, top of page">
+
+
 ## Cycle 321 · Dec 16, 12:45 AM · `3cebc43`
 
 The hiring ask in Contact and under the posts, and the Truckstop entry in Work, fill their lines instead of ending early.
