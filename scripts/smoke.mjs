@@ -569,7 +569,7 @@ try {
 
   // The header's mark hides its text at 640px and below, and a post's byline
   // shows only there. The two breakpoints live in two CSS files, so check a
-  // post names Mev exactly once on each side of them. The home page's mark
+  // post names its author exactly once on each side of them. The home page's mark
   // has no text (the hero's name is right under it).
   await test('a post names its author once at every width', async () => {
     const page = await context.newPage();

@@ -1,4 +1,4 @@
-// One place for how to reach Mev, so every section links the same way.
+// One place for how to reach me, so every section links the same way.
 export const EMAIL = 'mev@mevcaus.dev';
 export const MAILTO = `mailto:${EMAIL}`;
 export const RESUME_URL = '/resume.pdf';

@@ -61,7 +61,7 @@
   text-wrap: balance;
 }
 
-/* The header's mark names Mev above 640px and shows only its glyph at 640px
+/* The header's mark shows my name above 640px and shows only its glyph at 640px
    and below (components/SiteHeader.css), so the byline fills in there. The
    smoke test checks the two breakpoints stay in step. */
 @media (width > 640px) {

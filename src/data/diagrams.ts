@@ -31,8 +31,7 @@ export interface DiagramSpec {
 // Truckstop's load board decision. The straight path (hide them) is
 // dashed because the team didn't take it; the detour is solid, ends on the
 // filled dot, and says what happened in the past tense. Labels sit right
-// of the two ends at x=100, so "fewer than 20 active loads" (the fact as
-// Mev gave it) ends at 287.
+// of the two ends at x=100, so "fewer than 20 active loads" ends at 287.
 export const LOAD_BOARD_DIAGRAM: DiagramSpec = {
   width: 288,
   height: 102,

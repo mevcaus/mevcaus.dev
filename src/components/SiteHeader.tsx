@@ -65,7 +65,7 @@ function SiteHeader() {
         Skip to content
       </a>
       <div className="site-header-inner">
-        {/* Off the home page the mark names Mev, so a post opened from a
+        {/* Off the home page the mark shows my name, so a post opened from a
             link says whose it is (the address bar already shows the
             domain). On the home page the hero's name sits right under it,
             so the mark is only the glyph, as on phones. */}
