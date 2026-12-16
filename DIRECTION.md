@@ -114,7 +114,7 @@ Text on a solid accent: `#ffffff` in light (9.5:1), `--bg` in dark (8.2:1). No g
   > I'm looking for a new grad backend or full-stack role starting early 2027, anywhere in the US.
   > [Email me] [Resume] GitHub LinkedIn
 
-  Since Cycle 250 the email is the hero's only button: Copy is a text link right after it (Cycle 243), and Resume (PDF) is a text link with GitHub and LinkedIn. On phones the email and Copy take the first row and the three links the second. One loud action reads as designed, and the PDF predates Truckstop (question 29).
+  Since Cycle 250 the email is the hero's only button: Copy is a text link right after it (Cycle 243), and Resume (PDF) is a text link with GitHub and LinkedIn. The email and Copy take the first row and the three links the second, at every width since Cycle 390 (on one row at desktop, Copy read as a fourth link). One loud action reads as designed, and the PDF predates Truckstop (question 29).
 
 ### Remove
 

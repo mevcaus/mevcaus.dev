@@ -79,6 +79,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 55. **Visa sponsorship (optional).** A critic in Cycle 386, playing a recruiter with an open new grad req, said whether you need visa sponsorship is the first screening question on most new grad reqs, and the site doesn't say, so a recruiter has to email to ask before forwarding you. If you don't need sponsorship and want the site to say so, the loop can add one plain sentence after the role in the hero and Contact (for example "I don't need visa sponsorship."). If you'd rather the site not say either way, nothing changes.
    Answer:
 
+56. **Dean's List or your GPA in the hero? (optional)** A critic in Cycle 390, playing a recruiter screening new grads, said many screens filter on GPA and honors, and yours sit in the Education row below three jobs, under the Work heading. It suggested adding them to the hero's first paragraph. The loop held off: "3.79 major GPA" in the hero may invite the question of your overall GPA, which you've asked the site never to bring up, while "Dean's List with Highest Honors four straight terms" doesn't. Options: leave it as is, add the Dean's List line to the hero (for example "I have a BS in computer science from Boise State (December 2026), with Dean's List highest honors four straight terms."), or add the GPA too.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

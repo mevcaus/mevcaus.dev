@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 390 · Dec 16, 11:48 AM · `1a1268f`
+
+The hero's Resume, GitHub, and LinkedIn links sit on their own row under the email at every width, so Copy reads as part of the email.
+
+[Open this version live](https://8cd8c61a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1148-1a1268f/desktop.jpg" width="480" alt="Cycle 390 desktop, full page"> <img src="history/2026-12-16-1148-1a1268f/mobile.jpg" width="195" alt="Cycle 390 mobile, top of page">
+
+
 ## Cycle 389 · Dec 16, 11:17 AM · `73b475c`
 
 Comments in the post page's CSS trimmed, and one out of date comment fixed. The page looks the same.
