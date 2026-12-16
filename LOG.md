@@ -3147,3 +3147,13 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Verified: lint, typecheck, build, unit tests (59) pass with no warnings. Dash check clean.
 - GitHub's `check` passed on `bf3f56b` (Cycle 393).
 - Next: backlog 28's next areas (tokens.css, RouteLine.css, rail.css, then the TS comments) after three visible cycles; backlog 35 is the largest visible item.
+
+## Cycle 394 · 2026-12-16 12:16 · the hero's "Go" link gets a 44px tap area
+
+- Item: backlog 29 (from the Cycle 378 review: "Go" in the hero's last sentence was about a 20x20 tap target at 390; it passed WCAG 2.5.8's in-sentence exception, but it's the hero's link to GoProxy). Commit `6850ac9` on `loop`.
+- `Hero.tsx`: a project link whose label is one word (no space, slash, or hyphen, so it has nowhere to wrap) gets `.hero-word-link`. `Hero.css`: its `::after` grows the tap area evenly to exactly 44px wide (`inset: 0 min(0px, calc(50% - 22px))`), over the space before it and the period after, but not up or down over the lines around it. It stays inline, not inline-block, so the period can't wrap onto a line of its own. Nothing on the page moved; the focus ring still hugs the word in Chromium.
+- `smoke.mjs`: "the hero's one-word link is 44px wide to a tap": at 390, taps 21px left and right of its middle land on it, and taps 13px above and below don't. Passes with GitHub's unwrapped headless shell too (that run also covers Cycle 390's hero row test).
+- Review (fresh agent, a senior frontend engineer; Chromium at 11 widths from 320 to 1440): accessibility 8, craft 8, code 7; "better", no must-fix. Taken: the test tapped 20px above and below, which for a word on the paragraph's last line fell into the gap under it (an `inset` reaching into the line above still passed), so now 13px; the exact 44px inset instead of a fixed 12px a side; slashes and hyphens count as break points. Added to backlog 2: Firefox may draw the focus ring around the `::after` (the existing `.meta-link` shares that risk).
+- Verified: lint, typecheck, build, unit tests (59) and smoke pass with no warnings, no console errors; screenshots of / at 1440 and 390 in both themes. Dash check clean. A first build failed typecheck on two untyped test parameters (the Cycle 387 lesson held: `npm run build` caught it before any commit).
+- GitHub's `check` passed on `6850ac9` (Cycle 394).
+- Next: backlog 35 (the four projects share one layout) or a fresh critique pass for a visible item; backlog 28's next area (tokens.css) when an engineering cycle is due.

@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 394 · Dec 16, 12:17 PM · `6850ac9`
+
+The hero's one-word Go link has a 44px wide tap area, so it's easy to hit on a phone; nothing on the page moved.
+
+[Open this version live](https://c32f5c76.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1217-6850ac9/desktop.jpg" width="480" alt="Cycle 394 desktop, full page"> <img src="history/2026-12-16-1217-6850ac9/mobile.jpg" width="195" alt="Cycle 394 mobile, top of page">
+
+
 ## Cycle 393 · Dec 16, 12:04 PM · `bf3f56b`
 
 Trimmed the rest of the writing post's CSS comments; the built CSS is byte-identical.
