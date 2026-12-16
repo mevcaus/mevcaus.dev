@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 328 · Dec 16, 1:13 AM · `3ddd1a2`
+
+No visible change: every text link is built by one component, and the Truckstop route's data file has a name that says so.
+
+[Open this version live](https://884c8bcd.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0113-3ddd1a2/desktop.jpg" width="480" alt="Cycle 328 desktop, full page"> <img src="history/2026-12-16-0113-3ddd1a2/mobile.jpg" width="195" alt="Cycle 328 mobile, top of page">
+
+
 ## Cycle 326 · Dec 16, 1:09 AM · `f7c5454`
 
 Work's Truckstop write-up link says what the post adds (the phone field's path through every system) instead of quoting its title.

@@ -2610,3 +2610,17 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - `LinkTo` (which read like the router's `Link`) is `components/TextLink.tsx`, and it takes `href` and children instead of a `SiteLink`, so a hand-written link reads like an `<a>`. It's now used by the post's closing links (4 hand-written anchors, mixing `<a>` and `Link`) and the 404 page's three, besides Work, Projects, and Writing. `data/route.ts` (the Truckstop post's stops) is `data/truckstopRoute.ts`, so it no longer reads like `routes.ts` (URL routing).
 - Left: four `className="text-link"` anchors to other sites, in the footer and the hero's and Contact's profile rows (backlog).
 - No reviewer: no visible change. Verified the prerendered HTML of /, /writing, both posts, and the 404 page is the same as before (asset hashes aside). Lint, typecheck, build, unit tests (53) and smoke pass with no warnings, no console errors; screenshots of / and /writing for history. Dash check clean.
+
+## Cycle 329 · 2026-12-16 01:12 · keyboard walk
+
+- Nothing visible was left unblocked, and Cycle 328 was engineering, so this cycle tabbed through / at 1440 and 390 and the JavaDropbox post at 390 with Playwright, recording every stop. Nothing pushed to `loop`.
+- Home page: 33 stops at 1440 (32 at 390, where the header drops Resume), starting with "Skip to content", then the mark, the nav, the hero, and on down the page in reading order to the footer. Every stop draws the 2px solid outline, and every one is on screen once the smooth scroll settles (checked 700ms after each Tab). The 21px tall stops are the inline meta links, whose 44px tap areas grow without moving the line (by design).
+- The post: 17 stops in reading order (aside, closing links, footer). Three stops looked off screen 700ms after Tab: the ask's email at the end and the wrap back to the top, both long smooth scrolls still moving. Not a bug.
+- Nothing to add to the backlog.
+- GitHub's `check` passed on `3ddd1a2` (Cycle 328).
+
+## Cycle 330 · 2026-12-16 01:14 · performance check
+
+- Performance was the one rubric line today's reviewers scored without measuring, so this cycle loaded /, /writing, and the JavaDropbox post at 390 with 4x CPU throttling in Playwright (local server, so no network latency). Nothing pushed to `loop`.
+- First contentful paint and largest contentful paint are the same paint on every page: 188ms on /, 180ms on /writing, 208ms on the post. Requests: 6, 9, and 10. Gzipped weight: 129, 125, and 140 kB, of which the three Plex fonts are 60 kB and the JS 57 to 65 kB (React is most of it, backlog 10). The encore image is lazy and isn't fetched until scrolled to.
+- Nothing new for the backlog; the React item stays low and risky.
