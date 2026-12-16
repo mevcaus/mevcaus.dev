@@ -40,7 +40,7 @@ export const JOBS: Job[] = [
     start: '2026-11',
     end: null,
     paragraphs: [
-      "I shipped a new phone field on customer accounts end to end. I made sure every database had the field before anything sent it. A transaction with a field the database doesn't expect fails. It took about 6\u00a0weeks from when it was introduced to done. I've also fixed bugs in the Angular frontend, and I've had about 5 merge requests\u00a0merged.",
+      "I shipped a new phone field on customer accounts end to end. I made sure every database had the field before anything sent it, because a transaction fails if it has a field the database doesn't expect. It took about 6\u00a0weeks from when it was introduced to done. I've also fixed bugs in the Angular frontend, and I've had about\u00a05 merge requests\u00a0merged.",
       {
         // The same heading as this story's section in the post.
         label: "The join we didn't ship",
