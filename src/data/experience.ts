@@ -30,7 +30,7 @@ export const JOBS: Job[] = [
         // Each story has the same heading as its section in the post
         // (scripts/smoke.mjs checks).
         label: 'Add the field, then send it',
-        text: "I made sure every database had the field before anything sent it, because a transaction fails if it has a field the database doesn't expect. Writes that leave the field out still work, since the database defaults it to null.",
+        text: "I made sure every database had the field before anything sent it. If a transaction writes a field the database doesn't have yet, it fails. A write that leaves the field out still works, since the database defaults it to null.",
       },
       {
         label: "The join we didn't ship",

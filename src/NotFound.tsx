@@ -35,7 +35,7 @@ function NotFound() {
         Nothing here.
       </h1>
       <p className="not-found-text">
-        This page doesn't exist. Maybe it's on a branch I forgot to merge.
+        This page doesn't exist. If a link brought you here, email me and I'll fix it.
       </p>
       <ul className="not-found-links" role="list">
         <li>
