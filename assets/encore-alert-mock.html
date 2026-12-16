@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 668px; height: 378px; background: #2b2521; overflow: hidden; }
+  body { font-family: Inter, "DejaVu Sans", sans-serif; color: #efeff1; position: relative; -webkit-font-smoothing: antialiased; }
+  .avatar { position: absolute; left: 6px; top: 9px; width: 40px; height: 40px; border-radius: 50%; background: #1d4ed8; display: grid; place-items: center; }
+  .avatar span { font: 700 22px/1 Inter, sans-serif; color: #fff; letter-spacing: -0.02em; transform: translateY(-1px); }
+  .head { position: absolute; left: 62px; top: 8px; display: flex; align-items: center; gap: 6px; }
+  .name { font-size: 16px; font-weight: 600; color: #fbfbfb; }
+  .badge { background: #5b65ea; color: #fff; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; line-height: 15px; }
+  .time { font-size: 11.5px; color: #9a948e; margin-left: 2px; }
+  .mention { position: absolute; left: 62px; top: 31px; background: #3f3240; color: #c58fe0; font-size: 15px; padding: 1px 3px; border-radius: 3px; line-height: 20px; }
+  .embed { position: absolute; left: 62px; top: 61px; width: 599px; height: 314px; background: #242429; border-radius: 4px; border: 1px solid #2f2f35; border-left: 4px solid #65c979; }
+  .in { position: absolute; left: 13px; top: 12px; right: 13px; }
+  .title { font-size: 14.5px; font-weight: 700; color: #fbfbfb; margin-top: 4px; }
+  .kind { font-size: 13.5px; margin-top: 12px; color: #efeff1; }
+  .thumb { position: absolute; right: 8px; top: 23px; width: 66px; height: 66px; border-radius: 4px; background: #3a3a40; display: grid; place-items: center; }
+  .fields { position: absolute; left: 13px; top: 112px; font-size: 13.5px; line-height: 19.5px; }
+  .fields b { font-weight: 700; color: #fbfbfb; margin-right: 6px; }
+  .note { position: absolute; left: 13px; right: 30px; top: 172px; font-size: 12px; line-height: 16px; color: #a7a7ad; }
+  .rule { position: absolute; left: 13px; right: 15px; top: 213px; height: 1px; background: #3b3b41; }
+  .btn { position: absolute; height: 31px; background: #323237; border: 1px solid #3a3a40; border-radius: 6px; display: flex; align-items: center; gap: 6px; padding: 0 10px; font-size: 13.5px; font-weight: 500; color: #efeff1; }
+  .btn svg { flex: none; }
+  .b1 { left: 13px; top: 225px; } .b2 { left: 219px; top: 225px; } .b3 { left: 13px; top: 265px; }
+</style></head><body>
+  <div class="avatar" aria-hidden="true"><span>e</span></div>
+  <div class="head"><span class="name">encore</span><span class="badge">APP</span><span class="time">12/12/26, 10:04 AM</span></div>
+  <div class="mention">@OK COMPUTER VINYL</div>
+  <div class="embed"><div class="in">
+    <div class="title">RADIOHEAD OK COMPUTER VINYL</div>
+    <div class="kind">RESTOCK</div>
+  </div>
+  <div class="thumb" aria-hidden="true">
+    <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#111114"/><circle cx="28" cy="28" r="20" fill="none" stroke="#24242a" stroke-width="1"/><circle cx="28" cy="28" r="15" fill="none" stroke="#24242a" stroke-width="1"/><circle cx="28" cy="28" r="9" fill="#d9d4c7"/><circle cx="28" cy="28" r="1.6" fill="#111114"/></svg>
+  </div>
+  <div class="fields">
+    <div><b>Price</b>$34.99</div>
+    <div><b>Store</b>store.example.com</div>
+    <div><b>Stock</b>preorder or backorder (stock not tracked)</div>
+  </div>
+  <div class="note">This variant does not track inventory, so it reads as available whether or not stock exists. Checkout may still refuse.</div>
+  <div class="rule"></div>
+  <div class="btn b1">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#c9c9cf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 2h2l1.6 8h7.4l1.5-5.5H4.3"/><circle cx="6.5" cy="13" r="1"/><circle cx="11.5" cy="13" r="1"/></svg>
+    Add to cart · desktop
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#c9c9cf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V14H2V4h4.5"/></svg>
+  </div>
+  <div class="btn b2">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#c9c9cf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="1.5" width="8" height="13" rx="1.5"/><path d="M7 12h2"/></svg>
+    Open Shop app · phone
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#c9c9cf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V14H2V4h4.5"/></svg>
+  </div>
+  <div class="btn b3">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#c9c9cf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 0 1 4 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 0 1-4-4L5 7.5"/></svg>
+    Product page
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#c9c9cf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V14H2V4h4.5"/></svg>
+  </div>
+  </div>
+</body></html>
