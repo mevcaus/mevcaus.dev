@@ -14,6 +14,8 @@
 //   the old and published URLs still open with the right status (the
 //   server applies exact-path _redirects rules the way Cloudflare does)
 // - the page rail draws beside every home section and nowhere else
+// - axe-core finds no accessibility violations on any prerendered page, at
+//   1440 and 390 wide, in light and dark
 // - text typed into the contact form before the JS loads is what gets sent
 //   (Formspree is stubbed, nothing leaves the machine)
 //
@@ -28,6 +30,7 @@
 import { createServer } from 'node:http';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const BUILD = resolve('build');
@@ -343,6 +346,39 @@ try {
       });
     }
     await context.close();
+  }
+
+  // axe-core checks names, roles, ARIA, and the contrast it can compute.
+  // Any violation fails. Contrast it can't compute (text over a
+  // pseudo-element: the page rail, code blocks, the drawings) comes back
+  // "incomplete", not as a violation; those colors were measured by hand.
+  const axeScript = fileURLToPath(import.meta.resolve('axe-core/axe.min.js'));
+  for (const path of paths) {
+    await test(`${path} has no axe violations at 1440 and 390, light and dark`, async () => {
+      /** @type {string[]} */
+      const found = [];
+      for (const colorScheme of /** @type {const} */ (['light', 'dark'])) {
+        for (const width of [1440, 390]) {
+          const context = await browser.newContext({ colorScheme, viewport: { width, height: 900 } });
+          const page = await context.newPage();
+          await page.goto(origin + path, { waitUntil: 'networkidle' });
+          await waitForReact(page);
+          await page.addScriptTag({ path: axeScript });
+          const violations = await page.evaluate(async () => {
+            const axe = /** @type {typeof import('axe-core')} */ (
+              /** @type {Window & { axe?: unknown }} */ (window).axe
+            );
+            const results = await axe.run(document, { resultTypes: ['violations'] });
+            return results.violations.map(
+              (rule) => `${rule.id}: ${rule.nodes.map((node) => node.target.join(' ')).join(', ')}`
+            );
+          });
+          found.push(...violations.map((violation) => `${width} ${colorScheme}, ${violation}`));
+          await context.close();
+        }
+      }
+      expect(found.length === 0, `axe violations:\n      ${found.join('\n      ')}`);
+    });
   }
 
   // With site data blocked, even reading localStorage throws. The page must
