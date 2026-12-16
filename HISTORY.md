@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 270 · Dec 15, 6:09 PM · `a74acd2`
+
+The JavaDropbox post has Mev's approved edits: three headings, clearer openers, the OVERFLOW fix, a sentence on the boot cleanup, and an Update, December 2026 note.
+
+[Open this version live](https://0a1dbe06.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1809-a74acd2/desktop.jpg" width="480" alt="Cycle 270 desktop, full page"> <img src="history/2026-12-15-1809-a74acd2/mobile.jpg" width="195" alt="Cycle 270 mobile, top of page">
+
+
 ## Cycle 269 · Dec 15, 6:05 PM · `67b53af`
 
 The hero now says what Truckstop is: it makes software for freight carriers and brokers.

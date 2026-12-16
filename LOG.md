@@ -2117,3 +2117,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent): 10-second 9, copy 8, "ship as is"; the "software ... software" repeat is mild and the alternatives were vaguer or used jargon ("SaaS").
 - Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; first screens at 1440, 768, 390, and 320; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
 - Next: the Truckstop post's new sections (the rollout order and learning on the job).
+
+## Cycle 270 · 2026-12-15 18:06 · Mev's edits to the JavaDropbox post
+
+- Another Claude session pushed two more commits to `loop-state` at about 18:05 (`32d326c`, `5341e88`): Mev's later Dec 15 answers to questions 19, 21, 23, 24, and 28, plus the approved mock encore alert in `assets/`. Merged (no conflicts). Applied (step 5): the facts are in SITE_LOOP.md's "Answers from Mev"; all five questions moved to Answered, so none are open. Backlog: the post edits, installing the mock alert, and rewriting the JavaDropbox entry are now the top three.
+- Item: backlog 1, Mev's approved edits to "Two Sources of Truth, Zero Reconciliation" (questions 19 and 24). Commit `a74acd2` on `loop`. GitHub's `check` passed on `67b53af` (Cycle 269).
+- `posts.ts`, exactly as approved: the two fragment openers ("The first was a startup reconciliation scan: ...", "The second was Java's `WatchService` for real-time sync: ..."); "hiding in plain sight" cut ("ages poorly" stays); the `OVERFLOW` sentence; the boot cleanup sentence after "...over time."; headings "What I ruled out", "What I built", and "What I don't love"; and an "Update, December 2026" heading and paragraph at the end. The July 1 date stays. Nothing else in his text changed.
+- Review (fresh agent, checked each edit character for character against question 24): "ship", nothing to fix; the headings match the Truckstop post's.
+- Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors (the code-block checks still pass); full-page screenshots of /, /writing, and the post at 1440 and 390 in both themes. Dash check clean.
+- Next: install the mock encore alert (question 28).
