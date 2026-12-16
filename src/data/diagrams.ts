@@ -32,21 +32,23 @@ export interface DiagramSpec {
 // dashed because the team didn't take it; the detour is solid, ends on the
 // filled dot, and says what happened in the past tense. Labels sit right
 // of the two ends at x=100, so "fewer than 20 active loads" ends at 287.
+// The top label's text ends about 12px above the first stop, the gap the
+// post's route leaves between a label and its stop.
 export const LOAD_BOARD_DIAGRAM: DiagramSpec = {
   width: 288,
-  height: 102,
-  lines: ['M6 26 V76 H88'],
-  dashed: ['M6 26 H88'],
+  height: 108,
+  lines: ['M6 32 V82 H88'],
+  dashed: ['M6 32 H88'],
   stops: [
-    { x: 6, y: 26 },
-    { x: 88, y: 26 },
-    { x: 88, y: 76, filled: true },
+    { x: 6, y: 32 },
+    { x: 88, y: 32 },
+    { x: 88, y: 82, filled: true },
   ],
   labels: [
     { x: 0, y: 12, text: 'loads with no contact method' },
-    { x: 100, y: 30, text: 'hide them' },
-    { x: 100, y: 46, text: 'join: about 200 ms slower', note: true },
-    { x: 100, y: 80, text: 'kept showing them' },
-    { x: 100, y: 96, text: 'fewer than 20 active loads', note: true },
+    { x: 100, y: 36, text: 'hide them' },
+    { x: 100, y: 52, text: 'join: about 200 ms slower', note: true },
+    { x: 100, y: 86, text: 'kept showing them' },
+    { x: 100, y: 102, text: 'fewer than 20 active loads', note: true },
   ],
 };
