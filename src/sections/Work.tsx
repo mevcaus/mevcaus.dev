@@ -1,7 +1,7 @@
 import { EDUCATION, JOBS, STACK } from '../data/experience';
-import type { Job, JobStory, Month } from '../data/experience';
+import type { Job, Month } from '../data/experience';
+import type { LabeledParagraph } from '../data/note';
 import { formatMonth } from '../utils/date';
-import Diagram from '../components/marks/Diagram';
 import InlineText from '../components/InlineText';
 import TextLink from '../components/TextLink';
 import { stackList } from '../utils/stackList';
@@ -13,13 +13,13 @@ function MonthTime({ value }: { value: Month }) {
 
 // A fragment, not a wrapper: each paragraph is its own item in the row's
 // grid. A labeled one gets a small heading, styled like a project's "What
-// I'd change", and its drawing if it has one. With `lead`, the first
-// paragraph reads in ink, like a project's summary.
+// I'd change". With `lead`, the first paragraph reads in ink, like a
+// project's summary.
 function LogText({
   paragraphs,
   lead = false,
 }: {
-  paragraphs: (string | JobStory)[];
+  paragraphs: (string | LabeledParagraph)[];
   lead?: boolean;
 }) {
   return (
@@ -35,11 +35,6 @@ function LogText({
             <p>
               <InlineText text={paragraph.text} />
             </p>
-            {paragraph.diagram && (
-              <div className="log-note-diagram">
-                <Diagram spec={paragraph.diagram} />
-              </div>
-            )}
           </div>
         ),
       )}

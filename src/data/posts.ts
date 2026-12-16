@@ -102,7 +102,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
       content:
         "Fewer than 20 active loads had the problem. So the team decided to keep showing them. That's not ideal for the people using the board, but slowing the page for everyone to hide fewer than 20 loads wasn't worth it.",
     },
-    // The same drawing as the Work entry's, after the story it sums up.
+    // After the story it sums up.
     {
       type: 'diagram',
       spec: LOAD_BOARD_DIAGRAM,

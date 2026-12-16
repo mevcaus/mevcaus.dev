@@ -1,18 +1,10 @@
-import { LOAD_BOARD_DIAGRAM } from './diagrams';
 import type { SiteLink } from './link';
 import { writeUpLink } from './postIndex';
 import { JAVADROPBOX_TESTS } from './projects';
 import type { LabeledParagraph } from './note';
-import type { DiagramSpec } from './diagrams';
 
 /** A month as YYYY-MM, so it can go straight into <time dateTime>. */
 export type Month = `${number}-${number}`;
-
-/** A story in a job entry, with a drawing of it if it has one. */
-export interface JobStory extends LabeledParagraph {
-  /** Drawn under the paragraph, once the story has set it up. */
-  diagram?: DiagramSpec;
-}
 
 export interface Job {
   org: string;
@@ -20,7 +12,7 @@ export interface Job {
   start: Month;
   /** null while I still work there. */
   end: Month | null;
-  paragraphs: (string | JobStory)[];
+  paragraphs: (string | LabeledParagraph)[];
   link?: SiteLink;
   /** Left out when the link goes to a Projects entry that lists it. */
   stack?: string[];
@@ -42,7 +34,6 @@ export const JOBS: Job[] = [
       },
       {
         label: "The join we didn't ship",
-        diagram: LOAD_BOARD_DIAGRAM,
         text: "On the load board, Truckstop's public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join added about 200\u00a0ms to a page that takes about 1,200\u00a0ms to load. Fewer than 20 active loads had the problem, so the team decided to keep showing them. Not ideal for users, but not worth slowing the page for everyone.",
       },
     ],

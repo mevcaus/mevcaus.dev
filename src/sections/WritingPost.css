@@ -106,8 +106,8 @@
 }
 
 /* A diagram sits in the prose column like a paragraph. Its labels are
-   12px so it fits a 320px phone (diagrams.ts), but in a post it sits near
-   the route, whose labels are 13px from 360px up. Zoom by 13/12 there so
+   12px so it fits a 320px phone (diagrams.ts). Here it sits near the
+   route, whose labels are 13px from 360px up, so zoom by 13/12 there and
    both figures use one label size; check-diagrams.mjs still holds, since
    everything scales together. */
 @media (width >= 360px) {
