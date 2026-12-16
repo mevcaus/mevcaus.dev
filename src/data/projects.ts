@@ -43,6 +43,10 @@ export interface Project {
   name: string;
   /** Where the code lives: a public GitHub repo ("owner/name"), or a short note. */
   source: { repo: string } | { note: string };
+  /** One number that backs the project up, as a short noun phrase. It sits
+      under the source, so the left column compares the projects the way
+      Work's dates compare jobs. */
+  proof: string;
   summary: string;
   /** What I did and why, one per item. */
   decisions: string[];
@@ -76,13 +80,14 @@ export const PROJECTS: Project[] = [
     id: 'javadropbox',
     name: 'JavaDropbox',
     source: { repo: 'mevcaus/JavaDropbox' },
+    proof: `${JAVADROPBOX_TESTS} tests`,
     summary:
       'Self-hosted file storage modeled on Dropbox: a Spring Boot REST API, PostgreSQL, and a React front end, with file versioning, signed share links, and an audit log.',
     decisions: [
       "I first made the filesystem the source of truth, so files copied in outside the app would show up on their own. I've since moved the source of truth to PostgreSQL: the file tree is one query instead of one per file, and deleting a folder no longer leaves rows behind.",
       'Storage can be the serving directory or S3, and on startup the app cleans up what a crash leaves behind.',
       "Every POST was failing with 403. I traced it to Spring Security's deferred CSRF token loading, which a JSON-only SPA never triggers. I turned off the deferred loading and added an Axios interceptor that sends the token in the `X-XSRF-TOKEN` header.",
-      `It has ${JAVADROPBOX_TESTS} automated tests (JUnit 5, MockMvc, Vitest, Playwright) running in GitHub Actions, and every database test runs on real PostgreSQL 15 through Testcontainers.`,
+      'The tests (JUnit 5, MockMvc, Vitest, Playwright) run in GitHub Actions, and every database test runs on real PostgreSQL 15 through Testcontainers.',
     ],
     note: {
       label: 'What I gave up',
@@ -97,8 +102,10 @@ export const PROJECTS: Project[] = [
   {
     id: 'support-assistant',
     name: 'Support assistant',
-    source: { note: 'Internal tool at Boise State' },
-    summary: 'A RAG assistant that answers help desk questions from past tickets and KB articles. About 20 coworkers use it.',
+    // Short enough for one line of the 200px column.
+    source: { note: 'Internal, Boise State' },
+    proof: 'About 20 users',
+    summary: 'A RAG assistant that answers help desk questions from past tickets and KB articles.',
     decisions: [
       'I exported 20,000+ ServiceNow tickets and wrote a Python script that uses regex to strip phone numbers, emails, and other personal info from every ticket before it goes into the vector store. To check it, I searched the scrubbed tickets for leftover addresses and phone numbers.',
       'I tested other LLMs and picked Claude\u00a0Sonnet\u00a05 for its mix of cost and quality. The assistant didn\'t need the biggest context window, because the whole KB is chunked for retrieval.',
@@ -114,9 +121,8 @@ export const PROJECTS: Project[] = [
   {
     id: 'encore',
     name: 'encore',
-    // Non-breaking spaces keep "running since Sep. 2026" on one line, so the
-    // 200px left column breaks after the comma.
-    source: { note: 'Private repo, running\u00a0since\u00a0Sep.\u00a02026' },
+    source: { note: 'Private repo' },
+    proof: 'Running since Sep.\u00a02026',
     summary:
       'A Go service that watches about 300 Shopify listings and posts restocks and price drops to Discord, with one-tap cart links.',
     decisions: [
@@ -149,11 +155,12 @@ export const PROJECTS: Project[] = [
     id: 'goproxy',
     name: 'GoProxy',
     source: { repo: 'mevcaus/goproxy' },
+    proof: '26 tests',
     summary:
       "A Layer 7 HTTP load balancer written with only Go's standard library. It routes with round robin or least connections and runs active health checks on the backends.",
     decisions: [
       "I made the round robin index and the connection counts `sync/atomic` counters, since a mutex would be overkill for one counter. Each backend's alive flag sits behind a `sync.RWMutex`. The health checker writes it rarely and every request reads it, so reads don't block each other.",
-      '26 tests run under `go test -race`, including one that hits the counters from 1,000 goroutines and checks the exact totals.',
+      'The tests run under `go test -race`, and one hits the counters from 1,000 goroutines and checks the exact totals.',
     ],
     note: {
       label: "What I'd change",

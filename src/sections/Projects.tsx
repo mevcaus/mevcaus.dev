@@ -37,9 +37,12 @@ function ProjectEntry({ project }: { project: Project }) {
   return (
     <article className="log-row" id={project.id}>
       <h3 className="log-title">{project.name}</h3>
-      <p className="log-meta">
-        <Source source={source} />
-      </p>
+      <div className="log-meta">
+        <p>
+          <Source source={source} />
+        </p>
+        <p className="project-proof">{project.proof}</p>
+      </div>
       <p className="log-text project-summary">
         <InlineText text={project.summary} />
       </p>

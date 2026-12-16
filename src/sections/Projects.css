@@ -2,6 +2,13 @@
    the "What I'd change" note. This file adds the summary, the
    decision list, the one figure, and the links. */
 
+/* The number under the source is the point of the column, so it reads a
+   step darker than the source. */
+.project-proof {
+  margin-top: var(--space-8);
+  color: var(--text-2);
+}
+
 .project-summary {
   color: var(--text);
 }
