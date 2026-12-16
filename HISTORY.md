@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 303 · Dec 15, 9:57 PM · `dfbaa96`
+
+On phones the encore figure shows the whole sample alert (title, stock warning, cart buttons) rendered for a phone's width, instead of a crop of three rows.
+
+[Open this version live](https://63e2ce3e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2157-dfbaa96/desktop.jpg" width="480" alt="Cycle 303 desktop, full page"> <img src="history/2026-12-15-2157-dfbaa96/mobile.jpg" width="195" alt="Cycle 303 mobile, top of page">
+
+
 ## Cycle 302 · Dec 15, 9:48 PM · `9da1523`
 
 The Truckstop post's summary (Writing list and link preview) names the join instead of retelling its numbers, which the Work entry already gives.
