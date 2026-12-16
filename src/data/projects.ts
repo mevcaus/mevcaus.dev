@@ -170,3 +170,11 @@ export const PROJECTS: Project[] = [
     stack: ['Go', 'DigitalOcean', 'Linux (systemd)', 'Caddy', 'Discord API'],
   },
 ];
+
+/** The entry with this id. A ProjectId with no entry is a bug, so it throws
+    (at build time, since every page is prerendered). */
+export function projectById(id: ProjectId): Project {
+  const project = PROJECTS.find((p) => p.id === id);
+  if (!project) throw new Error(`No project with id "${id}"`);
+  return project;
+}

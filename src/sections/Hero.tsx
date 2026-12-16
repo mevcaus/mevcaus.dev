@@ -3,7 +3,8 @@ import CopyButton from '../components/CopyButton';
 import InlineText from '../components/InlineText';
 import TextLink from '../components/TextLink';
 import { EMAIL, MAILTO, PROFILE_LINKS, ROLE_WANTED } from '../data/contact';
-import { HERO } from '../data/hero';
+import { HERO, type ProjectMention } from '../data/hero';
+import { projectById } from '../data/projects';
 import { NAME } from '../data/site';
 import './Hero.css';
 
@@ -23,7 +24,13 @@ function Hero() {
             <InlineText text={HERO.lead} />
           </p>
           <p className="hero-proof">
-            <InlineText text={HERO.proof} />
+            {HERO.proof.map((piece, i) =>
+              typeof piece === 'string' ? (
+                <InlineText key={i} text={piece} />
+              ) : (
+                <ProjectLink key={i} {...piece} />
+              ),
+            )}
           </p>
         </div>
 
@@ -57,6 +64,19 @@ function Hero() {
         </div>
       </div>
     </section>
+  );
+}
+
+// A stack named in the hero, linked to the project built with it, so a
+// reader matching "Java" or "Go" reaches that project in one tap. Screen
+// readers also hear the project's name, since the label is the stack.
+function ProjectLink({ label, project }: ProjectMention) {
+  const { name } = projectById(project);
+  return (
+    <a className="link" href={`#${project}`}>
+      {label}
+      <span className="visually-hidden">{` (${name})`}</span>
+    </a>
   );
 }
 

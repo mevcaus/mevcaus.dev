@@ -28,6 +28,12 @@
   border-top: 1px solid var(--rule);
 }
 
+/* A link to a section's first row (#javadropbox) lands with the room the
+   rows after it get from their padding, not on the window's edge. */
+.log-row[id]:first-of-type {
+  scroll-margin-top: var(--space-32);
+}
+
 .log-title {
   font-size: var(--fs-title);
   font-weight: 600;
