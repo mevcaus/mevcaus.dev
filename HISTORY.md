@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 310 · Dec 15, 11:04 PM · `1e329ea`
+
+The hero and Contact list Resume (PDF), GitHub, and LinkedIn in the same order, from one list.
+
+[Open this version live](https://d3ab3cb8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2304-1e329ea/desktop.jpg" width="480" alt="Cycle 310 desktop, full page"> <img src="history/2026-12-15-2304-1e329ea/mobile.jpg" width="195" alt="Cycle 310 mobile, top of page">
+
+
 ## Cycle 309 · Dec 15, 10:59 PM · `c2da766`
 
 The JavaDropbox post's row on the home page and on /writing now says Updated Dec. 2026 under its date.
