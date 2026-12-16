@@ -71,7 +71,7 @@ const JAVADROPBOX_DEMO_UP: boolean = false;
 const JAVADROPBOX_DEMO: SiteLink = { label: 'Live demo', href: 'https://javadropbox.mevcaus.dev' };
 
 export const GITHUB_PROFILE: SiteLink = {
-  label: "More on GitHub, including this site's code",
+  label: 'More projects on GitHub',
   href: GITHUB_URL,
 };
 
@@ -84,14 +84,14 @@ export const PROJECTS: Project[] = [
     summary:
       'Self-hosted file storage modeled on Dropbox: a Spring Boot REST API, PostgreSQL, and a React front end, with file versioning, signed share links, and an audit log.',
     decisions: [
-      "I first made the filesystem the source of truth, so files copied in outside the app would show up on their own. I've since moved the source of truth to PostgreSQL: the file tree is one query instead of one per file, and deleting a folder no longer leaves rows behind.",
-      'Storage can be the serving directory or S3, and on startup the app cleans up what a crash leaves behind.',
+      'I made PostgreSQL the list of what exists. The file tree is one query instead of one per file, and deleting a folder removes the metadata and versions of everything inside it.',
+      'Files live in the serving directory or S3, and on startup the app cleans up what a crash leaves behind.',
       "Every POST was failing with 403. I traced it to Spring Security's deferred CSRF token loading, which a JSON-only SPA never triggers. I turned off the deferred loading and added an Axios interceptor that sends the token in the `X-XSRF-TOKEN` header.",
       'The tests (JUnit 5, MockMvc, Vitest, Playwright) run in GitHub Actions, and every database test runs on real PostgreSQL 15 through Testcontainers.',
     ],
     note: {
       label: 'What I gave up',
-      text: "With the database deciding what exists, a file copied into an account's folder outside the app no longer shows up on its own. It waits until an admin runs an import.",
+      text: "My first design made the filesystem the source of truth, so files copied into an account's folder outside the app showed up on their own. Now those files wait until an admin runs an import.",
     },
     links: [
       ...(JAVADROPBOX_DEMO_UP ? [JAVADROPBOX_DEMO] : []),
