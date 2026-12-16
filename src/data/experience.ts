@@ -33,9 +33,13 @@ export const JOBS: Job[] = [
     start: '2026-11',
     end: null,
     paragraphs: [
-      "The feature I shipped was a new phone field on customer accounts. I made sure every database had the field before anything sent it, because a transaction fails if it has a field the database doesn't expect. It took about 6\u00a0weeks from when it was introduced to done. I've also fixed bugs in the Angular frontend and had about 5\u00a0merge requests merged.",
+      "The feature I shipped was a new phone field on customer accounts. It took about 6\u00a0weeks from when it was introduced to done. I've also fixed bugs in the Angular frontend and had about 5\u00a0merge requests merged.",
       {
-        // The same heading as this story's section in the post.
+        // Each story has the same heading as its section in the post.
+        label: 'Database first',
+        text: "I made sure every database had the field before anything sent it, because a transaction fails if it has a field the database doesn't expect. Writes that leave the field out still work, since the database defaults it to null.",
+      },
+      {
         label: "The join we didn't ship",
         diagram: LOAD_BOARD_DIAGRAM,
         text: "On the load board, Truckstop's public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join added about 200\u00a0ms to a page that takes about 1,200\u00a0ms to load. Fewer than 20 active loads had the problem, so the team decided to keep showing them. Not ideal for users, but not worth slowing the page for everyone.",
