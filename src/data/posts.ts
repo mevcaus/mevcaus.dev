@@ -27,15 +27,11 @@ export interface PostHeading {
   content: string;
 }
 
-/** The heading of a later update to the post, "Update, December 2026".
-    The post's top says "Updated Dec. 2026" and links to it, so a reader
-    learns of the update before reaching it. Both come from this one month,
-    so they can't disagree and the link can't point at a heading that's
-    gone. */
+/** Where a later update to the post starts: a heading, "Update, December
+    2026", from the post's `updated` month (postIndex.ts). The post's top
+    links to it. A post with `updated` has exactly one; without, none. */
 export interface PostUpdate {
   type: 'update';
-  /** YYYY-MM */
-  month: `${number}-${number}`;
 }
 
 /** A route line, the steps something takes in order, drawn inside a post. */
@@ -231,7 +227,6 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     },
     {
       type: 'update',
-      month: '2026-12',
     },
     {
       type: 'paragraph',
@@ -241,5 +236,16 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
   ],
 };
 
-// Newest first, in POST_INDEX order.
-export const POSTS: Post[] = POST_INDEX.map((meta) => ({ ...meta, body: BODIES[meta.slug] }));
+// Newest first, in POST_INDEX order. A post's `updated` month and its
+// update block come together, so the top's "Updated" link always has a
+// heading to land on: a mismatch throws here, which fails the build.
+export const POSTS: Post[] = POST_INDEX.map((entry) => {
+  const meta: PostMeta = entry;
+  const body = BODIES[entry.slug];
+  const blocks = body.filter((block) => block.type === 'update').length;
+  if (blocks !== (meta.updated ? 1 : 0)) {
+    const found = blocks === 1 ? '1 update block' : `${blocks} update blocks`;
+    throw new Error(`${meta.slug}: updated is ${meta.updated ?? 'unset'}, and the body has ${found}`);
+  }
+  return { ...meta, body };
+});

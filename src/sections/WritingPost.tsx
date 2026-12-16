@@ -2,7 +2,8 @@ import { useRef, type ReactElement } from 'react';
 import { Link, Redirect } from '../router';
 import { POSTS } from '../data/posts';
 import { PROJECTS } from '../data/projects';
-import type { PostBlock, PostUpdate } from '../data/posts';
+import type { PostBlock } from '../data/posts';
+import type { PostMeta } from '../data/postIndex';
 import { formatDate, formatMonth } from '../utils/date';
 import { labelCodeBlock } from '../utils/codeBlock';
 import { EMAIL, OPEN_TO, githubRepoUrl, mailto } from '../data/contact';
@@ -39,7 +40,7 @@ function WritingPost({ slug }: { slug: string }) {
 
   const project = PROJECTS.find((p) => p.id === post.project);
   const repo = project && 'repo' in project.source ? project.source.repo : null;
-  const update = latestUpdate(post.body);
+  const { updated } = post;
 
   return (
     <article className="section post">
@@ -56,11 +57,11 @@ function WritingPost({ slug }: { slug: string }) {
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             {/* A later update to the post, linked from the top so a reader
                 knows the post changed before reaching the end. */}
-            {update && (
+            {updated && (
               <>
                 <br />
-                <a className="link meta-link post-updated" href={`#${updateId(update)}`}>
-                  Updated <time dateTime={update.month}>{formatMonth(update.month)}</time>
+                <a className="link meta-link post-updated" href={`#${updateId(updated)}`}>
+                  Updated <time dateTime={updated}>{formatMonth(updated)}</time>
                 </a>
               </>
             )}
@@ -96,7 +97,7 @@ function WritingPost({ slug }: { slug: string }) {
       </header>
 
       <div className="post-body" ref={body}>
-        {post.body.map((block, i) => renderBlock(block, i))}
+        {post.body.map((block, i) => renderBlock(block, i, updated))}
       </div>
 
       <HiringAsk>
@@ -123,18 +124,14 @@ function WritingPost({ slug }: { slug: string }) {
   );
 }
 
-/** The newest update to a post, if it has one. */
-function latestUpdate(body: readonly PostBlock[]): PostUpdate | undefined {
-  const updates = body.filter((block): block is PostUpdate => block.type === 'update');
-  return updates[updates.length - 1];
+type Month = NonNullable<PostMeta['updated']>;
+
+/** "update-2026-12". */
+function updateId(month: Month): string {
+  return `update-${month}`;
 }
 
-/** "update-2026-12", unique per update. */
-function updateId(update: PostUpdate): string {
-  return `update-${update.month}`;
-}
-
-function renderBlock(block: PostBlock, index: number): ReactElement {
+function renderBlock(block: PostBlock, index: number, updated: Month | undefined): ReactElement {
   switch (block.type) {
     case 'paragraph':
       return (
@@ -149,9 +146,11 @@ function renderBlock(block: PostBlock, index: number): ReactElement {
         </h2>
       );
     case 'update':
+      // posts.ts checks this on import; this keeps the type honest.
+      if (!updated) throw new Error('An update block needs the post to have an updated month.');
       return (
-        <h2 key={index} id={updateId(block)} className="post-heading">
-          Update, {formatMonth(block.month, { long: true })}
+        <h2 key={index} id={updateId(updated)} className="post-heading">
+          Update, {formatMonth(updated, { long: true })}
         </h2>
       );
     case 'route':

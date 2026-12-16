@@ -9,6 +9,10 @@ export interface PostMeta {
   title: string;
   date: string;
   description: string;
+  /** The month (YYYY-MM) of a later update. The lists and the post's top
+      show "Updated <month>", and the post's update block (posts.ts) takes
+      its heading from it, so they can't disagree. */
+  updated?: `${number}-${number}`;
   /** The project (projects.ts) the post is about. If it has a public repo,
       the post links it at its end. */
   project?: ProjectId;
@@ -32,6 +36,7 @@ export const POST_INDEX = [
     slug: 'two-sources-of-truth-zero-reconciliation',
     title: 'Two Sources of Truth, Zero Reconciliation',
     date: '2026-07-01',
+    updated: '2026-12',
     description:
       'Files can land on disk with no database row. I weighed four designs and built one: the filesystem decides what exists, and PostgreSQL adds owners and history. Since December, the database\u00a0decides.',
     project: 'javadropbox',

@@ -1,6 +1,6 @@
 import { Link } from '../router';
 import type { PostMeta } from '../data/postIndex';
-import { formatDate } from '../utils/date';
+import { formatDate, formatMonth } from '../utils/date';
 
 // One post in a log list: the title (a link to the post) and its
 // description, with the date moved to the left column on wide screens.
@@ -16,6 +16,13 @@ function PostRow({ post, heading: Heading }: { post: PostMeta; heading: 'h2' | '
       </Heading>
       <p className="log-meta">
         <time dateTime={post.date}>{formatDate(post.date)}</time>
+        {/* A post that changed since, so its title isn't taken as current. */}
+        {post.updated && (
+          <>
+            <br />
+            Updated <time dateTime={post.updated}>{formatMonth(post.updated)}</time>
+          </>
+        )}
       </p>
       <p className="log-text">{post.description}</p>
     </article>
