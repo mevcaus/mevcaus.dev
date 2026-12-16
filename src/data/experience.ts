@@ -54,7 +54,7 @@ export const JOBS: Job[] = [
     start: '2025-02',
     end: '2026-12',
     paragraphs: [
-      "I built our RAG support assistant on my own in about a month.",
+      'I built our RAG support assistant on my own in about a month. About 20 coworkers use it.',
     ],
     link: { href: '#support-assistant', label: 'How I built the support assistant' },
   },

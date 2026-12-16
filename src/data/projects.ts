@@ -120,10 +120,10 @@ export const PROJECTS: Project[] = [
   {
     id: 'support-assistant',
     name: 'Support assistant',
-    // Short enough for one line of the 200px column.
+    // Both short enough for one line of the 200px column.
     source: { note: 'Internal, Boise State' },
-    proof: 'About 20 users',
-    summary: 'A RAG assistant that answers help desk questions from KB articles and 20,000+ ServiceNow tickets.',
+    proof: '20,000+ tickets indexed',
+    summary: 'A RAG assistant that answers help desk questions from KB articles and past ServiceNow tickets.',
     decisions: [
       'I exported the tickets and wrote a Python script that uses regex to strip phone numbers, emails, and other personal info from every ticket before it goes into the vector store. To check it, I searched the scrubbed tickets for leftover addresses and phone numbers.',
       'I tested other LLMs and picked Claude Sonnet\u00a05 for its mix of cost and quality. The assistant didn\'t need the biggest context window, because the whole KB is chunked for retrieval.',
@@ -131,7 +131,7 @@ export const PROJECTS: Project[] = [
     ],
     note: {
       label: "What I'd change",
-      text: "The tickets were a one-time export, so newer tickets never reach it. Only the top KB articles refresh. It also has no usage metrics, so I know roughly how many coworkers use it but not which answers helped.",
+      text: "The tickets were a one-time export, so newer tickets never reach it. Only the top KB articles refresh. It also has no usage metrics. I know about 20 coworkers use it, but not which answers helped.",
     },
     links: [],
     stack: ['Python', 'RAG', 'Claude Sonnet 5', 'ServiceNow', 'REST API'],
