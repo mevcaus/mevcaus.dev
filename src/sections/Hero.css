@@ -48,7 +48,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-12) var(--space-16);
+  /* 24px between items (the email group and each link), like every other
+     row of links on the site: Contact, Projects, a post's closing links,
+     the 404 page, the footer. */
+  gap: var(--space-12) var(--space-24);
   /* Close under the ask, so the ask and the email read as one unit. */
   margin-top: var(--space-16);
 }
