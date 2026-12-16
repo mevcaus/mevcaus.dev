@@ -10,6 +10,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 31. **encore and Shopify webhooks (optional).** Cycle 276 put your reason for polling on the site: "I'd have made it event driven, but Shopify doesn't send me an event for these changes." Engineers know Shopify has webhooks (for example `products/update`), so a reviewer expects the question "why not webhooks?" Is the reason that webhooks only go to the store's own apps, and these are stores you don't own? If so, the loop can say that in one clause. If it's something else, say what.
    Answer:
 
+32. **GoProxy: why an RWMutex for the alive flag? (optional)** Your README says the counters are `sync/atomic` because "a mutex would be overkill for a single counter", and each backend's alive flag sits behind a `sync.RWMutex`. Two reviewers expect an engineer to ask why the flag isn't an `atomic.Bool` too, since it's also one value. If you remember the reason (for example, the flag guards more than one field, or atomic.Bool wasn't in the Go version you started on), one line would turn the question into a strong bullet. If there wasn't one, say so and the loop will leave it.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 285 · Dec 15, 7:18 PM · `5340aae`
+
+encore's bullet about variants that don't track stock now sits last, right above the sample alert that shows that warning.
+
+[Open this version live](https://dbe051a9.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1918-5340aae/desktop.jpg" width="480" alt="Cycle 285 desktop, full page"> <img src="history/2026-12-15-1918-5340aae/mobile.jpg" width="195" alt="Cycle 285 mobile, top of page">
+
+
 ## Cycle 284 · Dec 15, 7:16 PM · `b6681e4`
 
 The support assistant's What I'd change note says the top KB articles refresh instead of naming the 100 most popular a third time.
