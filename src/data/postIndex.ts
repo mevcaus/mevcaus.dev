@@ -36,7 +36,7 @@ export const POST_INDEX = [
     date: '2026-07-01',
     updated: '2026-12',
     description:
-      'Files can land on disk with no database row. I weighed four designs and built one: the filesystem decides what exists, and PostgreSQL adds owners and history. Since December, the database\u00a0decides.',
+      'Files can land on disk with no database row. I ruled out four designs and built a fifth: the filesystem decides what exists, and PostgreSQL adds owners and history. Since December, the database\u00a0decides.',
     project: 'javadropbox',
   },
 ] as const satisfies readonly PostMeta[];

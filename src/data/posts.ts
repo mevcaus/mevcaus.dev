@@ -62,7 +62,12 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "I started at Truckstop as a software engineering intern in November 2026, without knowing .NET or Angular. I learned both on the job, and they came fast (C# is close to Java). The hard part is learning a large codebase. The feature I shipped end to end was one new field: a phone number on customer accounts. It's one field, but it passes through eight stops before anyone sees it on screen. It was a full lifecycle thing.",
+        "I started at Truckstop as a software engineering intern in November 2026, without knowing .NET or Angular. I learned both on the job, and they came fast (C# is close to Java). The hard part is learning a large codebase. So far I've fixed bugs in the Angular frontend and had about 5 merge requests merged.",
+    },
+    {
+      type: 'paragraph',
+      content:
+        "The feature I shipped end to end was one new field: a phone number on customer accounts. It's one field, but it passes through eight stops before anyone sees it on screen. It was a full lifecycle thing.",
     },
     {
       type: 'route',
@@ -101,11 +106,6 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'diagram',
       spec: LOAD_BOARD_DIAGRAM,
-    },
-    {
-      type: 'paragraph',
-      content:
-        "Besides the field and the join, I've fixed bugs in the Angular frontend and had about 5 merge requests merged.",
     },
   ],
   'two-sources-of-truth-zero-reconciliation': [
