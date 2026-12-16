@@ -2479,3 +2479,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Item: backlog 2 (from the Cycle 309 critique). Engineering only, after four visible cycles (Mev's 1 in 4 rule). Commit `5656b30` on `loop`.
 - Comments in `src/data` that argued for copy choices or told the content's history are trimmed to what a maintainer needs: `hero.ts` (six lines on where each fact lives, now two naming the shared ask), the STACK note ("they're from the skills list on main"), the Truckstop post description's note (now "Also the post's meta description and link preview"), the load board drawing's placement note in `posts.ts`, the `proof` field's rationale in `projects.ts`, and a comment restating what `writeUp` does. Comments that state a constraint (no-break spaces, keep in step with index.html, the 200px column) stay. CSS and component comments that explain a visual choice also stay.
 - No reviewer: no visible change. Verified: lint, typecheck, build, unit tests (53) and smoke pass with no warnings, no console errors; screenshots of / and /writing at 1440 and 390 in both themes for history. Dash check clean.
+- GitHub's `check` passed on `5656b30` (Cycle 312).
+
+## Cycle 313 · 2026-12-15 23:14 · the hero's links spaced like every other link row
+
+- Item: the backlog item from the Cycle 310 review (the hero's links sat 16px apart, Contact's 24px). Commit `c59b5b7` on `loop`.
+- `Hero.css`: `.hero-actions` uses a 24px column gap, like Contact, Projects, a post's closing links, the 404 page, and the footer. At 1440 the email and Copy (8px apart in their own grid) now sit about 42px from Resume, so the row reads as two groups. Measured with fonts loaded: no horizontal scroll at 320, 390, or 1440; on phones the email and Copy keep row one and the three links row two (at y=635 at 320x844, above the fold).
+- Review (fresh agent): 10-second 9, depth 8, taste 8, copy 8, craft 8, accessibility 9, performance 10, code 9, reach-out 9, "ship as is". Adopted: the comment named the rows but not the 404 page, and said "between links" though the gap also sets off the email group. Its first point (the 42px after Copy is a small hole) it judged fine as two groups; left.
+- Verified: lint, typecheck, build, and smoke pass with no warnings, no console errors; screenshots of / and /writing at 1440 and 390 in both themes, and / at 320. Dash check clean.

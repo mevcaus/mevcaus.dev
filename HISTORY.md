@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 313 · Dec 15, 11:16 PM · `c59b5b7`
+
+The hero's Resume, GitHub, and LinkedIn links sit 24px apart like every other row of links on the site.
+
+[Open this version live](https://3082e3a2.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2316-c59b5b7/desktop.jpg" width="480" alt="Cycle 313 desktop, full page"> <img src="history/2026-12-15-2316-c59b5b7/mobile.jpg" width="195" alt="Cycle 313 mobile, top of page">
+
+
 ## Cycle 312 · Dec 15, 11:13 PM · `5656b30`
 
 No visible change: comments in the data files that argued for word choices are trimmed to what a maintainer needs.
