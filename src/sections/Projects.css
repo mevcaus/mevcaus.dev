@@ -1,13 +1,9 @@
 /* Projects use the shared log layout (styles/log.css), which also styles
-   the "What I'd change" note. This file adds the summary, the diagram, the
+   the "What I'd change" note. This file adds the summary, the
    decision list, the one figure, and the links. */
 
 .project-summary {
   color: var(--text);
-}
-
-.project-diagram {
-  margin-top: var(--space-24);
 }
 
 .project-decisions {

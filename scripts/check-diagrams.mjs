@@ -36,14 +36,12 @@ const { outputText } = ts.transpileModule(source, {
 const diagrams = await import(`data:text/javascript,${encodeURIComponent(outputText)}`);
 
 /**
- * The box a label covers, from its anchor, length, and baseline.
+ * The box a label covers, from its start, length, and baseline.
  * @param {DiagramLabel} label
  * @returns {Box}
  */
-function labelBox({ x, y, text, anchor = 'start' }) {
-  const width = text.length * CHAR;
-  const left = anchor === 'start' ? x : anchor === 'middle' ? x - width / 2 : x - width;
-  return { left, right: left + width, top: y - ASCENT, bottom: y + DESCENT };
+function labelBox({ x, y, text }) {
+  return { left: x, right: x + text.length * CHAR, top: y - ASCENT, bottom: y + DESCENT };
 }
 
 /**
@@ -145,4 +143,4 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-console.log(`${Object.keys(diagrams).length} diagrams fit.`);
+console.log('Diagrams fit.');

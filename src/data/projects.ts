@@ -1,12 +1,5 @@
 import { GITHUB_URL } from './contact';
 import type { LabeledParagraph } from './note';
-import {
-  ENCORE_DIAGRAM,
-  GOPROXY_DIAGRAM,
-  JAVADROPBOX_DIAGRAM,
-  SUPPORT_ASSISTANT_DIAGRAM,
-} from './diagrams';
-import type { DiagramSpec } from './diagrams';
 import type { SiteLink } from './link';
 
 export interface FigureSource {
@@ -51,8 +44,6 @@ export interface Project {
   /** Where the code lives: a public GitHub repo ("owner/name"), or a short note. */
   source: { repo: string } | { note: string };
   summary: string;
-  /** How it's put together, drawn like the Truckstop post's route. */
-  diagram: DiagramSpec;
   /** What I did and why, one per item. */
   decisions: string[];
   /** The honest gap, or what's changing. */
@@ -87,7 +78,6 @@ export const PROJECTS: Project[] = [
     source: { repo: 'mevcaus/JavaDropbox' },
     summary:
       'Self-hosted file storage modeled on Dropbox: a Spring Boot REST API, PostgreSQL, and a React front end, with file versioning, signed share links, and an audit log.',
-    diagram: JAVADROPBOX_DIAGRAM,
     decisions: [
       "I first made the filesystem the source of truth, so files copied in outside the app would show up on their own. I've since made PostgreSQL the list of what exists: the file tree is one query instead of one per file, and deleting a folder no longer leaves rows behind. The cost is that a file copied in outside the app waits for an admin to run an import.",
       'Storage can be the serving directory or S3, and on startup the app cleans up what a crash leaves behind.',
@@ -105,7 +95,6 @@ export const PROJECTS: Project[] = [
     name: 'Support assistant',
     source: { note: 'Internal tool at Boise State' },
     summary: 'A RAG assistant that answers help desk questions from past tickets and KB articles. About 20 coworkers use it.',
-    diagram: SUPPORT_ASSISTANT_DIAGRAM,
     decisions: [
       'I exported 20,000+ ServiceNow tickets and wrote a Python script that uses regex to strip phone numbers, emails, and other personal info from every ticket before it goes into the vector store. To check it, I searched the scrubbed tickets for leftover addresses and phone numbers.',
       'I tested other LLMs and picked Claude\u00a0Sonnet\u00a05 for its mix of cost and quality. The assistant didn\'t need the biggest context window, because the whole KB is chunked for retrieval.',
@@ -126,7 +115,6 @@ export const PROJECTS: Project[] = [
     source: { note: 'Private repo, running\u00a0since\u00a0Sep.\u00a02026' },
     summary:
       'A Go service that watches about 300 Shopify listings and posts restocks and price drops to Discord, with one-tap cart links.',
-    diagram: ENCORE_DIAGRAM,
     decisions: [
       "Shopify doesn't send me an event for these changes, so I poll instead, every 30\u00a0seconds with jitter so encore doesn't spam the stores' servers.",
       'I run it on a DigitalOcean droplet under a hardened systemd unit behind Caddy TLS, with Bash and PowerShell scripts for `go vet`, cross-compiling, health checks, and rollback.',
@@ -159,7 +147,6 @@ export const PROJECTS: Project[] = [
     source: { repo: 'mevcaus/goproxy' },
     summary:
       "A Layer 7 HTTP load balancer written with only Go's standard library. It routes with round robin or least connections and runs active health checks on the backends.",
-    diagram: GOPROXY_DIAGRAM,
     decisions: [
       "I made the round robin index and the connection counts `sync/atomic` counters, since a mutex would be overkill for one counter. Each backend's alive flag sits behind a `sync.RWMutex`. The health checker writes it rarely and every request reads it, so reads don't block each other.",
       '26 tests run under `go test -race`, including one that hits the counters from 1,000 goroutines and checks the exact totals.',

@@ -8,12 +8,12 @@ Live site: [mevcaus.dev](https://mevcaus.dev)
 
 ## About
 
-This repo is the code for the site: my work, projects, writing, resume, and a way to reach me. It reads like a log. The only drawings are thin lines with stops that show how data moves through things I've built.
+This repo is the code for the site: my work, projects, writing, resume, and a way to reach me. It reads like a log. The only drawings are thin lines with stops: the route one feature took at Truckstop, and the load board decision.
 
 ## What's in it
 
 - **Route line**: the Truckstop post draws the path one feature took, from Salesforce to Angular, as an ordered list styled in CSS. On narrow screens it folds into two rows that turn at the right edge. One dot travels it once, and it sits still under `prefers-reduced-motion`.
-- **Project diagrams**: each project has a small SVG of how it works, drawn by one component from typed specs in `src/data/diagrams.ts`.
+- **Diagram**: the load board decision is a small SVG fork (the path not taken is dashed), drawn by one component from a typed spec in `src/data/diagrams.ts`.
 - **Writing**: posts at `/writing`, loaded with `React.lazy()` so the home page doesn't carry them.
 - **Prerendered**: the build renders the home page, `/writing`, and each post to static HTML with their own titles and link previews, then React hydrates it. Pages show before the JS loads and read fine with JS off.
 - **Themes**: light and dark, following the system setting until you pick one (saved in `localStorage`).
@@ -30,7 +30,7 @@ This repo is the code for the site: my work, projects, writing, resume, and a wa
 - **The contact form keeps no React state for its fields.** It reads them with `FormData` on submit, so text typed before the JS loads is still what gets sent.
 - **Post bodies are a `Record<PostSlug, PostBlock[]>`.** A post in the index with no body, or a body with no post, is a type error instead of a broken page.
 - **Code in posts is plain files, highlighted at build time.** A post imports `src/data/snippets/*.java` with `?highlight`, and a small Vite plugin (`vite.config.ts`) runs Shiki on it. The browser gets colored HTML and never downloads a highlighter.
-- **The drawings opt out of forced colors.** Windows High Contrast would erase the route's line and dot (they're backgrounds), so the route and the diagrams set `forced-color-adjust: none` and draw in the user's system colors.
+- **The drawings opt out of forced colors.** Windows High Contrast would erase the route's line and dot (they're backgrounds), so the route and the load board diagram set `forced-color-adjust: none` and draw in the user's system colors.
 - **No router library.** Four pages don't need one. `src/routes.ts` turns a path into a typed route and `App.tsx` switches over it, so a new page that isn't rendered is a type error. `src/router.tsx` covers the rest: links that don't reload, Back and Forward, and a redirect. Dropping React Router took the gzipped main bundle from 69 KB to 57 KB.
 - **Every list says `role="list"`.** The reset turns off list markers, and Safari then stops announcing a list as a list without it.
 
@@ -98,7 +98,7 @@ Type checks the site and the Node files (`npm run typecheck`), then writes the b
 npm run lint
 ```
 
-Runs ESLint with the TypeScript, React hooks, and jsx-a11y rules, then checks the project diagrams (`scripts/check-diagrams.mjs`): each one fits a 320px phone, no label overlaps another label, a stop, or a line, and each label sits clearly nearer one line than any other, so it can't be read as the wrong line's.
+Runs ESLint with the TypeScript, React hooks, and jsx-a11y rules, then checks the diagrams (`scripts/check-diagrams.mjs`): each one fits a 320px phone, no label overlaps another label, a stop, or a line, and each label sits clearly nearer one line than any other, so it can't be read as the wrong line's.
 
 ```bash
 npm test

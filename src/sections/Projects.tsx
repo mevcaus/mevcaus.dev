@@ -1,7 +1,6 @@
 import { githubRepoUrl } from '../data/contact';
 import { GITHUB_PROFILE, PROJECTS } from '../data/projects';
 import type { Project } from '../data/projects';
-import Diagram from '../components/marks/Diagram';
 import LinkTo from '../components/LinkTo';
 import RepoLink from '../components/RepoLink';
 import InlineText from '../components/InlineText';
@@ -42,10 +41,6 @@ function ProjectEntry({ project }: { project: Project }) {
       <p className="log-text project-summary">
         <InlineText text={project.summary} />
       </p>
-
-      <div className="project-diagram">
-        <Diagram spec={project.diagram} />
-      </div>
 
       <ul className="project-decisions" role="list">
         {project.decisions.map((text) => (
