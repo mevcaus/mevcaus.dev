@@ -2108,3 +2108,12 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent): depth 7, copy 9, "ship"; it answers the engineer's question and stays inside Mev's facts. Noted: on phones the post's paragraph ends on "to load." (two words, fine).
 - Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; crops of the story in Work and the post at 1440 and 390 in both themes; full-page screenshots of /, /writing, and the Truckstop post at 1440 and 390 in both themes. Dash check clean.
 - Next: say what Truckstop is in the hero (Q25).
+
+## Cycle 269 · 2026-12-15 18:02 · the hero says what Truckstop makes
+
+- Item: backlog 1, a recruiter outside freight may not know Truckstop (Q25, answered Dec 15: "a freight marketplace for carriers and brokers" is right, but it also has factoring, a TMS, and other products, mostly SaaS). Commit `67b53af` on `loop`. GitHub's `check` passed on `9a9b2e0` (Cycle 268).
+- `hero.ts`: the lead is now "I'm a software engineering intern at Truckstop, which makes software for freight carriers and brokers. I have a BS in computer science from Boise State (December 2026)." (then the shared ask). True of the whole company without naming every product; the degree gets its own short sentence. Meta descriptions unchanged.
+- Measured the first screen: at 1440x900 the lead goes from 3 to 4 lines, the email button's bottom from 541 to 571px, and the route line still ends well above the fold (694px). At 390x844 the lead adds one line (27px) and the email and links stay above the fold. At 320x640 the action row was already below the fold (backlog item) and moves 27px further.
+- Review (fresh agent): 10-second 9, copy 8, "ship as is"; the "software ... software" repeat is mild and the alternatives were vaguer or used jargon ("SaaS").
+- Verified: lint, typecheck, build, unit tests (48) and smoke pass with no warnings, no console errors; first screens at 1440, 768, 390, and 320; full-page screenshots of / and /writing at 1440 and 390 in both themes. Dash check clean.
+- Next: the Truckstop post's new sections (the rollout order and learning on the job).

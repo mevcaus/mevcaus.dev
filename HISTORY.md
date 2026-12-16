@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 269 · Dec 15, 6:05 PM · `67b53af`
+
+The hero now says what Truckstop is: it makes software for freight carriers and brokers.
+
+[Open this version live](https://9c9bd5cc.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1805-67b53af/desktop.jpg" width="480" alt="Cycle 269 desktop, full page"> <img src="history/2026-12-15-1805-67b53af/mobile.jpg" width="195" alt="Cycle 269 mobile, top of page">
+
+
 ## Cycle 268 · Dec 15, 6:01 PM · `9a9b2e0`
 
 The load board story in Work and the Truckstop post now gives the baseline: the join added about 200 ms to a page that takes about 1,200 ms to load.
