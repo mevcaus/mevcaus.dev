@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 273 · Dec 15, 6:22 PM · `f3ea237`
+
+GoProxy now explains its concurrency choices (atomic counters, an RWMutex for each backend's alive flag) and says what Mev would change in its round robin.
+
+[Open this version live](https://a8607ecf.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1822-f3ea237/desktop.jpg" width="480" alt="Cycle 273 desktop, full page"> <img src="history/2026-12-15-1822-f3ea237/mobile.jpg" width="195" alt="Cycle 273 mobile, top of page">
+
+
 ## Cycle 272 · Dec 15, 6:18 PM · `6ee4d34`
 
 The support assistant's model bullet now gives Mev's reason: Sonnet 5 for its mix of cost and quality, with no need for the biggest context window.
