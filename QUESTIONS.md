@@ -22,6 +22,15 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 36. **Would you walk an engineer through encore's code? (optional)** encore's repo is private, so an engineer can't read it. A reviewer suggested the entry say something like "Private repo. Happy to walk you through the code." as a reason to email. Only if you'd actually do that.
    Answer:
 
+37. **The JavaDropbox post's December update (optional).** A reviewer in Cycle 299 said the post's title and all four code blocks argue for the filesystem-first design you've since dropped, and the "Update, December 2026" note is the last paragraph, so a reader finds the reversal only at the end. You approved that note at the end (question 24). Would you like it moved to the top of the post as a dated note (same words), so the post reads as "the first design and what replaced it", the way the Projects link already describes it? Or keep it where it is.
+   Answer:
+
+38. **The Truckstop post's "Database first" section (optional).** A reviewer in Cycle 299 said the post now repeats the home page except for three sentences under "Database first". In general terms only (no names): roughly how many databases got the new field, in what order did the changes go out, and what happened to Kafka messages already in flight when the event gained the field? Any one of these would make it a real section. Skip what's off limits.
+   Answer:
+
+39. **Which LLMs did the support assistant's test compare? (optional)** The bullet says "I tested other LLMs and picked Claude Sonnet 5 for its mix of cost and quality." A reviewer in Cycle 299 called it the weakest bullet on the page, because it names no other models and no test. If you remember which models you tried and how you compared them (for example the same set of past tickets), one line would make it concrete. If not, the loop can cut the bullet and let the scrub and refresh bullets carry the entry.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

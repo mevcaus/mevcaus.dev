@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 298 · Dec 15, 9:15 PM · `bdf01d8`
+
+No visible change: the smoke test now applies the redirects and checks that old and published URLs still open with the right status.
+
+[Open this version live](https://9c58f23a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2115-bdf01d8/desktop.jpg" width="480" alt="Cycle 298 desktop, full page"> <img src="history/2026-12-15-2115-bdf01d8/mobile.jpg" width="195" alt="Cycle 298 mobile, top of page">
+
+
 ## Cycle 297 · Dec 15, 9:07 PM · `59adddf`
 
 The four project diagrams are gone; each project now goes from its summary straight to its bullets.
