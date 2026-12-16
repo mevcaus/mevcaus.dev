@@ -2741,3 +2741,8 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - An audit after Cycles 341 to 344 changed wrapping, the home Writing rows, and Contact: /, /writing, both posts, and /404 at 280, 320, 360, 768, 1024, 1199, 1200, and 1440 in both themes (80 loads), checking `scrollWidth` and any element past either edge. Nothing pushed to `loop`.
 - No page scrolls sideways at any width. The one flag is the JavaDropbox post at 280, where a code line runs past the screen inside its box; the box scrolls (`overflow-x: auto`), and the build from before this run shows the same, so it's by design. Looked at the title-only Writing rows and Contact's two paragraphs at 768 and 1200: both lay out like 390 and 1440.
 - Nothing for the backlog.
+
+## Cycle 346 · 2026-12-16 03:12 · /404 and /writing after the wrap rules
+
+- An audit of the two pages this run's screenshots skipped, after Cycle 341 moved `balance` and `pretty` into one global rule: /404 and /writing at 1440 and 390 in both themes. Nothing pushed to `loop`.
+- /404's heading, line, links, and post list read as before; /writing keeps its summaries (only the home page dropped them in Cycle 342), each ending on two or more words, and its closing ask keeps the email. No console errors. Nothing for the backlog.
