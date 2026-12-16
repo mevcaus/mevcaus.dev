@@ -2727,3 +2727,11 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Review (fresh agent, on the one-paragraph version): 10-second 9, depth 8, taste 8, copy 8, craft 9, accessibility 8, performance 9, code 8, reach-out 8; better for the engineer, the same for the recruiter, no rule broken. Adopted: the split into two paragraphs, and a shorter comment (the history is in the commit). Not taken: "returned 403" for "failed with 403" (the entry says "failing with 403", so the ask echoes it).
 - Verified: lint, typecheck, build, unit tests (56) and smoke (with axe) pass with no warnings, no console errors; screenshots of / and /writing at 1440 and 390 in both themes, and Contact at 1440 and 390 in both themes. Dash check clean.
 - GitHub's `check` passed on `087a6c5` (Cycle 342).
+
+## Cycle 344 · 2026-12-16 03:08 · posts print each code block whole
+
+- Item: the print backlog item (from the Cycle 339 audit), done alone since no other print or post change was coming. Print only, so it counts as engineering (Cycles 341 to 343 were visible). Commit `e2541b0` on `loop`.
+- Skipped backlog 1 ("four designs" in the JavaDropbox write-up link) by its own test: "Write-up: the four designs I ruled out, the one I built, and what replaced it" can't fit one line at 390, and the current label keeps "its gaps". Removed from the backlog.
+- `WritingPost.css` print: `.post-code` gets `break-inside: avoid`, and a paragraph right before a code block (`.post-body > p:has(+ .post-code)`) gets `break-after: avoid`, so "The branching lives in one method:" moves to the next page with its block. The JavaDropbox post prints on 7 Letter pages (was 6, with `populateNodeMetadata` split across pages 4 and 5); every block is whole and next to its intro. The Truckstop post is still 2 pages, the home page 7.
+- No reviewer: no change on screen (the post at 1440 is pixel-identical to Cycle 341's). Lint, typecheck, build, unit tests (56) and smoke (with axe) pass with no warnings, no console errors; screenshots of /, /writing, and the JavaDropbox post for history. Dash check clean.
+- GitHub's `check` passed on `fffa5c0` (Cycle 343).

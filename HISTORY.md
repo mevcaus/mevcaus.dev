@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 344 · Dec 16, 3:08 AM · `e2541b0`
+
+Printing a post keeps each code block whole on one page, with the sentence that introduces it (screen unchanged).
+
+[Open this version live](https://60529c23.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0308-e2541b0/desktop.jpg" width="480" alt="Cycle 344 desktop, full page"> <img src="history/2026-12-16-0308-e2541b0/mobile.jpg" width="195" alt="Cycle 344 mobile, top of page">
+
+
 ## Cycle 343 · Dec 16, 3:04 AM · `fffa5c0`
 
 Contact's ask is its own paragraph and points at the JavaDropbox 403 bug instead of repeating the source of truth story.
