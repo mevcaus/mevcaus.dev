@@ -9,7 +9,7 @@ export type Month = `${number}-${number}`;
 
 /** A story in a job entry, with a drawing of it if it has one. */
 export interface JobStory extends LabeledParagraph {
-  /** Drawn between the heading and the paragraph. */
+  /** Drawn under the paragraph, once the story has set it up. */
   diagram?: DiagramSpec;
 }
 

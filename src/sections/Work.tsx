@@ -32,14 +32,14 @@ function LogText({
         ) : (
           <div key={paragraph.text} className="log-note">
             <h4>{paragraph.label}</h4>
+            <p>
+              <InlineText text={paragraph.text} />
+            </p>
             {paragraph.diagram && (
               <div className="log-note-diagram">
                 <Diagram spec={paragraph.diagram} />
               </div>
             )}
-            <p>
-              <InlineText text={paragraph.text} />
-            </p>
           </div>
         ),
       )}

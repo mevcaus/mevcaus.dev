@@ -8,14 +8,10 @@
   color: var(--text);
 }
 
-/* A story's drawing sits between its heading and its paragraph, with a
-   step more room than the heading's 4px gap, so the heading still reads
-   as the title of both. */
+/* A story's drawing sits under its text, so the reader knows what it
+   shows before seeing it. A step closer than the link below it, so it
+   reads as the story's figure. */
 .log-note-diagram {
-  margin-top: var(--space-12);
-}
-
-.log-note .log-note-diagram + p {
   margin-top: var(--space-12);
 }
 
