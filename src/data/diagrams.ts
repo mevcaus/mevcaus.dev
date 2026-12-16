@@ -62,12 +62,11 @@ export const JAVADROPBOX_DIAGRAM: DiagramSpec = {
 };
 
 // The routing note sits under the hub it describes, right-aligned with
-// GoProxy, on the same rows as the backends' labels.
+// GoProxy, on the same rows as the backends' labels. No description, since
+// the summary right before it says all of it.
 export const GOPROXY_DIAGRAM: DiagramSpec = {
   width: 288,
   height: 90,
-  description:
-    'A client sends requests to GoProxy, which spreads them across health checked backends by round robin or least connections.',
   lines: ['M6 48 H178', 'M138 16 V80', 'M138 16 H178', 'M138 80 H178'],
   stops: [
     { x: 6, y: 48 },
@@ -141,11 +140,13 @@ export const LOAD_BOARD_DIAGRAM: DiagramSpec = {
 // "Claude Sonnet 5" fits. The tickets label hangs under its line (the scrub
 // label is above it), so the question line sits 60px lower, far enough
 // that the label reads as the tickets line's and not the question's.
+// The description says only how a question is answered; the bullets after
+// it cover the scrub and the weekly refresh.
 export const SUPPORT_ASSISTANT_DIAGRAM: DiagramSpec = {
   width: 288,
   height: 176,
   description:
-    'Past tickets go through a regex scrub before the vector store. The 100 most popular KB articles join the store every week. A question goes to Claude Sonnet 5, which answers from the store.',
+    'A question goes to Claude Sonnet 5, which answers from the vector store.',
   lines: ['M6 26 H166 V66', 'M6 66 H166', 'M166 66 V166', 'M6 126 H166'],
   stops: [
     { x: 6, y: 26 },
