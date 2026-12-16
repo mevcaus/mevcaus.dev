@@ -1,4 +1,5 @@
 import { Link, usePathname } from '../router';
+import { matchRoute, routePath } from '../routes';
 import RouteGlyph from './marks/RouteGlyph';
 import ThemeToggle from './ThemeToggle';
 import { RESUME_URL } from '../data/contact';
@@ -37,12 +38,14 @@ const LINKS: readonly NavLink[] = [
   { label: 'Resume', href: RESUME_URL, wideOnly: true },
 ];
 
-function NavItem({ link, pathname }: { link: NavLink; pathname: string }) {
+// `path` is the page shown (routePath), not the raw URL, so /Writing marks
+// Writing current and a 404 marks nothing.
+function NavItem({ link, path }: { link: NavLink; path: string | null }) {
   if (link.href !== undefined) return <a href={link.href}>{link.label}</a>;
-  if (pathname === '/') return <a href={link.section}>{link.label}</a>;
+  if (path === '/') return <a href={link.section}>{link.label}</a>;
   if (link.page) {
     const current =
-      pathname === link.page ? 'page' : pathname.startsWith(`${link.page}/`) ? 'true' : undefined;
+      path === link.page ? 'page' : path?.startsWith(`${link.page}/`) ? 'true' : undefined;
     return (
       <Link to={link.page} aria-current={current}>
         {link.label}
@@ -53,8 +56,8 @@ function NavItem({ link, pathname }: { link: NavLink; pathname: string }) {
 }
 
 function SiteHeader() {
-  const pathname = usePathname();
-  const onHome = pathname === '/';
+  const path = routePath(matchRoute(usePathname()));
+  const onHome = path === '/';
 
   return (
     <header className="site-header">
@@ -81,7 +84,7 @@ function SiteHeader() {
           <ul role="list">
             {LINKS.map((link) => (
               <li key={link.label} className={link.wideOnly ? 'site-nav-wide' : undefined}>
-                <NavItem link={link} pathname={pathname} />
+                <NavItem link={link} path={path} />
               </li>
             ))}
           </ul>

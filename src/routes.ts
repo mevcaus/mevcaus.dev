@@ -35,6 +35,25 @@ export function matchRoute(pathname: string): Route {
   return { page: 'notFound' };
 }
 
+/**
+ * The path the app shows a route at, so /Writing/ is /writing. The 404 page
+ * has no path of its own, so it's null.
+ */
+export function routePath(route: Route): string | null {
+  switch (route.page) {
+    case 'home':
+      return '/';
+    case 'resume':
+      return '/resume';
+    case 'writing':
+      return '/writing';
+    case 'post':
+      return `/writing/${encodeURIComponent(route.slug)}`;
+    case 'notFound':
+      return null;
+  }
+}
+
 /** Percent-decodes a path or segment ("/caf%C3%A9" to "/café"), or returns
     it as is when it isn't valid encoding ("/%E0"). */
 export function safeDecode(path: string): string {

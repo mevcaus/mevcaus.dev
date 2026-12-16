@@ -1,6 +1,6 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { matchRoute, safeDecode } from './routes.ts';
+import { matchRoute, routePath, safeDecode } from './routes.ts';
 
 describe('matchRoute', () => {
   test('matches each page', () => {
@@ -39,5 +39,20 @@ describe('safeDecode', () => {
 
   test('keeps a path as is when it is not valid encoding', () => {
     assert.equal(safeDecode('/%E0%A4%A'), '/%E0%A4%A');
+  });
+});
+
+describe('routePath', () => {
+  test('gives each page its own path, whatever case or slash it came by', () => {
+    assert.equal(routePath(matchRoute('/')), '/');
+    assert.equal(routePath(matchRoute('/RESUME/')), '/resume');
+    assert.equal(routePath(matchRoute('/Writing')), '/writing');
+    assert.equal(routePath(matchRoute('/Writing/some-post/')), '/writing/some-post');
+    assert.equal(routePath(matchRoute('/writing/a%2Fb')), '/writing/a%2Fb');
+  });
+
+  test('gives the 404 page no path', () => {
+    assert.equal(routePath(matchRoute('/writing/a/b')), null);
+    assert.equal(routePath(matchRoute('/missing')), null);
   });
 });

@@ -383,6 +383,22 @@ try {
     await page.close();
   });
 
+  await test('the header marks Writing by the page shown, not the URL', async () => {
+    const page = await context.newPage();
+    /** @param {string} path */
+    const current = async (path) => {
+      await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
+      await waitForReact(page);
+      const nav = page.getByRole('navigation', { name: 'Main' });
+      return nav.getByRole('link', { name: 'Writing' }).getAttribute('aria-current');
+    };
+    const atList = await current('/Writing');
+    expect(atList === 'page', `at /Writing, aria-current is ${atList}`);
+    const atMissing = await current('/writing/a/b');
+    expect(atMissing === null, `at /writing/a/b (a 404), aria-current is ${atMissing}`);
+    await page.close();
+  });
+
   await test('an unknown post goes to /writing', async () => {
     const page = await context.newPage();
     const url = `${origin}/writing/smoke-test-missing`;
