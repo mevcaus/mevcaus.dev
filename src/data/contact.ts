@@ -18,13 +18,17 @@ export const PROFILE_LINKS = [
 ] as const;
 
 // What I'm looking for, built from one phrase so every place that asks
-// uses the same words. The meta descriptions in index.html, the link
-// preview (scripts/og-image.html), and README.md word it differently;
-// keep them in step. A no-break space keeps "early 2027" together, and
+// uses the same words. The meta tags in index.html, the link preview
+// (scripts/og-image.html), and README.md can't import it, so
+// contact.test.ts fails if one of them stops saying ROLE_PHRASE. A
+// no-break space keeps "early 2027" together, and
 // nothing longer, so a line can still break inside the phrase instead of
 // ending early.
 const ROLE = 'new grad backend or full-stack role starting early\u00a02027';
 const WHERE = 'anywhere in the US';
+
+/** The role and where, with no sentence around it. */
+export const ROLE_PHRASE = `${ROLE}, ${WHERE}`;
 
 /** The full sentence: Contact and the hiring ask under the post lists. */
 export const LOOKING_FOR = `I'm looking for a ${ROLE}, ${WHERE}.`;
