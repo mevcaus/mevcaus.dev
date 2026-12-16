@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 348 · Dec 16, 3:45 AM · `f032574`
+
+The hero now names my own backend stack (Java with Spring Boot and PostgreSQL, and Go) right above the backend role I ask for.
+
+[Open this version live](https://26924c4c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0345-f032574/desktop.jpg" width="480" alt="Cycle 348 desktop, full page"> <img src="history/2026-12-16-0345-f032574/mobile.jpg" width="195" alt="Cycle 348 mobile, top of page">
+
+
 ## Cycle 347 · Dec 16, 3:18 AM · `76c6991`
 
 The support assistant's summary says it's a RAG assistant over KB articles and 20,000+ ServiceNow tickets.

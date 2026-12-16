@@ -22,3 +22,6 @@ Ranked by impact on the goal in SITE_LOOP.md. The top unblocked item goes next. 
 18. **The Boise State entry is one sentence (waits on Mev, question 35).** From the Cycle 317 review: after Cycle 317 it's "I built the help desk's RAG support assistant on my own in about a month." and the link to Projects, the thinnest entry on the page for a 22-month job. When Mev says what the job is day to day, add one plain line. Don't reuse "About 20 users" (Projects has it).
 
 19. **Section stops and bullets share a mark on phones (low, from the Cycle 333 critique).** Under 1200px the hollow stop beside each section heading and the hollow bullets under JavaDropbox's summary are the same circle, so "Projects" can read as one more list item at 390. Mev's Dec 15 note keeps the stops, so not by dropping them; a different size or a filled bullet are options, if a later look agrees.
+
+20. **"C" in the Languages line (low, from the Cycle 348 critique).** Nothing on the page backs it (no project or job uses C). It came from Mev's own content on `main`, so only drop it if a later look agrees, or ask Mev.
+21. **Copy sits close to the email button at 1440 (low, from the Cycle 348 review).** Cycle 243 made Copy a text link right after the button so it reads as part of it. If a later look also finds the gap too tight, try 12px instead of the current gap, keeping the 44px tap area.
