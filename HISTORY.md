@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 386 · Dec 16, 10:54 AM · `a97c215`
+
+The ask at the end of each post, on /writing, and in Contact now also asks people who know a team that is hiring, not only those hiring.
+
+[Open this version live](https://7e58d7e5.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1054-a97c215/desktop.jpg" width="480" alt="Cycle 386 desktop, full page"> <img src="history/2026-12-16-1054-a97c215/mobile.jpg" width="195" alt="Cycle 386 mobile, top of page">
+
+
 ## Cycle 385 · Dec 16, 10:43 AM · `8aeabc7`
 
 The load board fork in the Truckstop post moves under its heading, so the decision comes before the story, and its caption says freight loads.
