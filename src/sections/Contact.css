@@ -25,6 +25,35 @@
   column-gap: var(--space-24);
 }
 
+/* On paper a link is only its words, so the resume and profiles print
+   one to a line with their addresses (the resume's href is relative, so
+   it gets the site's), and the form (which needs a screen) stays out. */
+@media print {
+  .contact-links {
+    flex-direction: column;
+  }
+
+  .contact-links .text-link {
+    display: inline;
+    min-height: 0;
+    text-decoration: none;
+  }
+
+  .contact-links a[href^='https://']::after {
+    content: ' ' attr(href);
+    color: var(--text-2);
+  }
+
+  .contact-links a[href='/resume.pdf']::after {
+    content: ' https://mevcaus.dev/resume.pdf';
+    color: var(--text-2);
+  }
+
+  .contact-form-row {
+    display: none;
+  }
+}
+
 /* Form, behind a summary drawn as an outline button. The button's
    inline-flex replaces the summary's list-item display, which hides the
    built-in marker; WebKit needs its own rule for that. A small chevron

@@ -95,11 +95,21 @@ ul, ol {
 }
 
 /* Print: no header or links back into the site, ink on white. The ask
-   stays, since it's the one place a printed post gives the email. */
+   stays, since it's the one place a printed post gives the email. Copy
+   and the theme toggle (the .js-only controls) do nothing on paper. */
 @media print {
   .site-header,
-  .post-links {
+  .post-links,
+  .js-only {
     display: none !important;
+  }
+
+  /* A heading at the foot of a page, with its content on the next. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
   }
 
   #root {

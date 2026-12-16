@@ -99,3 +99,11 @@
     margin-top: 0;
   }
 }
+
+/* Copy doesn't print (index.css), so on paper the email needs no track
+   for it, or Resume would sit a Copy's width further away. */
+@media print {
+  .hero-email {
+    display: block;
+  }
+}

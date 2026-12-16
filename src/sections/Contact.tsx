@@ -47,7 +47,7 @@ function Contact() {
         </ul>
       </div>
 
-      <div className="log-row">
+      <div className="log-row contact-form-row">
         <p className="log-meta">Or from this page</p>
         {/* Closed at first, so Contact ends on the email and links rather
             than three empty fields. Native, so it opens with JS off too. */}
