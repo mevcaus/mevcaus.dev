@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 368 · Dec 16, 7:17 AM · `1d7d763`
+
+The load board drawing grows with the reader's browser font size and shrinks back to fit phones; at the default size nothing changes.
+
+[Open this version live](https://7c7e2359.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0717-1d7d763/desktop.jpg" width="480" alt="Cycle 368 desktop, full page"> <img src="history/2026-12-16-0717-1d7d763/mobile.jpg" width="195" alt="Cycle 368 mobile, top of page">
+
+
 ## Cycle 367 · Dec 16, 7:12 AM · `d2b9b8b`
 
 Code in posts grows with the reader's browser font size from 768px wide, and its file name keeps pace; at the default size nothing changes.
