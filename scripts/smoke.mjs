@@ -642,6 +642,40 @@ try {
     await page.close();
   });
 
+  // "Read next" moves from one post to another without unmounting the post
+  // page, so useScrollStops has to check the new post's blocks too (its slug
+  // dependency). Rendered in the browser, Shiki's blocks arrive as stops.
+  await test('code blocks reached by "Read next" are stops only when they scroll', async () => {
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 390, height: 800 });
+    let checked = false;
+    for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
+      await page.goto(`${origin}${post}`, { waitUntil: 'networkidle' });
+      await waitForReact(page);
+      const next = page.locator('.post-links a', { hasText: /^Read next/ });
+      if ((await next.count()) === 0) continue;
+      const href = await next.getAttribute('href');
+      if (href === null) continue;
+      const title = await onlyH1(page);
+      await next.click();
+      await page.waitForURL(`${origin}${href}`);
+      await page.waitForFunction((old) => document.querySelector('h1')?.textContent?.trim() !== old, title, {
+        timeout: 2000,
+      });
+      if ((await page.locator('.post-code pre').count()) === 0) continue;
+      checked = true;
+      await page
+        .waitForFunction(() => document.querySelector('.post-code pre[tabindex="0"]') === null, null, { timeout: 2000 })
+        .catch(() => {});
+      const blocks = await page.locator('.post-code pre').evaluateAll((pres) =>
+        pres.map((pre) => ({ scrolls: pre.scrollWidth > pre.clientWidth, stop: pre.getAttribute('tabindex') === '0' }))
+      );
+      expect(blocks.every((b) => !b.scrolls && !b.stop), `${post} to ${href}: ${JSON.stringify(blocks)}`);
+    }
+    expect(checked, 'no "Read next" link leads to a post with code, so this check proves nothing');
+    await page.close();
+  });
+
   // The copy button says "Copied" for 2 seconds after the latest click, so
   // a second click doesn't flip it back while someone is still reading it.
   // Its status text changes on every copy, since a live region is only
