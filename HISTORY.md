@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 379 · Dec 16, 9:55 AM · `c0c2fd0`
+
+encore's rebuild note now gives the reason first (built for one Discord server), then the self-serve rebuild, then the deploys and backups still being added.
+
+[Open this version live](https://a20709de.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0955-c0c2fd0/desktop.jpg" width="480" alt="Cycle 379 desktop, full page"> <img src="history/2026-12-16-0955-c0c2fd0/mobile.jpg" width="195" alt="Cycle 379 mobile, top of page">
+
+
 ## Cycle 378 · Dec 16, 9:49 AM · `432d90e`
 
 The hero's Java and Go stacks now link to JavaDropbox and GoProxy, and a link to JavaDropbox no longer lands on the window's edge.
