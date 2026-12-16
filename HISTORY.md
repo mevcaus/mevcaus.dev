@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 317 · Dec 15, 11:59 PM · `6c29cf1`
+
+Contact's two ask-me-about topics are plain text instead of mail links, and the Boise State entry names the RAG assistant once and leaves the model to Projects.
+
+[Open this version live](https://03b76a01.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2359-6c29cf1/desktop.jpg" width="480" alt="Cycle 317 desktop, full page"> <img src="history/2026-12-15-2359-6c29cf1/mobile.jpg" width="195" alt="Cycle 317 mobile, top of page">
+
+
 ## Cycle 316 · Dec 15, 11:51 PM · `2059e17`
 
 The Truckstop entry in Work says every database got the phone field before anything sent it, and the post's summary now names what the post adds instead of repeating that.
