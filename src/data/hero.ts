@@ -6,5 +6,5 @@ export const HERO = {
   proof:
     "I shipped a feature to production end to end. It's a new phone field on customer accounts, from Salesforce through Kafka and GraphQL to the Angular screen. I didn't know .NET or Angular when I started. I learned both on the job.",
   aside:
-    "At Boise State's IT help desk, I also built a support assistant on my own. It answers questions from 20,000+ past tickets. About 20 coworkers use it.",
+    "At Boise State's IT help desk, I also built a support assistant by myself. It answers questions from 20,000+ past tickets, and about 20 coworkers use it.",
 } as const;
