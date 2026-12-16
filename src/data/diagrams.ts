@@ -86,11 +86,12 @@ export const GOPROXY_DIAGRAM: DiagramSpec = {
   ],
 };
 
+// Shopify listings in, Discord alerts out, the poller between them, and
+// its /health endpoint hanging below. No description, since the summary
+// before it and the bullets after it say all of it.
 export const ENCORE_DIAGRAM: DiagramSpec = {
   width: 280,
   height: 90,
-  description:
-    'A Go poller checks Shopify listings every 30 seconds with jitter and posts alerts to Discord. A /health endpoint sits beside the poller.',
   lines: ['M6 26 H234', 'M120 26 V76'],
   stops: [
     { x: 6, y: 26 },
