@@ -53,11 +53,11 @@ export const JOBS: Job[] = [
   },
   {
     org: 'Boise State University',
-    role: 'Zone Support Analyst',
+    role: 'Zone Support Analyst, IT Help Desk',
     start: '2025-02',
     end: '2026-12',
     paragraphs: [
-      "I built the help desk's RAG support assistant on my own in about a\u00a0month.",
+      "I built our RAG support assistant on my own in about a\u00a0month.",
     ],
     link: { href: '#support-assistant', label: 'How I built the support assistant' },
   },
