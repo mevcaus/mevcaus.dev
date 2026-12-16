@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 326 · Dec 16, 1:09 AM · `f7c5454`
+
+Work's Truckstop write-up link says what the post adds (the phone field's path through every system) instead of quoting its title.
+
+[Open this version live](https://6283d42c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0109-f7c5454/desktop.jpg" width="480" alt="Cycle 326 desktop, full page"> <img src="history/2026-12-16-0109-f7c5454/mobile.jpg" width="195" alt="Cycle 326 mobile, top of page">
+
+
 ## Cycle 325 · Dec 16, 1:05 AM · `dec8c61`
 
 Contact's Copy is the same small text link as the hero's, instead of an outline button.

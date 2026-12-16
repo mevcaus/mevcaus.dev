@@ -2595,3 +2595,18 @@ One entry per cycle, newest at the bottom. Times are Denver time.
 - Code: one helper, `writeUpLink(slug, covers)` in `postIndex.ts`, builds both links and takes the href from the typed slug, so the JavaDropbox link's hand-typed path is gone and a renamed post is a type error in both places. `experience.ts`'s local `writeUp` is gone. The prerendered pages differ from Cycle 325's only in that one label.
 - Review (fresh agent): 10-second 9, depth 7, taste 8, copy 8, craft 8, accessibility 8, performance 8, code 8.5, reach-out 8, no regression, no rule broken; one line at 390 in both themes. Not taken: its label "the phone field's eight stops, in order" (the Cycle 323 reviewer's idea too; Mev took "eight stops" off the home page); its top problem, that the Truckstop post adds little beyond Work, with fixes that need a Truckstop snippet (hard rule) or facts only Mev has (questions 38 and 43 already ask for the rollout order and what the SQL changed).
 - Verified: lint, typecheck, build, unit tests (53) and smoke pass with no warnings, no console errors; screenshots of / and /writing at 1440 and 390 in both themes, crops of the link at both widths in both themes. Dash check clean.
+
+## Cycle 327 · 2026-12-16 01:09 · accessibility audit with axe-core
+
+- Every visible item left was waiting on Mev or conditional, and today's critiques were all by eye, so this cycle ran axe-core 4.10 (installed in the sandbox's scratch folder, not the repo) on /, /writing, both posts, and an unknown path, at 1440 and 390 in both themes. Nothing pushed to `loop`.
+- Violations: none, on any page, width, or theme.
+- Incomplete: only color contrast axe couldn't compute: text beside the page rail's pseudo-element (in the tokens DIRECTION.md measured, 5.4:1 and up), the route and fork SVG labels, and highlighted code over the code block's pseudo-element. Measured the code myself from computed colors: every token passes AA, the lowest 4.74:1 in light (`catch`) and 5.24:1 in dark (comments).
+- Added to the backlog: run axe in the smoke test, so a later change can't add a violation unnoticed (engineering).
+- GitHub's `check` passed on `f7c5454` (Cycle 326).
+
+## Cycle 328 · 2026-12-16 01:10 · every text link built one way
+
+- Item: backlog 1 (from the Cycle 320 code read). Engineering only, the first since Cycle 324 (Mev's 1 in 4). Commit `3ddd1a2` on `loop`.
+- `LinkTo` (which read like the router's `Link`) is `components/TextLink.tsx`, and it takes `href` and children instead of a `SiteLink`, so a hand-written link reads like an `<a>`. It's now used by the post's closing links (4 hand-written anchors, mixing `<a>` and `Link`) and the 404 page's three, besides Work, Projects, and Writing. `data/route.ts` (the Truckstop post's stops) is `data/truckstopRoute.ts`, so it no longer reads like `routes.ts` (URL routing).
+- Left: four `className="text-link"` anchors to other sites, in the footer and the hero's and Contact's profile rows (backlog).
+- No reviewer: no visible change. Verified the prerendered HTML of /, /writing, both posts, and the 404 page is the same as before (asset hashes aside). Lint, typecheck, build, unit tests (53) and smoke pass with no warnings, no console errors; screenshots of / and /writing for history. Dash check clean.
