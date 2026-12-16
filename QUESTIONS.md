@@ -70,6 +70,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 52. **Ready-to-paste resume text? (optional)** Three critics (Cycles 353 and 365, and the Cycle 365 one ranked it first) said the resume PDF is the weakest thing a recruiter forwards: it has no Truckstop, says "Expected Dec 2026", lists the Boise State job as Present, calls encore "shop-watch" with a subscriber count, and its JavaDropbox bullet describes the filesystem-first design the site says you replaced. The loop can't touch the PDF. If you'd like, one cycle can write the resume's text from the facts you've given (Truckstop with the phone field and the load board decision, Zone Support Analyst through Dec. 2026, encore, JavaDropbox as it works now) into a file on `loop-state`, so updating the PDF takes you a few minutes of pasting. "Yes" or "no" is enough.
    Answer:
 
+53. **The JavaDropbox post's title (optional, your text).** A critic in Cycle 369, playing an engineering manager comparing five new grad sites, said "Two Sources of Truth, Zero Reconciliation" now names the design you replaced: the home Writing list shows only titles, and the post's own summary ends "Since December, the database decides." Its idea was a title like the Projects link's "The first design, its gaps, and what replaced it", keeping the old URL. It's your post (dated July 1), so the loop won't touch the title unless you say. Keep it, or retitle it (your wording or that one)?
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 369 · Dec 16, 8:00 AM · `65c77d3`
+
+Code in posts grows with a larger browser font size as far as its box allows, so it no longer stays 12 to 14px beside large text on phones and tablets.
+
+[Open this version live](https://0acf79f7.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0800-65c77d3/desktop.jpg" width="480" alt="Cycle 369 desktop, full page"> <img src="history/2026-12-16-0800-65c77d3/mobile.jpg" width="195" alt="Cycle 369 mobile, top of page">
+
+
 ## Cycle 368 · Dec 16, 7:17 AM · `1d7d763`
 
 The load board drawing grows with the reader's browser font size and shrinks back to fit phones; at the default size nothing changes.
