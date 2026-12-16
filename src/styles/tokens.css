@@ -28,18 +28,22 @@
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* Type steps in px, desktop first. Mobile values are below. */
-  --fs-name: 56px;
-  --fs-page: 36px;     /* a post's title */
-  --fs-section: 30px;  /* Work, Projects, Writing, Contact */
-  --fs-display: 24px;  /* the email address, under the Contact heading */
-  --fs-heading: 22px;  /* a heading inside a post */
-  --fs-lead: 20px;     /* the hero's first paragraph */
-  --fs-title: 18px;
-  --fs-body: 17px;
-  --fs-small: 15px;
-  --fs-label: 13px;
-  --fs-code: 14px;     /* code blocks in posts */
+  /* Type steps, desktop first. Mobile values are below. In rem, so text
+     follows the reader's default font size (the px is at the 16px
+     default). Spacing, the rail, and tap targets stay in px. */
+  --fs-name: 3.5rem;       /* 56px */
+  --fs-page: 2.25rem;      /* 36px, a post's title */
+  --fs-section: 1.875rem;  /* 30px, Work, Projects, Writing, Contact */
+  --fs-display: 1.5rem;    /* 24px, the email address under the Contact heading */
+  --fs-heading: 1.375rem;  /* 22px, a heading inside a post */
+  --fs-lead: 1.25rem;      /* 20px, the hero's first paragraph */
+  --fs-title: 1.125rem;    /* 18px */
+  --fs-body: 1.0625rem;    /* 17px */
+  --fs-small: 0.9375rem;   /* 15px */
+  --fs-label: 0.8125rem;   /* 13px */
+  /* Code stays in px: scripts/highlight.mjs picks where its lines wrap for
+     these sizes, and larger code would run past the box on phones. */
+  --fs-code: 14px;
 
   /* 4px base */
   --space-4: 4px;
@@ -86,15 +90,15 @@
 
 @media (max-width: 640px) {
   :root {
-    --fs-name: 40px;
-    --fs-page: 28px;
-    --fs-section: 24px;
-    --fs-display: 20px;
-    --fs-heading: 20px;
-    --fs-lead: 18px;
-    --fs-title: 17px;
-    --fs-body: 16px;
-    --fs-small: 14px;
+    --fs-name: 2.5rem;       /* 40px */
+    --fs-page: 1.75rem;      /* 28px */
+    --fs-section: 1.5rem;    /* 24px */
+    --fs-display: 1.25rem;   /* 20px */
+    --fs-heading: 1.25rem;   /* 20px */
+    --fs-lead: 1.125rem;     /* 18px */
+    --fs-title: 1.0625rem;   /* 17px */
+    --fs-body: 1rem;         /* 16px */
+    --fs-small: 0.875rem;    /* 14px */
     --fs-code: 13px;
     /* Too narrow for a section heading's stop to hang in, so rail.css
        keeps it inline at this same 640px breakpoint. */

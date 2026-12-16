@@ -62,6 +62,7 @@
    everyone sees the row, only someone who clicked sees that. */
 .hero-email {
   display: flex;
+  flex-wrap: wrap; /* Copy drops under the email with large text on a small phone */
   align-items: center;
   gap: var(--space-12);
 }

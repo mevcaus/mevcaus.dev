@@ -16,6 +16,9 @@
 .route {
   --dot: 9px;
   --arrow: 6px;
+  /* The stops' spacing and the fold widths below are planned around 13px
+     labels, so they stay in px even when the page's text is larger. */
+  --fs-label: 13px;
   position: relative;
   /* Stop centers sit half a stop in, so the circles line up with the text.
      Space above and below is up to the page that uses it. */

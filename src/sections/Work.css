@@ -37,6 +37,14 @@
   color: var(--text-2);
 }
 
+/* With large text on a narrow phone, the proof link is wider than the
+   line, so it wraps inside its box instead of running off screen. At the
+   default size it fits on one line. */
+.stack .meta-link {
+  white-space: normal;
+  max-width: calc(100% - 2ch);
+}
+
 @media (max-width: 860px) {
   .log-row > .stack,
   .stack-line {

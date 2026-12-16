@@ -4,10 +4,10 @@
 // taken dashed. The one diagram today is the load board fork, in the Work
 // entry and the Truckstop post. A diagram is at most 288px wide, so it
 // fits a 320px phone unscaled. Labels are 12px Plex Mono, one step under
-// --fs-label, because 7.2px a character is what lets the longest labels
-// fit that width. The coordinates below are planned around it, and
-// scripts/check-diagrams.mjs (part of npm run lint) checks that they fit
-// and don't overlap. Labels start at their x.
+// --fs-label's default 13px, because 7.2px a character is what lets the
+// longest labels fit that width. The coordinates below are planned around
+// it, and scripts/check-diagrams.mjs (part of npm run lint) checks that
+// they fit and don't overlap. Labels start at their x.
 
 export interface DiagramLabel {
   x: number;

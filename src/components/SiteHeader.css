@@ -87,8 +87,11 @@
   );
 }
 
-/* Small phones: the glyph, four links, and the toggle still fit on one line. */
-@media (max-width: 374px) {
+/* Small phones: the glyph, four links, and the toggle still fit on one line.
+   This breakpoint and the next are in em (374px and 319px at the default
+   16px), so they move out when the reader's text is larger and the row
+   needs more room. */
+@media (max-width: 23.375em) {
   .site-header-inner {
     gap: 0;
   }
@@ -111,7 +114,7 @@
 /* Under 320px (a folded phone is 280): the row needs about 305px, so the
    links take a second row under the glyph and the toggle instead of
    pushing the toggle off screen. */
-@media (max-width: 319px) {
+@media (max-width: 19.9375em) {
   .site-header-inner {
     flex-wrap: wrap;
   }
@@ -121,6 +124,11 @@
     order: 1;
     flex-basis: 100%;
     margin-left: calc(-1 * var(--space-4));
+  }
+
+  /* Large text on a folded phone: the links wrap too. */
+  .site-nav ul {
+    flex-wrap: wrap;
   }
 }
 
