@@ -836,6 +836,39 @@ try {
     await page.close();
   });
 
+  // Links on the home page to an entry (the hero's stacks, Work's link to
+  // the support assistant, the Stack row's tests) must leave its heading
+  // below the window's edge, not under it. A section's first row has no
+  // padding above it, so it relies on scroll-margin-top (log.css).
+  await test('home page links to an entry leave its heading in view', async () => {
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin, { waitUntil: 'networkidle' });
+    const hrefs = await page.evaluate(() =>
+      [...new Set([...document.querySelectorAll('main a[href^="#"]')].map((a) => a.getAttribute('href') ?? ''))].filter(
+        (href) => document.getElementById(href.slice(1))?.matches('.log-row'),
+      ),
+    );
+    expect(hrefs.includes('#javadropbox') && hrefs.includes('#goproxy'), `entry links found: ${hrefs.join(', ')}`);
+    for (const href of hrefs) {
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      await page.locator(`main a[href="${href}"]`).first().click();
+      // The page scrolls smoothly; wait until it has moved and stopped.
+      let still = 0;
+      let last = -1;
+      for (let tries = 0; still < 3 && tries < 40; tries++) {
+        await page.waitForTimeout(100);
+        const y = await page.evaluate(() => window.scrollY);
+        still = y > 0 && y === last ? still + 1 : 0;
+        last = y;
+      }
+      expect(still === 3, `${href}: still scrolling after 4s (scrollY ${last})`);
+      const top = await page.evaluate((id) => document.getElementById(id)?.querySelector('h3')?.getBoundingClientRect().top ?? null, href.slice(1));
+      expect(top !== null && top >= 16 && top < 120, `${href} leaves its heading at ${top}px`);
+    }
+    await page.close();
+  });
+
   // Code lines wrap only at the break points scripts/highlight.mjs picks,
   // and which ones count depends on the width (WritingPost.css), so check
   // that none runs past its box at any even width from 320 to 860px (wider
