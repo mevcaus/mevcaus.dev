@@ -6,6 +6,33 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 293 · Dec 15, 8:24 PM · `d10ab96`
+
+The hero's support assistant line says "by myself" instead of "on my own", in two sentences instead of three.
+
+[Open this version live](https://18ea332f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2024-d10ab96/desktop.jpg" width="480" alt="Cycle 293 desktop, full page"> <img src="history/2026-12-15-2024-d10ab96/mobile.jpg" width="195" alt="Cycle 293 mobile, top of page">
+
+
+## Cycle 291 · Dec 15, 8:15 PM · `a0fe085`
+
+The header now marks Writing as the current page at /Writing too, and marks nothing on a 404.
+
+[Open this version live](https://3ef1edd1.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2015-a0fe085/desktop.jpg" width="480" alt="Cycle 291 desktop, full page"> <img src="history/2026-12-15-2015-a0fe085/mobile.jpg" width="195" alt="Cycle 291 mobile, top of page">
+
+
+## Cycle 290 · Dec 15, 8:09 PM · `d6cd614`
+
+At an unknown path the 404 page now shows as soon as the HTML arrives, instead of a blank page until the JS loads.
+
+[Open this version live](https://4b0f7d3b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-2009-d6cd614/desktop.jpg" width="480" alt="Cycle 290 desktop, full page"> <img src="history/2026-12-15-2009-d6cd614/mobile.jpg" width="195" alt="Cycle 290 mobile, top of page">
+
+
 ## Cycle 289 · Dec 15, 7:57 PM · `66abf72`
 
 Unknown paths now get the 404 page with a real 404 status, instead of the home page's HTML with status 200.
