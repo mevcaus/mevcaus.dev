@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 366 · Dec 16, 7:02 AM · `d71f9ac`
+
+Every type size is in rem, so the site's text grows with the reader's browser font size setting; at the default size nothing changes.
+
+[Open this version live](https://13aa42be.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0702-d71f9ac/desktop.jpg" width="480" alt="Cycle 366 desktop, full page"> <img src="history/2026-12-16-0702-d71f9ac/mobile.jpg" width="195" alt="Cycle 366 mobile, top of page">
+
+
 ## Cycle 362 · Dec 16, 6:06 AM · `649ae7b`
 
 The load board drawing's top label sits about 12px above its first circle (it was about 6px), matching the gap in the Truckstop post's route.
