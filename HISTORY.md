@@ -6,6 +6,42 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 256 · Dec 15, 5:10 PM · `0165e78`
+
+Behavior only: copying the selected email address by hand puts plain text on the clipboard, not the button's HTML.
+
+[Open this version live](https://36f2b904.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1710-0165e78/desktop.jpg" width="480" alt="Cycle 256 desktop, full page"> <img src="history/2026-12-15-1710-0165e78/mobile.jpg" width="195" alt="Cycle 256 mobile, top of page">
+
+
+## Cycle 255 · Dec 15, 5:07 PM · `6586f92`
+
+Code only: every mailto link is built by one helper; the pages are unchanged.
+
+[Open this version live](https://a79d7350.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1707-6586f92/desktop.jpg" width="480" alt="Cycle 255 desktop, full page"> <img src="history/2026-12-15-1707-6586f92/mobile.jpg" width="195" alt="Cycle 255 mobile, top of page">
+
+
+## Cycle 254 · Dec 15, 5:05 PM · `709ebb4`
+
+When the clipboard refuses a copy, the email address is now selected so the keyboard can copy it, and the status says the address.
+
+[Open this version live](https://57656ddf.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1705-709ebb4/desktop.jpg" width="480" alt="Cycle 254 desktop, full page"> <img src="history/2026-12-15-1705-709ebb4/mobile.jpg" width="195" alt="Cycle 254 mobile, top of page">
+
+
+## Cycle 253 · Dec 15, 4:58 PM · `1889788`
+
+On wide screens the page rail's last stop, at Contact, is filled in the line's gray, so the line visibly ends there.
+
+[Open this version live](https://60761b43.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1658-1889788/desktop.jpg" width="480" alt="Cycle 253 desktop, full page"> <img src="history/2026-12-15-1658-1889788/mobile.jpg" width="195" alt="Cycle 253 mobile, top of page">
+
+
 ## Cycle 252 · Dec 15, 4:51 PM · `ebe9b92`
 
 The Truckstop post's load board section gets the same fork drawing as the home page, sized so its labels match the route figure's.
