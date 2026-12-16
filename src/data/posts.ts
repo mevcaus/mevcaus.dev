@@ -98,7 +98,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "Besides those two, I've fixed bugs in the Angular frontend and had about 5 merge requests merged.",
+        "Besides the field and the join, I've fixed bugs in the Angular frontend and had about 5 merge requests merged.",
     },
   ],
   'two-sources-of-truth-zero-reconciliation': [
