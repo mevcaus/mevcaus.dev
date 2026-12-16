@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 387 · Dec 16, 11:08 AM · `71a2aef`
+
+The ask at the end of each post and on /writing has a Copy button after the email, like the hero and Contact.
+
+[Open this version live](https://6daa2572.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1108-71a2aef/desktop.jpg" width="480" alt="Cycle 387 desktop, full page"> <img src="history/2026-12-16-1108-71a2aef/mobile.jpg" width="195" alt="Cycle 387 mobile, top of page">
+
+
 ## Cycle 386 · Dec 16, 10:54 AM · `a97c215`
 
 The ask at the end of each post, on /writing, and in Contact now also asks people who know a team that is hiring, not only those hiring.
