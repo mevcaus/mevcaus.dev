@@ -1,7 +1,6 @@
-/* Design tokens. Ink on paper with one accent. Every text color passes
-   WCAG AA on --bg in both themes (contrast noted next to each, light then
-   dark). Each color is one light-dark() pair, so the page follows the
-   system setting even with JS off; data-theme (the toggle) pins one side. */
+/* Every text color passes WCAG AA on --bg (contrast: light, dark). Each
+   color is a light-dark() pair, so the system setting applies without JS;
+   data-theme (the toggle) pins one side. */
 
 :root {
   color-scheme: light dark;
@@ -28,9 +27,8 @@
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* Type steps, desktop first. Mobile values are below. In rem, so text
-     follows the reader's default font size (the px is at the 16px
-     default). Spacing, the rail, and tap targets stay in px. */
+  /* Type in rem, so it follows the reader's default font size (px at the
+     16px default). Spacing, the rail, and tap targets stay in px. */
   --fs-name: 3.5rem;       /* 56px */
   --fs-page: 2.25rem;      /* 36px, a post's title */
   --fs-section: 1.875rem;  /* 30px, Work, Projects, Writing, Contact */
@@ -41,9 +39,8 @@
   --fs-body: 1.0625rem;    /* 17px */
   --fs-small: 0.9375rem;   /* 15px */
   --fs-label: 0.8125rem;   /* 13px */
-  /* Code: --fs-code-min at the default font size, where
-     scripts/highlight.mjs fits every line inside its box. With larger text
-     it grows toward --fs-code as far as its box allows (WritingPost.css). */
+  /* scripts/highlight.mjs fits every code line at --fs-code-min. Larger
+     text grows toward --fs-code while lines fit (WritingPost.css). */
   --fs-code: 0.875rem;     /* 14px */
   --fs-code-min: 14px;
 
@@ -62,28 +59,24 @@
   --gutter: 32px;
   --log-rail: 200px;  /* dates and labels beside each entry */
   --log-body: 680px;
-  /* A post's prose width: 34em, about 72 characters a line. Not 68ch:
-     ch is the width of "0", wider than Plex Sans's average letter, so
-     68ch (or the 680px column) gave about 85. In em, so it follows the
-     body size on phones. */
+  /* A post's prose width, about 72 characters a line. Not ch: "0" is
+     wider than Plex Sans's average letter, so 68ch gave about 85. In em,
+     so it follows the body size on phones. */
   --measure: 34em;
   --log-gap: var(--space-48); /* between the two columns */
   --log-indent: calc(var(--log-rail) + var(--log-gap)); /* to the body column */
   --section-gap: var(--space-96);
   --radius: 4px;
 
-  /* The route drawing: an open stop's diameter, and the stroke of the
-     route's line and every stop ring. The Truckstop post's route, the page
-     rail, and the project lists' stops share them so they read as one drawing.
-     (Diagrams are SVG, so Diagram.css draws the same 1.5 in
-     SVG units.) */
+  /* An open stop's diameter and the line and ring stroke, shared by the
+     Truckstop post's route, the page rail, and the list stops.
+     Diagram.css repeats the stroke as 1.5 SVG units. */
   --stop: 11px;
   --stroke: 1.5px;
   --ease: 120ms ease;
 
-  /* How much taller a .text-link's 44px target is than its line, on each
-     side. A block holding one pulls in by this so the gaps around the
-     text match the gaps around a paragraph. */
+  /* A .text-link's 44px target overhangs its line by this on each side;
+     blocks holding one pull in by it to keep paragraph spacing. */
   --link-pad: calc((44px - var(--fs-small) * 1.6) / 2);
 
   /* Hover for anything in --accent: a step toward --text keeps AA. */
@@ -103,8 +96,8 @@
     --fs-small: 0.875rem;    /* 14px */
     --fs-code: 0.8125rem;    /* 13px */
     --fs-code-min: 13px;
-    /* Too narrow for a section heading's stop to hang in, so rail.css
-       keeps it inline at this same 640px breakpoint. */
+    /* Too narrow for a heading's stop to hang in the gutter, so rail.css
+       moves it inline at this same breakpoint. */
     --gutter: 20px;
     --section-gap: var(--space-64);
   }
@@ -114,6 +107,6 @@
   :root {
     --gutter: 16px;
     --fs-code: 0.75rem;      /* 12px */
-    --fs-code-min: 12px;     /* at least 40 characters across at 320, so no code line runs past its box */
+    --fs-code-min: 12px;     /* 40 characters fit at 320, so no code line overflows its box */
   }
 }

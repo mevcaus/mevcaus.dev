@@ -1,9 +1,6 @@
-/* Wide screens: stops spread evenly along one horizontal line. Narrow
-   screens: the same list folds into two rows that turn at the right edge,
-   like a transit map. Either way the first stop sits on the text edge and
-   the line ends on the other. The dot moves from (x0, y0) through (xa, ya)
-   and (xb, yb) to (x1, y1), which each layout sets (on the fold, the two
-   ends of the turn), so resizing never restarts it. */
+/* One line on wide screens; two rows that turn at the right edge on
+   narrow ones. Each layout sets the dot's path, (x0, y0) through (xa, ya)
+   and (xb, yb) to (x1, y1), so resizing never restarts it. */
 
 /* The optional caption above the line. */
 .route-label {
@@ -16,12 +13,11 @@
 .route {
   --dot: 9px;
   --arrow: 6px;
-  /* The stops' spacing and the fold widths below are planned around 13px
-     labels, so they stay in px even when the page's text is larger. */
+  /* The spacing and fold widths below assume 13px labels, so labels
+     stay 13px here, not the token's rem. */
   --fs-label: 13px;
   position: relative;
-  /* Stop centers sit half a stop in, so the circles line up with the text.
-     Space above and below is up to the page that uses it. */
+  /* Stop centers sit half a stop in, so the circles line up with the text. */
   margin: 0 calc(var(--stop) / 2);
 }
 
@@ -84,12 +80,10 @@
   animation-play-state: running;
 }
 
-/* Ease in along the first leg, hold that top speed through the middle (the
-   turn, when folded), ease out along the last, so the speed never jumps.
-   An ease-in ends at about 1.72 times its leg's average speed. With legs
-   over 48.5% of the time, the middle must cover about 5% of the length:
-   47.5% to 52.5% on the straight line, and close to the turn's share of
-   the fold. Same feel as one ease-in-out. */
+/* Ease in, hold top speed through the middle (the turn, when folded), ease
+   out. An ease-in ends at about 1.72 times its leg's average speed, so with
+   each leg taking 48.5% of the time the middle covers about 5% of the
+   length (47.5% to 52.5% on one line, roughly the turn when folded). */
 @keyframes route-travel {
   0% {
     left: var(--dot-x0);
@@ -164,12 +158,11 @@
   }
 }
 
-/* Below this width the first two labels would touch, so the line folds.
-   Top row: labels above the line. Bottom row: labels below it. Each stop's
-   --x is how far across its row it sits, from 0 to 1, and its label moves
-   the same share of its own width to the left of the stop: the first
-   label starts at the text edge, the last ends at the other, and the ones
-   between keep at least 10px apart down to a 360px screen. */
+/* Below this width the first two labels would touch, so the line folds:
+   the top row's labels sit above it, the bottom row's below. Each stop's
+   --x (0 to 1) is where it sits in its row, and its label shifts left by
+   that share of its own width, so the end labels meet the text edges and
+   the rest keep 10px apart down to 360px. */
 @media (width <= 960px) {
   .route {
     --label-h: calc(var(--fs-label) * 1.2);
@@ -185,12 +178,9 @@
     --dot-yb: calc(100% - var(--to-line));
     --dot-x1: 0%;
     --dot-y1: var(--dot-yb);
-    /* As wide as a post's prose (--measure, in the body's em), so on a
-       tablet the right-hand stops line up with the text's right edge
-       instead of stopping at a phone's width. The box is a stop narrower
-       than the circles' outer edges (the margin above), so the cap leaves
-       that out. Below about 585px the column is narrower than this, so
-       there it's the full width. */
+    /* The prose width, so on a tablet the right-hand stops meet the text's
+       edge (--measure is em, so .route keeps the body's font size). Less a
+       stop, since the box sits half a stop inside each end. */
     max-width: calc(var(--measure) - var(--stop));
   }
 
@@ -209,10 +199,8 @@
     border-left: 0;
   }
 
-  /* A small chevron halfway down the turn, so the bottom row reads right
-     to left, the way the data goes. The turn is symmetric, so its middle is
-     the box's middle. The rotated V's ink sits low in its box, so -90%
-     lifts it until the ink, not the box, centers on the turn. */
+  /* A chevron halfway down the turn, so the bottom row reads right to
+     left. -90% centers the rotated V's ink, not its box, on the turn. */
   .route-stops::after {
     content: '';
     position: absolute;
@@ -225,12 +213,10 @@
     transform: translate(-50%, -90%) rotate(45deg);
   }
 
-  /* The same chevron pointing left, halfway along each leg of the bottom
-     row (--leg counts legs from the left), so the whole row reads right to
-     left, the way the data goes. Rotated, its ink sits about 1.6px left of
-     its 6px box's center (the corner reaches half the diagonal, 4.2px, the
-     arms only the stroke), so -23.5% instead of -50% centers the ink, not
-     the box, on the point. */
+  /* The same chevron pointing left, halfway along each bottom-row leg
+     (--leg counts from the left). Rotated, its ink sits about 1.6px left of
+     its 6px box's center (at a 1.5px stroke), so -23.5%, not -50%, centers
+     the ink. */
   .route-arrow {
     display: block;
     position: absolute;
@@ -265,9 +251,9 @@
   }
 }
 
-/* Narrower than that, "Salesforce" and "database" would touch. Each step
-   keeps them at least 10px apart: 12px labels down to 340px, 11px below
-   (at 12px a 320px screen leaves them under 5px apart). */
+/* Smaller labels keep "Salesforce" and "database" (data/truckstopRoute.ts)
+   at least 10px apart: 12px down to 340px, 11px below (12px leaves under
+   5px at 320). */
 @media (width < 360px) {
   .route {
     --fs-label: 12px;
@@ -295,10 +281,9 @@
   }
 }
 
-/* The same without JS (the prerendered home page), where nothing would
-   start the dot. No data-theme on the root means no JS ran, since the
-   inline script in index.html sets it before first paint. That also
-   catches JS blocked by an extension or a CSP, as in controls.css. */
+/* The same without JS, where nothing starts the dot. index.html's inline
+   script sets data-theme before first paint, so its absence means no JS
+   ran (as in controls.css). */
 :root:not([data-theme]) .route-dot {
   animation: none;
   left: var(--dot-x1);
@@ -311,10 +296,9 @@
   border-color: var(--accent);
 }
 
-/* Windows High Contrast and other forced color modes would erase the
-   line, the dot, and the last stop's fill (they are backgrounds, and the
-   fill is animated), so the route opts out and draws itself in the user's
-   system colors. Nothing outside it changes. */
+/* Forced colors would erase the line, the dot, and the last stop's fill
+   (all backgrounds; the fill animates), so the route draws itself in
+   system colors. */
 @media (forced-colors: active) {
   .route {
     --bg: Canvas;
