@@ -19,7 +19,8 @@ const FIGURE_SIZES =
 // crop's text would be larger than the body text.
 const NARROW_SCREEN = '(max-width: 519px)';
 
-// The left column names a public repo and links it.
+// Where the code lives: a public repo, linked, or a short note. It sits in
+// the left column on wide screens and under the name on phones.
 function Source({ source }: { source: Project['source'] }) {
   if ('note' in source) return <>{source.note}</>;
   return <RepoLink repo={source.repo} />;

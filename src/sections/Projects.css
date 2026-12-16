@@ -1,5 +1,6 @@
-/* Projects use the shared log layout (styles/log.css). This file adds the
-   decision list, the honest gap, the links, and the one figure. */
+/* Projects use the shared log layout (styles/log.css), which also styles
+   the "What I'd change" note. This file adds the summary, the diagram, the
+   decision list, the one figure, and the links. */
 
 .project-summary {
   color: var(--text);
