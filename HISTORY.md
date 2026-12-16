@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 349 · Dec 16, 3:55 AM · `2bd06bb`
+
+The Truckstop entry gives the database first rollout its own labeled story, with the full reason the order is safe.
+
+[Open this version live](https://5b7c536d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-0355-2bd06bb/desktop.jpg" width="480" alt="Cycle 349 desktop, full page"> <img src="history/2026-12-16-0355-2bd06bb/mobile.jpg" width="195" alt="Cycle 349 mobile, top of page">
+
+
 ## Cycle 348 · Dec 16, 3:45 AM · `f032574`
 
 The hero now names my own backend stack (Java with Spring Boot and PostgreSQL, and Go) right above the backend role I ask for.
