@@ -21,10 +21,10 @@ VIEWPORTS = {"desktop": (1440, 900), "mobile": (390, 844)}
 THEMES = ("dark", "light")
 
 
-class SpaHandler(http.server.SimpleHTTPRequestHandler):
+class PagesHandler(http.server.SimpleHTTPRequestHandler):
     # Like Cloudflare Pages: the file itself, then the path plus .html
-    # (prerendered pages like /writing), then 404.html with status 404
-    # (since Cycle 289; builds without a 404.html fall back to index.html).
+    # (prerendered pages like /writing), then 404.html with status 404.
+    # Older builds with no 404.html get index.html, as their catch-all did.
     def send_head(self):
         url = self.path.split("?", 1)[0].split("#", 1)[0]
         path = Path(self.translate_path(url))
@@ -47,13 +47,19 @@ class SpaHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+def own_404(msg, page):
+    # Chromium logs a page that answers 404 as a failed load. For an unknown
+    # path that's the expected answer, not an error; any other file's 404 is.
+    return "status of 404" in msg.text and msg.location.get("url") == page.url
+
+
 def main():
     build = Path(sys.argv[1]).resolve()
     out = Path(sys.argv[2]).resolve()
     paths = sys.argv[3:] or ["/", "/writing"]
     out.mkdir(parents=True, exist_ok=True)
 
-    handler = partial(SpaHandler, directory=str(build))
+    handler = partial(PagesHandler, directory=str(build))
     socketserver.TCPServer.allow_reuse_address = True
     server = socketserver.TCPServer(("127.0.0.1", 0), handler)
     port = server.server_address[1]
@@ -67,7 +73,7 @@ def main():
                 ctx = browser.new_context(viewport={"width": w, "height": h})
                 ctx.add_init_script(f"localStorage.setItem('theme', '{theme}')")
                 page = ctx.new_page()
-                page.on("console", lambda m: m.type == "error" and errors.append(m.text))
+                page.on("console", lambda m: m.type == "error" and not own_404(m, page) and errors.append(m.text))
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 for route in paths:
                     page.goto(f"http://127.0.0.1:{port}{route}", wait_until="networkidle")

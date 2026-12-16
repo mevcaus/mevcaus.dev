@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 289 · Dec 15, 7:57 PM · `66abf72`
+
+Unknown paths now get the 404 page with a real 404 status, instead of the home page's HTML with status 200.
+
+[Open this version live](https://f5b7c70a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-15-1957-66abf72/desktop.jpg" width="480" alt="Cycle 289 desktop, full page"> <img src="history/2026-12-15-1957-66abf72/mobile.jpg" width="195" alt="Cycle 289 mobile, top of page">
+
+
 ## Cycle 288 · Dec 15, 7:47 PM · `5f7fd97`
 
 The build now also writes a 404.html (kept out of search), ready for unknown paths to return a real 404 next; nothing changes on the live site yet.
