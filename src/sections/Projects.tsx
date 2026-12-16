@@ -26,7 +26,7 @@ function Source({ source }: { source: Project['source'] }) {
 }
 
 function ProjectEntry({ project }: { project: Project }) {
-  const { figure, next, source } = project;
+  const { figure, note, source } = project;
   const links = closingLinks(
     project.links,
     'repo' in source ? githubRepoUrl(source.repo) : null,
@@ -86,11 +86,11 @@ function ProjectEntry({ project }: { project: Project }) {
         </figure>
       )}
 
-      {next && (
+      {note && (
         <div className="log-note">
-          <h4>{next.label}</h4>
+          <h4>{note.label}</h4>
           <p>
-            <InlineText text={next.text} />
+            <InlineText text={note.text} />
           </p>
         </div>
       )}
