@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 382 · Dec 16, 10:11 AM · `9b82e3f`
+
+The Truckstop post opens on the feature so the route drawing is on a phone's first screen, the internship context follows the route, and the join paragraph no longer says fewer than 20 twice.
+
+[Open this version live](https://441613d6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-16-1011-9b82e3f/desktop.jpg" width="480" alt="Cycle 382 desktop, full page"> <img src="history/2026-12-16-1011-9b82e3f/mobile.jpg" width="195" alt="Cycle 382 mobile, top of page">
+
+
 ## Cycle 380 · Dec 16, 10:01 AM · `5a74475`
 
 No visible change: the home page's CSS comments are trimmed to the constraints a maintainer needs, and the built CSS is byte-identical.

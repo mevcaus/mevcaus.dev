@@ -73,6 +73,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 53. **The JavaDropbox post's title (optional, your text).** A critic in Cycle 369, playing an engineering manager comparing five new grad sites, said "Two Sources of Truth, Zero Reconciliation" now names the design you replaced: the home Writing list shows only titles, and the post's own summary ends "Since December, the database decides." Its idea was a title like the Projects link's "The first design, its gaps, and what replaced it", keeping the old URL. It's your post (dated July 1), so the loop won't touch the title unless you say. Keep it, or retitle it (your wording or that one)?
    Answer:
 
+54. **"Claude Code" in your Stack list, and which stops you changed (optional).** A critic in Cycle 378, playing a senior engineer prepping your phone screen, said "Claude Code" next to Git in the Stack list, a few lines from "700+ tests in JavaDropbox", made it wonder how much of the code and tests Claude wrote. It's from your own skills list on `main`, so the loop left it. Keep it, drop it, or say in one line how you use it? Separately, a critic in Cycle 382 said the Truckstop post never says which of the eight stops you wrote code at (the paragraph under the route describes the system, not your part). In general terms, which stops did you change (for example the consumer, the database change, the GraphQL query, the Angular view)?
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
