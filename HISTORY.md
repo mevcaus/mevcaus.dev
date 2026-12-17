@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 424 · Dec 17, 8:58 AM · `0eb27f3`
+
+No visible change: the prerender now uses React's web streams renderer, because React 18.3's Node renderer had slipped a NUL byte into the home page's HTML, and the build fails if one ever comes back.
+
+[Open this version live](https://f9a9038f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0858-0eb27f3/desktop.jpg" width="480" alt="Cycle 424 desktop, full page"> <img src="history/2026-12-17-0858-0eb27f3/mobile.jpg" width="195" alt="Cycle 424 mobile, top of page">
+
+
+## Cycle 423 · Dec 17, 8:49 AM · `de3f40d`
+
+The hero's Truckstop line leads with shipping to production and says Angular once, so the Resume, GitHub, and LinkedIn links fit on an iPhone's first screen, and the Truckstop post's summary names its scope instead of opening with a phone field.
+
+[Open this version live](https://e948befd.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0849-de3f40d/desktop.jpg" width="480" alt="Cycle 423 desktop, full page"> <img src="history/2026-12-17-0849-de3f40d/mobile.jpg" width="195" alt="Cycle 423 mobile, top of page">
+
+
 ## Cycle 422 · Dec 17, 8:10 AM · `a9b275c`
 
 The header's resume link says Resume (PDF) like every other one, and screen readers hear the Truckstop route's caption once.
