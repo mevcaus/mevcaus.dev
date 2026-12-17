@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 421 · Dec 17, 8:04 AM · `ab21b70`
+
+Smooth scrolling is gone, so Back, reload, and Tab jump straight to the right place instead of gliding down the page.
+
+[Open this version live](https://c8f789e9.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0804-ab21b70/desktop.jpg" width="480" alt="Cycle 421 desktop, full page"> <img src="history/2026-12-17-0804-ab21b70/mobile.jpg" width="195" alt="Cycle 421 mobile, top of page">
+
+
 ## Cycle 420 · Dec 17, 7:07 AM · `aaf4e8c`
 
 On phones a long string in the JavaDropbox post's code starts on its own line instead of splitting after the call before it, and the space before a code line's break no longer takes a column.
