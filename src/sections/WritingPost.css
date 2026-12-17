@@ -5,6 +5,13 @@
   max-width: var(--log-body);
 }
 
+/* The body's measure (34em at the body size), so the title, dek, and body
+   end at one edge. */
+.post-title,
+.post-dek {
+  max-width: calc(34 * var(--fs-body));
+}
+
 .post-title {
   font-size: var(--fs-page);
   font-weight: 600;
@@ -20,8 +27,6 @@
 }
 
 .post-dek {
-  /* The body's measure (34em at the body size), so both end at one edge. */
-  max-width: calc(34 * var(--fs-body));
   margin-top: var(--space-12);
   font-size: var(--fs-lead);
   line-height: 1.5;

@@ -86,8 +86,9 @@
   color: var(--text-2);
 }
 
-/* A paragraph under a small heading: a project's "What I'd change", or a
-   story in a job entry (in ink, Work.css). */
+/* A paragraph under a small heading: a job's story, or a project's "What
+   I'd change". Both read in ink, like the lead or summary above them, so
+   an entry reads claim, detail, then the tradeoff. */
 .log-note {
   margin-top: var(--space-24);
 }
@@ -99,7 +100,7 @@
 
 .log-note p {
   margin-top: var(--space-4);
-  color: var(--text-2);
+  color: var(--text);
 }
 
 .log-meta + .log-text {

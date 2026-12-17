@@ -13,9 +13,8 @@ function MonthTime({ value }: { value: Month }) {
 
 // A fragment, not a wrapper: each paragraph is its own item in the row's
 // grid. A labeled one is a story from the job, under a small heading like
-// a project's "What I'd change", and its text reads in ink, since it's the
-// entry's proof. With `lead`, the first paragraph reads in ink, like a
-// project's summary.
+// a project's "What I'd change" (log.css). With `lead`, the first paragraph
+// reads in ink, like a project's summary.
 function LogText({
   paragraphs,
   lead = false,
@@ -31,7 +30,7 @@ function LogText({
             <InlineText text={paragraph} />
           </p>
         ) : (
-          <div key={paragraph.text} className="log-note job-story">
+          <div key={paragraph.text} className="log-note">
             <h4>{paragraph.label}</h4>
             <p>
               <InlineText text={paragraph.text} />

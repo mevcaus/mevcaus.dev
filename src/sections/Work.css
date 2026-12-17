@@ -1,7 +1,7 @@
-/* Additions to the log layout (styles/log.css). A job's lead and its
-   story read in ink, like a project's summary; the rest stays muted. */
-.log-lead,
-.log-note.job-story p {
+/* Additions to the log layout (styles/log.css). A job's lead reads in
+   ink, like a project's summary and every note; the paragraphs between
+   stay muted. */
+.log-lead {
   color: var(--text);
 }
 
