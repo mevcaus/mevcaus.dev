@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 410 · Dec 17, 3:57 AM · `6b00626`
+
+Names like Boise State, Spring Boot, and Hack Reactor no longer split across two lines, including the hero's first screen at 1440 and the Education line on phones.
+
+[Open this version live](https://f3842ad3.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0357-6b00626/desktop.jpg" width="480" alt="Cycle 410 desktop, full page"> <img src="history/2026-12-17-0357-6b00626/mobile.jpg" width="195" alt="Cycle 410 mobile, top of page">
+
+
 ## Cycle 409 · Dec 17, 3:41 AM · `d68518a`
 
 The README lists what lint, the unit tests, and the smoke test check, as short grouped lists instead of one long paragraph each; the site itself is unchanged.

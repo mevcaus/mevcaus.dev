@@ -88,6 +88,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 58. **How you know about 20 coworkers use the support assistant (optional).** Work says "About 20 coworkers use it." and its Projects entry says it has no usage metrics, so you can't tell which answers helped. A reviewer in Cycle 398 expects an engineer to ask how you know the 20 (for example, that's how many have access, or a team count, or you asked around). If you say where it comes from, the loop can make the Work line exact (for example "About 20 coworkers have access."). If it's fine as is, nothing changes.
    Answer:
 
+59. **What "other personal info" covers in the ticket scrub (optional).** The support assistant's first bullet says your script uses regex "to strip phone numbers, emails, and other personal info" from every ticket, and the check after it says you searched for "leftover addresses and phone numbers". A critic in Cycle 410, playing a senior backend engineer, expects the first question to be whether names were caught, since regex can't reliably find names. If you say what else the script strips (names, student IDs, IP addresses, something else), the loop can name it. If names weren't scrubbed, the loop can cut "and other personal info" so the line claims only what it did. If it's fine as is, nothing changes.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
