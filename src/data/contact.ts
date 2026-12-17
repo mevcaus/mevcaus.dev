@@ -20,12 +20,11 @@ export const PROFILE_LINKS = [
 // What I'm looking for, built from one phrase so every place that asks
 // uses the same words. The meta tags in index.html, the link preview
 // (scripts/og-image.html), and README.md can't import it, so
-// contact.test.ts fails if one of them stops saying ROLE_PHRASE. A
-// no-break space keeps "early 2027" together, and
-// nothing longer, so a line can still break inside the phrase instead of
-// ending early.
+// contact.test.ts fails if one of them stops saying ROLE_PHRASE. No-break
+// spaces keep "early 2027" and "the US" together, and nothing longer, so
+// a line can still break inside the phrase instead of ending early.
 const ROLE = 'new grad backend or full-stack role starting early\u00a02027';
-const WHERE = 'anywhere in the US';
+const WHERE = 'anywhere in the\u00a0US';
 
 /** The role and where, with no sentence around it. */
 export const ROLE_PHRASE = `${ROLE}, ${WHERE}`;

@@ -126,7 +126,7 @@ export const PROJECTS: Project[] = [
     summary: 'A RAG assistant that answers help desk questions from KB articles and past ServiceNow tickets.',
     decisions: [
       'I exported the tickets and wrote a Python script that uses regex to strip phone numbers, emails, and other personal info from every ticket before it goes into the vector store. To check it, I searched the scrubbed tickets for leftover addresses and phone numbers.',
-      'I tested other LLMs and picked Claude Sonnet\u00a05 for its mix of cost and quality. The assistant didn\'t need the biggest context window, because the whole KB is chunked for retrieval.',
+      'I tested other LLMs and picked Claude\u00a0Sonnet\u00a05 for its mix of cost and quality. The assistant didn\'t need the biggest context window, because the whole KB is chunked for retrieval.',
       'I automated a weekly refresh: a ServiceNow scheduled job pulls the 100 most popular KB articles and updates the vector store through a REST API.',
     ],
     note: {

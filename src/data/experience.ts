@@ -71,12 +71,12 @@ export interface Degree {
 
 export const EDUCATION: Degree = {
   degree: 'BS in Computer Science',
-  school: 'Boise State University',
+  school: 'Boise\u00a0State\u00a0University',
   gpa: '3.79\u00a0major\u00a0GPA',
   end: '2026-12',
   paragraphs: [
     "Dean's List with Highest Honors four straight terms, Fall\u00a02024 to Spring\u00a02026.",
-    "I started in economics, where a mentor got me into coding. I taught myself, went through Hack Reactor, and then made computer science my major. I'm a first-generation college student.",
+    "I started in economics, where a mentor got me into coding. I taught myself, went through Hack\u00a0Reactor, and then made computer science my major. I'm a first-generation college student.",
   ],
 };
 
