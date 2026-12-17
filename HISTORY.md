@@ -6,6 +6,42 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 430 · Dec 17, 10:16 AM · `442e0b8`
+
+Nothing changes on the page; the smoke test now fails if a post's title runs past its dek.
+
+[Open this version live](https://68e5a12b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-1016-442e0b8/desktop.jpg" width="480" alt="Cycle 430 desktop, full page"> <img src="history/2026-12-17-1016-442e0b8/mobile.jpg" width="195" alt="Cycle 430 mobile, top of page">
+
+
+## Cycle 429 · Dec 17, 10:08 AM · `3c5c0c4`
+
+All prose on the home page reads in ink, including the project decision bullets, and gray is kept for labels like roles, dates, the rail, and stack lines.
+
+[Open this version live](https://a9c550b5.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-1008-3c5c0c4/desktop.jpg" width="480" alt="Cycle 429 desktop, full page"> <img src="history/2026-12-17-1008-3c5c0c4/mobile.jpg" width="195" alt="Cycle 429 mobile, top of page">
+
+
+## Cycle 428 · Dec 17, 10:01 AM · `713f101`
+
+Every labeled note in Work and Projects reads in ink, and post titles wrap at the dek's edge on desktop instead of running past it.
+
+[Open this version live](https://71780b05.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-1001-713f101/desktop.jpg" width="480" alt="Cycle 428 desktop, full page"> <img src="history/2026-12-17-1001-713f101/mobile.jpg" width="195" alt="Cycle 428 mobile, top of page">
+
+
+## Cycle 427 · Dec 17, 9:49 AM · `f387ec0`
+
+The Truckstop post opens with the internship and shipping to production, and each post ends with a More about me link to the home page.
+
+[Open this version live](https://cd9b08e6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0949-f387ec0/desktop.jpg" width="480" alt="Cycle 427 desktop, full page"> <img src="history/2026-12-17-0949-f387ec0/mobile.jpg" width="195" alt="Cycle 427 mobile, top of page">
+
+
 ## Cycle 426 · Dec 17, 9:08 AM · `278c1ac`
 
 The Truckstop post opens by saying the feature adds a phone field that passes through eight stops, instead of calling it one field.
