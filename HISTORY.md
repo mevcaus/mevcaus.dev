@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 411 · Dec 17, 4:56 AM · `3dfc6a9`
+
+The home page's footer keeps only Source on GitHub, since Contact right above it already links the resume and LinkedIn.
+
+[Open this version live](https://8cc8b79c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0456-3dfc6a9/desktop.jpg" width="480" alt="Cycle 411 desktop, full page"> <img src="history/2026-12-17-0456-3dfc6a9/mobile.jpg" width="195" alt="Cycle 411 mobile, top of page">
+
+
 ## Cycle 410 · Dec 17, 3:57 AM · `6b00626`
 
 Names like Boise State, Spring Boot, and Hack Reactor no longer split across two lines, including the hero's first screen at 1440 and the Education line on phones.

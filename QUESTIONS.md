@@ -91,6 +91,12 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 59. **What "other personal info" covers in the ticket scrub (optional).** The support assistant's first bullet says your script uses regex "to strip phone numbers, emails, and other personal info" from every ticket, and the check after it says you searched for "leftover addresses and phone numbers". A critic in Cycle 410, playing a senior backend engineer, expects the first question to be whether names were caught, since regex can't reliably find names. If you say what else the script strips (names, student IDs, IP addresses, something else), the loop can name it. If names weren't scrubbed, the loop can cut "and other personal info" so the line claims only what it did. If it's fine as is, nothing changes.
    Answer:
 
+60. **"Source on GitHub" opens the October site (optional).** A critic in Cycle 411, playing a hiring manager, clicked the footer's "Source on GitHub" and landed on `main`, which is still the October site: its README mentions a hamburger menu, scroll animations, and "Leverages", none of which the new site has. Nothing changes until you merge `loop` into `main`. If you'd rather the link open the `loop` branch until then, say so and the loop will point it there (and point it back once you've merged). The same critic suggested a squash merge so the history reads as one change, but that's your call.
+   Answer:
+
+61. **One opening sentence for your JavaDropbox post's update (optional).** The same critic, playing a senior engineer, said the post's body calls a database-only design one that "breaks immediately", and the December update then makes the database decide what exists, with no line connecting the two, so it reads as a reversal nobody explained. One sentence at the top of the update in your words would close it, for example that this is the database-only option the post ruled out, and the admin import is now the answer to files copied onto the disk. It's your post, so the loop won't add it unless you write or approve the sentence.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
