@@ -62,7 +62,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "I'm a software engineering intern at Truckstop. I shipped a feature to production end to end. It adds a phone field to customer accounts. That field passes through eight stops before anyone sees it on screen. It was a full lifecycle thing.",
+        "I'm a software engineering intern at Truckstop. I shipped a feature to production end to end: a phone field on customer accounts. It passes through eight stops before anyone sees it on screen.",
     },
     {
       type: 'route',
@@ -72,7 +72,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        'The field starts in Salesforce. From there it gets copied into the company database. A producer publishes a Kafka event, and a consumer reads that event and saves it to the database. On the other end, the Angular frontend reads the field through GraphQL queries. I updated the SQL too. The whole feature took about 6\u00a0weeks from when it was introduced to done.',
+        'The field starts in Salesforce. From there it gets copied into the company database. A producer publishes a Kafka event, and a consumer reads that event and saves it to the database. On the other end, the Angular frontend reads the field through GraphQL queries. I updated the SQL too. The whole feature took about 6\u00a0weeks, start to finish.',
     },
     {
       type: 'heading',

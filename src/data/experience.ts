@@ -25,7 +25,7 @@ export const JOBS: Job[] = [
     start: '2026-11',
     end: null,
     paragraphs: [
-      "I shipped a new phone field on customer accounts to production. It took about 6\u00a0weeks from when it was introduced to done. I've also fixed bugs in the Angular frontend and had about 5\u00a0merge requests merged.",
+      "I shipped a new phone field on customer accounts to production. It took about 6\u00a0weeks, start to finish. I've also fixed bugs in the Angular frontend.",
       {
         // A story here has the same heading as its section in the post
         // (scripts/smoke.mjs checks). Only the decision is told twice; the
