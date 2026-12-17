@@ -53,7 +53,7 @@ function ProjectEntry({ project }: { project: Project }) {
         </p>
         <p className="project-proof">{project.proof}</p>
       </div>
-      <p className="log-text project-summary">
+      <p className="log-text">
         <InlineText text={project.summary} />
       </p>
 

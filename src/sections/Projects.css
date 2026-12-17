@@ -6,13 +6,8 @@
   color: var(--text-2);
 }
 
-.project-summary {
-  color: var(--text);
-}
-
 .project-decisions {
   margin-top: var(--space-24);
-  color: var(--text-2);
 }
 
 .project-decisions li {

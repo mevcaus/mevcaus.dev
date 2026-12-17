@@ -30,7 +30,7 @@ function PostRow({ post, heading: Heading, showDescription = true }: PostRowProp
           </>
         )}
       </p>
-      {showDescription && <p className="log-text">{post.description}</p>}
+      {showDescription && <p className="log-text log-dek">{post.description}</p>}
     </article>
   );
 }

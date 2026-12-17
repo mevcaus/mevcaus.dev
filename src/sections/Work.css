@@ -1,9 +1,4 @@
-/* Additions to the log layout (styles/log.css). A job's lead reads in
-   ink, like a project's summary and every note; the paragraphs between
-   stay muted. */
-.log-lead {
-  color: var(--text);
-}
+/* Additions to the log layout (styles/log.css). */
 
 .log-row > .stack {
   grid-column: 1 / -1;
