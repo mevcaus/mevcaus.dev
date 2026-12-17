@@ -87,7 +87,7 @@
 }
 
 /* A paragraph under a small heading: a project's "What I'd change", or a
-   story in a job entry. */
+   story in a job entry (in ink, Work.css). */
 .log-note {
   margin-top: var(--space-24);
 }
