@@ -62,7 +62,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "The feature I shipped end to end was one new field: a phone number on customer accounts. It's one field, but it passes through eight stops before anyone sees it on screen. It was a full lifecycle thing.",
+        "The feature I shipped end to end adds a phone field to customer accounts. That field passes through eight stops before anyone sees it on screen. It was a full lifecycle thing.",
     },
     {
       type: 'route',
