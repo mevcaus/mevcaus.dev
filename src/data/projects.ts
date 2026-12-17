@@ -110,7 +110,7 @@ export const PROJECTS: Project[] = [
     summary:
       "A Layer 7 HTTP load balancer written with only Go's standard library. It routes with round robin or least connections and runs active health checks on the backends.",
     decisions: [
-      "I made the round robin index and the connection counts `sync/atomic` counters, since a mutex would be overkill for one counter. Each backend's alive flag sits behind a `sync.RWMutex`. The health checker writes it rarely and every request reads it, so reads don't block each other.",
+      "I used `sync/atomic` for the round robin index and each backend's connection count, since a mutex would be overkill for a single counter. Each backend's alive flag sits behind a `sync.RWMutex`. The health checker writes it rarely and every request reads it, so reads don't block each other.",
       'The tests run under `go test -race`, and one hits the counters from 1,000 goroutines and checks the exact totals.',
     ],
     note: {
@@ -129,7 +129,7 @@ export const PROJECTS: Project[] = [
     summary: 'A RAG assistant that answers help desk questions from KB articles and past ServiceNow tickets.',
     decisions: [
       'I exported the tickets and wrote a Python script that uses regex to strip phone numbers, emails, and other personal info from every ticket before it goes into the vector store. To check it, I searched the scrubbed tickets for leftover addresses and phone numbers.',
-      'I tested other LLMs and picked Claude\u00a0Sonnet\u00a05 for its mix of cost and quality. The assistant didn\'t need the biggest context window, because the whole KB is chunked for retrieval.',
+      'I tested other LLMs and picked Claude Sonnet\u00a05 for its mix of cost and quality. The assistant didn\'t need the biggest context window, because the whole KB is chunked for retrieval.',
       'I automated a weekly refresh: a ServiceNow scheduled job pulls the 100 most popular KB articles and updates the vector store through a REST API.',
     ],
     note: {
