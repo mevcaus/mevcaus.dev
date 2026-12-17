@@ -97,70 +97,17 @@ Type checks the site and the Node files (`npm run typecheck`), then writes the b
 
 ## Checks
 
-Three checks: lint, unit tests, and a browser smoke test. GitHub Actions runs all three, plus the build, on every push and pull request (`.github/workflows/check.yml`).
+Three checks. GitHub Actions runs them, plus the build, on every push and pull request (`.github/workflows/check.yml`).
 
-### Lint
-
-```bash
-npm run lint
-```
-
-Runs ESLint with the TypeScript, React hooks, and jsx-a11y rules, then checks each diagram (`scripts/check-diagrams.mjs`):
-
-- **Size**: it fits a 320px phone, with every label and stop inside the drawing.
-- **Labels**: no label overlaps another label, a stop, or a line.
-- **Lines**: each label sits clearly nearer its own line than any other, so it can't be read as the wrong line's.
-
-### Unit tests
-
-```bash
-npm test
-```
-
-Runs `src/**/*.test.ts` on Node's built-in test runner. Node 22.18 and later run TypeScript directly, so the tests need no extra packages or build step. They cover:
-
-- **Routes**: the path matcher in `src/routes.ts` (each page, trailing slashes, bad slug encoding, unknown paths).
-- **Dates**: every format the site prints, and malformed dates and days that don't exist (Feb. 29, 2026 must throw).
-- **Role text**: the `index.html` meta tags and JSON-LD, the link preview, and this README each contain the role phrase from `src/data/contact.ts`, since none of them can import it.
-- **Link previews**: each post's card PNG carries its title and lead in its text chunks, so a retitled post fails until its card is redrawn.
-- **Helpers in `src/utils/`**: keeping hyphenated words on one line, the links that close a project entry, naming code blocks for screen readers, joining stack lists, and telling the site's pages from files and other sites.
-
-### Smoke test
-
-```bash
-npm run build && npm run smoke
-```
-
-Serves `build/` and drives it in Chromium with Playwright (`scripts/smoke.mjs`). Like Cloudflare Pages, the test server answers an exact-path rule in `_redirects` first, then tries the file, the path plus `.html`, and a folder's `index.html`, and otherwise sends `404.html` with status 404. The first run needs `npx playwright install chromium`. It isn't part of the build, so Cloudflare never needs a browser. Among its checks:
-
-- **Rendering**:
-  - Every prerendered page renders with its CSS when JS is off, and hydrates in light and dark with no console errors, the same h1 and title, and no stylesheet that only JS adds.
-  - The theme toggle is named for the right theme before the JS runs, and still works with site storage blocked.
-  - An unknown path answers 404 and shows the 404 page with the path and its own title, and the JS keeps that HTML instead of drawing it again.
-- **Navigation**:
-  - Links inside the site open pages without a reload, with focus on the new page's h1.
-  - Back returns to the same scroll position in one jump, with focus on the link the reader left from.
-  - A post's Contact link lands on the home page's Contact heading, with the home title back.
-  - Every redirect lands on a built file, and old and published URLs (the resume, both posts, the Truckstop post's old address) still open.
-  - Every page links the resume and LinkedIn once below the hero (the home page's footer leaves them to Contact), also after a link or Back.
-- **Accessibility**:
-  - axe-core finds no violations on any prerendered page at 1440 and 390 wide, in light and dark.
-  - Every list says `role="list"` (see Decisions).
-  - Small links have 44px tap areas, and code blocks are tab stops only when they scroll.
-- **Layout**:
-  - No page scrolls sideways from 280 to 430px wide at 16 to 24px default text.
-  - Code lines fit their box from 320px up.
-  - The page rail draws on the home page and not on `/writing`.
-- **Contact**:
-  - The copy button copies the address, a second click restarts its "Copied" timer, and a failed copy selects the address.
-  - Text typed into the form before the JS loads is what gets sent (Formspree is stubbed).
-- **Sharing**: every page names a 1200x630 link preview the build serves.
+- **Lint** (`npm run lint`): ESLint with the TypeScript, React hooks, and jsx-a11y rules. Then `scripts/check-diagrams.mjs` checks that each diagram fits a 320px phone and that no label overlaps another label, a stop, or a line.
+- **Unit tests** (`npm test`): `src/**/*.test.ts` on Node's built-in test runner, which runs TypeScript directly, so there's no build step. They cover the route matcher, every date format the site prints, the helpers in `src/utils/`, and that the meta tags, link previews, and this README carry the same role text as `src/data/contact.ts`.
+- **Smoke test** (`npm run build && npm run smoke`): serves `build/` the way Cloudflare Pages does (redirects first, then the file or the path plus `.html`, else `404.html` with status 404) and drives it in Chromium with Playwright (`scripts/smoke.mjs`; the first run needs `npx playwright install chromium`). Every page must render with JS off and hydrate in both themes with no console errors. Links, Back, and redirects must land where they should, with focus in the right place. axe-core must find nothing at 1440 and 390 wide, no page may scroll sideways from 280 to 430px, and text typed into the contact form before the JS loads must be what gets sent.
 
 ## Featured Projects
 
 | Project | Description | Stack |
 | ------- | ----------- | ----- |
-| [JavaDropbox](https://github.com/mevcaus/JavaDropbox) | Self-hosted file storage modeled on Dropbox: a Spring Boot REST API, PostgreSQL, and a React front end, with file versioning, signed share links, and an audit log. 700+ automated tests run in GitHub Actions. | Java, Spring Boot, Spring Security, PostgreSQL, React |
+| [JavaDropbox](https://github.com/mevcaus/JavaDropbox) | Self-hosted file storage modeled on Dropbox: a Spring Boot REST API, PostgreSQL, and a React front end, with file versioning, signed share links, and an audit log. 700+ automated tests run in GitHub Actions. | Java, Spring Boot, Spring Security, PostgreSQL, S3, React |
 | [GoProxy](https://github.com/mevcaus/goproxy) | A Layer 7 HTTP load balancer in Go using only the standard library. Round-robin and least-connections routing, health checks, and lock-free counters with sync/atomic. | Go (standard library only) |
 | Support assistant (Boise State OIT, internal tool) | A RAG assistant I built for Boise State's IT help desk, on my own, in about a month. I exported 20,000+ ServiceNow tickets, stripped personal info with a Python script, and set up a weekly refresh of the top 100 KB articles. It runs on Claude Sonnet 5, and about 20 coworkers use it. | Python, RAG, Claude Sonnet 5, ServiceNow, REST API |
 | encore (private repo) | A Go service I wrote that watches about 300 Shopify listings and posts restock and price-drop alerts to Discord. It runs on a DigitalOcean droplet behind Caddy TLS with health checks, a dead-man switch, and scripted deploys and rollback. I'm rebuilding it as a self-serve product. | Go, DigitalOcean, Linux (systemd), Caddy, Discord API |

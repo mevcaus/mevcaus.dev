@@ -1,7 +1,7 @@
 // Loads the built site in Chromium and checks what a unit test can't:
 // rendering with and without JS, navigation and focus, accessibility,
 // layout from 280 to 1440px, the contact controls, and link previews. The
-// README's "Smoke test" section lists the checks.
+// README's "Checks" section sums them up.
 //
 //   npm run build && npm run smoke
 //
