@@ -532,6 +532,18 @@ try {
     const focused = await page.evaluate(() => document.activeElement?.matches('h1.post-title'));
     expect(focused === true, "focus isn't on the post's h1");
 
+    // Every scroll position Back passes through, to catch a glide (an
+    // html scroll-behavior of smooth animates the browser's restore too).
+    await page.evaluate(() => {
+      /** @type {number[]} */
+      const seen = [];
+      const sample = () => {
+        seen.push(window.scrollY);
+        document.documentElement.dataset.smokeScrolls = seen.join(' ');
+        requestAnimationFrame(sample);
+      };
+      requestAnimationFrame(sample);
+    });
     await page.goBack();
     await page.waitForURL(`${origin}/`);
     await page.locator('#work').waitFor();
@@ -550,6 +562,11 @@ try {
       .then(() => true, () => false);
     const back = await page.evaluate(() => window.scrollY);
     expect(restored, `Back landed at scrollY ${back}, the reader left from ${left}`);
+    const between = await page.evaluate(
+      (y) => (document.documentElement.dataset.smokeScrolls ?? '').split(' ').map(Number).filter((at) => at > 2 && at < y - 2),
+      left,
+    );
+    expect(between.length === 0, `Back glided through ${between.length} frames (${between.slice(0, 3).join(', ')}) on its way to ${left}`);
     expectNoErrors(errors);
     await page.close();
   });
@@ -815,9 +832,8 @@ try {
   });
 
   // A link to a spot in the same post (the "Updated" line) must land on
-  // something, and a shared link to that spot must open there. The page
-  // scrolls smoothly, so without useHashScroll the browser glides through
-  // the whole post (about 1.4s at 390); the jump is done well before.
+  // something, and a shared link to that spot must open there (the post
+  // renders after the browser looks for the id, so useHashScroll jumps).
   await test("a post's #links point at ids on the page, and open there", async () => {
     const page = await context.newPage();
     await page.setViewportSize({ width: 390, height: 844 });
@@ -863,16 +879,10 @@ try {
     for (const href of hrefs) {
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       await page.locator(`main a[href="${href}"]`).first().click();
-      // The page scrolls smoothly; wait until it has moved and stopped.
-      let still = 0;
-      let last = -1;
-      for (let tries = 0; still < 3 && tries < 40; tries++) {
-        await page.waitForTimeout(100);
-        const y = await page.evaluate(() => window.scrollY);
-        still = y > 0 && y === last ? still + 1 : 0;
-        last = y;
-      }
-      expect(still === 3, `${href}: still scrolling after 4s (scrollY ${last})`);
+      const moved = await page
+        .waitForFunction(() => window.scrollY > 0, null, { timeout: 2000 })
+        .then(() => true, () => false);
+      expect(moved, `${href}: the page didn't move`);
       const top = await page.evaluate((id) => document.getElementById(id)?.querySelector('h3')?.getBoundingClientRect().top ?? null, href.slice(1));
       expect(top !== null && top >= 16 && top < 120, `${href} leaves its heading at ${top}px`);
     }
@@ -1317,7 +1327,7 @@ try {
     for (let i = 0; i < count; i++) {
       const link = links.nth(i);
       // Centered, so both test points are on screen (elementFromPoint gives
-      // null off screen). Instant, since the page scrolls smoothly.
+      // null off screen).
       const missed = await link.evaluate((a) => {
         a.scrollIntoView({ block: 'center', behavior: 'instant' });
         const box = a.getBoundingClientRect();

@@ -139,7 +139,7 @@ Serves `build/` and drives it in Chromium with Playwright (`scripts/smoke.mjs`).
   - An unknown path answers 404 and shows the 404 page with the path and its own title, and the JS keeps that HTML instead of drawing it again.
 - **Navigation**:
   - Links inside the site open pages without a reload, with focus on the new page's h1.
-  - Back returns to the same scroll position, with focus on the link the reader left from.
+  - Back returns to the same scroll position in one jump, with focus on the link the reader left from.
   - A post's Contact link lands on the home page's Contact heading, with the home title back.
   - Every redirect lands on a built file, and old and published URLs (the resume, both posts, the Truckstop post's old address) still open.
   - Every page links the resume and LinkedIn once below the hero (the home page's footer leaves them to Contact), also after a link or Back.

@@ -58,7 +58,7 @@ function Page({ home, children }: PageProps) {
 
   // A new page starts at the top, unless the link points at a section.
   // Back and Forward (POP) leave the browser's own scroll restore alone.
-  // Jump before paint: the page's smooth scrolling would glide otherwise.
+  // Before paint, so the old scroll position never shows.
   useLayoutEffect(() => {
     const left = previous.current;
     previous.current = pathname;

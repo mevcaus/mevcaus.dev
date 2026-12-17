@@ -43,15 +43,5 @@ function scrollToHash(when: 'open' | 'change') {
     window.history.replaceState(window.history.state, '', `#${id}`);
   }
 
-  if (when === 'change') {
-    // The page's own scroll behavior (smooth, or instant with reduced motion).
-    target.scrollIntoView();
-    return;
-  }
-
-  // Jump, don't glide: the page is just opening.
-  const root = document.documentElement;
-  root.style.scrollBehavior = 'auto';
   target.scrollIntoView();
-  root.style.scrollBehavior = '';
 }
