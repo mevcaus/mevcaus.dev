@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 415 · Dec 17, 5:52 AM · `f4db3d3`
+
+The JavaDropbox post's summary puts the July design in the past tense, so the December switch reads as a change.
+
+[Open this version live](https://9e2da02a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0552-f4db3d3/desktop.jpg" width="480" alt="Cycle 415 desktop, full page"> <img src="history/2026-12-17-0552-f4db3d3/mobile.jpg" width="195" alt="Cycle 415 mobile, top of page">
+
+
 ## Cycle 414 · Dec 17, 5:41 AM · `7240dc3`
 
 The Truckstop Work entry keeps only the load board decision; the rollout order lives in the post.
