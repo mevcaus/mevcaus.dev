@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 416 · Dec 17, 5:57 AM · `1c4087f`
+
+The JavaDropbox post's search and link preview description is shorter and leads with the current design; the page itself is unchanged.
+
+[Open this version live](https://ce3a87db.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0557-1c4087f/desktop.jpg" width="480" alt="Cycle 416 desktop, full page"> <img src="history/2026-12-17-0557-1c4087f/mobile.jpg" width="195" alt="Cycle 416 mobile, top of page">
+
+
 ## Cycle 415 · Dec 17, 5:52 AM · `f4db3d3`
 
 The JavaDropbox post's summary puts the July design in the past tense, so the December switch reads as a change.
