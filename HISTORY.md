@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 407 · Dec 17, 2:49 AM · `c9d06dd`
+
+The 404's home link now reads "Mev Causevic's home page", so a phone visitor learns whose site it is, and the phone bylines share one class.
+
+[Open this version live](https://753123f9.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0249-c9d06dd/desktop.jpg" width="480" alt="Cycle 407 desktop, full page"> <img src="history/2026-12-17-0249-c9d06dd/mobile.jpg" width="195" alt="Cycle 407 mobile, top of page">
+
+
 ## Cycle 406 · Dec 17, 2:27 AM · `009ff7e`
 
 On phones a post's byline now shares the date's line, so the first screen is one line shorter and the first paragraph starts higher.
