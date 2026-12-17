@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 406 · Dec 17, 2:27 AM · `009ff7e`
+
+On phones a post's byline now shares the date's line, so the first screen is one line shorter and the first paragraph starts higher.
+
+[Open this version live](https://b9497a22.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0227-009ff7e/desktop.jpg" width="480" alt="Cycle 406 desktop, full page"> <img src="history/2026-12-17-0227-009ff7e/mobile.jpg" width="195" alt="Cycle 406 mobile, top of page">
+
+
 ## Cycle 405 · Dec 17, 2:17 AM · `26f51ae`
 
 On phones the Writing page now says it's by Mev Causevic under its title, since the phone header shows only the logo.
