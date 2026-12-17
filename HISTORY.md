@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 413 · Dec 17, 5:07 AM · `791080c`
+
+No change on the page: the smoke test's header now points at the README's list of checks, and the README lists the footer check from Cycle 411.
+
+[Open this version live](https://4abcd843.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0507-791080c/desktop.jpg" width="480" alt="Cycle 413 desktop, full page"> <img src="history/2026-12-17-0507-791080c/mobile.jpg" width="195" alt="Cycle 413 mobile, top of page">
+
+
+## Cycle 412 · Dec 17, 5:02 AM · `51a7e46`
+
+The write-up links in Work and Projects now name each post by its title, as the Writing list does.
+
+[Open this version live](https://945920c6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0502-51a7e46/desktop.jpg" width="480" alt="Cycle 412 desktop, full page"> <img src="history/2026-12-17-0502-51a7e46/mobile.jpg" width="195" alt="Cycle 412 mobile, top of page">
+
+
 ## Cycle 411 · Dec 17, 4:56 AM · `3dfc6a9`
 
 The home page's footer keeps only Source on GitHub, since Contact right above it already links the resume and LinkedIn.
