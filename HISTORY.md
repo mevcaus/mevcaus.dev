@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 408 · Dec 17, 3:07 AM · `9422b66`
+
+The 404 now ends with the hiring ask (role, start date, anywhere in the US, email), and its report link says what it does instead of showing the address.
+
+[Open this version live](https://a4833425.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0307-9422b66/desktop.jpg" width="480" alt="Cycle 408 desktop, full page"> <img src="history/2026-12-17-0307-9422b66/mobile.jpg" width="195" alt="Cycle 408 mobile, top of page">
+
+
 ## Cycle 407 · Dec 17, 2:49 AM · `c9d06dd`
 
 The 404's home link now reads "Mev Causevic's home page", so a phone visitor learns whose site it is, and the phone bylines share one class.
