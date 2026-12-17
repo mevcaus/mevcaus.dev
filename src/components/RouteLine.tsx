@@ -1,10 +1,11 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import './RouteLine.css';
 
 interface RouteLineProps {
   stops: readonly string[];
-  /** Shown above the line, and names the list for screen readers. */
+  /** Shown above the line. Screen readers hear it once, right before the
+      list (a list name too would make VoiceOver read it twice). */
   label: string;
 }
 
@@ -20,7 +21,6 @@ interface RouteLineProps {
 function RouteLine({ stops, label }: RouteLineProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [started, setStarted] = useState(false);
-  const labelId = useId();
   const perRow = Math.ceil(stops.length / 2);
 
   useEffect(() => {
@@ -41,7 +41,7 @@ function RouteLine({ stops, label }: RouteLineProps) {
 
   return (
     <>
-      <p id={labelId} className="route-label">
+      <p className="route-label">
         {label}
       </p>
       <div
@@ -61,7 +61,7 @@ function RouteLine({ stops, label }: RouteLineProps) {
           />
         ))}
         {/* Safari drops list semantics when list-style is none, so say it. */}
-        <ol className="route-stops" role="list" aria-labelledby={labelId}>
+        <ol className="route-stops" role="list">
           {stops.map((stop, i) => {
             const back = i >= perRow;
             const col = back ? 2 * perRow - 1 - i : i;

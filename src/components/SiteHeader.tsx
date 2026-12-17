@@ -35,7 +35,7 @@ const LINKS: readonly NavLink[] = [
   { label: 'Projects', section: '#projects' },
   { label: 'Writing', section: '#writing', page: '/writing' },
   { label: 'Contact', section: '#contact' },
-  { label: 'Resume', href: RESUME_URL, wideOnly: true },
+  { label: 'Resume (PDF)', href: RESUME_URL, wideOnly: true },
 ];
 
 // `path` is the page shown (routePath), not the raw URL, so /Writing marks
