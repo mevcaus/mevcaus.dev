@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 420 · Dec 17, 7:07 AM · `aaf4e8c`
+
+On phones a long string in the JavaDropbox post's code starts on its own line instead of splitting after the call before it, and the space before a code line's break no longer takes a column.
+
+[Open this version live](https://9572d13b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0707-aaf4e8c/desktop.jpg" width="480" alt="Cycle 420 desktop, full page"> <img src="history/2026-12-17-0707-aaf4e8c/mobile.jpg" width="195" alt="Cycle 420 mobile, top of page">
+
+
+## Cycle 419 · Dec 17, 6:53 AM · `fe29225`
+
+The encore sample alert sits on Discord's neutral gray instead of a warm brown, and the gap from the hero to Work matches the gaps between the other sections.
+
+[Open this version live](https://6a069aee.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0653-fe29225/desktop.jpg" width="480" alt="Cycle 419 desktop, full page"> <img src="history/2026-12-17-0653-fe29225/mobile.jpg" width="195" alt="Cycle 419 mobile, top of page">
+
+
 ## Cycle 418 · Dec 17, 6:13 AM · `ee413a4`
 
 The encore figure's caption drops its warning sentence (the image and the last bullet say it), and its Full size link names what it opens.
