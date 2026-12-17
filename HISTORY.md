@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 405 · Dec 17, 2:17 AM · `26f51ae`
+
+On phones the Writing page now says it's by Mev Causevic under its title, since the phone header shows only the logo.
+
+[Open this version live](https://b5568945.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0217-26f51ae/desktop.jpg" width="480" alt="Cycle 405 desktop, full page"> <img src="history/2026-12-17-0217-26f51ae/mobile.jpg" width="195" alt="Cycle 405 mobile, top of page">
+
+
+## Cycle 404 · Dec 17, 2:11 AM · `8f96f49`
+
+Each post's first screen now says Mev is open to roles anywhere in the US, not only the role and start date.
+
+[Open this version live](https://00a575fa.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0211-8f96f49/desktop.jpg" width="480" alt="Cycle 404 desktop, full page"> <img src="history/2026-12-17-0211-8f96f49/mobile.jpg" width="195" alt="Cycle 404 mobile, top of page">
+
+
 ## Cycle 403 · Dec 17, 1:59 AM · `f2f7647`
 
 With large text on a narrow folded phone, the post title, long code names, and the Contact email now fit or wrap instead of running off the screen (normal settings look the same).
