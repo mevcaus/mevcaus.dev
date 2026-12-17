@@ -62,7 +62,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "The feature I shipped end to end adds a phone field to customer accounts. That field passes through eight stops before anyone sees it on screen. It was a full lifecycle thing.",
+        "I'm a software engineering intern at Truckstop. I shipped a feature to production end to end. It adds a phone field to customer accounts. That field passes through eight stops before anyone sees it on screen. It was a full lifecycle thing.",
     },
     {
       type: 'route',
@@ -77,7 +77,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "I did this as a software engineering intern. I started at Truckstop in November 2026, without knowing .NET or Angular. I learned both on the job, and they came fast (C# is close to Java). The hard part is learning a large codebase. So far I've fixed bugs in the Angular frontend and had about 5 merge requests merged.",
+        "I started at Truckstop in November 2026, without knowing .NET or Angular. I learned both on the job, and they came fast (C# is close to Java). The hard part is learning a large codebase. So far I've fixed bugs in the Angular frontend and had about 5 merge requests merged.",
     },
     {
       type: 'heading',

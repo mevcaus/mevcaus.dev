@@ -63,7 +63,9 @@ function WritingPost({ slug }: { slug: string }) {
         <p className="post-links">
           {code && <TextLink href={githubRepoUrl(code.repo)}>{code.name} on GitHub</TextLink>}
           {next && <TextLink href={`/writing/${next.slug}`}>Read next: {next.title}</TextLink>}
-          <TextLink href="/writing">All writing</TextLink>
+          {/* A reader who arrived from a shared link finds who I am here,
+              since a phone's header shows only the mark. */}
+          <TextLink href="/">More about me</TextLink>
           <TextLink href="/#contact">Contact</TextLink>
         </p>
       </HiringAsk>
