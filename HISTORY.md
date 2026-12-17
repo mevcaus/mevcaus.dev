@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 403 · Dec 17, 1:59 AM · `f2f7647`
+
+With large text on a narrow folded phone, the post title, long code names, and the Contact email now fit or wrap instead of running off the screen (normal settings look the same).
+
+[Open this version live](https://50243d56.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0159-f2f7647/desktop.jpg" width="480" alt="Cycle 403 desktop, full page"> <img src="history/2026-12-17-0159-f2f7647/mobile.jpg" width="195" alt="Cycle 403 mobile, top of page">
+
+
+## Cycle 402 · Dec 17, 1:34 AM · `e105c24`
+
+Each post now has its own link preview card with its title, and the home page's card says the role Mev wants (the page itself looks the same).
+
+[Open this version live](https://627705b0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0134-e105c24/desktop.jpg" width="480" alt="Cycle 402 desktop, full page"> <img src="history/2026-12-17-0134-e105c24/mobile.jpg" width="195" alt="Cycle 402 mobile, top of page">
+
+
 ## Cycle 401 · Dec 16, 3:00 PM · `93fc3fb`
 
 The 404 page sits on the same two-column grid as the posts, with the path beside the heading and the post links as a labeled row.
