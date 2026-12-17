@@ -719,17 +719,22 @@ try {
   // shows only there. The two breakpoints live in two CSS files, so check a
   // post names its author exactly once on each side of them. The home page's mark
   // has no text (the hero's name is right under it).
-  await test('a post names its author once at every width', async () => {
+  await test('a post and /writing name the author once at every width', async () => {
     const page = await context.newPage();
     /** @param {string} selector */
     const shown = (selector) =>
       page.evaluate((s) => (document.querySelector(s)?.getClientRects().length ?? 0) > 0, selector);
-    for (const width of [640, 641]) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(`${origin}/writing/shipping-a-feature-end-to-end`);
-      const mark = await shown('.site-mark-text');
-      const byline = await shown('.post-byline');
-      expect(mark !== byline, `at ${width}px: mark text ${mark}, byline ${byline}`);
+    for (const [path, selector] of [
+      ['/writing/shipping-a-feature-end-to-end', '.post-byline'],
+      ['/writing', '.page-byline'],
+    ]) {
+      for (const width of [640, 641]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`${origin}${path}`);
+        const mark = await shown('.site-mark-text');
+        const byline = await shown(selector);
+        expect(mark !== byline, `${path} at ${width}px: mark text ${mark}, byline ${byline}`);
+      }
     }
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(origin);

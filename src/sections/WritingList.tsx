@@ -1,7 +1,7 @@
 import { POST_INDEX } from '../data/postIndex';
 import PostRow from '../components/PostRow';
 import HiringAsk from '../components/HiringAsk';
-import { pageTitle } from '../data/site';
+import { NAME, pageTitle } from '../data/site';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 function WritingList() {
@@ -12,6 +12,7 @@ function WritingList() {
       <h1 className="section-title" id="writing-title">
         Writing
       </h1>
+      <p className="page-byline">By {NAME}</p>
 
       {POST_INDEX.map((post) => (
         <PostRow key={post.slug} post={post} heading="h2" />

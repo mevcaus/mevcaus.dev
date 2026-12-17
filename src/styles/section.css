@@ -16,3 +16,25 @@
   line-height: 1.2;
   margin-bottom: var(--space-32);
 }
+
+/* /writing's byline, 8px under its h1. At 640px and below the header's
+   mark is only its glyph (SiteHeader.css), so the page says whose writing
+   it is, as a post's byline does. */
+.page-byline {
+  margin-bottom: var(--space-32);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--text-3);
+}
+
+@media (width <= 640px) {
+  .section-title:has(+ .page-byline) {
+    margin-bottom: var(--space-8);
+  }
+}
+
+@media (width > 640px) {
+  .page-byline {
+    display: none;
+  }
+}
