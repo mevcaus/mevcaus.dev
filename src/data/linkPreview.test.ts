@@ -43,3 +43,14 @@ describe("each post's link preview", () => {
     });
   }
 });
+
+// Search results cut a description at about 160 characters, so a post whose
+// description runs longer gives its meta tags a shorter `preview`.
+describe("each post's meta description", () => {
+  for (const post of POST_INDEX) {
+    test(`${post.slug} fits a search result`, () => {
+      const meta = 'preview' in post ? post.preview : post.description;
+      assert.ok(meta.length <= 160, `${meta.length} characters; give the post a shorter preview`);
+    });
+  }
+});

@@ -10,6 +10,10 @@ export interface PostMeta {
   title: string;
   date: string;
   description: string;
+  /** The meta and link preview description, when `description` (the list
+      summary and the dek) would be cut in a search result before it says
+      what's current. Keep it under about 160 characters. */
+  preview?: string;
   /** The month (YYYY-MM) of a later update. The lists and the post's top
       show "Updated <month>", and the post's update block (posts.ts) takes
       its heading from it, so they can't disagree. */
@@ -50,6 +54,8 @@ export const POST_INDEX = [
       // Past tense for the July design, so the December switch reads as a
       // change, not a contradiction.
       'Files could land on disk with no database row. I ruled out four designs and built a fifth: the filesystem decided what existed, and PostgreSQL added owners and history. Since December, the database decides.',
+    preview:
+      "Since December, JavaDropbox's database decides which files exist. Here's the earlier design, where the filesystem decided, and the four I ruled out.",
     project: 'javadropbox',
   },
 ] as const satisfies readonly PostMeta[];

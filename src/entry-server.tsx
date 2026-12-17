@@ -53,7 +53,7 @@ export const PAGES: readonly Page[] = [
     url: `/writing/${post.slug}`,
     file: `writing/${post.slug}.html`,
     title: pageTitle(post.title),
-    description: post.description,
+    description: 'preview' in post ? post.preview : post.description,
     type: 'article' as const,
     lazy: 'src/sections/WritingPost.tsx',
     image: {
