@@ -12,7 +12,7 @@ function WritingList() {
       <h1 className="section-title" id="writing-title">
         Writing
       </h1>
-      <p className="page-byline">By {NAME}</p>
+      <p className="page-byline phone-byline">By {NAME}</p>
 
       {POST_INDEX.map((post) => (
         <PostRow key={post.slug} post={post} heading="h2" />

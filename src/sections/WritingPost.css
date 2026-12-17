@@ -60,15 +60,6 @@
   text-wrap: balance;
 }
 
-/* At 640px and below the header's mark shows only its glyph, not my name
-   (components/SiteHeader.css), so the byline fills in. The smoke test
-   keeps the two breakpoints in step. */
-@media (width > 640px) {
-  .post-byline {
-    display: none;
-  }
-}
-
 .post-body {
   margin-top: var(--space-48);
 }

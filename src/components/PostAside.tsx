@@ -22,7 +22,7 @@ function PostAside({ date, updated, repo }: PostAsideProps) {
     <div className="post-aside">
       <p className="post-meta">
         <time dateTime={date}>{formatDate(date)}</time>
-        <span className="post-byline">
+        <span className="phone-byline">
           , <span className="nowrap">by {NAME}</span>
         </span>
         {updated && (

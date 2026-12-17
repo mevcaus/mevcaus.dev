@@ -2,7 +2,7 @@ import { usePathname } from './router';
 import { safeDecode } from './routes';
 import { EMAIL, MAILTO } from './data/contact';
 import { POST_INDEX, postLink } from './data/postIndex';
-import { pageTitle } from './data/site';
+import { NAME, pageTitle } from './data/site';
 import { useDocumentTitle } from './hooks/useDocumentTitle';
 import { useHydrated } from './hooks/useHydrated';
 import TextLink from './components/TextLink';
@@ -46,9 +46,12 @@ function NotFound() {
         <p className="not-found-text">
           This page doesn't exist. If a link brought you here, email me and I'll fix it.
         </p>
+        {/* The home link carries my name: on phones the header's mark is
+            only its glyph, so it's the one place a lost reader learns whose
+            site this is. */}
         <ul className="not-found-links" role="list">
           <li>
-            <TextLink href="/">Home</TextLink>
+            <TextLink href="/">{NAME}'s home page</TextLink>
           </li>
           <li>
             <TextLink href={reportHref}>{EMAIL}</TextLink>

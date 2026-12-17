@@ -68,9 +68,18 @@
   text-underline-offset: 4px;
 }
 
-@media (max-width: 640px) {
+@media (width <= 640px) {
   .site-mark-text,
   .site-nav-wide {
+    display: none;
+  }
+}
+
+/* Where the mark hides my name, a post and /writing name me in a
+   .phone-byline instead (a post's date line, /writing's subtitle). Its
+   breakpoint is the rule above's, so each names me exactly once. */
+@media (width > 640px) {
+  .phone-byline {
     display: none;
   }
 }

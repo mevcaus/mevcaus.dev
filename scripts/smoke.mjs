@@ -431,6 +431,10 @@ try {
       report === `${REPORT_HREF}%3A%20%2Fsmoke-test-missing`,
       `the 404's email link is ${report}`
     );
+    // On phones the header's mark is only its glyph, so the home link is
+    // where the 404 says whose site this is.
+    const home = await page.locator('.not-found-links a[href="/"]').textContent();
+    expect(home?.includes('Mev Causevic') === true, `the 404's home link reads "${home}"`);
     // The title has the same shape as the prerendered /writing title. The
     // app sets it in an effect, so wait for it rather than read once.
     const writing = await readFile(join(BUILD, 'writing.html'), 'utf8');
@@ -715,24 +719,21 @@ try {
     await page.close();
   });
 
-  // The header's mark hides its text at 640px and below, and a post's byline
-  // shows only there. The two breakpoints live in two CSS files, so check a
-  // post names its author exactly once on each side of them. The home page's mark
-  // has no text (the hero's name is right under it).
+  // The header's mark hides its text at 640px and below, and a .phone-byline
+  // shows only there (both in SiteHeader.css), so check a post and /writing name
+  // the author exactly once on each side of it. The home page's mark has no
+  // text (the hero's name is right under it).
   await test('a post and /writing name the author once at every width', async () => {
     const page = await context.newPage();
     /** @param {string} selector */
     const shown = (selector) =>
       page.evaluate((s) => (document.querySelector(s)?.getClientRects().length ?? 0) > 0, selector);
-    for (const [path, selector] of [
-      ['/writing/shipping-a-feature-end-to-end', '.post-byline'],
-      ['/writing', '.page-byline'],
-    ]) {
+    for (const path of ['/writing/shipping-a-feature-end-to-end', '/writing']) {
       for (const width of [640, 641]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(`${origin}${path}`);
         const mark = await shown('.site-mark-text');
-        const byline = await shown(selector);
+        const byline = await shown('.phone-byline');
         expect(mark !== byline, `${path} at ${width}px: mark text ${mark}, byline ${byline}`);
       }
     }

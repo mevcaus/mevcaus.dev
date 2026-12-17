@@ -5,7 +5,7 @@
 export const SITE_NAME = 'Mevludin (Mev) Causevic';
 
 // The name the page shows: the hero, the header's mark (off the home page),
-// a post's byline on phones, and the footer.
+// the phone byline on posts and /writing, and the 404's home link.
 export const NAME = 'Mev Causevic';
 export const SITE_TITLE = `${SITE_NAME} | Software Engineer`;
 
