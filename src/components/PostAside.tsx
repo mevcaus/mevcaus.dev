@@ -15,12 +15,16 @@ interface PostAsideProps {
 // A post's date, author, and repo, then what I'm looking for and where to
 // write, for someone who arrives from a shared link. Beside the title on
 // wide screens, under it on phones (WritingPost.css). The byline is shown
-// only on phones, where the header's mark is just its glyph.
+// only on phones, where the header's mark is just its glyph, on the date's
+// line so the first screen stays short.
 function PostAside({ date, updated, repo }: PostAsideProps) {
   return (
     <div className="post-aside">
       <p className="post-meta">
         <time dateTime={date}>{formatDate(date)}</time>
+        <span className="post-byline">
+          , <span className="nowrap">by {NAME}</span>
+        </span>
         {updated && (
           <>
             <br />
@@ -29,10 +33,6 @@ function PostAside({ date, updated, repo }: PostAsideProps) {
             </a>
           </>
         )}
-        <span className="post-byline">
-          <br />
-          By {NAME}
-        </span>
         {repo && (
           <>
             <br />

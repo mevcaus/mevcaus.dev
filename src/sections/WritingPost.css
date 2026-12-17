@@ -48,8 +48,8 @@
 }
 
 /* "Updated" sits right under the date with the repo below it, so its tap
-   area grows up over the date line (not a link) instead of down over the
-   repo's. */
+   area grows up over the date line (no link there, only the date and, on
+   phones, the byline) instead of down over the repo's. */
 .post-aside .meta-link.post-updated::after {
   inset: calc(1lh - 44px) 0 0;
 }
