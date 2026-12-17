@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 435 · Dec 17, 11:55 AM · `ff01a21`
+
+The Truckstop post's subtitle says how a phone field gets from Salesforce to the screen, and its first paragraph is three short sentences without repeating the title.
+
+[Open this version live](https://635807e0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-1155-ff01a21/desktop.jpg" width="480" alt="Cycle 435 desktop, full page"> <img src="history/2026-12-17-1155-ff01a21/mobile.jpg" width="195" alt="Cycle 435 mobile, top of page">
+
+
 ## Cycle 434 · Dec 17, 11:46 AM · `e9915fc`
 
 The Truckstop Work entry says the feature took about 6 weeks start to finish and drops the merge request count, and the Truckstop post opens in three sentences instead of five.
