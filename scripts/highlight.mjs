@@ -96,10 +96,20 @@ function addBreaks(node, text) {
     const width = text.slice(edges[k - 1], edges[k]).trimEnd().length + (k === 1 ? 0 : indent + HANG);
     if (breaks.has(i) || width <= NARROW_COLUMNS) tight.delete(i);
   }
-  const cuts = [...new Set([...breaks, ...tight])].sort((a, b) => a - b);
+  // The space before a break goes outside its part, so it hangs at the end
+  // of a line like prose instead of taking a column.
+  const spaces = new Set([...breaks].filter((i) => text[i - 1] === ' ').map((i) => i - 1));
+  const cuts = [...new Set([...breaks, ...tight, ...spaces])].sort((a, b) => a - b);
+  // A long string that splits at its spaces starts its own line on phones
+  // (WritingPost.css), so its first words never trail the code before it.
+  const ownLine = new Set(
+    strings.filter(([s, e]) => breaks.has(s) && [...tight].some((i) => i > s && i < e)).map(([s]) => s),
+  );
 
   /** @type {Element[][][]} runs of parts of token pieces */
   const runs = [[[]]];
+  /** @type {{ own: boolean, space?: Element }[]} */
+  const ends = [{ own: false }];
   let start = 0;
   for (const token of node.children) {
     // Shiki wraps every token in a span. If that changes, fail the build
@@ -111,20 +121,30 @@ function addBreaks(node, text) {
     const edges = [start, ...cuts.filter((i) => i > start && i < stop), stop];
     for (let k = 0; k < edges.length - 1; k++) {
       const [from, to] = [edges[k], edges[k + 1]];
-      if (breaks.has(from)) runs.push([[]]);
-      else if (tight.has(from)) runs[runs.length - 1].push([]);
-      const piece =
+      if (breaks.has(from)) {
+        runs.push([[]]);
+        ends.push({ own: ownLine.has(from) });
+      } else if (tight.has(from)) runs[runs.length - 1].push([]);
+      const piece = /** @type {Element} */ (
         edges.length === 2
           ? token
-          : { ...token, children: [{ type: 'text', value: text.slice(from, to) }] };
+          : { ...token, children: [{ type: 'text', value: text.slice(from, to) }] }
+      );
       const run = runs[runs.length - 1];
-      run[run.length - 1].push(/** @type {Element} */ (piece));
+      if (spaces.has(from)) ends[ends.length - 1].space = piece;
+      else run[run.length - 1].push(piece);
     }
     start = stop;
   }
 
   const join = (/** @type {Element[]} */ items) => items.flatMap((item, i) => (i ? [WBR, item] : [item]));
-  node.children = join(runs.map((run) => span('run', join(run.map((part) => span('part', part))))));
+  node.children = join(
+    runs.map((run, k) => {
+      const { own, space } = ends[k];
+      const parts = join(run.map((part) => span('part', part)));
+      return span(own ? 'run run-string' : 'run', space ? [...parts, space] : parts);
+    }),
+  );
 }
 
 /**

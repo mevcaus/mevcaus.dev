@@ -262,6 +262,16 @@
   }
 }
 
+/* Under 400px (or 25em), a string that splits at its spaces starts on its
+   own line, so "Failed to save DB" never trails the call before it and
+   reads as an unclosed quote (scripts/highlight.mjs marks it). Generated,
+   so copying is unchanged. */
+@media (width < 400px), (width < 25em) {
+  .post-code .run-string::before {
+    content: '\A';
+  }
+}
+
 /* scripts/highlight.mjs gives each token its two colors as variables. */
 .post-code .shiki span {
   color: light-dark(var(--shiki-light), var(--shiki-dark));
