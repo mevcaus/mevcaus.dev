@@ -803,6 +803,43 @@ try {
     await page.close();
   });
 
+  // A post's title, dek, and body end at one edge (WritingPost.css), so a
+  // long title wraps there instead of running past the dek. Measures the
+  // title's text lines, since its box is capped whether or not they fit.
+  await test("a post's title ends where its dek does", async () => {
+    const page = await context.newPage();
+    for (const width of [1440, 861, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
+        await page.goto(`${origin}${post}`);
+        const edges = await page.evaluate(async () => {
+          await document.fonts.ready;
+          const title = document.querySelector('.post-title');
+          const dek = document.querySelector('.post-dek');
+          if (!title || !dek) return null;
+          const text = document.createRange();
+          text.selectNodeContents(title);
+          const lines = [...text.getClientRects()];
+          if (!lines.length) return null;
+          return {
+            text: Math.max(...lines.map((line) => line.right)),
+            box: title.getBoundingClientRect().right,
+            dek: dek.getBoundingClientRect().right,
+          };
+        });
+        expect(edges !== null, `${post} at ${width}px: no title text or dek`);
+        if (!edges) continue;
+        const over = edges.text - edges.dek;
+        expect(over <= 0.5, `${post} at ${width}px: the title ends ${over}px past its dek`);
+        // A cap narrower than the dek would pass the check above and wrap
+        // titles early, so the boxes share an edge too.
+        const apart = Math.abs(edges.box - edges.dek);
+        expect(apart < 0.5, `${post} at ${width}px: the title's box ends ${apart}px from its dek's`);
+      }
+    }
+    await page.close();
+  });
+
   // "Updated" sits between the date and the repo, so its area grows up and
   // the repo's grows down (WritingPost.css). Each must be 44px tall and
   // neither may cover the other, at both widths.
