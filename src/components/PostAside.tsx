@@ -25,19 +25,15 @@ function PostAside({ date, updated, repo }: PostAsideProps) {
         <span className="phone-byline">
           , <span className="nowrap">by {NAME}</span>
         </span>
-        {updated && (
-          <>
-            <br />
-            <a className="link meta-link post-updated" href={`#${updateId(updated)}`}>
-              Updated <time dateTime={updated}>{formatMonth(updated)}</time>
-            </a>
-          </>
-        )}
-        {repo && (
-          <>
-            <br />
-            <RepoLink repo={repo} />
-          </>
+        {(updated || repo) && (
+          <span className="post-meta-links">
+            {updated && (
+              <a className="link meta-link post-updated" href={`#${updateId(updated)}`}>
+                Updated <time dateTime={updated}>{formatMonth(updated)}</time>
+              </a>
+            )}
+            {repo && <RepoLink repo={repo} />}
+          </span>
         )}
       </p>
       <p className="post-open">

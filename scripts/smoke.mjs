@@ -759,6 +759,8 @@ try {
         name: link.textContent ?? '',
         top: box.top + parseFloat(after.top),
         bottom: box.bottom - parseFloat(after.bottom),
+        left: box.left + parseFloat(after.left),
+        right: box.right - parseFloat(after.right),
       };
     });
 
@@ -789,7 +791,7 @@ try {
   // neither may cover the other, at both widths.
   await test("a post's date column links have their own 44px tap areas", async () => {
     const page = await context.newPage();
-    for (const width of [1440, 390]) {
+    for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
         await page.goto(`${origin}${post}`);
@@ -799,7 +801,11 @@ try {
           // NaN (an inset that isn't a length) fails here instead of passing.
           expect(height >= 43.5, `${post} at ${width}px: ${a.name} is ${height}px tall`);
           for (const b of areas.slice(i + 1)) {
-            const apart = a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5;
+            // Stacked, or side by side on one line ("Updated" and the repo
+            // share a line where the column has room).
+            const apart =
+              a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5 ||
+              a.right <= b.left + 0.5 || b.right <= a.left + 0.5;
             expect(apart, `${post} at ${width}px: ${a.name} and ${b.name} overlap`);
           }
         }

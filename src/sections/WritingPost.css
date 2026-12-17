@@ -40,6 +40,15 @@
   color: var(--text-3);
 }
 
+/* "Updated" and the repo share a line where the column has room (phones),
+   which keeps a post's first screen a line shorter, and wrap in the narrow
+   column beside the title. The gap keeps their tap areas apart. */
+.post-meta-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-16);
+}
+
 /* The repo sits on the line under the date and the email under what I'm
    looking for, so their tap areas grow down into the gap below instead of
    over the line above. */
@@ -47,9 +56,9 @@
   inset: 0 0 calc(1lh - 44px);
 }
 
-/* "Updated" sits right under the date with the repo below it, so its tap
-   area grows up over the date line (no link there, only the date and, on
-   phones, the byline) instead of down over the repo's. */
+/* "Updated" sits right under the date with the repo beside or below it, so
+   its tap area grows up over the date line (no link there, only the date
+   and, on phones, the byline) instead of down over the repo's. */
 .post-aside .meta-link.post-updated::after {
   inset: calc(1lh - 44px) 0 0;
 }
