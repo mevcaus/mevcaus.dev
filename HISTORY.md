@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 436 · Dec 17, 11:59 AM · `a31d609`
+
+The repo's README sums up its checks in three short entries instead of 60 lines; the site itself is unchanged.
+
+[Open this version live](https://2071c2cf.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-1159-a31d609/desktop.jpg" width="480" alt="Cycle 436 desktop, full page"> <img src="history/2026-12-17-1159-a31d609/mobile.jpg" width="195" alt="Cycle 436 mobile, top of page">
+
+
 ## Cycle 435 · Dec 17, 11:55 AM · `ff01a21`
 
 The Truckstop post's subtitle says how a phone field gets from Salesforce to the screen, and its first paragraph is three short sentences without repeating the title.
