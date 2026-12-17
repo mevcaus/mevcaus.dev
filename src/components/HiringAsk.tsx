@@ -5,11 +5,12 @@ import InlineText from './InlineText';
 import './HiringAsk.css';
 
 // The ask that ends every post and the /writing list, since someone who
-// read this far is the reader most likely to write. It asks for referrals
-// too: an engineer who read a post usually isn't the one hiring. Anything
-// passed in (a post's way back) goes under it. Copy follows the address,
-// as in the hero and Contact, since a mailto link does nothing for someone
-// who reads mail in a browser.
+// read this far is the reader most likely to write, and the 404, so a stale
+// link still says what role I want. It asks for referrals too: an engineer
+// who read a post usually isn't the one hiring. Anything passed in (a
+// post's way back) goes under it. Copy follows the
+// address, as in the hero and Contact, since a mailto link does nothing for
+// someone who reads mail in a browser.
 function HiringAsk({ children }: { children?: ReactNode }) {
   const emailLink = useRef<HTMLAnchorElement>(null);
 

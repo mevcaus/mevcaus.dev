@@ -1,10 +1,11 @@
 import { usePathname } from './router';
 import { safeDecode } from './routes';
-import { EMAIL, MAILTO } from './data/contact';
+import { MAILTO } from './data/contact';
 import { POST_INDEX, postLink } from './data/postIndex';
 import { NAME, pageTitle } from './data/site';
 import { useDocumentTitle } from './hooks/useDocumentTitle';
 import { useHydrated } from './hooks/useHydrated';
+import HiringAsk from './components/HiringAsk';
 import TextLink from './components/TextLink';
 import './NotFound.css';
 
@@ -54,7 +55,7 @@ function NotFound() {
             <TextLink href="/">{NAME}'s home page</TextLink>
           </li>
           <li>
-            <TextLink href={reportHref}>{EMAIL}</TextLink>
+            <TextLink href={reportHref}>Report the broken link</TextLink>
           </li>
         </ul>
       </div>
@@ -77,6 +78,11 @@ function NotFound() {
           })}
         </ul>
       </div>
+      {/* What I'm looking for, as /writing ends: a recruiter who followed a
+          stale link learns the role without going home first. The address
+          shows only here, so the report link above can't be mistaken for
+          the way to get in touch. */}
+      <HiringAsk />
     </section>
   );
 }
