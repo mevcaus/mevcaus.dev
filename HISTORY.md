@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 414 · Dec 17, 5:41 AM · `7240dc3`
+
+The Truckstop Work entry keeps only the load board decision; the rollout order lives in the post.
+
+[Open this version live](https://39e088af.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0541-7240dc3/desktop.jpg" width="480" alt="Cycle 414 desktop, full page"> <img src="history/2026-12-17-0541-7240dc3/mobile.jpg" width="195" alt="Cycle 414 mobile, top of page">
+
+
 ## Cycle 413 · Dec 17, 5:07 AM · `791080c`
 
 No change on the page: the smoke test's header now points at the README's list of checks, and the README lists the footer check from Cycle 411.
