@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 437 · Dec 17, 12:07 PM · `5164ab5`
+
+On phones, /writing's byline names Mev's current job (software engineering intern at Truckstop), and the Truckstop post's route paragraph opens in one sentence.
+
+[Open this version live](https://b1a553d5.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-1207-5164ab5/desktop.jpg" width="480" alt="Cycle 437 desktop, full page"> <img src="history/2026-12-17-1207-5164ab5/mobile.jpg" width="195" alt="Cycle 437 mobile, top of page">
+
+
 ## Cycle 436 · Dec 17, 11:59 AM · `a31d609`
 
 The repo's README sums up its checks in three short entries instead of 60 lines; the site itself is unchanged.
