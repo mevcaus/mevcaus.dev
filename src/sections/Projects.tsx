@@ -96,7 +96,7 @@ function ProjectEntry({ project }: { project: Project }) {
           <figcaption>
             {figure.caption}{' '}
             <a className="link meta-link" href={figure.full}>
-              Full size<span className="visually-hidden"> image</span>
+              Full size<span className="visually-hidden">{` image of ${figure.subject}`}</span>
             </a>
           </figcaption>
         </figure>

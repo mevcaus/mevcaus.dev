@@ -29,6 +29,9 @@ export interface Figure {
    * which shows the same thing laid out narrower.
    */
   alt: string;
+  /** What it shows, in a few words, so the full size link names what it
+      opens in a screen reader's list of links. */
+  subject: string;
   caption: string;
   /** The full image's size, so the page saves the right space for it. */
   width: number;
@@ -162,8 +165,9 @@ export const PROJECTS: Project[] = [
       narrow: { src: '/encore-alert-phone.webp', width: 700, height: 890 },
       full: '/encore-alert.png',
       alt: "A sample encore restock alert in Discord for Radiohead's OK Computer on vinyl: price $34.99, store store.example.com, stock preorder or backorder (stock not tracked), a warning that the variant reads as available whether or not stock exists and checkout may still refuse, and three buttons: Add to cart (desktop), Open Shop app (phone), and Product page",
-      caption:
-        "A sample alert with a made-up listing, price, and store. Its variant doesn't track stock, so the alert carries a warning.",
+      subject: "encore's sample alert",
+      // The stock warning is in the image and the last bullet, so not here.
+      caption: 'A sample alert with a made-up listing, price, and store.',
       width: 1336,
       height: 756,
     },
