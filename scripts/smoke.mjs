@@ -1267,6 +1267,39 @@ try {
     }
   });
 
+  // The header drops Resume on phones, so every page links the resume and
+  // LinkedIn below the hero. The home page's footer leaves them to Contact,
+  // also after a link or Back changes the page without a reload.
+  await test('every page links the resume and LinkedIn once below the hero', async () => {
+    const page = await context.newPage();
+    const links = 'a[href="/resume.pdf"], a[href^="https://www.linkedin.com/"]';
+    /** @param {string} path */
+    const expectOnce = async (path) => {
+      const hrefs = await page.locator('main, footer').locator(links).evaluateAll((found) =>
+        found.filter((a) => !a.closest('.hero')).map((a) => a.getAttribute('href')),
+      );
+      for (const href of ['/resume.pdf', 'https://www.linkedin.com/in/mevcaus']) {
+        const count = hrefs.filter((h) => h === href).length;
+        expect(count === 1, `${path} links ${href} ${count} times below the hero`);
+      }
+    };
+    for (const path of ['/', '/writing', '/writing/shipping-a-feature-end-to-end', '/nope']) {
+      await page.goto(`${origin}${path}`);
+      await expectOnce(path);
+    }
+    const post = '/writing/shipping-a-feature-end-to-end';
+    await page.goto(`${origin}/`);
+    await waitForReact(page);
+    await page.locator(`#writing a[href="${post}"]`).click();
+    await page.waitForURL(`${origin}${post}`);
+    await page.locator('main h1', { hasText: 'Shipping a Feature' }).waitFor();
+    await expectOnce(`${post} (opened from /)`);
+    await page.goBack();
+    await page.locator('#contact').waitFor();
+    await expectOnce('/ (after Back)');
+    await page.close();
+  });
+
   // The rail is scoped to sections that follow the hero, so a wrapper
   // around them would hide it without an error.
   await test('the page rail draws on the home page only', async () => {

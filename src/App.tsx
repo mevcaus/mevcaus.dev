@@ -16,6 +16,8 @@ const WritingList = React.lazy(() => import('./sections/WritingList'));
 const WritingPost = React.lazy(() => import('./sections/WritingPost'));
 
 interface PageProps {
+  /** The home page's footer leaves the resume and LinkedIn to Contact. */
+  home: boolean;
   children: React.ReactNode;
 }
 
@@ -49,7 +51,7 @@ function focusReturn(hash: string) {
 }
 
 // Every page gets the same header, main landmark, and footer.
-function Page({ children }: PageProps) {
+function Page({ home, children }: PageProps) {
   const pathname = usePathname();
   const navigationType = useNavigationType();
   const previous = useRef(pathname);
@@ -74,7 +76,7 @@ function Page({ children }: PageProps) {
     <>
       <SiteHeader />
       <main id="main">{children}</main>
-      <Footer />
+      <Footer home={home} />
     </>
   );
 }
@@ -128,7 +130,7 @@ export function AppRoutes() {
   // (a transition) the page you clicked from stays up. A boundary that
   // mounted with the new page would show its blank fallback instead.
   return (
-    <Page>
+    <Page home={route.page === 'home'}>
       <Suspense fallback={null}>{content(route)}</Suspense>
     </Page>
   );
