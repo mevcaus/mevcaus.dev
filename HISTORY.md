@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 409 · Dec 17, 3:41 AM · `d68518a`
+
+The README lists what lint, the unit tests, and the smoke test check, as short grouped lists instead of one long paragraph each; the site itself is unchanged.
+
+[Open this version live](https://f1c43389.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0341-d68518a/desktop.jpg" width="480" alt="Cycle 409 desktop, full page"> <img src="history/2026-12-17-0341-d68518a/mobile.jpg" width="195" alt="Cycle 409 mobile, top of page">
+
+
 ## Cycle 408 · Dec 17, 3:07 AM · `9422b66`
 
 The 404 now ends with the hiring ask (role, start date, anywhere in the US, email), and its report link says what it does instead of showing the address.

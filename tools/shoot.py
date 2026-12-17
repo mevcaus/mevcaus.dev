@@ -4,8 +4,9 @@ Usage:
   python3 shoot.py BUILD_DIR OUT_DIR [PATH ...]
 
 Defaults to the paths "/" and "/writing". Takes full-page screenshots at
-1440x900 and 390x844 in dark and light themes, and prints any console
-errors or failed requests. Exits 1 if there were console errors.
+1440x900 and 390x844 in dark and light themes, plus a top shot at 390x664
+(an iPhone's first screen under Safari's toolbars), and prints any
+console errors or failed requests. Exits 1 if there were console errors.
 """
 import http.server
 import os
@@ -19,6 +20,7 @@ from playwright.sync_api import sync_playwright
 
 VIEWPORTS = {"desktop": (1440, 900), "mobile": (390, 844)}
 THEMES = ("dark", "light")
+IPHONE_FIRST_SCREEN = 664  # 390 wide, under Safari's toolbars
 
 
 class PagesHandler(http.server.SimpleHTTPRequestHandler):
@@ -95,6 +97,14 @@ def main():
                     page.screenshot(path=f"{base}-top.png")
                     page.screenshot(path=f"{base}-full.png", full_page=True)
                     print(f"saved {base}-top.png and -full.png")
+                    if vp_name == "mobile":
+                        # If the hero's email button drops below this, it's
+                        # below the fold on a real iPhone.
+                        page.set_viewport_size({"width": w, "height": IPHONE_FIRST_SCREEN})
+                        iphone = out / f"{slug}-iphone-{theme}-top.png"
+                        page.screenshot(path=str(iphone))
+                        page.set_viewport_size({"width": w, "height": h})
+                        print(f"saved {iphone}")
                 ctx.close()
         browser.close()
     server.shutdown()
