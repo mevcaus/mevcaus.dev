@@ -11,12 +11,11 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { Writable } from 'node:stream';
 import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 
 // React's production server build: no dev-only warnings, same markup. Set
-// before react-dom/server is imported below.
+// before react-dom/server.browser is imported below.
 process.env.NODE_ENV = 'production';
 
 const SITE_URL = 'https://mevcaus.dev';
@@ -77,28 +76,23 @@ function dropMeta(html, key) {
 /**
  * Renders to a string once every lazy route has loaded, so the HTML is the
  * full page, not a Suspense fallback.
+ *
+ * Uses the web streams renderer: React 18.3's Node one
+ * (renderToPipeableStream) sends its whole 2 KB buffer when a multi-byte
+ * character doesn't fit at the end, so its unwritten bytes ship as NULs.
  * @param {import('react').ReactElement} element
  * @returns {Promise<string>}
  */
 async function renderPage(element) {
-  const { renderToPipeableStream } = await import('react-dom/server');
-  return new Promise((done, fail) => {
-    /** @type {Buffer[]} */
-    const chunks = [];
-    const sink = new Writable({
-      write(chunk, _encoding, next) {
-        chunks.push(chunk);
-        next();
-      },
-    });
-    // Decode once at the end, so a character split across chunks survives.
-    sink.on('finish', () => done(Buffer.concat(chunks).toString('utf8')));
-    const { pipe } = renderToPipeableStream(element, {
-      onAllReady: () => pipe(sink),
-      onShellError: fail,
-      onError: fail,
-    });
-  });
+  const { renderToReadableStream } = await import('react-dom/server.browser');
+  /** @type {unknown[]} */
+  const errors = [];
+  const stream = await renderToReadableStream(element, { onError: (error) => void errors.push(error) });
+  await stream.allReady;
+  // Decodes once at the end, so a character split across chunks survives.
+  const html = await new Response(stream).text();
+  if (errors.length > 0) throw errors[0];
+  return html;
 }
 
 /**
@@ -205,7 +199,9 @@ try {
     const file = resolve(out, page.file);
     await mkdir(dirname(file), { recursive: true });
     const image = await imageUrl(page.image?.path ?? HOME_IMAGE);
-    await writeFile(file, pageHtml(template, page, await renderPage(app(page.url)), manifest, image));
+    const html = await renderPage(app(page.url));
+    if (html.includes('\0')) throw new Error(`${page.url} rendered with a NUL character`);
+    await writeFile(file, pageHtml(template, page, html, manifest, image));
     console.log(`prerendered ${page.url} into build/${page.file}`);
   }
 } finally {

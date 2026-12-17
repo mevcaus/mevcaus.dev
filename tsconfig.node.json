@@ -12,6 +12,6 @@
     "isolatedModules": true,
     "noEmit": true
   },
-  "include": ["vite.config.ts", "scripts/*.mjs"],
+  "include": ["vite.config.ts", "scripts/*.mjs", "scripts/*.d.ts"],
   "exclude": ["scripts/smoke.mjs"]
 }
