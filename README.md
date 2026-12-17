@@ -36,14 +36,15 @@ This repo is the code for the site: my work, projects, writing, resume, and a wa
 
 ## Tech Stack
 
-| Layer         | Technology                                             |
-| ------------- | ------------------------------------------------------ |
-| Framework     | [React 18](https://react.dev) (TypeScript)             |
-| Routing       | Its own, one file (`src/router.tsx`)                   |
-| Styling       | Vanilla CSS (custom properties, no utility frameworks)  |
-| Typography    | IBM Plex Sans and Plex Mono, self-hosted (Fontsource)  |
-| Contact Form  | [Formspree](https://formspree.io)                      |
-| Build Tooling | [Vite](https://vite.dev)                               |
+| Layer         | Technology                                                                                                  |
+| ------------- | ----------------------------------------------------------------------------------------------------------- |
+| Framework     | [React 18](https://react.dev) (TypeScript)                                                                  |
+| Routing       | Its own, one file (`src/router.tsx`)                                                                        |
+| Styling       | Vanilla CSS (custom properties, no utility frameworks)                                                      |
+| Typography    | IBM Plex Sans and Plex Mono, self-hosted (Fontsource)                                                       |
+| Contact Form  | [Formspree](https://formspree.io)                                                                           |
+| Build Tooling | [Vite](https://vite.dev), [Shiki](https://shiki.style) for code in posts, at build time                     |
+| Testing       | Node's test runner, [Playwright](https://playwright.dev), [axe-core](https://github.com/dequelabs/axe-core) |
 
 ## Project Structure
 
@@ -94,23 +95,65 @@ npm run build
 
 Type checks the site and the Node files (`npm run typecheck`), then writes the bundle to `build/`, which is what Cloudflare Pages serves. `npm run preview` serves that build locally, though it answers unknown paths with `index.html` and status 200, where Cloudflare answers 404 (the smoke test below serves it like Cloudflare).
 
+## Checks
+
+Three checks: lint, unit tests, and a browser smoke test. GitHub Actions runs all three, plus the build, on every push and pull request (`.github/workflows/check.yml`).
+
+### Lint
+
 ```bash
 npm run lint
 ```
 
-Runs ESLint with the TypeScript, React hooks, and jsx-a11y rules, then checks the diagrams (`scripts/check-diagrams.mjs`): each one fits a 320px phone, no label overlaps another label, a stop, or a line, and each label sits clearly nearer one line than any other, so it can't be read as the wrong line's.
+Runs ESLint with the TypeScript, React hooks, and jsx-a11y rules, then checks each diagram (`scripts/check-diagrams.mjs`):
+
+- **Size**: it fits a 320px phone, with every label and stop inside the drawing.
+- **Labels**: no label overlaps another label, a stop, or a line.
+- **Lines**: each label sits clearly nearer its own line than any other, so it can't be read as the wrong line's.
+
+### Unit tests
 
 ```bash
 npm test
 ```
 
-Runs the unit tests (`src/**/*.test.ts`) with Node's built-in test runner. Node 22.18 and later run TypeScript directly, so the tests need no extra packages or build step. They cover the path matcher in `src/routes.ts` (each page, trailing slashes, bad slug encoding, unknown paths), the date helpers (every format the site prints, plus malformed dates and days that don't exist, like Feb. 29, 2026, which must throw), and the small helpers in `src/utils/`: keeping hyphenated words on one line, the links that close a project entry, and naming code blocks for screen readers.
+Runs `src/**/*.test.ts` on Node's built-in test runner. Node 22.18 and later run TypeScript directly, so the tests need no extra packages or build step. They cover:
+
+- **Routes**: the path matcher in `src/routes.ts` (each page, trailing slashes, bad slug encoding, unknown paths).
+- **Dates**: every format the site prints, and malformed dates and days that don't exist (Feb. 29, 2026 must throw).
+- **Role text**: the `index.html` meta tags and JSON-LD, the link preview, and this README each contain the role phrase from `src/data/contact.ts`, since none of them can import it.
+- **Link previews**: each post's card PNG carries its title and lead in its text chunks, so a retitled post fails until its card is redrawn.
+- **Helpers in `src/utils/`**: keeping hyphenated words on one line, the links that close a project entry, naming code blocks for screen readers, joining stack lists, and telling the site's pages from files and other sites.
+
+### Smoke test
 
 ```bash
 npm run build && npm run smoke
 ```
 
-Serves `build/` the way Cloudflare Pages does and loads it in Chromium with Playwright. It checks that every prerendered page hydrates in light and dark with no console errors and keeps its h1 and title, that the theme toggle still works when site storage is blocked, that the email copy button copies the address and says "Copied" for 2 seconds after the latest click, that each one renders with its CSS when JS is off, that unknown paths answer 404 and show the 404 page with the path and its own title, that every page names a 1200x630 link preview the build serves, that every redirect in `_redirects` lands on a file in the build and the old and published URLs (the resume, both posts, the Truckstop post's old address) still open, since the test server applies the exact-path rules in `_redirects` like Cloudflare, that the page rail only draws on the home page, that axe-core finds no accessibility violations on any prerendered page at 1440 and 390 wide in light and dark, that leaving a post restores the home title, and that text typed into the contact form before the JS loads is what gets sent (Formspree is stubbed). The first run needs `npx playwright install chromium`. It isn't part of the build, so Cloudflare never needs a browser. GitHub Actions runs lint, the unit tests, the build, and this test on every push and pull request (`.github/workflows/check.yml`).
+Serves `build/` and drives it in Chromium with Playwright (`scripts/smoke.mjs`). Like Cloudflare Pages, the test server answers an exact-path rule in `_redirects` first, then tries the file, the path plus `.html`, and a folder's `index.html`, and otherwise sends `404.html` with status 404. The first run needs `npx playwright install chromium`. It isn't part of the build, so Cloudflare never needs a browser. Among its checks:
+
+- **Rendering**:
+  - Every prerendered page renders with its CSS when JS is off, and hydrates in light and dark with no console errors, the same h1 and title, and no stylesheet that only JS adds.
+  - The theme toggle is named for the right theme before the JS runs, and still works with site storage blocked.
+  - An unknown path answers 404 and shows the 404 page with the path and its own title, and the JS keeps that HTML instead of drawing it again.
+- **Navigation**:
+  - Links inside the site open pages without a reload, with focus on the new page's h1.
+  - Back returns to the same scroll position, with focus on the link the reader left from.
+  - A post's Contact link lands on the home page's Contact heading, with the home title back.
+  - Every redirect lands on a built file, and old and published URLs (the resume, both posts, the Truckstop post's old address) still open.
+- **Accessibility**:
+  - axe-core finds no violations on any prerendered page at 1440 and 390 wide, in light and dark.
+  - Every list says `role="list"` (see Decisions).
+  - Small links have 44px tap areas, and code blocks are tab stops only when they scroll.
+- **Layout**:
+  - No page scrolls sideways from 280 to 430px wide at 16 to 24px default text.
+  - Code lines fit their box from 320px up.
+  - The page rail draws on the home page and not on `/writing`.
+- **Contact**:
+  - The copy button copies the address, a second click restarts its "Copied" timer, and a failed copy selects the address.
+  - Text typed into the form before the JS loads is what gets sent (Formspree is stubbed).
+- **Sharing**: every page names a 1200x630 link preview the build serves.
 
 ## Featured Projects
 
