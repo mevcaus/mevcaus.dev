@@ -35,7 +35,8 @@
   --fs-display: 1.5rem;    /* 24px, the email address under the Contact heading */
   --fs-heading: 1.375rem;  /* 22px, a heading inside a post */
   --fs-lead: 1.25rem;      /* 20px, the hero's first paragraph */
-  --fs-title: 1.125rem;    /* 18px */
+  --fs-title: 1.125rem;    /* 18px, an entry's title beside the rail */
+  --fs-entry: 1.375rem;    /* 22px, an entry's title in one column (log.css) */
   --fs-body: 1.0625rem;    /* 17px */
   --fs-small: 0.9375rem;   /* 15px */
   --fs-label: 0.8125rem;   /* 13px */
@@ -87,11 +88,12 @@
   :root {
     --fs-name: 2.5rem;       /* 40px */
     --fs-page: 1.75rem;      /* 28px */
-    --fs-section: 1.5rem;    /* 24px */
+    --fs-section: 1.75rem;   /* 28px */
     --fs-display: 1.25rem;   /* 20px */
     --fs-heading: 1.25rem;   /* 20px */
     --fs-lead: 1.125rem;     /* 18px */
     --fs-title: 1.0625rem;   /* 17px */
+    --fs-entry: 1.25rem;     /* 20px */
     --fs-body: 1rem;         /* 16px */
     --fs-small: 0.875rem;    /* 14px */
     --fs-code: 0.8125rem;    /* 13px */

@@ -153,4 +153,10 @@
   .log-meta {
     margin-top: var(--space-4);
   }
+
+  /* With no rail beside it, the title is what marks where an entry starts,
+     so it's larger. */
+  .log-title {
+    font-size: var(--fs-entry);
+  }
 }
