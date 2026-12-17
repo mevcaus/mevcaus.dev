@@ -1,24 +1,7 @@
 // Loads the built site in Chromium and checks what a unit test can't:
-//
-// - every prerendered page renders, with its CSS, when JS is off, and every
-//   list on it says role="list"
-// - every prerendered page hydrates in light and dark with no console
-//   errors, keeps the h1 and title it was prerendered with, loads no
-//   stylesheet the prerendered HTML didn't already link, and names the
-//   theme toggle for the theme it's in
-// - the theme still works when site storage is blocked
-// - unknown paths answer 404 and show the 404 page with its own title,
-//   unknown posts go to /writing, and links inside the site open pages
-//   without a reload
-// - every page names a 1200x630 link preview PNG that the build serves
-// - every redirect in _redirects lands on a page or file in the build, and
-//   the old and published URLs still open with the right status (the
-//   server applies exact-path _redirects rules the way Cloudflare does)
-// - the page rail draws beside every home section and nowhere else
-// - axe-core finds no accessibility violations on any prerendered page, at
-//   1440 and 390 wide, in light and dark
-// - text typed into the contact form before the JS loads is what gets sent
-//   (Formspree is stubbed, nothing leaves the machine)
+// rendering with and without JS, navigation and focus, accessibility,
+// layout from 280 to 1440px, the contact controls, and link previews. The
+// README's "Smoke test" section lists the checks.
 //
 //   npm run build && npm run smoke
 //
@@ -1283,7 +1266,7 @@ try {
         expect(count === 1, `${path} links ${href} ${count} times below the hero`);
       }
     };
-    for (const path of ['/', '/writing', '/writing/shipping-a-feature-end-to-end', '/nope']) {
+    for (const path of paths) {
       await page.goto(`${origin}${path}`);
       await expectOnce(path);
     }

@@ -142,6 +142,7 @@ Serves `build/` and drives it in Chromium with Playwright (`scripts/smoke.mjs`).
   - Back returns to the same scroll position, with focus on the link the reader left from.
   - A post's Contact link lands on the home page's Contact heading, with the home title back.
   - Every redirect lands on a built file, and old and published URLs (the resume, both posts, the Truckstop post's old address) still open.
+  - Every page links the resume and LinkedIn once below the hero (the home page's footer leaves them to Contact), also after a link or Back.
 - **Accessibility**:
   - axe-core finds no violations on any prerendered page at 1440 and 390 wide, in light and dark.
   - Every list says `role="list"` (see Decisions).
