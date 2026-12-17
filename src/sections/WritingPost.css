@@ -12,6 +12,13 @@
   letter-spacing: -0.02em;
 }
 
+/* Only with large text on a narrow phone: "Reconciliation" fits whole. */
+@media (width < 15em) {
+  .post-title {
+    font-size: min(var(--fs-page), 14vw);
+  }
+}
+
 .post-dek {
   /* The body's measure (34em at the body size), so both end at one edge. */
   max-width: calc(34 * var(--fs-body));

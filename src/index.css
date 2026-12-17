@@ -42,12 +42,15 @@ body {
    and wraps as usual). Short labels and links that wrap in a narrow column
    balance instead (log.css, Projects.css). So a no-break space in the data
    files binds a name or a number to the word it belongs with ("200 ms",
-   "Sonnet 5", "End to End"), never just a last word to the line. */
+   "Sonnet 5", "End to End"), never just a last word to the line. A
+   heading word wider than the column ("Reconciliation" at 280px with
+   large text) breaks rather than running off the screen. */
 h1,
 h2,
 h3,
 h4 {
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 p,

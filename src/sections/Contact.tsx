@@ -6,6 +6,8 @@ import InlineText from '../components/InlineText';
 import TextLink from '../components/TextLink';
 import './Contact.css';
 
+const [EMAIL_USER, EMAIL_DOMAIN] = EMAIL.split('@');
+
 function Contact() {
   const emailLink = useRef<HTMLAnchorElement>(null);
 
@@ -16,8 +18,14 @@ function Contact() {
       <div className="log-row">
         <p className="log-meta">Email</p>
         <p className="contact-email">
-          <a className="link" href={MAILTO} ref={emailLink}>
-            {EMAIL}
+          {/* With large text on a narrow phone the address can be wider
+              than the screen, so it may break after the @. The label keeps
+              the name exact, since Chromium reads the break as a space. */}
+          <a className="link" href={MAILTO} ref={emailLink} aria-label={EMAIL}>
+            <span>
+              {EMAIL_USER}@<wbr />
+              {EMAIL_DOMAIN}
+            </span>
           </a>
           <CopyButton
             text={EMAIL}

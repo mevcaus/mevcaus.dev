@@ -50,11 +50,20 @@ function keepCompounds(prose: string, at: number): ReactNode[] {
 // the spaces. Hyphenated words in prose use the same limit (keepCompounds).
 const MAX_UNBROKEN = 24;
 
+// A name (`sync.RWMutex`, `populateNodeMetadata`) has no break point of
+// its own, so it stays whole without nowrap and can still break as a last
+// resort when it's wider than the line (large text on a 280px phone).
+const NAME = /^[\w.()]+$/;
+
 // Punctuation right after code (`go vet`, ...) would sit a padding's width
 // away, like a stray space, so the code gives back part of its right padding.
 function InlineCode({ code, beforePunct }: { code: string; beforePunct: boolean }) {
   const whole = code.length <= MAX_UNBROKEN || !/[.(\s]/.test(code);
-  const className = ['inline-code', whole && 'inline-code--whole', beforePunct && 'inline-code--tight']
+  const className = [
+    'inline-code',
+    whole && (NAME.test(code) ? 'inline-code--name' : 'inline-code--whole'),
+    beforePunct && 'inline-code--tight',
+  ]
     .filter(Boolean)
     .join(' ');
   return <code className={className}>{whole ? code : breakAfterDots(code)}</code>;

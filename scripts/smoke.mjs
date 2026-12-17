@@ -930,6 +930,37 @@ try {
     await page.close();
   });
 
+  // A folded phone is 280px wide, and a reader may set a larger default
+  // font size. No page may scroll sideways then: long names in the prose
+  // break as a last resort (InlineText.tsx), and the Contact email breaks
+  // after its @. Name the innermost element past the edge.
+  await test('no page scrolls sideways from 280 to 430px, at 16 to 24px text', async () => {
+    const page = await context.newPage();
+    const cdp = await context.newCDPSession(page);
+    for (const fontSize of [16, 20, 24]) {
+      await cdp.send('Page.setFontSizes', { fontSizes: { standard: fontSize, fixed: fontSize } });
+      for (const path of paths) {
+        await page.goto(`${origin}${path}`);
+        await page.evaluate(() => document.fonts.ready);
+        for (let width = 280; width <= 430; width += 6) {
+          await page.setViewportSize({ width, height: 900 });
+          const past = await page.evaluate(() => {
+            const edge = document.documentElement.clientWidth;
+            if (document.documentElement.scrollWidth <= edge) return null;
+            const over = [...document.body.querySelectorAll('*')].filter(
+              (el) => el.getBoundingClientRect().right > edge + 0.5,
+            );
+            const last = over.filter((el) => !over.some((other) => other !== el && el.contains(other))).pop();
+            if (!last) return `${document.documentElement.scrollWidth}px wide, no element past the edge`;
+            return `${last.tagName.toLowerCase()} "${last.textContent?.trim().slice(0, 30)}"`;
+          });
+          expect(past === null, `${path} at ${width}px with ${fontSize}px text scrolls sideways: ${past}`);
+        }
+      }
+    }
+    await page.close();
+  });
+
   // Code blocks are tab stops only while they scroll (useScrollStops): none
   // at default text settings, and each one that scrolls once the code is
   // forced larger, as a minimum font size would.

@@ -7,17 +7,31 @@
   border-radius: var(--radius);
 }
 
-/* Code that may wrap keeps its padding and corners on each line. Only
-   that code: Chromium skips `text-wrap: pretty` (index.css) on any
-   paragraph holding a cloned box, so cloning code that never wraps left
-   the posts' paragraphs ending on one word. */
-.inline-code:not(.inline-code--whole) {
+/* Code that wraps at its own break points keeps its padding and corners
+   on each line. Only that code: Chromium skips `text-wrap: pretty`
+   (index.css) on any paragraph holding a cloned box, so cloning code
+   that never wraps left the posts' paragraphs ending on one word. */
+.inline-code:not(.inline-code--whole, .inline-code--name) {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 
 .inline-code--whole {
   white-space: nowrap;
+}
+
+/* Breaks only when the name is wider than a whole line (InlineText.tsx).
+   break-word, not anywhere, like log.css's stack items. */
+.inline-code--name {
+  overflow-wrap: break-word;
+}
+
+/* Under 15em, which only happens with large text on a narrow phone, code
+   is a little smaller, so most names still fit on a line. */
+@media (width < 15em) {
+  .inline-code {
+    font-size: 0.8em;
+  }
 }
 
 .inline-code--tight {
