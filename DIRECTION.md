@@ -54,11 +54,11 @@ The route itself, as drawn in the post: one thin line with small open circles fo
 - Self-host with `@fontsource/ibm-plex-sans` and `@fontsource/ibm-plex-mono` (latin woff2 only). That drops the Google Fonts round trip, and the loop's screenshots will finally show the real fonts (Google Fonts is blocked in the loop's sandbox, so screenshots fall back to system fonts today).
 - Fixed steps (px, desktop / mobile). No giant fluid hero.
   - Name: 56 / 40, weight 600, line height 1.05, letter spacing -0.02em
-  - Section heading (Work, Projects, Writing, Contact): 30 / 24, 600 (was 22 / 20 until Cycle 130, too close to the 18 / 17 entry titles on a page over 6,000px tall)
+  - Section heading (Work, Projects, Writing, Contact): 30 / 28, 600 (was 22 / 20 until Cycle 130, too close to the 18 / 17 entry titles on a page over 6,000px tall; 30 / 24 until Cycle 432, when one-column entry titles grew)
   - Contact email: 24 / 20, 600 (was 28 / 22, which nearly tied the larger heading)
   - Heading inside a post: 22 / 20, 600
   - Hero lead (the first paragraph under the name): 20 / 18, 400 (from Cycle 133; it was the item title size, only 1px above the proof under it)
-  - Item title (job, project, post): 18 / 17, 600
+  - Item title (job, project, post): 18, 600 beside the rail; in one column (860px and below, no rail) 22, and 20 at 640 and below (`--fs-entry`, Cycle 432), since the title is all that marks where an entry starts
   - Body: 17 / 16, 400, line height 1.6, max 68ch (a post's prose uses `--measure`, 34em, from Cycle 208: 68ch measured about 85 real characters a line, since ch is the width of "0"; 34em gives about 72)
   - Small: 15 / 14
   - Mono label: 13, 400, no uppercase, no letter spacing

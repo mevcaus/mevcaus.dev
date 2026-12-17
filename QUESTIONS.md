@@ -97,6 +97,8 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 61. **One opening sentence for your JavaDropbox post's update (optional).** The same critic, playing a senior engineer, said the post's body calls a database-only design one that "breaks immediately", and the December update then makes the database decide what exists, with no line connecting the two, so it reads as a reversal nobody explained. One sentence at the top of the update in your words would close it, for example that this is the database-only option the post ruled out, and the admin import is now the answer to files copied onto the disk. It's your post, so the loop won't add it unless you write or approve the sentence.
    Answer:
 
+62. **One database or two in the Truckstop route? (optional)** The route on the Truckstop post draws "database" twice (after Salesforce, and after the consumer), the post says the field "gets copied into the company database" and the consumer "saves it to the database", and the next section says "every database got the new field". A critic in Cycle 431, playing a senior engineer, couldn't tell whether that's one database written twice or two databases. In general terms, which is it? If two, the loop can say so in one plain line (for example "a second database the frontend reads from"); if one, it can say the consumer writes back to the same database. No names either way.
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

@@ -6,6 +6,33 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 433 · Dec 17, 10:58 AM · `014835c`
+
+GoProxy's concurrency bullet says plainly what sync/atomic guards, and the support assistant's model name can wrap after Claude so its first line fills on phones.
+
+[Open this version live](https://e0065b44.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-1058-014835c/desktop.jpg" width="480" alt="Cycle 433 desktop, full page"> <img src="history/2026-12-17-1058-014835c/mobile.jpg" width="195" alt="Cycle 433 mobile, top of page">
+
+
+## Cycle 432 · Dec 17, 10:53 AM · `067aae6`
+
+On phones and tablets each job, project, and post title is larger so every entry has a clear start, section headings grow to keep ahead of them, and project bullets sit as far apart as paragraphs.
+
+[Open this version live](https://55e75f94.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-1053-067aae6/desktop.jpg" width="480" alt="Cycle 432 desktop, full page"> <img src="history/2026-12-17-1053-067aae6/mobile.jpg" width="195" alt="Cycle 432 mobile, top of page">
+
+
+## Cycle 431 · Dec 17, 10:46 AM · `1d930aa`
+
+The Truckstop post tells the rollout decision right after the route, and closes on picking up .NET and Angular without repeating the home page.
+
+[Open this version live](https://e1aac892.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-1046-1d930aa/desktop.jpg" width="480" alt="Cycle 431 desktop, full page"> <img src="history/2026-12-17-1046-1d930aa/mobile.jpg" width="195" alt="Cycle 431 mobile, top of page">
+
+
 ## Cycle 430 · Dec 17, 10:16 AM · `442e0b8`
 
 Nothing changes on the page; the smoke test now fails if a post's title runs past its dek.
