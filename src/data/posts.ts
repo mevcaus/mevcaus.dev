@@ -62,7 +62,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "I'm a software engineering intern at Truckstop. I shipped a feature to production end to end: a phone field on customer accounts. It passes through eight stops before anyone sees it on screen.",
+        "I'm a software engineering intern at Truckstop. I shipped a phone field on customer accounts to production. It passes through eight stops.",
     },
     {
       type: 'route',

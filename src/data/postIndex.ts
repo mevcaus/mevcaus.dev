@@ -42,7 +42,7 @@ export const POST_INDEX = [
     date: '2026-12-14',
     description:
       // Also the post's meta description and link preview.
-      "Every system a new field on customer accounts passes through, why every database got it first, and the join we didn't ship.",
+      "How a phone field gets from Salesforce to the screen, why every database got it first, and the join we didn't ship.",
   },
   {
     slug: 'two-sources-of-truth-zero-reconciliation',
