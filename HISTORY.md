@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 417 · Dec 17, 6:06 AM · `985b4ff`
+
+On phones a post's Updated and repo links share one line, so the JavaDropbox post's first screen is a line shorter.
+
+[Open this version live](https://1693da1f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0606-985b4ff/desktop.jpg" width="480" alt="Cycle 417 desktop, full page"> <img src="history/2026-12-17-0606-985b4ff/mobile.jpg" width="195" alt="Cycle 417 mobile, top of page">
+
+
 ## Cycle 416 · Dec 17, 5:57 AM · `1c4087f`
 
 The JavaDropbox post's search and link preview description is shorter and leads with the current design; the page itself is unchanged.
