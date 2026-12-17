@@ -27,12 +27,9 @@ export const JOBS: Job[] = [
     paragraphs: [
       "I shipped a new phone field on customer accounts to production. It took about 6\u00a0weeks from when it was introduced to done. I've also fixed bugs in the Angular frontend and had about 5\u00a0merge requests merged.",
       {
-        // Each story has the same heading as its section in the post
-        // (scripts/smoke.mjs checks).
-        label: 'Add the field, then send it',
-        text: "I made sure every database had the field before anything sent it. If a transaction writes a field the database doesn't have yet, it fails. A write that leaves the field out still works, since the database defaults it to null.",
-      },
-      {
+        // A story here has the same heading as its section in the post
+        // (scripts/smoke.mjs checks). Only the decision is told twice; the
+        // rest of the feature lives in the post.
         label: "The join we didn't ship",
         text: "On the load board, Truckstop's public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join added about 200\u00a0ms to a page that takes about 1,200\u00a0ms to load. Fewer than 20 active loads had the problem, so the team decided to keep showing them. Not ideal for users, but not worth slowing the page for everyone.",
       },
