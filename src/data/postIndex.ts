@@ -42,7 +42,8 @@ export const POST_INDEX = [
   },
   {
     slug: 'two-sources-of-truth-zero-reconciliation',
-    title: 'Two Sources of Truth, Zero Reconciliation',
+    // No-break spaces keep "Sources of Truth" on one line wherever the title wraps.
+    title: 'Two Sources\u00a0of\u00a0Truth, Zero Reconciliation',
     date: '2026-07-01',
     updated: '2026-12',
     description:
@@ -61,8 +62,10 @@ export function postLink(slug: PostSlug): { href: string; title: string } {
   return { href: `/writing/${slug}`, title: post.title };
 }
 
-/** A link to a post from the entry it's about. The label says what the
-    post adds, since the title is already in the Writing list. */
-export function writeUpLink(slug: PostSlug, covers: string): SiteLink {
-  return { label: `Write-up: ${covers}`, href: postLink(slug).href };
+/** A link to a post from the entry it's about. It names the post by its
+    title, as the Writing list and "Read next" do, so a reader can tell it's
+    one of the posts listed there and not another piece of writing. */
+export function writeUpLink(slug: PostSlug): SiteLink {
+  const { href, title } = postLink(slug);
+  return { label: `Write-up: ${title}`, href };
 }

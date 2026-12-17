@@ -37,7 +37,7 @@ export const JOBS: Job[] = [
         text: "On the load board, Truckstop's public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join added about 200\u00a0ms to a page that takes about 1,200\u00a0ms to load. Fewer than 20 active loads had the problem, so the team decided to keep showing them. Not ideal for users, but not worth slowing the page for everyone.",
       },
     ],
-    link: writeUpLink('shipping-a-feature-end-to-end', "the phone field's path through every system"),
+    link: writeUpLink('shipping-a-feature-end-to-end'),
     stack: ['Angular', 'TypeScript', 'C#', '.NET', 'Kafka', 'GraphQL', 'SQL', 'Salesforce'],
   },
   {

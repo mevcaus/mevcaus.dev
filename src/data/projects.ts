@@ -95,7 +95,7 @@ export const PROJECTS: Project[] = [
     },
     links: [
       ...(JAVADROPBOX_DEMO_UP ? [JAVADROPBOX_DEMO] : []),
-      writeUpLink('two-sources-of-truth-zero-reconciliation', 'the first design, its gaps, and what replaced it'),
+      writeUpLink('two-sources-of-truth-zero-reconciliation'),
     ],
     stack: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'S3', 'React'],
   },
