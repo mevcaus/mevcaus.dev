@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 434 · Dec 17, 11:46 AM · `e9915fc`
+
+The Truckstop Work entry says the feature took about 6 weeks start to finish and drops the merge request count, and the Truckstop post opens in three sentences instead of five.
+
+[Open this version live](https://8ee07354.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-1146-e9915fc/desktop.jpg" width="480" alt="Cycle 434 desktop, full page"> <img src="history/2026-12-17-1146-e9915fc/mobile.jpg" width="195" alt="Cycle 434 mobile, top of page">
+
+
 ## Cycle 433 · Dec 17, 10:58 AM · `014835c`
 
 GoProxy's concurrency bullet says plainly what sync/atomic guards, and the support assistant's model name can wrap after Claude so its first line fills on phones.
