@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 426 · Dec 17, 9:08 AM · `278c1ac`
+
+The Truckstop post opens by saying the feature adds a phone field that passes through eight stops, instead of calling it one field.
+
+[Open this version live](https://233ea26e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0908-278c1ac/desktop.jpg" width="480" alt="Cycle 426 desktop, full page"> <img src="history/2026-12-17-0908-278c1ac/mobile.jpg" width="195" alt="Cycle 426 mobile, top of page">
+
+
+## Cycle 425 · Dec 17, 9:03 AM · `39e9011`
+
+The load board story in the Truckstop Work entry reads in full ink like the paragraph above it, instead of muted gray.
+
+[Open this version live](https://91eecb8b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0903-39e9011/desktop.jpg" width="480" alt="Cycle 425 desktop, full page"> <img src="history/2026-12-17-0903-39e9011/mobile.jpg" width="195" alt="Cycle 425 mobile, top of page">
+
+
 ## Cycle 424 · Dec 17, 8:58 AM · `0eb27f3`
 
 No visible change: the prerender now uses React's web streams renderer, because React 18.3's Node renderer had slipped a NUL byte into the home page's HTML, and the build fails if one ever comes back.
