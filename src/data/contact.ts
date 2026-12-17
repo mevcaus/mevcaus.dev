@@ -31,16 +31,16 @@ const WHERE = 'anywhere in the US';
 export const ROLE_PHRASE = `${ROLE}, ${WHERE}`;
 
 /** The full sentence: Contact, and the ask that ends posts and /writing. */
-export const LOOKING_FOR = `I'm looking for a ${ROLE}, ${WHERE}.`;
+export const LOOKING_FOR = `I'm looking for a ${ROLE_PHRASE}.`;
 
-/** The role alone, beside the hero's "Looking for" label. */
-export const ROLE_WANTED = `A ${ROLE}, ${WHERE}.`;
+/** Beside the hero's "Looking for" label, so no verb. */
+export const ROLE_WANTED = `A ${ROLE_PHRASE}.`;
 
-/** The short form, on a post's first screen beside its date (WritingPost),
-    for someone who lands on a post from a shared link. */
-export const OPEN_TO = `Looking for a ${ROLE}.`;
+/** On a post's first screen beside its date (WritingPost), for someone
+    who lands on a post from a shared link. */
+export const OPEN_TO = `Looking for a ${ROLE_PHRASE}.`;
 
 /** The lead on each post's link preview card, under its title (drawn by
     scripts/og_image.py), and in that card's alt text: the home card's
     lead (scripts/og-image.html), for a recruiter who only sees the card. */
-export const CARD_LEAD = `Software engineering intern at Truckstop. Looking for a ${ROLE_PHRASE}.`;
+export const CARD_LEAD = `Software engineering intern at Truckstop. ${OPEN_TO}`;
