@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 422 · Dec 17, 8:10 AM · `a9b275c`
+
+The header's resume link says Resume (PDF) like every other one, and screen readers hear the Truckstop route's caption once.
+
+[Open this version live](https://a1b97a2c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0810-a9b275c/desktop.jpg" width="480" alt="Cycle 422 desktop, full page"> <img src="history/2026-12-17-0810-a9b275c/mobile.jpg" width="195" alt="Cycle 422 mobile, top of page">
+
+
 ## Cycle 421 · Dec 17, 8:04 AM · `ab21b70`
 
 Smooth scrolling is gone, so Back, reload, and Tab jump straight to the right place instead of gliding down the page.
