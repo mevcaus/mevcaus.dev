@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 418 · Dec 17, 6:13 AM · `ee413a4`
+
+The encore figure's caption drops its warning sentence (the image and the last bullet say it), and its Full size link names what it opens.
+
+[Open this version live](https://5061124c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-0613-ee413a4/desktop.jpg" width="480" alt="Cycle 418 desktop, full page"> <img src="history/2026-12-17-0613-ee413a4/mobile.jpg" width="195" alt="Cycle 418 mobile, top of page">
+
+
 ## Cycle 417 · Dec 17, 6:06 AM · `985b4ff`
 
 On phones a post's Updated and repo links share one line, so the JavaDropbox post's first screen is a line shorter.
