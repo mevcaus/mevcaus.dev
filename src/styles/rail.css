@@ -1,10 +1,12 @@
-/* The page rail: on wide screens one thin line runs down the left of the
-   home page, with an open stop beside each section heading, so the page
-   reads like a log you move down. It starts at the first heading (Work)
-   and ends at the last, whose stop is filled. Only sections that follow
-   the hero draw it, so other pages keep a plain left edge. Static, no
-   scroll effects. Where there's no room outside the text column, only the
-   stops remain, inline before each heading. */
+/* The page rail: above phone widths one thin line runs down the left of
+   the home page, with an open stop beside each section heading, so the
+   page reads like a log you move down. It starts at the first heading
+   (Work) and ends at the last, whose stop is filled. Only sections that
+   follow the hero draw it, so other pages keep a plain left edge. Static,
+   no scroll effects. From 1200px it runs outside the text column; on
+   tablets it runs through the stops hanging in the gutter (below). Phones
+   keep only the stops, inline before each heading, and paper keeps the
+   stops without the line. */
 
 .section {
   --rail-offset: 40px; /* from the text edge to the rail */
@@ -12,7 +14,7 @@
   --rail-color: var(--text-3);
 }
 
-@media (min-width: 1200px) {
+@media screen and (width > 640px) {
   .section {
     position: relative;
   }
@@ -42,6 +44,17 @@
     height: calc(var(--section-gap) + var(--fs-section) * 0.6);
   }
 
+  /* The line ends at the last heading (Contact), so that stop is filled
+     in the line's own gray, the way a route fills the stop where it
+     ends. Not the accent: nothing here moves or links. Phones have no
+     line to end, and one filled stop there would read as a bullet. This
+     selector outranks the tablet and desktop stops' --bg fill below. */
+  .hero ~ .section:not(:has(~ .section)) .section-title::before {
+    background: var(--rail-color);
+  }
+}
+
+@media (min-width: 1200px) {
   .section-title {
     position: relative;
   }
@@ -59,21 +72,12 @@
     border-radius: 50%;
     background: var(--bg);
   }
-
-  /* The line ends at the last heading (Contact), so that stop is filled
-     in the line's own gray, the way a route fills the stop where it
-     ends. Not the accent: nothing here moves or links. Only beside the
-     line: below 1200px there's no line to end, and one filled stop would
-     read as a bullet or a stuck highlight. */
-  .hero ~ .section:not(:has(~ .section)) .section-title::before {
-    background: var(--rail-color);
-  }
 }
 
-/* Narrower screens have no room for the line, so only the stops remain,
-   before each home section heading: inline on phones, and from 641px
-   hanging in the gutter (below). Sections then outrank the hairlines
-   between their entries. */
+/* Below 1200px there's no room outside the text column, so each stop sits
+   before its home section heading: inline on phones, and from 641px
+   hanging in the gutter with the line through it (below). Sections then
+   outrank the hairlines between their entries. */
 @media (width < 1200px) {
   .hero ~ .section .section-title {
     display: flex;
@@ -98,16 +102,28 @@
    (tokens.css, at 640px and below) is too narrow, so the two breakpoints
    move together. */
 @media (640px < width < 1200px) {
+  .section {
+    /* Through the stop's center: 8px gap, half the stop, half the line. */
+    --rail-offset: calc(var(--space-8) + var(--stop) / 2 + var(--rail-line) / 2);
+  }
+
   .hero ~ .section .section-title {
     gap: var(--space-8);
     margin-left: calc(-1 * (var(--stop) + var(--space-8)));
+  }
+
+  /* Positioned and filled, so it paints over the line, not under it. */
+  .hero ~ .section .section-title::before {
+    position: relative;
+    z-index: 1;
+    background: var(--bg);
   }
 }
 
 /* The line is a background, so forced colors would erase it. Draw it in
    the user's system text color instead, and the last stop's fill too.
    (The open stops are borders, which the browser already keeps.) */
-@media (min-width: 1200px) and (forced-colors: active) {
+@media screen and (width > 640px) and (forced-colors: active) {
   .hero ~ .section::after {
     forced-color-adjust: none;
     background: CanvasText;
