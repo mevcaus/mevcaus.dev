@@ -1543,9 +1543,41 @@ try {
         expect(Math.abs(part.lineX - part.stopX) < 1, `${width}px, section ${i}: line at ${part.lineX}, stop at ${part.stopX}`);
         expect(part.stopX - part.size / 2 >= 12, `${width}px, section ${i}: stop ${part.stopX - part.size / 2}px from the window's edge`);
       }
+      // Each section draws its own piece, so the pieces must meet: an
+      // overlap draws a darker notch at zoom levels like 125%.
+      for (let i = 1; i < rail.length; i++) {
+        const seam = rail[i].lineTop - rail[i - 1].lineBottom;
+        expect(Math.abs(seam) < 0.5, `${width}px: section ${i}'s line starts ${seam.toFixed(2)}px from where section ${i - 1}'s ends`);
+      }
       const [first, last] = [rail[0], rail[rail.length - 1]];
       expect(Math.abs(first.lineTop - first.stopY) < 1.5, `${width}px: line starts at ${first.lineTop}, first stop at ${first.stopY}`);
       expect(Math.abs(last.lineBottom - last.stopY) < 1.5, `${width}px: line ends at ${last.lineBottom}, last stop at ${last.stopY}`);
+    }
+    await page.close();
+  });
+
+  // The hero's last row of links and a section's closing link have 44px
+  // boxes that hang below their text into the next section, which is
+  // positioned for the rail from 641px up and would paint over them.
+  await test('link rows that hang into the next section take a tap at their bottom edge', async () => {
+    const page = await context.newPage();
+    for (const width of [768, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(origin, { waitUntil: 'networkidle' });
+      const links = await page.locator('.hero-actions a.text-link, .section-more a').evaluateAll((all) =>
+        all.map((a) => {
+          a.scrollIntoView({ block: 'center', behavior: 'instant' });
+          const box = a.getBoundingClientRect();
+          const x = box.left + box.width / 2;
+          const missed = [box.top + 1, box.bottom - 1].filter((y) => document.elementFromPoint(x, y)?.closest('a') !== a);
+          return { label: a.textContent, height: box.height, missed: missed.map((y) => Math.round(y - box.top)) };
+        })
+      );
+      expect(links.length >= 5, `${width}px: found ${links.length} links`);
+      for (const link of links) {
+        expect(link.height >= 43.5, `${width}px: "${link.label}" is ${link.height}px tall`);
+        expect(link.missed.length === 0, `${width}px: "${link.label}" misses a tap ${link.missed.join(' and ')}px below its top`);
+      }
     }
     await page.close();
   });

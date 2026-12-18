@@ -19,6 +19,14 @@
     position: relative;
   }
 
+  /* Positioned, each section paints over the one before. These link rows'
+     44px boxes hang into the next section, so they stay on top. */
+  .hero-actions,
+  .section-more {
+    position: relative;
+    z-index: 1;
+  }
+
   .hero ~ .section::after {
     content: '';
     position: absolute;
