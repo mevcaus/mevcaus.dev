@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 438 · Dec 17, 11:50 PM · `7be578b`
+
+On tablets (721 to 860px) the log grid keeps its two columns with a narrower label column, instead of the phone's one column stretched.
+
+[Open this version live](https://222f9d13.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-17-2350-7be578b/desktop.jpg" width="480" alt="Cycle 438 desktop, full page"> <img src="history/2026-12-17-2350-7be578b/mobile.jpg" width="195" alt="Cycle 438 mobile, top of page"> <img src="history/2026-12-17-2350-7be578b/tablet.jpg" width="240" alt="Cycle 438 at 768px (iPad portrait), top of the home page through Work">
+
+
 ## Cycle 437 · Dec 17, 12:07 PM · `5164ab5`
 
 On phones, /writing's byline names Mev's current job (software engineering intern at Truckstop), and the Truckstop post's route paragraph opens in one sentence.

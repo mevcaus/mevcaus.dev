@@ -58,7 +58,7 @@ The route itself, as drawn in the post: one thin line with small open circles fo
   - Contact email: 24 / 20, 600 (was 28 / 22, which nearly tied the larger heading)
   - Heading inside a post: 22 / 20, 600
   - Hero lead (the first paragraph under the name): 20 / 18, 400 (from Cycle 133; it was the item title size, only 1px above the proof under it)
-  - Item title (job, project, post): 18, 600 beside the rail; in one column (860px and below, no rail) 22, and 20 at 640 and below (`--fs-entry`, Cycle 432), since the title is all that marks where an entry starts
+  - Item title (job, project, post): 18, 600 beside the rail; in one column (720px and below, no rail) 22, and 20 at 640 and below (`--fs-entry`, Cycle 432), since the title is all that marks where an entry starts
   - Body: 17 / 16, 400, line height 1.6, max 68ch (a post's prose uses `--measure`, 34em, from Cycle 208: 68ch measured about 85 real characters a line, since ch is the width of "0"; 34em gives about 72)
   - Small: 15 / 14
   - Mono label: 13, 400, no uppercase, no letter spacing
@@ -84,7 +84,7 @@ Text on a solid accent: `#ffffff` in light (9.5:1), `--bg` in dark (8.2:1). No g
 
 - 4px base. Steps: 4, 8, 12, 16, 24, 32, 48, 64, 96. Sections are 96 apart on desktop and 64 on mobile, split by a 1px `--rule` hairline.
 - Page frame max 1040px. Side padding 32 desktop, 20 mobile.
-- Desktop is two columns: a 200px left rail for section names, dates, and project marks (mono, `--text-3`), and a content column up to 680px. It reads like a log. Mobile is one column with the rail content above each item.
+- Desktop is two columns: a 200px left rail for section names, dates, and project marks (mono, `--text-3`), and a content column up to 680px. It reads like a log. Tablets (721 to 860px) keep the two columns with a 160px rail and a 32px gap (Cycle 438). Phones (720px and below) are one column with the rail content above each item.
 - No cards, no pill tags, no lone icon buttons. Radius 4px at most (buttons, code blocks). Lists and hairlines do the grouping.
 - Header: route glyph and `mevcaus.dev` in mono on the left. On the right: Work, Projects, Writing, Contact, Resume, and the theme toggle. Not sticky. At 390, hide the wordmark text and the Resume link (it's a hero link right below), so the glyph, four links, and the toggle fit without a hamburger. Every nav target is at least 44px tall.
 - Motion: the route dot, and 120ms color changes on hover. No scroll reveals, no hover lifts.
