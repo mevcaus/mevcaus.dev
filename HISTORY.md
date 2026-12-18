@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 463 · Dec 18, 5:51 AM · `3560b3c`
+
+Links that jump within a page (the header's sections, the skip link, the hero's project links, a post's Updated link) now move keyboard and screen reader focus to the heading they land on.
+
+[Open this version live](https://6091a244.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0551-3560b3c/desktop.jpg" width="480" alt="Cycle 463 desktop, full page"> <img src="history/2026-12-18-0551-3560b3c/mobile.jpg" width="195" alt="Cycle 463 mobile, top of page">
+
+
 ## Cycle 462 · Dec 18, 5:22 AM · `7ec6bd1`
 
 No change on screen: on a printed home page, More projects on GitHub and All writing now show their addresses.

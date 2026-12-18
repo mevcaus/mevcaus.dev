@@ -100,6 +100,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 62. **One database or two in the Truckstop route? (optional)** The route on the Truckstop post draws "database" twice (after Salesforce, and after the consumer), the post says the field "gets copied into the company database" and the consumer "saves it to the database", and the next section says "every database got the new field". A critic in Cycle 431, playing a senior engineer, couldn't tell whether that's one database written twice or two databases. In general terms, which is it? If two, the loop can say so in one plain line (for example "a second database the frontend reads from"); if one, it can say the consumer writes back to the same database. No names either way.
    Answer:
 
+63. **One sentence in your JavaDropbox post (optional, your text).** A critic in Cycle 463 read "Files placed externally get degraded metadata, owner shows "system" instead of a username, but they still render." as a comma splice. A possible fix that keeps your words: "Files placed externally get degraded metadata (the owner shows "system" instead of a username), but they still render." It's your post, so the loop won't change it unless you say "yes" (or give your own wording).
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
