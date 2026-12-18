@@ -1352,29 +1352,58 @@ try {
   });
 
   // Links in a line of small type are only about 20px tall, so .meta-link
-  // (controls.css) grows their tap area to 44px. A tap 20px above or below
-  // the middle of each one must still land on it.
-  await test('small links on the home page have 44px tap areas', async () => {
+  // (controls.css) grows their tap area to 44px, centered or toward a gap
+  // (OpenToNote.css grows /writing's phone byline email down). Each area
+  // must be 44px tall, and a tap just inside its top and bottom edges must
+  // land on the link.
+  await test('small links on the home page and /writing have 44px tap areas', async () => {
     const page = await context.newPage();
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(origin, { waitUntil: 'networkidle' });
-    const links = page.locator('main a.meta-link');
-    const count = await links.count();
-    expect(count >= 4, `found ${count} small links`);
-    for (let i = 0; i < count; i++) {
-      const link = links.nth(i);
-      // Centered, so both test points are on screen (elementFromPoint gives
-      // null off screen).
-      const missed = await link.evaluate((a) => {
-        a.scrollIntoView({ block: 'center', behavior: 'instant' });
-        const box = a.getBoundingClientRect();
-        const x = box.left + box.width / 2;
-        const y = box.top + box.height / 2;
-        return [-20, 20].filter((dy) => document.elementFromPoint(x, y + dy)?.closest('a') !== a);
-      });
-      const label = await link.textContent();
-      expect(missed.length === 0, `"${label}" misses a tap ${missed.join(' and ')}px from its middle`);
+    for (const [path, least] of /** @type {const} */ ([['/', 4], ['/writing', 1]])) {
+      await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
+      const links = page.locator('main a.meta-link');
+      const count = await links.count();
+      expect(count >= least, `${path}: found ${count} small links`);
+      for (let i = 0; i < count; i++) {
+        const link = links.nth(i);
+        // Centered, so both test points are on screen (elementFromPoint gives
+        // null off screen).
+        const area = await link.evaluate((a) => {
+          a.scrollIntoView({ block: 'center', behavior: 'instant' });
+          const box = a.getBoundingClientRect();
+          const after = getComputedStyle(a, '::after');
+          const top = box.top + parseFloat(after.top);
+          const bottom = box.bottom - parseFloat(after.bottom);
+          const x = box.left + box.width / 2;
+          const missed = [top + 1, bottom - 1]
+            .filter((y) => document.elementFromPoint(x, y)?.closest('a') !== a)
+            .map((y) => Math.round(y - box.top));
+          return { height: bottom - top, missed };
+        });
+        const label = await link.textContent();
+        // NaN (an inset that isn't a length) fails here instead of passing.
+        expect(area.height >= 43.5, `${path}: "${label}"'s tap area is ${area.height}px tall`);
+        expect(
+          area.missed.length === 0,
+          `${path}: "${label}" misses a tap ${area.missed.join(' and ')}px below its top`
+        );
+      }
     }
+    await page.close();
+  });
+
+  // On a phone /writing's closing ask is below the first screen, so its
+  // byline carries the email (WritingList). It must end on an iPhone's first
+  // screen under Safari's toolbars (390x664).
+  await test("/writing's email is on a phone's first screen", async () => {
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto(`${origin}/writing`);
+    const bottom = await page.evaluate(() => {
+      const email = document.querySelector('.page-byline a[href^="mailto:"]');
+      return email && email.getClientRects().length ? email.getBoundingClientRect().bottom : null;
+    });
+    expect(bottom !== null && bottom <= 664, `the byline's email ends at ${bottom}`);
     await page.close();
   });
 
