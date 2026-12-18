@@ -65,11 +65,14 @@ function ProjectEntry({ project }: { project: Project }) {
       {figure && (
         <figure
           className="project-figure"
-          // Projects.css keeps a phone version at its 1x width.
+          // Projects.css keeps a phone version at its 1x width, and fills
+          // the image's box with its backdrop until it loads.
           style={
-            figure.narrow
-              ? ({ '--narrow-max': `${figure.narrow.width / 2}px` } as CSSProperties)
-              : undefined
+            {
+              '--figure-bg': figure.backdrop.background,
+              '--figure-text': figure.backdrop.text,
+              ...(figure.narrow && { '--narrow-max': `${figure.narrow.width / 2}px` }),
+            } as CSSProperties
           }
         >
           <picture>

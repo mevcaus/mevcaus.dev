@@ -46,11 +46,18 @@
   display: block;
 }
 
+/* The image's backdrop (projects.ts) shows while it loads, so a slow
+   connection sees the alert's dark frame instead of an empty box. Its text
+   color and size only reach the alt text, drawn if the image fails. */
 .project-figure img {
   width: 100%;
   height: auto;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
+  background-color: var(--figure-bg);
+  color: var(--figure-text);
+  font-size: var(--fs-small);
+  line-height: 1.5;
 }
 
 /* A phone version (Projects.tsx, NARROW_SCREEN, the same query; a test

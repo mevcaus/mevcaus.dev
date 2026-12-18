@@ -38,7 +38,8 @@ export const JOBS: Job[] = [
     stack: ['Angular', 'TypeScript', 'C#', '.NET', 'Kafka', 'GraphQL', 'SQL', 'Salesforce'],
   },
   {
-    org: 'Boise State University',
+    // OIT, so the job doesn't read as the school in Education below.
+    org: 'Boise State University, OIT',
     role: 'Zone Support Analyst, IT Help Desk',
     start: '2025-02',
     end: '2026-12',

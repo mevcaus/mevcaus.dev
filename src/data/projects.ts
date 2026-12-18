@@ -36,6 +36,9 @@ export interface Figure {
   /** The full image's size, so the page saves the right space for it. */
   width: number;
   height: number;
+  /** The image's own colors: its background fills the box while it loads,
+      and if it fails the alt text shows in `text` on that background. */
+  backdrop: { background: string; text: string };
 }
 
 /** Each project's anchor on the page, and how a post names its project. */
@@ -171,6 +174,8 @@ export const PROJECTS: Project[] = [
       caption: 'A sample alert with a made-up listing, price, and store.',
       width: 1336,
       height: 756,
+      // Discord's dark theme, as in scripts/encore-alert.html.
+      backdrop: { background: '#313338', text: '#dbdee1' },
     },
     links: [],
     stack: ['Go', 'DigitalOcean', 'Linux (systemd)', 'Caddy', 'Discord API'],
