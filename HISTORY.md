@@ -6,6 +6,33 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 450 · Dec 18, 2:10 AM · `603b846`
+
+Section headings (Work, Projects, Writing, Contact) are 34px on desktop (were 30px), so they step clearly above the 22px entry titles.
+
+[Open this version live](https://c9f243a1.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0210-603b846/desktop.jpg" width="480" alt="Cycle 450 desktop, full page"> <img src="history/2026-12-18-0210-603b846/mobile.jpg" width="195" alt="Cycle 450 mobile, top of page">
+
+
+## Cycle 449 · Dec 18, 2:07 AM · `0cbc247`
+
+In Work, the role under each job's name (and Education's degree line) is body size, so it reads under the bigger name.
+
+[Open this version live](https://92e50877.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0207-0cbc247/desktop.jpg" width="480" alt="Cycle 449 desktop, full page"> <img src="history/2026-12-18-0207-0cbc247/mobile.jpg" width="195" alt="Cycle 449 mobile, top of page">
+
+
+## Cycle 448 · Dec 18, 2:05 AM · `71fa497`
+
+Job, project, and post titles are 22px beside the date rail (were 18px against 17px body text), so each entry's name reads as a heading at 1440.
+
+[Open this version live](https://8ed3eacb.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0205-71fa497/desktop.jpg" width="480" alt="Cycle 448 desktop, full page"> <img src="history/2026-12-18-0205-71fa497/mobile.jpg" width="195" alt="Cycle 448 mobile, top of page">
+
+
 ## Cycle 447 · Dec 18, 1:58 AM · `e5c4041`
 
 The Truckstop post's route caption is one line ("The phone field's route, in generic names") and the route sits 32px from the text on phones, so an iPhone's first screen reaches its first row of stops.
