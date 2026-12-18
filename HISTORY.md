@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 462 · Dec 18, 5:22 AM · `7ec6bd1`
+
+No change on screen: on a printed home page, More projects on GitHub and All writing now show their addresses.
+
+[Open this version live](https://ae1f145f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0522-7ec6bd1/desktop.jpg" width="480" alt="Cycle 462 desktop, full page"> <img src="history/2026-12-18-0522-7ec6bd1/mobile.jpg" width="195" alt="Cycle 462 mobile, top of page">
+
+
+## Cycle 461 · Dec 18, 5:19 AM · `7fc9e9c`
+
+No change on screen: a printed home page or /writing now shows each post's address under its title.
+
+[Open this version live](https://8c626860.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0519-7fc9e9c/desktop.jpg" width="480" alt="Cycle 461 desktop, full page"> <img src="history/2026-12-18-0519-7fc9e9c/mobile.jpg" width="195" alt="Cycle 461 mobile, top of page">
+
+
 ## Cycle 460 · Dec 18, 5:14 AM · `fbfbb97`
 
 The JavaDropbox post's code captions now say 'as of July 2026', so they don't read as the current code after the December update.
