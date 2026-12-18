@@ -23,6 +23,54 @@
   color-scheme: dark;
 }
 
+/* Safari 16.4 to 17.4 (where the iPhone 8 and X stop) has no light-dark(),
+   and a variable holding one is invalid where it's used, so the page would
+   lose every color. There the same pairs apply as plain values: light, then
+   dark from the toggle or, with no JS, the system setting. Print stays
+   light. Below 16.4 the layout's range media queries fail anyway.
+   tokens.test.ts checks these match the pairs above and come after them. */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --bg: #f7f7f5;
+    --bg-code: #efefeb;
+    --text: #15171a;
+    --text-2: #4a4f57;
+    --text-3: #62666f;
+    --rule: #dcdbd5;
+    --accent: #1238b0;
+    --on-accent: #ffffff;
+    --error: #b3261e;
+  }
+
+  @media screen {
+    :root[data-theme='dark'] {
+      --bg: #0f1113;
+      --bg-code: #171a1d;
+      --text: #ecebe7;
+      --text-2: #b4b7bd;
+      --text-3: #8f949c;
+      --rule: #2b2f34;
+      --accent: #93a6ff;
+      --on-accent: #0f1113;
+      --error: #ff8f87;
+    }
+  }
+
+  @media screen and (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --bg: #0f1113;
+      --bg-code: #171a1d;
+      --text: #ecebe7;
+      --text-2: #b4b7bd;
+      --text-3: #8f949c;
+      --rule: #2b2f34;
+      --accent: #93a6ff;
+      --on-accent: #0f1113;
+      --error: #ff8f87;
+    }
+  }
+}
+
 :root {
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
