@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 465 · Dec 18, 6:13 AM · `45ae00e`
+
+Back to a post after jumping to its update heading puts keyboard focus on the link the reader left from, not on the page itself.
+
+[Open this version live](https://01a44b55.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0613-45ae00e/desktop.jpg" width="480" alt="Cycle 465 desktop, full page"> <img src="history/2026-12-18-0613-45ae00e/mobile.jpg" width="195" alt="Cycle 465 mobile, top of page">
+
+
 ## Cycle 464 · Dec 18, 6:00 AM · `3cbe270`
 
 Code blocks in the JavaDropbox post are no longer announced twice by screen readers; a block keeps its own name only while it scrolls and is a tab stop.
