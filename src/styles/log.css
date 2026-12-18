@@ -74,6 +74,24 @@
     font-weight: 400;
     color: var(--text-2);
   }
+
+  /* A section's closing link ("More projects on GitHub", "All writing")
+     prints its address after it, like the resume and profile links. */
+  .section-more .text-link {
+    display: inline;
+    min-height: 0;
+    text-decoration: none;
+  }
+
+  .section-more a[href^='https://']::after {
+    content: ' ' attr(href);
+    color: var(--text-2);
+  }
+
+  .section-more a[href^='/']::after {
+    content: ' mevcaus.dev' attr(href);
+    color: var(--text-2);
+  }
 }
 
 /* The role under a job's name, at body size: it's what a recruiter reads
