@@ -84,6 +84,16 @@
   --accent-hover: color-mix(in srgb, var(--accent) 80%, var(--text));
 }
 
+/* Tablets keep the log's two columns (log.css stacks them at 720px and
+   below) with a narrower label column. 160px still fits the longest word
+   in a label, "mevcaus/JavaDropbox", in 13px mono; longer labels wrap. */
+@media (max-width: 860px) {
+  :root {
+    --log-rail: 160px;
+    --log-gap: var(--space-32);
+  }
+}
+
 @media (max-width: 640px) {
   :root {
     --fs-name: 2.5rem;       /* 40px */

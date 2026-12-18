@@ -307,7 +307,7 @@
    title right, so a title keeps its x when opened from the list. The body
    indents to the title's column (an indent, not a grid, so margins still
    collapse); code boxes and the route break out to the full frame. */
-@media (width > 860px) {
+@media (width > 720px) {
   .post-header {
     display: grid;
     grid-template-columns: var(--log-rail) minmax(0, var(--log-body));
@@ -341,7 +341,7 @@
     margin-left: var(--log-indent);
   }
 
-  /* From 861 to 960px the route is folded while the prose sits in the
+  /* From 721 to 960px the route is folded while the prose sits in the
      right column, so a fold capped at the measure would turn in the
      middle of the prose. Full width, it turns where the code boxes end. */
   .post-route .route {

@@ -44,7 +44,9 @@ function JobEntry({ job }: { job: Job }) {
       <h3 className="log-title">{job.org}</h3>
       <p className="log-sub">{job.role}</p>
       <p className="log-meta">
-        <MonthTime value={job.start} /> to{' '}
+        {/* "to" stays with the end, so a range that wraps in the tablet's
+            narrower label column breaks after the start month. */}
+        <MonthTime value={job.start} /> to{'\u00a0'}
         {job.end ? <MonthTime value={job.end} /> : 'Present'}
       </p>
       <LogText paragraphs={job.paragraphs} />

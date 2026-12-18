@@ -745,11 +745,11 @@ try {
   });
 
   // On /writing the hairline above the closing ask runs as wide as the
-  // rules between the posts, on both sides of the 860px log breakpoint.
+  // rules between the posts, on both sides of the 720px log breakpoint.
   await test("the /writing ask's hairline matches the rows'", async () => {
     const page = await context.newPage();
     await page.goto(`${origin}/writing`);
-    for (const width of [390, 768, 860, 861, 1440]) {
+    for (const width of [390, 720, 721, 768, 860, 861, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       const edges = await page.evaluate(() => {
         const row = document.querySelector('.log-row + .log-row');
@@ -808,7 +808,7 @@ try {
   // title's text lines, since its box is capped whether or not they fit.
   await test("a post's title ends where its dek does", async () => {
     const page = await context.newPage();
-    for (const width of [1440, 861, 390, 320]) {
+    for (const width of [1440, 861, 721, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
         await page.goto(`${origin}${post}`);
@@ -1163,11 +1163,11 @@ try {
   // When the clipboard refuses, Copy says "Failed". In the hero and in
   // Contact, the address is then selected, so Ctrl+C copies it as plain
   // text (checked by pressing it), and the status says the address. At
-  // 861px, the narrowest width with two columns, the wider word must not
+  // 721px, the narrowest width with two columns, the wider word must not
   // move the hero's links.
   await test('a failed copy selects the address', async () => {
     const denied = await browser.newContext({
-      viewport: { width: 861, height: 900 },
+      viewport: { width: 721, height: 900 },
       permissions: ['clipboard-read', 'clipboard-write'],
     });
     await denied.addInitScript(() => {

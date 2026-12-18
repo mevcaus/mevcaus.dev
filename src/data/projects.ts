@@ -123,8 +123,9 @@ export const PROJECTS: Project[] = [
   {
     id: 'support-assistant',
     name: 'Support assistant',
-    // Both short enough for one line of the 200px column.
-    source: { note: 'Internal, Boise State' },
+    // Each fits one line of the 200px column and wraps once in the 160px
+    // one on tablets, where "Boise State" stays together.
+    source: { note: 'Internal, Boise\u00a0State' },
     proof: '20,000+ tickets indexed',
     summary: 'A RAG assistant that answers help desk questions from KB articles and past ServiceNow tickets.',
     decisions: [

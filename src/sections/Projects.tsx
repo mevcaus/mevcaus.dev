@@ -10,15 +10,15 @@ import { stackList } from '../utils/stackList';
 import './Projects.css';
 
 // The figure's width (Projects.css caps it at 668px, the alert's drawn
-// width). Up to 860px it's the page less the gutters (tokens.css: 16px a
-// side to 374px, 20px to 640px, then 32px). From 861px it's the log's
-// content column: the page less the gutters, the 200px label column, and the
-// 48px gap.
+// width). Up to 720px it's the page less the gutters (tokens.css: 16px a
+// side to 374px, 20px to 640px, then 32px). From 721px it's the log's
+// content column: the page less the gutters, the label column, and the gap
+// (160px and 32px to 860px, then 200px and 48px).
 const FIGURE_SIZES = [
   '(max-width: 374px) calc(100vw - 32px)',
   '(max-width: 640px) calc(100vw - 40px)',
-  '(max-width: 731px) calc(100vw - 64px)',
-  '(max-width: 860px) 668px',
+  '(max-width: 720px) calc(100vw - 64px)',
+  '(max-width: 860px) calc(100vw - 256px)',
   '(max-width: 979px) calc(100vw - 312px)',
   '668px',
 ].join(', ');

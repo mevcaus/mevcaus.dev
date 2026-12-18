@@ -151,7 +151,7 @@
   color: var(--text);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 720px) {
   .contact .log-meta {
     margin: 0 0 var(--space-8);
   }

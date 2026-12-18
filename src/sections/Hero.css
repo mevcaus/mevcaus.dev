@@ -91,9 +91,9 @@
   }
 }
 
-/* Where the log stacks (log.css, 860px and below), a label sits right on
+/* Where the log stacks (log.css, 720px and below), a label sits right on
    its text, without the 4px entries use under their titles. */
-@media (max-width: 860px) {
+@media (max-width: 720px) {
   .hero-row .log-meta {
     margin-top: 0;
   }

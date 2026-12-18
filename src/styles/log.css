@@ -134,16 +134,9 @@
   border-top: 1px solid var(--rule);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 720px) {
   .log-row {
     display: block;
-  }
-
-  /* One column at the wide layout's measure, so a tablet's lines aren't
-     longer than a laptop's. The hairlines are on the row, so they still
-     run full width. Zero specificity, so a section's narrower cap wins. */
-  :where(.log-row > *) {
-    max-width: var(--log-body);
   }
 
   .section-more {
