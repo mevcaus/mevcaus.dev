@@ -76,26 +76,27 @@
   text-decoration-color: transparent;
 }
 
-/* On paper a link is only its words, so the resume and profile links (the
-   hero's and Contact's) print one to a line with their addresses, in the
-   one style TextLink's `data-address` gives every printed link. `ul.`
-   outranks each list's own screen layout, which loads after this file. */
+/* On paper a link is only its words, so every TextLink prints its address
+   after them, inline so a long one wraps (`data-address`, one style for
+   all; a #link has none). The resume and profile links (the hero's and
+   Contact's) print one to a line. `ul.` outranks each list's own screen
+   layout, which loads after this file. */
 @media print {
-  ul.profile-links {
-    flex-direction: column;
-    align-items: flex-start;
-    row-gap: 0;
-  }
-
-  .profile-links .text-link {
+  a.text-link[data-address] {
     display: inline;
     min-height: 0;
     text-decoration: none;
   }
 
-  .profile-links a[data-address]::after {
+  a.text-link[data-address]::after {
     content: ' ' attr(data-address);
     color: var(--text-2);
+  }
+
+  ul.profile-links {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 0;
   }
 }
 

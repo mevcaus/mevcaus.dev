@@ -24,4 +24,9 @@ describe('printedAddress', () => {
     assert.equal(printedAddress('/resume.pdf'), 'mevcaus.dev/resume.pdf');
     assert.equal(printedAddress('/writing/a-post'), 'mevcaus.dev/writing/a-post');
   });
+
+  test('a #link has none, and an email link is its address', () => {
+    assert.equal(printedAddress('#support-assistant'), '');
+    assert.equal(printedAddress('mailto:mev@mevcaus.dev?subject=Hi'), 'mev@mevcaus.dev');
+  });
 });
