@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 456 · Dec 18, 3:53 AM · `e4f115f`
+
+The Boise State job reads as the IT office (OIT) instead of the school, the Truckstop post's route caption is shorter, and encore's sample alert shows its dark frame while it loads.
+
+[Open this version live](https://963236af.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0353-e4f115f/desktop.jpg" width="480" alt="Cycle 456 desktop, full page"> <img src="history/2026-12-18-0353-e4f115f/mobile.jpg" width="195" alt="Cycle 456 mobile, top of page">
+
+
 ## Cycle 455 · Dec 18, 3:10 AM · `c89e1cf`
 
 No visible change: the smoke test now checks that the page rail meets each section stop at its center from 641px up.
