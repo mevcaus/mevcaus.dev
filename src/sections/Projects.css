@@ -53,12 +53,13 @@
   border-radius: var(--radius);
 }
 
-/* A phone version (Projects.tsx, NARROW_SCREEN) stays at its 1x width,
-   set from its size as --narrow-max, so on wider phones its text doesn't
-   scale up. Figures without one fill the column. */
-@media (max-width: 519px) {
-  .project-figure img {
-    max-width: var(--narrow-max, 100%);
+/* A phone version (Projects.tsx, NARROW_SCREEN, the same query; a test
+   checks they match) stays at its 1x width, set from its size as
+   --narrow-max, so on wider screens its text doesn't scale up. The cap is
+   on the figure, so the caption wraps under the image. */
+@media (max-width: 573px), (min-width: 721px) and (max-width: 789px) {
+  .project-figure {
+    max-width: var(--narrow-max, 668px);
   }
 }
 

@@ -23,11 +23,14 @@ const FIGURE_SIZES = [
   '668px',
 ].join(', ');
 
-// Up to this width a figure shows its phone version (Figure.narrow), if it
-// has one. Below it the wide image's text drops under about 9px. Projects.css
-// keeps the phone version at its 1x width (--narrow-max) up to here, so its
-// text never grows past the body text.
-const NARROW_SCREEN = '(max-width: 519px)';
+// Where a figure shows its phone version (Figure.narrow), if it has one:
+// wherever the column is under 534px (FIGURE_SIZES), so the 668px wide image
+// would show under 80% of its size and its smallest text under about 9.5px.
+// That's up to 573px in one column and 721 to 789px on tablets (the iPad
+// mini at 744 and 768px iPads). Projects.css caps the figure at the phone
+// version's 1x width (--narrow-max) there, so its text never grows past the
+// body text.
+const NARROW_SCREEN = '(max-width: 573px), (min-width: 721px) and (max-width: 789px)';
 
 // Where the code lives: a public repo, linked, or a short note. It sits in
 // the left column on wide screens and under the name on phones.
