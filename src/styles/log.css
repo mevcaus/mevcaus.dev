@@ -59,8 +59,10 @@
   text-decoration-color: currentColor;
 }
 
+/* The role under a job's name, at body size: it's what a recruiter reads
+   for, so it shouldn't shrink under the name. Gray keeps it a label. */
 .log-sub {
-  font-size: var(--fs-small);
+  font-size: var(--fs-body);
   color: var(--text-2);
 }
 
