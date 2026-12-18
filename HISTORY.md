@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 444 · Dec 18, 1:07 AM · `38f63a2`
+
+The encore sample alert shows its phone version, with readable text and the caption under it, wherever the wide one would shrink under 80%: up to 573px and on the iPad mini and 768px iPads.
+
+[Open this version live](https://4b942936.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0107-38f63a2/desktop.jpg" width="480" alt="Cycle 444 desktop, full page"> <img src="history/2026-12-18-0107-38f63a2/mobile.jpg" width="195" alt="Cycle 444 mobile, top of page">
+
+
+## Cycle 443 · Dec 18, 12:57 AM · `58a29f6`
+
+Every color now has a plain fallback, so the site keeps its colors and both themes on Safari 16.4 to 17.4 (iPhone 8 and X); on current browsers nothing changes.
+
+[Open this version live](https://5b39ab98.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0057-58a29f6/desktop.jpg" width="480" alt="Cycle 443 desktop, full page"> <img src="history/2026-12-18-0057-58a29f6/mobile.jpg" width="195" alt="Cycle 443 mobile, top of page">
+
+
 ## Cycle 442 · Dec 18, 12:47 AM · `528d307`
 
 Each post now ends with two link lists, the post's own (repo, Read next) and then More about me and Contact, so Contact never wraps alone, and the hero keeps 'I have' together at 768.
