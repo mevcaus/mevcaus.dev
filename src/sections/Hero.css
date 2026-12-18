@@ -91,6 +91,28 @@
   }
 }
 
+/* Print drops backgrounds, which left the email's white text a faint grey.
+   On paper it's the first address in the list (controls.css), in ink. */
+@media print {
+  .hero-actions {
+    margin-bottom: 0;
+  }
+
+  /* The button's line height is 1, so 4px evens it with the lines under it. */
+  .hero-email {
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-email .button {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-size: var(--fs-body);
+  }
+}
+
 /* Where the log stacks (log.css, 720px and below), a label sits right on
    its text, without the 4px entries use under their titles. */
 @media (max-width: 720px) {

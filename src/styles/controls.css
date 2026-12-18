@@ -76,6 +76,34 @@
   text-decoration-color: transparent;
 }
 
+/* On paper a link is only its words, so the resume and profile links (the
+   hero's and Contact's) print one to a line with their addresses. The
+   resume's href is relative, so it gets the site's. `ul.` outranks each
+   list's own screen layout, which loads after this file. */
+@media print {
+  ul.profile-links {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 0;
+  }
+
+  .profile-links .text-link {
+    display: inline;
+    min-height: 0;
+    text-decoration: none;
+  }
+
+  .profile-links a[href^='https://']::after {
+    content: ' ' attr(href);
+    color: var(--text-2);
+  }
+
+  .profile-links a[href='/resume.pdf']::after {
+    content: ' https://mevcaus.dev/resume.pdf';
+    color: var(--text-2);
+  }
+}
+
 /* A link in a line of small type (a repo name, the email beside a post's
    date, the Stack row's proof, a figure's full size link). Its tap area grows to 44px tall without moving the line or the
    focus ring. Inline-block, so the box is one line tall (1lh) and the

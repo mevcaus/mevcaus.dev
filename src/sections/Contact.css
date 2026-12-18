@@ -25,28 +25,11 @@
   column-gap: var(--space-24);
 }
 
-/* On paper a link is only its words, so the resume and profiles print
-   one to a line with their addresses (the resume's href is relative, so
-   it gets the site's), and the form (which needs a screen) stays out. */
+/* On paper the form (which needs a screen) stays out, and Contact stays
+   on one page, so its addresses don't end up alone after a page break. */
 @media print {
-  .contact-links {
-    flex-direction: column;
-  }
-
-  .contact-links .text-link {
-    display: inline;
-    min-height: 0;
-    text-decoration: none;
-  }
-
-  .contact-links a[href^='https://']::after {
-    content: ' ' attr(href);
-    color: var(--text-2);
-  }
-
-  .contact-links a[href='/resume.pdf']::after {
-    content: ' https://mevcaus.dev/resume.pdf';
-    color: var(--text-2);
+  .contact {
+    break-inside: avoid;
   }
 
   .contact-form-row {

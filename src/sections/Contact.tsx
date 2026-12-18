@@ -50,7 +50,7 @@ function Contact() {
 
       <div className="log-row">
         <p className="log-meta">Resume and profiles</p>
-        <ul className="contact-links" role="list">
+        <ul className="contact-links profile-links" role="list">
           {PROFILE_LINKS.map(({ label, href }) => (
             <li key={href}>
               <TextLink href={href}>{label}</TextLink>

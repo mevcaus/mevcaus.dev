@@ -43,7 +43,7 @@ function Hero() {
           <p className="hero-ask">
             <InlineText text={ROLE_WANTED} />
           </p>
-          <ul className="hero-actions" role="list">
+          <ul className="hero-actions profile-links" role="list">
             {/* A mailto link does nothing without a mail app, so the address
                 can be copied here too, like in Contact. Copy is a text link
                 beside the email, so it reads as part of it, not a third box. */}
