@@ -1356,6 +1356,55 @@ try {
     await page.close();
   });
 
+  // Above phones the line runs through each stop's center: outside the
+  // text from 1120px, through the stops hanging in the gutter on tablets
+  // (rail.css). It starts on the first stop, ends on the last, and every
+  // stop stays inside the window. Pseudo-elements have no box to measure,
+  // so each is placed from its computed style.
+  await test('the page rail meets each stop at its center from 641px up', async () => {
+    const page = await context.newPage();
+    await page.goto(origin, { waitUntil: 'networkidle' });
+    for (const width of [641, 768, 1024, 1119, 1120, 1180, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const rail = await page.locator('main .hero ~ .section').evaluateAll((sections) =>
+        sections.map((section) => {
+          const box = section.getBoundingClientRect();
+          const line = getComputedStyle(section, '::after');
+          const heading = /** @type {HTMLElement} */ (section.querySelector('.section-title'));
+          const head = heading.getBoundingClientRect();
+          const stop = getComputedStyle(heading, '::before');
+          const size = parseFloat(stop.width);
+          let stopX;
+          if (stop.position === 'absolute') {
+            stopX = head.left + parseFloat(stop.left) + size / 2;
+          } else {
+            // In the heading's flex row: the stop, the gap, then the text.
+            const range = document.createRange();
+            range.selectNodeContents(heading);
+            stopX = range.getBoundingClientRect().left - parseFloat(getComputedStyle(heading).columnGap) - size / 2;
+          }
+          return {
+            lineX: box.left + parseFloat(line.left) + parseFloat(line.width) / 2,
+            lineTop: box.top + parseFloat(line.top),
+            lineBottom: box.top + parseFloat(line.top) + parseFloat(line.height),
+            stopX,
+            stopY: head.top + head.height / 2,
+            size,
+          };
+        })
+      );
+      expect(rail.length > 1, `${width}px: no rail sections`);
+      for (const [i, part] of rail.entries()) {
+        expect(Math.abs(part.lineX - part.stopX) < 1, `${width}px, section ${i}: line at ${part.lineX}, stop at ${part.stopX}`);
+        expect(part.stopX - part.size / 2 >= 12, `${width}px, section ${i}: stop ${part.stopX - part.size / 2}px from the window's edge`);
+      }
+      const [first, last] = [rail[0], rail[rail.length - 1]];
+      expect(Math.abs(first.lineTop - first.stopY) < 1.5, `${width}px: line starts at ${first.lineTop}, first stop at ${first.stopY}`);
+      expect(Math.abs(last.lineBottom - last.stopY) < 1.5, `${width}px: line ends at ${last.lineBottom}, last stop at ${last.stopY}`);
+    }
+    await page.close();
+  });
+
   // Links in a line of small type are only about 20px tall, so .meta-link
   // (controls.css) grows their tap area to 44px, centered or toward a gap
   // (OpenToNote.css grows /writing's phone byline email down). Each area
