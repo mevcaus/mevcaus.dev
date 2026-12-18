@@ -6,6 +6,33 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 447 · Dec 18, 1:58 AM · `e5c4041`
+
+The Truckstop post's route caption is one line ("The phone field's route, in generic names") and the route sits 32px from the text on phones, so an iPhone's first screen reaches its first row of stops.
+
+[Open this version live](https://afc7f25e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0158-e5c4041/desktop.jpg" width="480" alt="Cycle 447 desktop, full page"> <img src="history/2026-12-18-0158-e5c4041/mobile.jpg" width="195" alt="Cycle 447 mobile, top of page">
+
+
+## Cycle 446 · Dec 18, 1:51 AM · `5c7cb8a`
+
+No visible change: a unit test now checks the current job reads the same in the hero, the Truckstop post, the meta tags, the link preview, and the README.
+
+[Open this version live](https://ceee48a1.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0151-5c7cb8a/desktop.jpg" width="480" alt="Cycle 446 desktop, full page"> <img src="history/2026-12-18-0151-5c7cb8a/mobile.jpg" width="195" alt="Cycle 446 mobile, top of page">
+
+
+## Cycle 445 · Dec 18, 1:49 AM · `b014285`
+
+The Truckstop post says its route once, its SQL line sits with the database change, and the load board diagram and JavaDropbox summary use the same words as the rest of the site.
+
+[Open this version live](https://cb4c3df5.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0149-b014285/desktop.jpg" width="480" alt="Cycle 445 desktop, full page"> <img src="history/2026-12-18-0149-b014285/mobile.jpg" width="195" alt="Cycle 445 mobile, top of page">
+
+
 ## Cycle 444 · Dec 18, 1:07 AM · `38f63a2`
 
 The encore sample alert shows its phone version, with readable text and the caption under it, wherever the wide one would shrink under 80%: up to 573px and on the iPad mini and 768px iPads.
