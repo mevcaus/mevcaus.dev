@@ -97,14 +97,15 @@
   color: var(--text-2);
 }
 
-/* A paragraph under a small heading: a job's story, or a project's "What
-   I'd change". */
+/* A paragraph under its own heading: a job's story, or a project's "What
+   I'd change". The heading is body size, so the tradeoffs never read
+   smaller than the text around them. */
 .log-note {
   margin-top: var(--space-24);
 }
 
 .log-note h4 {
-  font-size: var(--fs-small);
+  font-size: var(--fs-body);
   font-weight: 600;
 }
 
