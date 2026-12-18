@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 441 · Dec 18, 12:10 AM · `a9aa3c7`
+
+On wide screens /writing says "I'm a software engineering intern at Truckstop." under its heading, so a desktop reader sees his job before the list.
+
+[Open this version live](https://9cbb11a4.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0010-a9aa3c7/desktop.jpg" width="480" alt="Cycle 441 desktop, full page"> <img src="history/2026-12-18-0010-a9aa3c7/mobile.jpg" width="195" alt="Cycle 441 mobile, top of page"> <img src="history/2026-12-18-0010-a9aa3c7/writing-desktop.jpg" width="480" alt="Cycle 441, /writing on desktop, first screen">
+
+
 ## Cycle 440 · Dec 18, 12:04 AM · `988deb8`
 
 Nothing visible changed: the smoke test now checks that /writing's email is on a phone's first screen and measures each small link's real tap area.
