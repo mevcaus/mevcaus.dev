@@ -145,6 +145,12 @@
   color: var(--text-3);
 }
 
+/* "as of July 2026": its 44px tap area reaches into the pre's top
+   padding, so it sits over the frame, which is positioned. */
+.post-code figcaption .meta-link {
+  z-index: 1;
+}
+
 .post-code pre {
   padding: var(--space-12) var(--code-pad) var(--space-16);
   overflow-x: auto;

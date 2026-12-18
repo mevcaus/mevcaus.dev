@@ -15,24 +15,29 @@ interface PostBlocksProps {
   updated?: UpdateMonth;
 }
 
+/** The month a code block is from, linked to the update that replaced it. */
+interface AsOf {
+  month: string;
+  href: string;
+}
+
 /** A post's body, block by block. */
 function PostBlocks({ blocks, date, updated }: PostBlocksProps) {
   // Once a post has an update, the code above it may no longer match the
-  // repo, so those captions say which month the code is from. No-break
-  // spaces, so a narrow caption wraps after the file name, not inside it.
+  // repo, so those captions say which month the code is from and link to
+  // the update. The link is one box, so a narrow caption wraps before it.
   const updateAt = blocks.findIndex((block) => block.type === 'update');
-  const month = formatMonth(date.slice(0, 7), { long: true });
-  const asOf = `, ${`as of ${month}`.replace(/ /g, '\u00a0')}`;
-  return (
-    <>{blocks.map((block, i) => renderBlock(block, i, updated, updateAt > i ? asOf : ''))}</>
-  );
+  const asOf: AsOf | null = updated
+    ? { month: formatMonth(date.slice(0, 7), { long: true }), href: `#${updateId(updated)}` }
+    : null;
+  return <>{blocks.map((block, i) => renderBlock(block, i, updated, updateAt > i ? asOf : null))}</>;
 }
 
 function renderBlock(
   block: PostBlock,
   index: number,
   updated: UpdateMonth | undefined,
-  codeAsOf: string,
+  codeAsOf: AsOf | null,
 ): ReactElement {
   switch (block.type) {
     case 'paragraph':
@@ -78,7 +83,15 @@ function renderBlock(
         <figure key={index} className="post-code">
           <figcaption id={captionId}>
             {block.filename || block.language}
-            {codeAsOf}
+            {codeAsOf && (
+              <>
+                ,{' '}
+                <a className="link meta-link" href={codeAsOf.href}>
+                  as of {codeAsOf.month}
+                  <span className="visually-hidden">, see the update</span>
+                </a>
+              </>
+            )}
           </figcaption>
           <div
             className="post-code-frame"
