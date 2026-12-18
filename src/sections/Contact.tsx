@@ -39,12 +39,12 @@ function Contact() {
           <InlineText text={LOOKING_FOR} /> Write if you're hiring for one or
           know a team&nbsp;that&nbsp;is.
         </p>
-        {/* Two stories the page tells, so an engineer has something to ask.
-            Plain text, since as mailto links they read as links into the
-            page. */}
+        {/* Two things the page leaves open (the stories it tells in full
+            give nothing to ask). Plain text, since as mailto links they read
+            as links into the page. */}
         <p className="log-text">
-          You can also ask me about the join we didn't ship at Truckstop, or
-          why every POST in JavaDropbox failed with 403.
+          You can also ask me why I moved JavaDropbox's source of truth, or
+          how I'd get newer tickets into the support assistant.
         </p>
       </div>
 
