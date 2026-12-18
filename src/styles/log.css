@@ -34,8 +34,10 @@
   scroll-margin-top: var(--space-32);
 }
 
+/* A clear step up from body text at every width, so a job or project
+   name reads as a heading when scrolling fast. */
 .log-title {
-  font-size: var(--fs-title);
+  font-size: var(--fs-entry);
   font-weight: 600;
   line-height: 1.4;
 }
@@ -145,11 +147,5 @@
 
   .log-meta {
     margin-top: var(--space-4);
-  }
-
-  /* With no rail beside it, the title is what marks where an entry starts,
-     so it's larger. */
-  .log-title {
-    font-size: var(--fs-entry);
   }
 }
