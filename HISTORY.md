@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 464 · Dec 18, 6:00 AM · `3cbe270`
+
+Code blocks in the JavaDropbox post are no longer announced twice by screen readers; a block keeps its own name only while it scrolls and is a tab stop.
+
+[Open this version live](https://b6451be2.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0600-3cbe270/desktop.jpg" width="480" alt="Cycle 464 desktop, full page"> <img src="history/2026-12-18-0600-3cbe270/mobile.jpg" width="195" alt="Cycle 464 mobile, top of page">
+
+
 ## Cycle 463 · Dec 18, 5:51 AM · `3560b3c`
 
 Links that jump within a page (the header's sections, the skip link, the hero's project links, a post's Updated link) now move keyboard and screen reader focus to the heading they land on.
