@@ -21,16 +21,21 @@ interface PageProps {
   children: React.ReactNode;
 }
 
+const HEADING = 'h1, h2, h3';
+// A heading focusLanding focused, which keeps its tabindex until it blurs.
+const LANDED = ':is(h1, h2, h3)[tabindex="-1"]';
+
 /**
- * After a link opens a page, focus moves to the heading the reader lands
- * on: the page's h1, or the heading of the #section the link points at
- * (the same element useHashScroll scrolls to). A screen reader then
- * announces the new page, and Tab carries on from there instead of from
- * the top. It only focuses, so it never fights the scroll.
+ * After a link opens a page or jumps within one, focus moves to the heading
+ * the reader lands on: the page's h1, or the heading of the #section the
+ * link points at (the same element useHashScroll scrolls to), or that
+ * heading itself. A screen reader then announces it, and Tab carries on
+ * from there instead of from the top. It only focuses, so it never fights
+ * the scroll.
  */
 function focusLanding(hash: string) {
   const landing = hashTarget(hash) ?? document.getElementById('main');
-  const heading = landing?.querySelector('h1, h2, h3');
+  const heading = landing?.matches(HEADING) ? landing : landing?.querySelector(HEADING);
   if (!(heading instanceof HTMLElement)) return;
   // Focusable for this one landing only, so a click on it later does nothing.
   heading.tabIndex = -1;
@@ -50,11 +55,47 @@ function focusReturn(hash: string) {
   if (!link || document.activeElement !== link) focusLanding(hash);
 }
 
+/**
+ * A plain #link on the same page (the header's sections, the skip link, a
+ * post's "Updated") is the browser's own jump, which scrolls and then
+ * focuses the page itself: no ring for a keyboard user, and VoiceOver says
+ * nothing. Once the jump is done, focus goes where a link from another page
+ * would land. "#top" has no element; the browser's jump to the top is left
+ * as it is.
+ *
+ * Back and Forward between #entries restore the scroll position but not
+ * focus, so a heading focused here would stay focused off screen, and Tab
+ * would jump to it. They let go of it instead, as the browser's jump does.
+ */
+function useSamePageLinkFocus() {
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest('a') : null;
+      const hash = link?.getAttribute('href') ?? '';
+      if (!hash.startsWith('#') || !hashTarget(hash)) return;
+      requestAnimationFrame(() => focusLanding(hash));
+    };
+    const onPopState = () => {
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && active.matches(LANDED)) active.blur();
+    };
+    document.addEventListener('click', onClick);
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      document.removeEventListener('click', onClick);
+      window.removeEventListener('popstate', onPopState);
+    };
+  }, []);
+}
+
 // Every page gets the same header, main landmark, and footer.
 function Page({ home, children }: PageProps) {
   const pathname = usePathname();
   const navigationType = useNavigationType();
   const previous = useRef(pathname);
+  useSamePageLinkFocus();
 
   // A new page starts at the top, unless the link points at a section.
   // Back and Forward (POP) leave the browser's own scroll restore alone.

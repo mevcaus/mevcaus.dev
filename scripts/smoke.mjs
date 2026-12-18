@@ -604,6 +604,66 @@ try {
     await page.close();
   });
 
+  // The browser's own #link jump focuses the page itself, so a keyboard
+  // user loses the ring. useSamePageLinkFocus in App.tsx moves focus to the
+  // heading the link lands on, as a link from another page does: a ring by
+  // keyboard, none by mouse. The post's "Updated" link points at the heading
+  // itself, the skip link at main. "#top" stays the browser's, and Back lets
+  // go of the heading, since it restores the scroll position but not focus.
+  await test('a #link on the same page focuses the heading it lands on', async () => {
+    const post = '/writing/two-sources-of-truth-zero-reconciliation';
+    const cases = [
+      { path: '/', link: 'header nav a[href="#contact"]', heading: '#contact h2', key: true },
+      { path: '/', link: 'a[href="#javadropbox"]', heading: '#javadropbox h3', key: true },
+      { path: '/', link: 'a.skip-link', heading: 'main h1', key: true },
+      { path: '/', link: 'header nav a[href="#projects"]', heading: '#projects h2', key: false },
+      { path: post, link: 'a.post-updated', heading: 'h2[id^="update-"]', key: true },
+    ];
+    const page = await context.newPage();
+    const errors = watchErrors(page);
+    const active = () => page.evaluate(() => document.activeElement?.tagName);
+    for (const { path, link, heading, key } of cases) {
+      await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
+      await waitForReact(page);
+      if (key) {
+        await page.locator(link).first().focus();
+        await page.keyboard.press('Enter');
+      } else {
+        await page.locator(link).first().click();
+      }
+      const landed = await page
+        .waitForFunction((h) => document.activeElement?.matches(h), heading, { timeout: 2000 })
+        .then(() => true, () => false);
+      expect(landed, `${path}: after ${link}, focus is on ${await active()}, not ${heading}`);
+      const state = await page.evaluate((h) => ({
+        top: document.querySelector(h)?.getBoundingClientRect().top ?? -1,
+        ring: document.activeElement?.matches(':focus-visible'),
+      }), heading);
+      // The skip link's h1 sits under the header, so it may land lower.
+      expect(state.top >= 0 && state.top < 240, `${path}: ${heading} is at ${Math.round(state.top)}px after the jump`);
+      expect(state.ring === key, `${path}: after a ${key ? 'key' : 'click'} on ${link}, the ring is ${state.ring ? 'on' : 'off'}`);
+    }
+    // Back from a jump: the heading lets go, so Tab doesn't leap to it.
+    await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+    await waitForReact(page);
+    await page.locator('a[href="#support-assistant"]').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => document.activeElement?.matches('#support-assistant h3'), null, { timeout: 2000 });
+    await page.goBack();
+    const released = await page
+      .waitForFunction(() => !document.activeElement?.matches(':is(h1, h2, h3)'), null, { timeout: 2000 })
+      .then(() => true, () => false);
+    expect(released, `after Back, focus is still on a heading (${await active()})`);
+    // "#top" has no element: focus stays on the link, at the top.
+    await page.locator('a.site-mark').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 2000 });
+    const onMark = await page.evaluate(() => document.activeElement?.matches('a.site-mark'));
+    expect(onMark === true, `after "#top", focus is on ${await active()}, not the site mark`);
+    expectNoErrors(errors);
+    await page.close();
+  });
+
   // A post names its project by id (postIndex.ts), and WritingPost links
   // that project's public repo at the end. A misspelled id is a type error
   // (ProjectId), so this checks the link itself: the JavaDropbox post has it
