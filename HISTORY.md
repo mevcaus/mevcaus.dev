@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 460 · Dec 18, 5:14 AM · `fbfbb97`
+
+The JavaDropbox post's code captions now say 'as of July 2026', so they don't read as the current code after the December update.
+
+[Open this version live](https://b2415fa5.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0514-fbfbb97/desktop.jpg" width="480" alt="Cycle 460 desktop, full page"> <img src="history/2026-12-18-0514-fbfbb97/mobile.jpg" width="195" alt="Cycle 460 mobile, top of page">
+
+
 ## Cycle 459 · Dec 18, 5:04 AM · `e890d94`
 
 No visible change: the smoke test now checks that a printed home page has the email in ink and every address on page 1.
