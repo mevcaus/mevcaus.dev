@@ -5,7 +5,8 @@ import OpenToNote from '../components/OpenToNote';
 import { CURRENT_JOB, NAME, pageTitle } from '../data/site';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
-// The byline shows only on phones (SiteHeader.css), where the closing ask is
+// Under the h1, my current job at every width. On phones the header hides
+// my name (SiteHeader.css), so the byline names me, and the closing ask is
 // below the first screen, so it also says what I'm looking for and where to
 // write, like a post's date column (PostAside).
 function WritingList() {
@@ -16,11 +17,14 @@ function WritingList() {
       <h1 className="section-title" id="writing-title">
         Writing
       </h1>
-      <div className="page-byline phone-byline">
-        <p>
+      <div className="page-byline">
+        <p className="phone-byline">
           By {NAME}, {CURRENT_JOB}
         </p>
-        <OpenToNote />
+        <p className="wide-byline">I'm a {CURRENT_JOB}.</p>
+        <div className="phone-byline">
+          <OpenToNote />
+        </div>
       </div>
 
       {POST_INDEX.map((post) => (

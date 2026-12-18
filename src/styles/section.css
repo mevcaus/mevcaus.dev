@@ -17,8 +17,8 @@
   margin-bottom: var(--space-32);
 }
 
-/* /writing's byline, 8px under its h1. As a .phone-byline it shows only at
-   640px and below, where the header's mark hides my name (SiteHeader.css). */
+/* /writing's byline, 8px under its h1: my name only at 640px and below,
+   where the header's mark hides it (SiteHeader.css). */
 .page-byline {
   margin-bottom: var(--space-32);
   font-family: var(--font-mono);
@@ -26,8 +26,6 @@
   color: var(--text-3);
 }
 
-@media (width <= 640px) {
-  .section-title:has(+ .page-byline) {
-    margin-bottom: var(--space-8);
-  }
+.section-title:has(+ .page-byline) {
+  margin-bottom: var(--space-8);
 }

@@ -84,6 +84,14 @@
   }
 }
 
+/* What a page says in place of a .phone-byline where the header names me
+   (/writing's job line). Same breakpoint as above, so exactly one shows. */
+@media (width <= 640px) {
+  .wide-byline {
+    display: none;
+  }
+}
+
 /* The toggle's icon sits centered in a larger target, so flush with the
    gutter it would end 13px inside the text edge. Pull the target into the
    gutter so the icon ends where the text, the route, and the footer links

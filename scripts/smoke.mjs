@@ -735,6 +735,11 @@ try {
         const mark = await shown('.site-mark-text');
         const byline = await shown('.phone-byline');
         expect(mark !== byline, `${path} at ${width}px: mark text ${mark}, byline ${byline}`);
+        // Where the header names me, /writing still says my job.
+        if (path === '/writing') {
+          const job = await shown('.wide-byline');
+          expect(job === mark, `${path} at ${width}px: mark text ${mark}, job line ${job}`);
+        }
       }
     }
     await page.setViewportSize({ width: 1440, height: 900 });
