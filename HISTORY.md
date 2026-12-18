@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 467 · Dec 18, 6:23 AM · `8df653a`
+
+A printed home page gives the address of every write-up and repo link in Work and Projects, in the same bare style as the rest.
+
+[Open this version live](https://90cc78b2.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0623-8df653a/desktop.jpg" width="480" alt="Cycle 467 desktop, full page"> <img src="history/2026-12-18-0623-8df653a/mobile.jpg" width="195" alt="Cycle 467 mobile, top of page">
+
+
 ## Cycle 466 · Dec 18, 6:17 AM · `5bdd17f`
 
 A printed page gives every link address in one bare style (mevcaus.dev/resume.pdf, github.com/mevcaus, linkedin.com/in/mevcaus), matching the post addresses.
