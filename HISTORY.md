@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 459 · Dec 18, 5:04 AM · `e890d94`
+
+No visible change: the smoke test now checks that a printed home page has the email in ink and every address on page 1.
+
+[Open this version live](https://623a8c7a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0504-e890d94/desktop.jpg" width="480" alt="Cycle 459 desktop, full page"> <img src="history/2026-12-18-0504-e890d94/mobile.jpg" width="195" alt="Cycle 459 mobile, top of page">
+
+
 ## Cycle 458 · Dec 18, 4:55 AM · `6f8389d`
 
 Contact now invites questions the page leaves open (why JavaDropbox's source of truth moved, getting newer tickets into the support assistant) instead of two stories it already tells.
