@@ -3,7 +3,7 @@
    page reads like a log you move down. It starts at the first heading
    (Work) and ends at the last, whose stop is filled. Only sections that
    follow the hero draw it, so other pages keep a plain left edge. Static,
-   no scroll effects. From 1200px it runs outside the text column; on
+   no scroll effects. From 1120px it runs outside the text column; on
    tablets it runs through the stops hanging in the gutter (below). Phones
    keep only the stops, inline before each heading, and paper keeps the
    stops without the line. */
@@ -54,7 +54,10 @@
   }
 }
 
-@media (min-width: 1200px) {
+/* From 1120px (the 1040px --frame plus --rail-offset on each side) the
+   line, 40px outside the text, keeps about a gutter's width to the
+   window's edge (less a classic scrollbar). */
+@media (min-width: 1120px) {
   .section-title {
     position: relative;
   }
@@ -74,11 +77,11 @@
   }
 }
 
-/* Below 1200px there's no room outside the text column, so each stop sits
-   before its home section heading: inline on phones, and from 641px
-   hanging in the gutter with the line through it (below). Sections then
-   outrank the hairlines between their entries. */
-@media (width < 1200px) {
+/* Below 1120px there's too little room outside the text column, so each
+   stop sits before its home section heading: inline on phones, and from
+   641px hanging in the gutter with the line through it (below). Sections
+   then outrank the hairlines between their entries. */
+@media (width < 1120px) {
   .hero ~ .section .section-title {
     display: flex;
     align-items: center;
@@ -96,12 +99,12 @@
 }
 
 /* Above phone widths the side gutter is 32px, so the stop hangs in it
-   (13px from the screen edge, 8px from the heading) and the heading starts
+   (13px from the section's edge, 8px from the heading) and the heading starts
    on the text edge like the name, dates, and labels, as it does beside the
-   rail at 1200px and up. Phones keep it inline: a 16 or 20px gutter
+   rail at 1120px and up. Phones keep it inline: a 16 or 20px gutter
    (tokens.css, at 640px and below) is too narrow, so the two breakpoints
    move together. */
-@media (640px < width < 1200px) {
+@media (640px < width < 1120px) {
   .section {
     /* Through the stop's center: 8px gap, half the stop, half the line. */
     --rail-offset: calc(var(--space-8) + var(--stop) / 2 + var(--rail-line) / 2);
