@@ -654,8 +654,30 @@ try {
       .waitForFunction(() => !document.activeElement?.matches(':is(h1, h2, h3)'), null, { timeout: 2000 })
       .then(() => true, () => false);
     expect(released, `after Back, focus is still on a heading (${await active()})`);
+    // Back to a post's #update entry: Chromium would leave focus on the
+    // page, so it goes back to the link the reader left from.
+    await page.goto(`${origin}${post}`, { waitUntil: 'networkidle' });
+    await waitForReact(page);
+    await page.locator('a.post-updated').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => document.activeElement?.matches('h2[id^="update-"]'), null, { timeout: 2000 });
+    await page.locator('header nav a[href="/#contact"]').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForURL(`${origin}/#contact`);
+    await page.waitForFunction(() => document.activeElement?.matches('#contact h2'), null, { timeout: 2000 });
+    await page.goBack();
+    const returned = await page
+      .waitForFunction(() => document.activeElement?.matches('header nav a[href="/#contact"]'), null, { timeout: 2000 })
+      .then(() => true, () => false);
+    expect(returned, `after Back to ${post}#update, focus is on ${await active()}, not the link it left from`);
     // "#top" has no element: focus stays on the link, at the top.
-    await page.locator('a.site-mark').focus();
+    await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+    await waitForReact(page);
+    await page.evaluate(() => window.scrollTo(0, 2000));
+    await page.evaluate(() => {
+      const mark = document.querySelector('a.site-mark');
+      if (mark instanceof HTMLElement) mark.focus({ preventScroll: true });
+    });
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 2000 });
     const onMark = await page.evaluate(() => document.activeElement?.matches('a.site-mark'));

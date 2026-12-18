@@ -106,7 +106,20 @@ function Page({ home, children }: PageProps) {
     const { hash } = window.location;
     if (navigationType === 'POP') {
       // The first load and #anchor jumps keep the path, and their focus.
-      if (left !== pathname) focusReturn(hash);
+      if (left !== pathname) {
+        focusReturn(hash);
+        // Back or Forward to an entry a #link made: Chromium then moves focus
+        // to the page itself, in the same task. Put it back a frame later,
+        // unless the reader has clicked somewhere meanwhile.
+        if (hash) {
+          const cancel = () => cancelAnimationFrame(frame);
+          const frame = requestAnimationFrame(() => {
+            window.removeEventListener('pointerdown', cancel, true);
+            if (document.activeElement === document.body) focusReturn(hash);
+          });
+          window.addEventListener('pointerdown', cancel, { capture: true, once: true });
+        }
+      }
       return;
     }
     if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
