@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 455 · Dec 18, 3:10 AM · `c89e1cf`
+
+No visible change: the smoke test now checks that the page rail meets each section stop at its center from 641px up.
+
+[Open this version live](https://3504d6b7.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0310-c89e1cf/desktop.jpg" width="480" alt="Cycle 455 desktop, full page"> <img src="history/2026-12-18-0310-c89e1cf/mobile.jpg" width="195" alt="Cycle 455 mobile, top of page">
+
+
+## Cycle 454 · Dec 18, 3:06 AM · `0010aba`
+
+The closing ask on /writing and the 404 page has a Contact label in the left column, so it reads as a row of the log instead of leftover text.
+
+[Open this version live](https://ad28e5b0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0306-0010aba/desktop.jpg" width="480" alt="Cycle 454 desktop, full page"> <img src="history/2026-12-18-0306-0010aba/mobile.jpg" width="195" alt="Cycle 454 mobile, top of page">
+
+
 ## Cycle 453 · Dec 18, 2:58 AM · `3104854`
 
 From 1120px (iPads in landscape included) the page rail sits 40px outside the text like the desktop layout, instead of hugging the text from 1104 to 1199.
