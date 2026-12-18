@@ -1,6 +1,7 @@
 import { Link } from '../router';
 import type { PostMeta } from '../data/postIndex';
 import { formatDate, formatMonth } from '../utils/date';
+import { printedAddress } from '../utils/inSite';
 
 interface PostRowProps {
   post: PostMeta;
@@ -16,7 +17,11 @@ function PostRow({ post, heading: Heading, showDescription = true }: PostRowProp
   return (
     <article className="log-row">
       <Heading className="log-title">
-        <Link className="log-title-link" to={`/writing/${post.slug}`}>
+        <Link
+          className="log-title-link"
+          to={`/writing/${post.slug}`}
+          data-address={printedAddress(`/writing/${post.slug}`)}
+        >
           {post.title}
         </Link>
       </Heading>

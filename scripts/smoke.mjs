@@ -1384,7 +1384,7 @@ try {
     links.forEach((link, i) => {
       const above = i === 0 ? email : links[i - 1];
       expect(link.top >= above.bottom - 0.5, `"${link.name}" shares a line with "${above.name}"`);
-      const address = link.href.startsWith('/') ? `https://mevcaus.dev${link.href}` : link.href;
+      const address = link.href.startsWith('/') ? `mevcaus.dev${link.href}` : link.href.replace(/^https:\/\/(www\.)?/, '');
       expect(link.after === `" ${address}"`, `"${link.name}" prints ${link.after} after it, not its address`);
       expect(Math.abs(link.left - email.left) < 0.5, `"${link.name}" starts at ${link.left}, not under the email at ${email.left}`);
       expect(link.bottom < 979, `"${link.name}" ends at ${link.bottom}px, past the first page`);

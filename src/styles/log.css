@@ -67,7 +67,7 @@
   }
 
   .log-title-link::after {
-    content: 'mevcaus.dev' attr(href);
+    content: attr(data-address);
     display: block;
     font-family: var(--font-mono);
     font-size: var(--fs-label);
@@ -83,13 +83,8 @@
     text-decoration: none;
   }
 
-  .section-more a[href^='https://']::after {
-    content: ' ' attr(href);
-    color: var(--text-2);
-  }
-
-  .section-more a[href^='/']::after {
-    content: ' mevcaus.dev' attr(href);
+  .section-more a[data-address]::after {
+    content: ' ' attr(data-address);
     color: var(--text-2);
   }
 }

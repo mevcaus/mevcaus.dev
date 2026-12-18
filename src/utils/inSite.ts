@@ -9,3 +9,12 @@ export function isInSitePage(href: string): boolean {
   const path = href.split(/[?#]/, 1)[0];
   return !/\.[a-z0-9]+$/i.test(path);
 }
+
+/**
+ * A link's address as a printed page shows it, one style for every link:
+ * no "https://" or "www.", and this site's paths under its domain.
+ */
+export function printedAddress(href: string): string {
+  if (href.startsWith('/') && !href.startsWith('//')) return `mevcaus.dev${href}`;
+  return href.replace(/^https?:\/\/(www\.)?/, '');
+}
