@@ -19,7 +19,7 @@ export interface PostMention {
 // The production claim links to its write-up, and each stack links to
 // the project built with it.
 export const HERO: { lead: string; proof: (string | ProjectMention | PostMention)[] } = {
-  lead: "I'm a software engineering intern at Truckstop, which makes software for freight carriers and brokers. I\u00a0have a BS in computer science from Boise\u00a0State (December 2026).",
+  lead: "I'm a software engineering intern at Truckstop, which makes software for freight carriers and brokers. I\u00a0graduated from Boise\u00a0State in December\u00a02026 with a\u00a0BS in computer science.",
   proof: [
     "At Truckstop I've ",
     { label: 'shipped a feature to production end\u00a0to\u00a0end', post: 'shipping-a-feature-end-to-end' },
