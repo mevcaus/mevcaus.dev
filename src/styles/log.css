@@ -59,6 +59,23 @@
   text-decoration-color: currentColor;
 }
 
+/* On paper a post title is only words, so the post's address prints under
+   it, in the mono of the stack lines. */
+@media print {
+  .log-title-link {
+    text-decoration: none;
+  }
+
+  .log-title-link::after {
+    content: 'mevcaus.dev' attr(href);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    font-weight: 400;
+    color: var(--text-2);
+  }
+}
+
 /* The role under a job's name, at body size: it's what a recruiter reads
    for, so it shouldn't shrink under the name. Gray keeps it a label. */
 .log-sub {
