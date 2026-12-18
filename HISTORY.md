@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 452 · Dec 18, 2:52 AM · `e849acf`
+
+On tablets (641 to 1199px) the page rail's line now runs down the left through the section stops, ending on Contact's filled stop, instead of the stops hanging alone.
+
+[Open this version live](https://7a15ade6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0252-e849acf/desktop.jpg" width="480" alt="Cycle 452 desktop, full page"> <img src="history/2026-12-18-0252-e849acf/mobile.jpg" width="195" alt="Cycle 452 mobile, top of page"> <img src="history/2026-12-18-0252-e849acf/tablet.jpg" width="240" alt="Cycle 452 at 768px (iPad portrait), the hero through the Work rail">
+
+
+## Cycle 451 · Dec 18, 2:44 AM · `774be26`
+
+The tradeoff notes' headings (The join we didn't ship, What I'd change, What I gave up) are body size, and /writing's job line sits 12px under its heading.
+
+[Open this version live](https://745d12ef.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0244-774be26/desktop.jpg" width="480" alt="Cycle 451 desktop, full page"> <img src="history/2026-12-18-0244-774be26/mobile.jpg" width="195" alt="Cycle 451 mobile, top of page">
+
+
 ## Cycle 450 · Dec 18, 2:10 AM · `603b846`
 
 Section headings (Work, Projects, Writing, Contact) are 34px on desktop (were 30px), so they step clearly above the 22px entry titles.
