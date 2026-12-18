@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 442 · Dec 18, 12:47 AM · `528d307`
+
+Each post now ends with two link lists, the post's own (repo, Read next) and then More about me and Contact, so Contact never wraps alone, and the hero keeps 'I have' together at 768.
+
+[Open this version live](https://9fd55fb8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0047-528d307/desktop.jpg" width="480" alt="Cycle 442 desktop, full page"> <img src="history/2026-12-18-0047-528d307/mobile.jpg" width="195" alt="Cycle 442 mobile, top of page">
+
+
 ## Cycle 441 · Dec 18, 12:10 AM · `a9aa3c7`
 
 On wide screens /writing says "I'm a software engineering intern at Truckstop." under its heading, so a desktop reader sees his job before the list.
