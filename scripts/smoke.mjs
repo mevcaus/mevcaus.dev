@@ -1070,7 +1070,9 @@ try {
 
   // Code blocks are tab stops only while they scroll (useScrollStops): none
   // at default text settings, and each one that scrolls once the code is
-  // forced larger, as a minimum font size would.
+  // forced larger, as a minimum font size would. A stop is a group named by
+  // its caption; a block with no stop has neither, since its figure's
+  // caption already names it.
   await test('code blocks are tab stops only when they scroll', async () => {
     const page = await context.newPage();
     await page.setViewportSize({ width: 320, height: 800 });
@@ -1079,13 +1081,18 @@ try {
       await waitForReact(page);
       const stops = () =>
         page.evaluate(() =>
-          [...document.querySelectorAll('.post-code pre')].map((pre) => ({
-            scrolls: pre.scrollWidth > pre.clientWidth,
-            stop: pre.getAttribute('tabindex') === '0',
-          }))
+          [...document.querySelectorAll('.post-code pre')].map((pre) => {
+            const caption = pre.closest('figure')?.querySelector('figcaption')?.id;
+            return {
+              scrolls: pre.scrollWidth > pre.clientWidth,
+              stop: pre.getAttribute('tabindex') === '0',
+              named: pre.getAttribute('role') === 'group' && pre.getAttribute('aria-labelledby') === caption,
+              bare: !pre.hasAttribute('role') && !pre.hasAttribute('aria-labelledby'),
+            };
+          })
         );
       const plain = await stops();
-      expect(plain.every((b) => !b.scrolls && !b.stop), `${post} at default size: ${JSON.stringify(plain)}`);
+      expect(plain.every((b) => !b.scrolls && !b.stop && b.bare), `${post} at default size: ${JSON.stringify(plain)}`);
       if (plain.length === 0) continue;
       await page.addStyleTag({ content: '.post-code pre { font-size: 20px !important; }' });
       await page
@@ -1093,7 +1100,10 @@ try {
         .catch(() => {});
       const large = await stops();
       expect(large.some((b) => b.scrolls), `${post}: no block scrolls at 20px, so this check proves nothing`);
-      expect(large.every((b) => b.scrolls === b.stop), `${post} at 20px: ${JSON.stringify(large)}`);
+      expect(
+        large.every((b) => b.scrolls === b.stop && (b.stop ? b.named : b.bare)),
+        `${post} at 20px: ${JSON.stringify(large)}`,
+      );
     }
     await page.close();
   });
@@ -1181,10 +1191,16 @@ try {
       await page
         .waitForFunction(() => document.querySelector('.post-code pre[tabindex="0"]') === null, null, { timeout: 2000 })
         .catch(() => {});
+      // A block with no stop has no name of its own either, since its
+      // figure's caption already names it (useScrollStops).
       const blocks = await page.locator('.post-code pre').evaluateAll((pres) =>
-        pres.map((pre) => ({ scrolls: pre.scrollWidth > pre.clientWidth, stop: pre.getAttribute('tabindex') === '0' }))
+        pres.map((pre) => ({
+          scrolls: pre.scrollWidth > pre.clientWidth,
+          stop: pre.getAttribute('tabindex') === '0',
+          bare: !pre.hasAttribute('role') && !pre.hasAttribute('aria-labelledby'),
+        }))
       );
-      expect(blocks.every((b) => !b.scrolls && !b.stop), `${post} to ${href}: ${JSON.stringify(blocks)}`);
+      expect(blocks.every((b) => !b.scrolls && !b.stop && b.bare), `${post} to ${href}: ${JSON.stringify(blocks)}`);
     }
     expect(checked, 'no "Read next" link leads to a post with code, so this check proves nothing');
     await page.close();

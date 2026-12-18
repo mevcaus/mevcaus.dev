@@ -71,8 +71,8 @@ function renderBlock(
       // The code HTML is highlighted at build time from my own snippets in
       // data/snippets, never from user input, so injecting it is safe. Its
       // tab stop (kept only while it scrolls, see useScrollStops) takes the
-      // caption as its name. A page shows one post, so the block's index is
-      // a unique id.
+      // caption as its name while it has a stop. A page shows one post, so
+      // the block's index is a unique id.
       const captionId = `post-code-${index}`;
       return (
         <figure key={index} className="post-code">
