@@ -9,16 +9,31 @@ import InlineText from './InlineText';
 
 interface PostBlocksProps {
   blocks: readonly PostBlock[];
+  /** The post's date (YYYY-MM-DD). */
+  date: string;
   /** The post's update month, which titles its update block. */
   updated?: UpdateMonth;
 }
 
 /** A post's body, block by block. */
-function PostBlocks({ blocks, updated }: PostBlocksProps) {
-  return <>{blocks.map((block, i) => renderBlock(block, i, updated))}</>;
+function PostBlocks({ blocks, date, updated }: PostBlocksProps) {
+  // Once a post has an update, the code above it may no longer match the
+  // repo, so those captions say which month the code is from. No-break
+  // spaces, so a narrow caption wraps after the file name, not inside it.
+  const updateAt = blocks.findIndex((block) => block.type === 'update');
+  const month = formatMonth(date.slice(0, 7), { long: true });
+  const asOf = `, ${`as of ${month}`.replace(/ /g, '\u00a0')}`;
+  return (
+    <>{blocks.map((block, i) => renderBlock(block, i, updated, updateAt > i ? asOf : ''))}</>
+  );
 }
 
-function renderBlock(block: PostBlock, index: number, updated: UpdateMonth | undefined): ReactElement {
+function renderBlock(
+  block: PostBlock,
+  index: number,
+  updated: UpdateMonth | undefined,
+  codeAsOf: string,
+): ReactElement {
   switch (block.type) {
     case 'paragraph':
       return (
@@ -61,7 +76,10 @@ function renderBlock(block: PostBlock, index: number, updated: UpdateMonth | und
       const captionId = `post-code-${index}`;
       return (
         <figure key={index} className="post-code">
-          <figcaption id={captionId}>{block.filename || block.language}</figcaption>
+          <figcaption id={captionId}>
+            {block.filename || block.language}
+            {codeAsOf}
+          </figcaption>
           <div
             className="post-code-frame"
             dangerouslySetInnerHTML={{ __html: labelCodeBlock(block.content, captionId) }}

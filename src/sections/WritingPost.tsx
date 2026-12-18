@@ -56,7 +56,7 @@ function WritingPost({ slug }: { slug: string }) {
       </header>
 
       <div className="post-body" ref={body}>
-        <PostBlocks blocks={post.body} updated={post.updated} />
+        <PostBlocks blocks={post.body} date={post.date} updated={post.updated} />
       </div>
 
       <HiringAsk>
