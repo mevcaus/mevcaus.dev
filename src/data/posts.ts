@@ -62,7 +62,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "I'm a software engineering intern at Truckstop. I shipped a phone field on customer accounts to production. It passes through eight stops.",
+        "I'm a software engineering intern at Truckstop. I shipped a phone field on customer accounts to production in about 6\u00a0weeks.",
     },
     {
       type: 'route',
@@ -72,7 +72,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        'The field starts in Salesforce and gets copied into the company database. A producer publishes a Kafka event, and a consumer reads that event and saves it to the database. On the other end, the Angular frontend reads the field through GraphQL queries. I updated the SQL too. The whole feature took about 6\u00a0weeks, start to finish.',
+        'The field starts in Salesforce and gets copied into the company database. A producer publishes a Kafka event, and a consumer reads that event and saves it to the database. On the other end, the Angular frontend reads the field through GraphQL queries.',
     },
     {
       type: 'heading',
@@ -81,7 +81,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "I made sure every database got the new field before anything sent it. If a transaction writes a field the database doesn't have yet, it fails. A write that leaves the field out still works: the database defaults it to null.",
+        "I updated the SQL and made sure every database got the new field before anything sent it. If a transaction writes a field the database doesn't have yet, it fails. A write that leaves the field out still works: the database defaults it to null.",
     },
     {
       type: 'heading',

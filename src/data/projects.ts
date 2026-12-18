@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
     source: { repo: 'mevcaus/JavaDropbox' },
     proof: `${JAVADROPBOX_TESTS} tests`,
     summary:
-      'Self-hosted file storage modeled on Dropbox: a Spring Boot REST API, PostgreSQL, and a React front end, with file versioning, signed share links, and an audit log.',
+      'Self-hosted file storage modeled on Dropbox: a Spring Boot REST API, PostgreSQL, and a React frontend, with file versioning, signed share links, and an audit log.',
     decisions: [
       'I made PostgreSQL decide which files and folders exist. The file tree is one query instead of one per file, and deleting a folder removes the metadata and versions of everything inside it.',
       'Files live in a folder on the server or in S3, and on startup the app cleans up what a crash leaves behind.',

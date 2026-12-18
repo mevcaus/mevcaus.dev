@@ -46,7 +46,7 @@ export const LOAD_BOARD_DIAGRAM: DiagramSpec = {
     { x: 88, y: 82, filled: true },
   ],
   labels: [
-    { x: 0, y: 12, text: 'freight loads with no contact method' },
+    { x: 0, y: 12, text: 'loads that show no contact method' },
     { x: 100, y: 36, text: 'hide them' },
     { x: 100, y: 52, text: 'join: about 200 ms slower', note: true },
     { x: 100, y: 86, text: 'kept showing them' },
