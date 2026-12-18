@@ -60,14 +60,34 @@ function WritingPost({ slug }: { slug: string }) {
       </div>
 
       <HiringAsk>
-        <p className="post-links">
-          {code && <TextLink href={githubRepoUrl(code.repo)}>{code.name} on GitHub</TextLink>}
-          {next && <TextLink href={`/writing/${next.slug}`}>Read next: {next.title}</TextLink>}
-          {/* A reader who arrived from a shared link finds who I am here,
-              since a phone's header shows only the mark. */}
-          <TextLink href="/">More about me</TextLink>
-          <TextLink href="/#contact">Contact</TextLink>
-        </p>
+        {/* Two lists, so a wrap never strands one link: this post's own
+            links, then the way into the rest of the site. */}
+        <div className="post-links">
+          {(code || next) && (
+            <ul className="post-links-row" role="list">
+              {code && (
+                <li>
+                  <TextLink href={githubRepoUrl(code.repo)}>{code.name} on GitHub</TextLink>
+                </li>
+              )}
+              {next && (
+                <li>
+                  <TextLink href={`/writing/${next.slug}`}>Read next: {next.title}</TextLink>
+                </li>
+              )}
+            </ul>
+          )}
+          <ul className="post-links-row" role="list">
+            {/* A reader who arrived from a shared link finds who I am here,
+                since a phone's header shows only the mark. */}
+            <li>
+              <TextLink href="/">More about me</TextLink>
+            </li>
+            <li>
+              <TextLink href="/#contact">Contact</TextLink>
+            </li>
+          </ul>
+        </div>
       </HiringAsk>
     </article>
   );
