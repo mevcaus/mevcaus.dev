@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 440 · Dec 18, 12:04 AM · `988deb8`
+
+Nothing visible changed: the smoke test now checks that /writing's email is on a phone's first screen and measures each small link's real tap area.
+
+[Open this version live](https://5d23a9d9.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0004-988deb8/desktop.jpg" width="480" alt="Cycle 440 desktop, full page"> <img src="history/2026-12-18-0004-988deb8/mobile.jpg" width="195" alt="Cycle 440 mobile, top of page">
+
+
 ## Cycle 439 · Dec 18, 12:00 AM · `63b0c09`
 
 On phones, /writing shows what Mev is looking for and his email under its byline, the same note each post has, so a recruiter sees them on the first screen.
