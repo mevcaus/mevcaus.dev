@@ -1248,6 +1248,53 @@ try {
     }
   });
 
+  // A printed home page's first page is what a hiring committee reads.
+  // Print drops backgrounds, so the email must be ink, and links are only
+  // words on paper, so each prints on its own line with its address. 739
+  // by 979 is Letter inside Chrome's default margins. Print is set before
+  // loading, since switching media on a loaded page starts the button's
+  // color transition.
+  await test('a printed home page has the email in ink and every address on page 1', async () => {
+    const context = await browser.newContext({ viewport: { width: 739, height: 979 }, colorScheme: 'dark' });
+    const page = await context.newPage();
+    await page.emulateMedia({ media: 'print', colorScheme: 'dark' });
+    await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+    const printed = await page.evaluate(() => {
+      const contact = document.querySelector('.contact');
+      return {
+        ink: getComputedStyle(document.body).color,
+        contactBreak: contact ? getComputedStyle(contact).breakInside : 'no .contact',
+        links: [...document.querySelectorAll('.hero-actions a')].map((a) => {
+          const { left, top, bottom } = a.getBoundingClientRect();
+          return {
+            name: a.textContent?.trim() ?? '',
+            href: a.getAttribute('href') ?? '',
+            color: getComputedStyle(a).color,
+            background: getComputedStyle(a).backgroundColor,
+            after: getComputedStyle(a, '::after').content,
+            left,
+            top,
+            bottom,
+          };
+        }),
+      };
+    });
+    const [email, ...links] = printed.links;
+    expect(email.color === printed.ink, `the email prints in ${email.color}, not the body's ${printed.ink}`);
+    expect(email.background === 'rgba(0, 0, 0, 0)', `the email prints on ${email.background}`);
+    expect(links.length === 3, `found ${links.length} links under the email, not 3`);
+    links.forEach((link, i) => {
+      const above = i === 0 ? email : links[i - 1];
+      expect(link.top >= above.bottom - 0.5, `"${link.name}" shares a line with "${above.name}"`);
+      const address = link.href.startsWith('/') ? `https://mevcaus.dev${link.href}` : link.href;
+      expect(link.after === `" ${address}"`, `"${link.name}" prints ${link.after} after it, not its address`);
+      expect(Math.abs(link.left - email.left) < 0.5, `"${link.name}" starts at ${link.left}, not under the email at ${email.left}`);
+      expect(link.bottom < 979, `"${link.name}" ends at ${link.bottom}px, past the first page`);
+    });
+    expect(printed.contactBreak === 'avoid', `Contact prints with break-inside: ${printed.contactBreak}`);
+    await context.close();
+  });
+
   // A rule in _redirects breaks with no error when its target goes away
   // (a renamed post or image), so each target must be in the build.
   await test('every redirect lands on a built file', async () => {
