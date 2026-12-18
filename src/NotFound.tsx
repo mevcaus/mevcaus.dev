@@ -82,7 +82,7 @@ function NotFound() {
           stale link learns the role without going home first. The address
           shows only here, so the report link above can't be mistaken for
           the way to get in touch. */}
-      <HiringAsk />
+      <HiringAsk label="Contact" />
     </section>
   );
 }

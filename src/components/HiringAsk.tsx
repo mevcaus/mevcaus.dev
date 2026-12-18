@@ -10,12 +10,15 @@ import './HiringAsk.css';
 // who read a post usually isn't the one hiring. Anything passed in (a
 // post's way back) goes under it. Copy follows the
 // address, as in the hero and Contact, since a mailto link does nothing for
-// someone who reads mail in a browser.
-function HiringAsk({ children }: { children?: ReactNode }) {
+// someone who reads mail in a browser. A label, where the ask closes a
+// list of log rows (/writing, the 404), fills the left column the rows'
+// dates use.
+function HiringAsk({ label, children }: { label?: string; children?: ReactNode }) {
   const emailLink = useRef<HTMLAnchorElement>(null);
 
   return (
-    <footer className="hiring-ask">
+    <footer className={label ? 'hiring-ask hiring-ask-row' : 'hiring-ask'}>
+      {label && <p className="log-meta hiring-ask-label">{label}</p>}
       <p className="hiring-ask-text">
         {/* No-break spaces keep "team that is" together on narrow screens. */}
         <InlineText text={LOOKING_FOR} /> If you're hiring for one or know a

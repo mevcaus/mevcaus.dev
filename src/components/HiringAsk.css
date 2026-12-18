@@ -42,4 +42,20 @@
     margin-left: 0;
     padding-left: var(--log-indent);
   }
+
+  /* With a label, the ask is a row of the log: the label in the left
+     column, on the first line's baseline, and the text in the body column. */
+  .log-row ~ .hiring-ask-row {
+    display: grid;
+    grid-template-columns: var(--log-rail) minmax(0, var(--log-body));
+    column-gap: var(--log-gap);
+    align-items: baseline;
+    padding-left: 0;
+  }
+}
+
+/* Over the text, as the hero's labels are on phones, unless the row's
+   grid puts it beside the text (above). */
+.hiring-ask-label {
+  margin-bottom: var(--space-4);
 }

@@ -31,7 +31,7 @@ function WritingList() {
         <PostRow key={post.slug} post={post} heading="h2" />
       ))}
 
-      <HiringAsk />
+      <HiringAsk label="Contact" />
     </section>
   );
 }
