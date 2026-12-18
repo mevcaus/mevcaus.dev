@@ -9,7 +9,9 @@ export const SITE_NAME = 'Mevludin (Mev) Causevic';
 export const NAME = 'Mev Causevic';
 
 // The job I have now (contact.ts has the one I'm looking for), in
-// /writing's byline, so a reader who lands there sees it before the list. No-break spaces keep "intern at Truckstop" on one line.
+// /writing's byline. No-break spaces keep "intern at Truckstop" on one line.
+// The hero, the Truckstop post, index.html, the link previews, and the
+// README say it in their own sentences; site.test.ts checks they agree.
 export const CURRENT_JOB = 'software engineering intern\u00a0at\u00a0Truckstop';
 export const SITE_TITLE = `${SITE_NAME} | Software Engineer`;
 
