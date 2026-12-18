@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 458 · Dec 18, 4:55 AM · `6f8389d`
+
+Contact now invites questions the page leaves open (why JavaDropbox's source of truth moved, getting newer tickets into the support assistant) instead of two stories it already tells.
+
+[Open this version live](https://f578b7ce.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0455-6f8389d/desktop.jpg" width="480" alt="Cycle 458 desktop, full page"> <img src="history/2026-12-18-0455-6f8389d/mobile.jpg" width="195" alt="Cycle 458 mobile, top of page">
+
+
+## Cycle 457 · Dec 18, 4:50 AM · `ad89c99`
+
+A printed or saved-as-PDF home page now shows the email in ink and every address on page 1, and Contact prints on one page.
+
+[Open this version live](https://4c40b19e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0450-ad89c99/desktop.jpg" width="480" alt="Cycle 457 desktop, full page"> <img src="history/2026-12-18-0450-ad89c99/mobile.jpg" width="195" alt="Cycle 457 mobile, top of page">
+
+
 ## Cycle 456 · Dec 18, 3:53 AM · `e4f115f`
 
 The Boise State job reads as the IT office (OIT) instead of the school, the Truckstop post's route caption is shorter, and encore's sample alert shows its dark frame while it loads.
