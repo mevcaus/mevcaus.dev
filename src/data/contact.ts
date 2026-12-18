@@ -35,8 +35,8 @@ export const LOOKING_FOR = `I'm looking for a ${ROLE_PHRASE}.`;
 /** Beside the hero's "Looking for" label, so no verb. */
 export const ROLE_WANTED = `A ${ROLE_PHRASE}.`;
 
-/** On a post's first screen beside its date (WritingPost), for someone
-    who lands on a post from a shared link. */
+/** On a post's first screen beside its date (WritingPost), and under
+    /writing's byline on phones, for someone who lands from a shared link. */
 export const OPEN_TO = `Looking for a ${ROLE_PHRASE}.`;
 
 /** The lead on each post's link preview card, under its title (drawn by

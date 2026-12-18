@@ -54,9 +54,9 @@
   column-gap: var(--space-16);
 }
 
-/* The repo sits on the line under the date and the email under what I'm
-   looking for, so their tap areas grow down into the gap below instead of
-   over the line above. */
+/* The repo sits on the line under the date, so its tap area grows down
+   into the gap below instead of over the line above (OpenToNote.css does
+   the same for the email). */
 .post-aside .meta-link::after {
   inset: 0 0 calc(1lh - 44px);
 }
@@ -66,12 +66,6 @@
    and, on phones, the byline) instead of down over the repo's. */
 .post-aside .meta-link.post-updated::after {
   inset: calc(1lh - 44px) 0 0;
-}
-
-.post-open {
-  margin-top: var(--space-12);
-  color: var(--text-2);
-  text-wrap: balance;
 }
 
 .post-body {

@@ -1,8 +1,7 @@
-import { EMAIL, MAILTO, OPEN_TO } from '../data/contact';
 import { updateId, type UpdateMonth } from '../data/postIndex';
 import { NAME } from '../data/site';
 import { formatDate, formatMonth } from '../utils/date';
-import InlineText from './InlineText';
+import OpenToNote from './OpenToNote';
 import RepoLink from './RepoLink';
 
 interface PostAsideProps {
@@ -36,14 +35,7 @@ function PostAside({ date, updated, repo }: PostAsideProps) {
           </span>
         )}
       </p>
-      <p className="post-open">
-        <InlineText text={OPEN_TO} />
-        <br />
-        Email{' '}
-        <a className="link meta-link" href={MAILTO}>
-          {EMAIL}
-        </a>
-      </p>
+      <OpenToNote />
     </div>
   );
 }
