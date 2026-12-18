@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 439 · Dec 18, 12:00 AM · `63b0c09`
+
+On phones, /writing shows what Mev is looking for and his email under its byline, the same note each post has, so a recruiter sees them on the first screen.
+
+[Open this version live](https://701db15d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0000-63b0c09/desktop.jpg" width="480" alt="Cycle 439 desktop, full page"> <img src="history/2026-12-18-0000-63b0c09/mobile.jpg" width="195" alt="Cycle 439 mobile, top of page"> <img src="history/2026-12-18-0000-63b0c09/writing-phone.jpg" width="195" alt="Cycle 439, /writing on a phone, first screen">
+
+
 ## Cycle 438 · Dec 17, 11:50 PM · `7be578b`
 
 On tablets (721 to 860px) the log grid keeps its two columns with a narrower label column, instead of the phone's one column stretched.
