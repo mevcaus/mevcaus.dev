@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 468 · Dec 18, 6:50 AM · `efcb4f4`
+
+The hero says I graduated from Boise State in December 2026 (no lone date on an iPhone), and encore's stock warning bullet says why checkout may refuse and drops the vague tool line.
+
+[Open this version live](https://f2f24c29.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0650-efcb4f4/desktop.jpg" width="480" alt="Cycle 468 desktop, full page"> <img src="history/2026-12-18-0650-efcb4f4/mobile.jpg" width="195" alt="Cycle 468 mobile, top of page">
+
+
 ## Cycle 467 · Dec 18, 6:23 AM · `8df653a`
 
 A printed home page gives the address of every write-up and repo link in Work and Projects, in the same bare style as the rest.
