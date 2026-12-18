@@ -391,6 +391,12 @@
   .post-code-frame::after {
     border-radius: 0;
   }
+
+  /* Tighter around the route on phones, where 48px on each side split
+     it from the sentence that introduces it. */
+  .post-body > .post-route {
+    margin-block: var(--space-32);
+  }
 }
 
 /* On paper a code block prints whole, with its file name and the

@@ -67,7 +67,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'route',
       stops: TRUCKSTOP_ROUTE,
-      label: "The phone field's eight stops, with Truckstop's internal names left out",
+      label: "The phone field's route, in generic names",
     },
     {
       type: 'paragraph',
