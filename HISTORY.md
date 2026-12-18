@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 466 · Dec 18, 6:17 AM · `5bdd17f`
+
+A printed page gives every link address in one bare style (mevcaus.dev/resume.pdf, github.com/mevcaus, linkedin.com/in/mevcaus), matching the post addresses.
+
+[Open this version live](https://e622e5ef.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0617-5bdd17f/desktop.jpg" width="480" alt="Cycle 466 desktop, full page"> <img src="history/2026-12-18-0617-5bdd17f/mobile.jpg" width="195" alt="Cycle 466 mobile, top of page">
+
+
 ## Cycle 465 · Dec 18, 6:13 AM · `45ae00e`
 
 Back to a post after jumping to its update heading puts keyboard focus on the link the reader left from, not on the page itself.
