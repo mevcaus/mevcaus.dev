@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 470 · Dec 18, 7:12 AM · `b53fd59`
+
+In the JavaDropbox post, each code caption's "as of July 2026" now links to the December update that replaced that code.
+
+[Open this version live](https://b080c3d0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0712-b53fd59/desktop.jpg" width="480" alt="Cycle 470 desktop, full page"> <img src="history/2026-12-18-0712-b53fd59/mobile.jpg" width="195" alt="Cycle 470 mobile, top of page">
+
+
+## Cycle 469 · Dec 18, 7:05 AM · `e1239dd`
+
+The rail no longer draws darker notches where sections meet at 125% or 150% zoom, and the hero's and closing links take a tap along their whole 44px.
+
+[Open this version live](https://321940d4.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0705-e1239dd/desktop.jpg" width="480" alt="Cycle 469 desktop, full page"> <img src="history/2026-12-18-0705-e1239dd/mobile.jpg" width="195" alt="Cycle 469 mobile, top of page">
+
+
 ## Cycle 468 · Dec 18, 6:50 AM · `efcb4f4`
 
 The hero says I graduated from Boise State in December 2026 (no lone date on an iPhone), and encore's stock warning bullet says why checkout may refuse and drops the vague tool line.
