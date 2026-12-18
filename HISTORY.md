@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 453 · Dec 18, 2:58 AM · `3104854`
+
+From 1120px (iPads in landscape included) the page rail sits 40px outside the text like the desktop layout, instead of hugging the text from 1104 to 1199.
+
+[Open this version live](https://5d5c6a37.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-0258-3104854/desktop.jpg" width="480" alt="Cycle 453 desktop, full page"> <img src="history/2026-12-18-0258-3104854/mobile.jpg" width="195" alt="Cycle 453 mobile, top of page">
+
+
 ## Cycle 452 · Dec 18, 2:52 AM · `e849acf`
 
 On tablets (641 to 1199px) the page rail's line now runs down the left through the section stops, ending on Contact's filled stop, instead of the stops hanging alone.
