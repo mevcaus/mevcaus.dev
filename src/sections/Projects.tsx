@@ -93,7 +93,7 @@ function ProjectEntry({ project }: { project: Project }) {
           {/* A visible link: a linked image doesn't say it opens a bigger one. */}
           <figcaption>
             {figure.caption}{' '}
-            <a className="link meta-link" href={figure.full}>
+            <a className="link meta-link figure-full" href={figure.full}>
               Full size<span className="visually-hidden">{` image of ${figure.subject}`}</span>
             </a>
           </figcaption>
