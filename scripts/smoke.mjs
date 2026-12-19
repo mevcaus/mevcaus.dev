@@ -914,6 +914,60 @@ try {
     await page.close();
   });
 
+  // A recruiter should see the role I want and my email without scrolling.
+  // Each size is a window as the browser leaves it, under its toolbars, or
+  // a phone's whole screen on its side. Where the button can't fit, the
+  // ask's first line must. Safari on an iPhone on its side (about 750x340)
+  // shows only the proof, so it isn't here.
+  await test("the hero's ask and email are on the first screen", async () => {
+    /** @type {{ name: string, width: number, height: number, fontSize?: number, needs: 'email' | 'ask' }[]} */
+    const windows = [
+      { name: 'a 1366x768 laptop in Chrome', width: 1366, height: 657, needs: 'email' },
+      { name: 'a 1280x800 laptop in Chrome', width: 1280, height: 689, needs: 'email' },
+      { name: 'an iPhone in Safari', width: 390, height: 664, needs: 'email' },
+      { name: 'a 360px Android phone in Chrome', width: 360, height: 648, needs: 'email' },
+      { name: 'an iPhone SE in Safari', width: 375, height: 553, needs: 'ask' },
+      // Phones on their side take the phone's type (tokens.css). 844x390
+      // has 5px to spare.
+      { name: "an iPhone 14's whole screen, sideways", width: 844, height: 390, needs: 'email' },
+      { name: "an iPhone 14 Pro Max's whole screen, sideways", width: 932, height: 430, needs: 'email' },
+      { name: 'a Pixel in Chrome, sideways', width: 915, height: 340, needs: 'ask' },
+      // Chrome's "Very large" text. The short window takes the phone's type
+      // too; on the taller one the button ends at 802px in GitHub's browser.
+      { name: 'a 1366x768 laptop in Chrome', width: 1366, height: 657, fontSize: 24, needs: 'email' },
+      { name: 'a 1440x900 Mac in Chrome', width: 1440, height: 790, fontSize: 24, needs: 'ask' },
+    ];
+    for (const { name, width, height, fontSize, needs } of windows) {
+      const page = await context.newPage();
+      if (fontSize) {
+        const cdp = await page.context().newCDPSession(page);
+        await cdp.send('Page.enable');
+        await cdp.send('Page.setFontSizes', { fontSizes: { standard: fontSize, fixed: fontSize - 4 } });
+      }
+      await page.setViewportSize({ width, height });
+      await page.goto(origin);
+      const bottom = await page.evaluate(async (needs) => {
+        await document.fonts.ready;
+        if (needs === 'email') {
+          const email = document.querySelector('.hero-email');
+          return email?.getClientRects().length ? email.getBoundingClientRect().bottom : null;
+        }
+        const ask = document.querySelector('.hero-ask');
+        if (!ask) return null;
+        const text = document.createRange();
+        text.selectNodeContents(ask);
+        return [...text.getClientRects()].find((rect) => rect.width)?.bottom ?? null;
+      }, needs);
+      const what = needs === 'email' ? 'email button' : "ask's first line";
+      expect(
+        bottom !== null && bottom <= height,
+        `${name} (${width}x${height}${fontSize ? `, ${fontSize}px text` : ''}): the hero's ${what} ` +
+          (bottom === null ? 'is hidden or missing' : `ends at ${Math.round(bottom)}px`),
+      );
+      await page.close();
+    }
+  });
+
   // With Chrome's "Very large" text (24px, fixed 20px), the width queries
   // are in em (tokens.css) and the label column in rem, so a label never
   // runs into the text beside it and the header's links stay one row.
