@@ -151,7 +151,11 @@
   }
 }
 
-@media (max-width: 40em) {
+/* Phones, upright or sideways (short and at most 960px wide): the smaller
+   type and section gap, so more of the hero fits the first screen. A
+   short desktop window keeps its type. Width alone picks the gutter
+   (below) and the columns. */
+@media (max-width: 40em), (max-height: 30em) and (max-width: 60em) {
   :root {
     --fs-name: 2.5rem;       /* 40px */
     --fs-page: 1.75rem;      /* 28px */
@@ -164,10 +168,15 @@
     --fs-small: 0.875rem;    /* 14px */
     --fs-code: 0.8125rem;    /* 13px */
     --fs-code-min: 13px;
+    --section-gap: var(--space-64);
+  }
+}
+
+@media (max-width: 40em) {
+  :root {
     /* Too narrow for a heading's stop to hang in the gutter, so rail.css
        moves it inline at this same breakpoint. */
     --gutter: 20px;
-    --section-gap: var(--space-64);
   }
 }
 

@@ -78,7 +78,10 @@
   gap: var(--space-12);
 }
 
-@media (max-width: 40em) {
+/* Tighter, so the email stays on a phone's first screen upright, and
+   comes as close as it can sideways (tokens.css gives both the phone's
+   type). */
+@media (max-width: 40em), (max-height: 30em) and (max-width: 60em) {
   .hero {
     padding-top: var(--space-24);
   }
@@ -87,10 +90,16 @@
     margin-bottom: var(--space-16);
   }
 
-  /* Tighter, so the email stays on a phone's first screen. */
   .hero-proof,
   .log-row.hero-row + .hero-row {
     margin-top: var(--space-16);
+  }
+}
+
+/* Sideways, the nav's 44px row already sits over the name. */
+@media (width > 40em) and (max-width: 60em) and (max-height: 30em) {
+  .hero {
+    padding-top: var(--space-4);
   }
 }
 

@@ -28,6 +28,15 @@
   padding: var(--space-12) var(--gutter);
 }
 
+/* On a phone held sideways, the 44px targets nearly set the header's
+   height alone: 4px above them keeps their focus ring (2px, 2px out)
+   inside the window. */
+@media (max-height: 30em) and (max-width: 60em) {
+  .site-header-inner {
+    padding-block: var(--space-4) 0;
+  }
+}
+
 .site-mark {
   display: inline-flex;
   align-items: center;
