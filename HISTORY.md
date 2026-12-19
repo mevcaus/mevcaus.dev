@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 474 · Dec 19, 12:06 AM · `e2eeb54`
+
+On paper, links into the same page and the hero's inline links print as plain words, and the encore figure's Full size link is left off.
+
+[Open this version live](https://defc0f6f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0006-e2eeb54/desktop.jpg" width="480" alt="Cycle 474 desktop, full page"> <img src="history/2026-12-19-0006-e2eeb54/mobile.jpg" width="195" alt="Cycle 474 mobile, top of page">
+
+
 ## Cycle 473 · Dec 19, 12:00 AM · `d52f5f5`
 
 A printed page now gives every address in the same small mono as the Writing list, with the stack line set apart below it.
