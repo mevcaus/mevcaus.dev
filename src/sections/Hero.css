@@ -47,8 +47,11 @@
   inset: 0 min(0px, calc(50% - 22px));
 }
 
+/* One sentence, so even lines at every width it wraps: the break falls
+   after "role", and "in the US." never ends it alone. */
 .hero-ask {
   color: var(--text);
+  text-wrap: balance;
 }
 
 .hero-actions {

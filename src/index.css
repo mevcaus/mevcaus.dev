@@ -39,7 +39,8 @@ body {
    the browser's breaks except near the end, where `pretty` moves a word
    down so a paragraph doesn't end on one short word (Firefox ignores it
    and wraps as usual). Short labels and links that wrap in a narrow column
-   balance instead (log.css, Projects.css). So a no-break space in the data
+   balance instead (log.css, Projects.css), and so does the hero's
+   one-sentence ask (Hero.css). So a no-break space in the data
    files binds a name or a number to the word it belongs with ("200 ms",
    "Sonnet 5", "End to End"), never just a last word to the line. A
    heading word wider than the column ("Reconciliation" at 280px with

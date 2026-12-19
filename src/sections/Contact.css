@@ -68,10 +68,11 @@
   margin-bottom: var(--space-24);
 }
 
+/* As wide as the column (680px at most), so the fields end where the
+   rows' text and the summary above them can. */
 .form {
   display: grid;
   gap: var(--space-16);
-  max-width: 560px;
 }
 
 .form-row {
