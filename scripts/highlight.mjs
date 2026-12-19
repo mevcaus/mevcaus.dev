@@ -1,7 +1,7 @@
-// Highlights a post's code snippet (src/data/snippets) into HTML with light
-// and dark colors in one pass. vite.config.ts calls it at build time for
-// every `?highlight` import.
-import { codeToHtml } from 'shiki';
+// Highlights a post's code snippet (src/data/snippets) into HTML whose
+// colors are CSS variables, set per theme in WritingPost.css. vite.config.ts
+// calls it at build time for every `?highlight` import.
+import { codeToHtml, createCssVariablesTheme } from 'shiki';
 
 /** @typedef {import('hast').Element} Element */
 /** @typedef {import('hast').ElementContent} ElementContent */
@@ -147,11 +147,29 @@ function addBreaks(node, text) {
   );
 }
 
+const BASE = createCssVariablesTheme({ name: 'ink', fontStyle: false });
+
+// Shiki's base theme files Java type names under keyword, but only where
+// they declare something (the `FileTreeNode` in `FileTreeNode node = new
+// FileTreeNode(` would get two inks), and reads generics' angle brackets as
+// operators. Types and operators take the code's own ink; only words like
+// private, new, and return stay keywords.
+const INK = {
+  ...BASE,
+  tokenColors: [
+    ...(BASE.tokenColors ?? []),
+    {
+      scope: ['storage.type.java', 'storage.type.generic.java', 'storage.type.object.array.java', 'keyword.operator'],
+      settings: { foreground: 'var(--shiki-foreground)' },
+    },
+  ],
+};
+
 /**
- * Each token's colors go in CSS variables (--shiki-light, --shiki-dark), not
- * an inline color, so WritingPost.css picks one per theme. Two light-plus
- * colors miss AA on --bg-code (3.98:1 and 4.46:1), so they're swapped for
- * darker versions of the same hues (5.3:1 and 5.4:1). Every line gets its
+ * Each token's color is a CSS variable by kind (--shiki-token-keyword and so
+ * on), which WritingPost.css sets from the site's own ink tokens, so code
+ * follows the theme like the prose does. The pre's inline colors are
+ * dropped; the stylesheet gives it --bg-code. Every line gets its
  * leading spaces as --indent, so on a narrow screen it can wrap and hang
  * under its own text (WritingPost.css). A `//` comment line gets the class
  * line-comment and wraps like prose; a code line gets break points.
@@ -161,13 +179,12 @@ export const highlight = (code, lang) => {
   const lines = code.split('\n');
   return codeToHtml(code, {
     lang,
-    themes: { light: 'light-plus', dark: 'dark-plus' },
-    defaultColor: false,
-    colorReplacements: {
-      'light-plus': { '#267f99': '#1f6a80', '#008000': '#076f49' },
-    },
+    theme: INK,
     transformers: [
       {
+        pre(node) {
+          delete node.properties.style;
+        },
         line(node, line) {
           const text = lines[line - 1];
           const rest = text.trimStart();

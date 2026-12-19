@@ -277,28 +277,21 @@
   }
 }
 
-/* scripts/highlight.mjs gives each token its two colors as variables. */
-.post-code .shiki span {
-  color: light-dark(var(--shiki-light), var(--shiki-dark));
-}
-
-/* Without light-dark() (tokens.css), the same choice by selector. */
-@supports not (color: light-dark(#000, #fff)) {
-  .post-code .shiki span {
-    color: var(--shiki-light);
-  }
-
-  @media screen {
-    :root[data-theme='dark'] .post-code .shiki span {
-      color: var(--shiki-dark);
-    }
-  }
-
-  @media screen and (prefers-color-scheme: dark) {
-    :root:not([data-theme]) .post-code .shiki span {
-      color: var(--shiki-dark);
-    }
-  }
+/* Code in the page's ink (scripts/highlight.mjs), with no hue of its own,
+   so blue still means a link: code in --text, keywords set back in
+   --text-3, and comments alone in --text-2, so a comment that makes the
+   point isn't the faintest line. All AA on --bg-code in both themes. */
+.post-code {
+  --shiki-foreground: var(--text);
+  --shiki-token-constant: var(--text);
+  --shiki-token-function: var(--text);
+  --shiki-token-parameter: var(--text);
+  --shiki-token-punctuation: var(--text);
+  --shiki-token-keyword: var(--text-3);
+  --shiki-token-string: var(--text);
+  --shiki-token-string-expression: var(--text);
+  --shiki-token-comment: var(--text-2);
+  --shiki-token-link: var(--text-2);
 }
 
 /* The ask that ends a post, hairline included, ends where the prose
