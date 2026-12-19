@@ -2,10 +2,10 @@ import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { POST_INDEX } from './postIndex.ts';
-import { CARD_LEAD } from './contact.ts';
+import { CARD_DEGREE, CARD_LEAD } from './contact.ts';
 
-// Each post's link preview is a committed PNG, drawn by scripts/og_image.py,
-// which saves the title and lead it drew in the PNG's text chunks. A renamed
+// Each link preview is a committed PNG, drawn by scripts/og_image.py, which
+// saves the title, lead, and degree it drew in the PNG's text chunks. A renamed
 // post or a new ask would otherwise ship a card (and a hash) that still says
 // the old words while the alt text says the new ones.
 
@@ -30,7 +30,7 @@ function pngText(png: Buffer): Map<string, string> {
 
 describe("each post's link preview", () => {
   for (const post of POST_INDEX) {
-    test(`${post.slug} says the post's title and the lead`, () => {
+    test(`${post.slug} says the post's title, the lead, and the degree`, () => {
       let png: Buffer;
       try {
         png = readFileSync(new URL(`../../public/og/${post.slug}.png`, import.meta.url));
@@ -40,8 +40,20 @@ describe("each post's link preview", () => {
       const text = pngText(png);
       assert.equal(text.get('Title'), post.title, `the card's title is out of date: ${FIX}`);
       assert.equal(text.get('Lead'), CARD_LEAD, `the card's lead is out of date: ${FIX}`);
+      assert.equal(text.get('Degree'), CARD_DEGREE, `the card's degree is out of date: ${FIX}`);
     });
   }
+});
+
+describe('the home link preview', () => {
+  test('its card and alt text give the degree', () => {
+    const card = pngText(readFileSync(new URL('../../public/og-image.png', import.meta.url)));
+    assert.equal(card.get('Degree'), CARD_DEGREE, `the home card's degree is out of date: ${FIX}`);
+    const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+    const alts = [...html.matchAll(/:image:alt" content="([^"]*)"/g)].map((match) => match[1]);
+    assert.equal(alts.length, 2, 'index.html should have og:image:alt and twitter:image:alt');
+    for (const alt of alts) assert.ok(alt.includes(`${CARD_DEGREE}.`), `an image alt in index.html doesn't say "${CARD_DEGREE}."`);
+  });
 });
 
 // Search results cut a description at about 160 characters, so a post whose

@@ -38,3 +38,8 @@ export const OPEN_TO = `Looking for a ${ROLE_PHRASE}.`;
     (scripts/og_image.py) and in the card's alt text. Keep it matching the
     home card's lead (scripts/og-image.html). */
 export const CARD_LEAD = `Software engineering intern at Truckstop. ${OPEN_TO}`;
+
+/** The degree line under the lead on every link preview card
+    (scripts/og_image.py) and in its alt text. index.html's alt types it
+    out; linkPreview.test.ts checks it and each card's PNG match. */
+export const CARD_DEGREE = 'BS in computer science, Boise State, Dec. 2026';

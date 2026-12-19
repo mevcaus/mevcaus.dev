@@ -21,7 +21,7 @@
   /* The degree and the backend stack the hero names, as mono lines like
      the stack line that ends each job and project on the site. iMessage and
      LinkedIn show only the card and og:title, not og:description, so the
-     degree is in ink. */
+     degree (CARD_DEGREE, filled in by og_image.py) is in ink. */
   .facts span { color: #15171a; }
   .facts { margin-top: 14px; font-family: 'Plex Mono', monospace; font-size: 26px; line-height: 1.4; color: #4a4f57; }
   /* The foot, under a hairline in the mono of the mark: the proof in ink
@@ -44,7 +44,7 @@
     </p>
     <h1>Mev Causevic</h1>
     <p class="lead">Software engineering intern at Truckstop.<br>Looking for a new grad backend or full-stack role starting&nbsp;early&nbsp;2027, anywhere&nbsp;in&nbsp;the&nbsp;US.</p>
-    <p class="facts"><span>BS in computer science, Boise State, Dec. 2026</span><br>Java, Spring Boot, PostgreSQL, Go</p>
+    <p class="facts"><span id="degree">Degree</span><br>Java, Spring Boot, PostgreSQL, Go</p>
     <p class="foot">
       <span>Shipped a feature to production end to end.</span>
       <span>mev@mevcaus.dev</span>

@@ -5,7 +5,7 @@ import { AppRoutes } from './App';
 import { POST_INDEX } from './data/postIndex';
 import { NOT_FOUND_PATH } from './routes';
 import { SITE_TITLE, pageTitle } from './data/site';
-import { CARD_LEAD, EMAIL } from './data/contact';
+import { CARD_DEGREE, CARD_LEAD, EMAIL } from './data/contact';
 
 // Used only at build time (scripts/prerender.mjs), which renders each page
 // below into its own HTML file, so it shows before any JS runs.
@@ -58,7 +58,7 @@ export const PAGES: readonly Page[] = [
     lazy: 'src/sections/WritingPost.tsx',
     image: {
       path: `/og/${post.slug}.png`,
-      alt: `${post.title}, by Mev Causevic, mevcaus.dev. ${CARD_LEAD} ${EMAIL}.`.replace(/\u00a0/g, ' '),
+      alt: `${post.title}, by Mev Causevic, mevcaus.dev. ${CARD_LEAD} ${CARD_DEGREE}. ${EMAIL}.`.replace(/\u00a0/g, ' '),
     },
   })),
   // Cloudflare Pages serves it, with status 404, at any path no file matches.

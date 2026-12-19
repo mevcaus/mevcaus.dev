@@ -17,17 +17,17 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 
-# Each post's title and the shared lead, from the TypeScript the site is
-# built from.
+# Each post's title and the shared lead and degree, from the TypeScript
+# the site is built from.
 POSTS_JS = """
 import { POST_INDEX } from './src/data/postIndex.ts';
-import { CARD_LEAD } from './src/data/contact.ts';
-const posts = POST_INDEX.map((post) => ({ slug: post.slug, title: post.title, lead: CARD_LEAD }));
-console.log(JSON.stringify(posts));
+import { CARD_LEAD, CARD_DEGREE } from './src/data/contact.ts';
+const posts = POST_INDEX.map((post) => ({ slug: post.slug, title: post.title, lead: CARD_LEAD, degree: CARD_DEGREE }));
+console.log(JSON.stringify({ degree: CARD_DEGREE, posts }));
 """
 
 
-def posts():
+def card_text():
     result = subprocess.run(
         ["node", "--input-type=module", "-e", POSTS_JS],
         cwd=ROOT, capture_output=True, text=True, check=True,
@@ -62,19 +62,23 @@ with sync_playwright() as p:
     browser = p.chromium.launch()
     page = browser.new_page(viewport={"width": 1200, "height": 630})
 
-    page.goto((ROOT / "scripts" / "og-image.html").as_uri())
-    shoot(page, PUBLIC / "og-image.png")
+    text = card_text()
 
-    for post in posts():
+    page.goto((ROOT / "scripts" / "og-image.html").as_uri())
+    page.evaluate("(degree) => { document.getElementById('degree').textContent = degree; }", text["degree"])
+    shoot(page, PUBLIC / "og-image.png", {"Degree": text["degree"]})
+
+    for post in text["posts"]:
         page.goto((ROOT / "scripts" / "og-post.html").as_uri())
         # The role starts its own line, as on the home card.
         page.evaluate(
             """(post) => {
               document.getElementById('title').textContent = post.title;
               document.getElementById('lead').textContent = post.lead.replace('. ', '.\\n');
+              document.getElementById('degree').textContent = post.degree;
             }""",
             post,
         )
-        shoot(page, PUBLIC / "og" / f"{post['slug']}.png", {"Title": post["title"], "Lead": post["lead"]})
+        shoot(page, PUBLIC / "og" / f"{post['slug']}.png", {"Title": post["title"], "Lead": post["lead"], "Degree": post["degree"]})
 
     browser.close()
