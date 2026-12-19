@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 471 · Dec 18, 11:48 PM · `2108fd3`
+
+The page rail's pieces now meet under each section's stop, so the line shows no lighter ticks at 125% or 150% zoom.
+
+[Open this version live](https://056d1303.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-2348-2108fd3/desktop.jpg" width="480" alt="Cycle 471 desktop, full page"> <img src="history/2026-12-18-2348-2108fd3/mobile.jpg" width="195" alt="Cycle 471 mobile, top of page">
+
+
 ## Cycle 470 · Dec 18, 7:12 AM · `b53fd59`
 
 In the JavaDropbox post, each code caption's "as of July 2026" now links to the December update that replaced that code.
