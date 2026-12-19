@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 490 · Dec 19, 5:10 AM · `e2ad2c8`
+
+Layout breakpoints are in em, so a reader with very large default text gets the narrower layout instead of labels running into titles.
+
+[Open this version live](https://eb883881.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0510-e2ad2c8/desktop.jpg" width="480" alt="Cycle 490 desktop, full page"> <img src="history/2026-12-19-0510-e2ad2c8/mobile.jpg" width="195" alt="Cycle 490 mobile, top of page">
+
+
 ## Cycle 489 · Dec 19, 4:07 AM · `ec952b8`
 
 No visible change: the smoke test now checks that the hero's ask wraps as even lines and the contact form's fields end at the column's edge.
