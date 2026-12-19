@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 487 · Dec 19, 3:43 AM · `20e459e`
+
+The education row is titled by the degree with its date in the left column like a job's, and the stack lines label themselves without a Stack title.
+
+[Open this version live](https://b91973d2.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0343-20e459e/desktop.jpg" width="480" alt="Cycle 487 desktop, full page"> <img src="history/2026-12-19-0343-20e459e/mobile.jpg" width="195" alt="Cycle 487 mobile, top of page">
+
+
 ## Cycle 486 · Dec 19, 3:02 AM · `245a994`
 
 No visible change: the script that draws encore's sample alert now catches a missing Inter font, which its old check never did.
