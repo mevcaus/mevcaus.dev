@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 480 · Dec 19, 1:56 AM · `32a17c1`
+
+The home Writing list's two title-only rows and its All writing link sit 16px apart instead of 32, so they read as one short list.
+
+[Open this version live](https://55c44cc1.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0156-32a17c1/desktop.jpg" width="480" alt="Cycle 480 desktop, full page"> <img src="history/2026-12-19-0156-32a17c1/mobile.jpg" width="195" alt="Cycle 480 mobile, top of page">
+
+
+## Cycle 479 · Dec 19, 1:48 AM · `bbc817b`
+
+The Truckstop post now opens with how I learned .NET and Angular, gives the rollout order its reason first, and ends on the join we didn't ship.
+
+[Open this version live](https://64b85682.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0148-bbc817b/desktop.jpg" width="480" alt="Cycle 479 desktop, full page"> <img src="history/2026-12-19-0148-bbc817b/mobile.jpg" width="195" alt="Cycle 479 mobile, top of page">
+
+
 ## Cycle 478 · Dec 19, 1:00 AM · `abb0066`
 
 The repo now pins the Python image tools and its README says how to redraw the images; the built site is byte-identical to Cycle 477.
