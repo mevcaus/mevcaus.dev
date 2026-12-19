@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 492 · Dec 19, 5:59 AM · `682f488`
+
+On a phone held sideways the hero uses the phone's type and spacing, so the role and the email button fit an 844x390 screen.
+
+[Open this version live](https://e101cbec.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0559-682f488/desktop.jpg" width="480" alt="Cycle 492 desktop, full page"> <img src="history/2026-12-19-0559-682f488/mobile.jpg" width="195" alt="Cycle 492 mobile, top of page">
+
+
 ## Cycle 491 · Dec 19, 5:19 AM · `8bea48d`
 
 Tabbing into the contact form scrolls far enough to show the whole form down to Send, with each field's label above it.
