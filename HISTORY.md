@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 472 · Dec 18, 11:53 PM · `c2b50f4`
+
+Comments in the hero, Contact, and Projects code now say only what a maintainer needs; the built site is byte-identical.
+
+[Open this version live](https://88d07464.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-18-2353-c2b50f4/desktop.jpg" width="480" alt="Cycle 472 desktop, full page"> <img src="history/2026-12-18-2353-c2b50f4/mobile.jpg" width="195" alt="Cycle 472 mobile, top of page">
+
+
 ## Cycle 471 · Dec 18, 11:48 PM · `2108fd3`
 
 The page rail's pieces now meet under each section's stop, so the line shows no lighter ticks at 125% or 150% zoom.
