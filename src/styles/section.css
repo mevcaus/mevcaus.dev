@@ -4,8 +4,8 @@
    stop. */
 
 /* flow-root stops a closing link row's negative bottom margin collapsing
-   through, so the next section starts where this one ends and the rail's
-   pieces (rail.css) don't overlap. An overlap drew a darker notch at 125%. */
+   through, so the next section starts where this one ends. Each rail
+   piece (rail.css) relies on that to end on the next heading's stop. */
 .section {
   display: flow-root;
   padding: var(--section-gap) var(--gutter) 0;

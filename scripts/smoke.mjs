@@ -1493,8 +1493,10 @@ try {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(origin, { waitUntil: 'networkidle' });
     const home = await railParts(page);
-    expect(home.length > 0, 'no sections on the home page');
-    expect(home.every((part) => part.line && part.stop), `home rail: ${JSON.stringify(home)}`);
+    expect(home.length > 1, 'fewer than two sections on the home page');
+    // The last stop ends the line, so its section draws no piece.
+    const drawn = home.map((part, i) => part.stop && part.line === (i < home.length - 1));
+    expect(drawn.every(Boolean), `home rail: ${JSON.stringify(home)}`);
     await page.goto(`${origin}/writing`, { waitUntil: 'networkidle' });
     const writing = await railParts(page);
     expect(writing.every((part) => !part.line && !part.stop), `/writing rail: ${JSON.stringify(writing)}`);
@@ -1529,6 +1531,7 @@ try {
             stopX = range.getBoundingClientRect().left - parseFloat(getComputedStyle(heading).columnGap) - size / 2;
           }
           return {
+            hasLine: line.content !== 'none',
             lineX: box.left + parseFloat(line.left) + parseFloat(line.width) / 2,
             lineTop: box.top + parseFloat(line.top),
             lineBottom: box.top + parseFloat(line.top) + parseFloat(line.height),
@@ -1539,19 +1542,23 @@ try {
         })
       );
       expect(rail.length > 1, `${width}px: no rail sections`);
+      const last = rail.length - 1;
+      expect(!rail[last].hasLine, `${width}px: the last section draws a piece past its stop`);
       for (const [i, part] of rail.entries()) {
-        expect(Math.abs(part.lineX - part.stopX) < 1, `${width}px, section ${i}: line at ${part.lineX}, stop at ${part.stopX}`);
+        // The last stop has no piece of its own, so it sits on the one before.
+        const lineX = i < last ? part.lineX : rail[i - 1].lineX;
+        expect(Math.abs(lineX - part.stopX) < 1, `${width}px, section ${i}: line at ${lineX}, stop at ${part.stopX}`);
         expect(part.stopX - part.size / 2 >= 12, `${width}px, section ${i}: stop ${part.stopX - part.size / 2}px from the window's edge`);
       }
-      // Each section draws its own piece, so the pieces must meet: an
-      // overlap draws a darker notch at zoom levels like 125%.
-      for (let i = 1; i < rail.length; i++) {
-        const seam = rail[i].lineTop - rail[i - 1].lineBottom;
-        expect(Math.abs(seam) < 0.5, `${width}px: section ${i}'s line starts ${seam.toFixed(2)}px from where section ${i - 1}'s ends`);
+      // Each piece runs from its section's stop to the next section's, so
+      // the pieces meet under a stop (11px across). Pieces that met on bare
+      // line left a lighter tick at zoom levels like 125%.
+      for (let i = 0; i < last; i++) {
+        const [part, next] = [rail[i], rail[i + 1]];
+        expect(part.hasLine, `${width}px: section ${i} draws no piece`);
+        expect(Math.abs(part.lineTop - part.stopY) < 1.5, `${width}px: section ${i}'s piece starts at ${part.lineTop}, its stop at ${part.stopY}`);
+        expect(Math.abs(part.lineBottom - next.stopY) < 1.5, `${width}px: section ${i}'s piece ends at ${part.lineBottom}, the next stop at ${next.stopY}`);
       }
-      const [first, last] = [rail[0], rail[rail.length - 1]];
-      expect(Math.abs(first.lineTop - first.stopY) < 1.5, `${width}px: line starts at ${first.lineTop}, first stop at ${first.stopY}`);
-      expect(Math.abs(last.lineBottom - last.stopY) < 1.5, `${width}px: line ends at ${last.lineBottom}, last stop at ${last.stopY}`);
     }
     await page.close();
   });
