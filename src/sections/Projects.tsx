@@ -9,11 +9,9 @@ import { closingLinks } from '../utils/closingLinks';
 import { stackList } from '../utils/stackList';
 import './Projects.css';
 
-// The figure's width (Projects.css caps it at 668px, the alert's drawn
-// width). Up to 720px it's the page less the gutters (tokens.css: 16px a
-// side to 374px, 20px to 640px, then 32px). From 721px it's the log's
-// content column: the page less the gutters, the label column, and the gap
-// (160px and 32px to 860px, then 200px and 48px).
+// The figure's rendered width: the page less the gutters (tokens.css), and
+// from 721px less the log's label column and gap too (log.css). Projects.css
+// caps it at 668px. Update it if a gutter or the label column changes.
 const FIGURE_SIZES = [
   '(max-width: 374px) calc(100vw - 32px)',
   '(max-width: 640px) calc(100vw - 40px)',
@@ -23,13 +21,10 @@ const FIGURE_SIZES = [
   '668px',
 ].join(', ');
 
-// Where a figure shows its phone version (Figure.narrow), if it has one:
-// wherever the column is under 534px (FIGURE_SIZES), so the 668px wide image
-// would show under 80% of its size and its smallest text under about 9.5px.
-// That's up to 573px in one column and 721 to 789px on tablets (the iPad
-// mini at 744 and 768px iPads). Projects.css caps the figure at the phone
-// version's 1x width (--narrow-max) there, so its text never grows past the
-// body text.
+// Where the phone version (Figure.narrow) shows: wherever the column
+// (FIGURE_SIZES) is under 534px, below which the wide image's smallest text
+// drops under about 9.5px. Recompute 573 and 789 if FIGURE_SIZES changes.
+// Projects.css uses the same query (figureQuery.test.ts).
 const NARROW_SCREEN = '(max-width: 573px), (min-width: 721px) and (max-width: 789px)';
 
 // Where the code lives: a public repo, linked, or a short note. It sits in
@@ -60,8 +55,6 @@ function ProjectEntry({ project }: { project: Project }) {
         <InlineText text={project.summary} />
       </p>
 
-      {/* A figure shows what the project does, so it comes before the
-          decisions, right under the summary it illustrates. */}
       {figure && (
         <figure
           className="project-figure"
@@ -97,8 +90,7 @@ function ProjectEntry({ project }: { project: Project }) {
               decoding="async"
             />
           </picture>
-          {/* A visible link, not a link around the image: a wrapped
-              image says nothing about opening a bigger one. */}
+          {/* A visible link: a linked image doesn't say it opens a bigger one. */}
           <figcaption>
             {figure.caption}{' '}
             <a className="link meta-link" href={figure.full}>

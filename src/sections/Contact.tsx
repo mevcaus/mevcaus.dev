@@ -39,9 +39,6 @@ function Contact() {
           <InlineText text={LOOKING_FOR} /> Write if you're hiring for one or
           know a team&nbsp;that&nbsp;is.
         </p>
-        {/* Two things the page leaves open (the stories it tells in full
-            give nothing to ask). Plain text, since as mailto links they read
-            as links into the page. */}
         <p className="log-text">
           You can also ask me why I moved JavaDropbox's source of truth, or
           how I'd get newer tickets into the support assistant.
@@ -61,8 +58,7 @@ function Contact() {
 
       <div className="log-row contact-form-row">
         <p className="log-meta">Or from this page</p>
-        {/* Closed at first, so Contact ends on the email and links rather
-            than three empty fields. Native, so it opens with JS off too. */}
+        {/* Native, so it opens with JS off too. */}
         <details className="contact-form">
           <summary className="button">Write a message</summary>
           <ContactForm />

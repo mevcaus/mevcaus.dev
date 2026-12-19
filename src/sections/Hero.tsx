@@ -18,8 +18,6 @@ function Hero() {
       <div className="hero-inner">
         <h1 className="hero-name">{NAME}</h1>
 
-        {/* The hero sits on the same log grid as the sections below: a
-            mono label on the left, the text on the right. */}
         <div className="log-row hero-row">
           <p className="log-meta">Now</p>
           <p className="hero-lead">
@@ -44,9 +42,7 @@ function Hero() {
             <InlineText text={ROLE_WANTED} />
           </p>
           <ul className="hero-actions profile-links" role="list">
-            {/* A mailto link does nothing without a mail app, so the address
-                can be copied here too, like in Contact. Copy is a text link
-                beside the email, so it reads as part of it, not a third box. */}
+            {/* Copy, since a mailto link does nothing without a mail app. */}
             <li className="hero-email">
               <a className="button button--primary" href={MAILTO} ref={emailLink}>
                 {EMAIL}
@@ -58,7 +54,6 @@ function Hero() {
                 copiedMessage="Email address copied"
               />
             </li>
-            {/* One button, the email. The resume is a link like the profiles. */}
             {PROFILE_LINKS.map(({ label, href }) => (
               <li key={href}>
                 <TextLink href={href}>{label}</TextLink>
@@ -71,11 +66,8 @@ function Hero() {
   );
 }
 
-// A stack named in the hero, linked to the project built with it, so a
-// reader matching "Java" or "Go" reaches that project in one tap. Screen
-// readers also hear the project's name, since the label is the stack.
-// A one-word label ("Go") is a small target with nowhere to wrap, so its
-// tap area can safely grow sideways (Hero.css).
+// A stack named in the hero ("Go"), linked to its project. A
+// one-word label can't wrap, so its tap area grows sideways (Hero.css).
 function ProjectLink({ label, project }: ProjectMention) {
   const { name } = projectById(project);
   const oneWord = !/[\s/-]/.test(label);
@@ -87,9 +79,7 @@ function ProjectLink({ label, project }: ProjectMention) {
   );
 }
 
-// The hero's production claim, linked to the post that walks through it,
-// so the proof is one tap from the claim. Screen readers also hear that
-// it opens a write-up.
+// The hero's production claim, linked to its write-up.
 function PostLink({ label, post }: PostMention) {
   return (
     <Link className="link" to={postLink(post).href}>
