@@ -62,7 +62,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "I'm a software engineering intern at Truckstop. I shipped a phone field on customer accounts to production in about 6\u00a0weeks.",
+        "I'm a software engineering intern at Truckstop. I shipped a phone field on customer accounts to production in about 6\u00a0weeks. I didn't know .NET or Angular when I started, and learned both on the job. C# is close to Java, so the language came fast. The hard part is learning a large codebase.",
     },
     {
       type: 'route',
@@ -81,7 +81,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "I updated the SQL and made sure every database got the new field before anything sent it. If a transaction writes a field the database doesn't have yet, it fails. A write that leaves the field out still works: the database defaults it to null.",
+        "If a transaction writes a field the database doesn't have yet, the whole transaction fails. A write that leaves the field out still works, and the database fills in null. So I updated the SQL and made sure every database had the new field before anything sent it.",
     },
     {
       type: 'heading',
@@ -101,15 +101,6 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
       type: 'paragraph',
       content:
         "Fewer than 20 active loads had the problem. So the team decided to keep showing them. That's not ideal for the people using the board, but slowing the page for everyone to hide them wasn't worth it.",
-    },
-    {
-      type: 'heading',
-      content: 'Picking up .NET and Angular',
-    },
-    {
-      type: 'paragraph',
-      content:
-        "I didn't know .NET or Angular when I started at Truckstop. I learned both on the job, and they came fast (C# is close to Java). The hard part is learning a large codebase.",
     },
   ],
   'two-sources-of-truth-zero-reconciliation': [
