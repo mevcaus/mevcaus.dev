@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 494 · Dec 19, 6:18 AM · `3d217f7`
+
+The JavaDropbox post's closing ask adds one line inviting readers to ask why its source of truth moved.
+
+[Open this version live](https://43c670cb.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0618-3d217f7/desktop.jpg" width="480" alt="Cycle 494 desktop, full page"> <img src="history/2026-12-19-0618-3d217f7/mobile.jpg" width="195" alt="Cycle 494 mobile, top of page">
+
+
+## Cycle 493 · Dec 19, 6:11 AM · `c6783db`
+
+Code in the posts is set in the page's own ink (names dark, keywords lighter, comments in between) instead of VS Code's seven colors.
+
+[Open this version live](https://cf8255e3.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0611-c6783db/desktop.jpg" width="480" alt="Cycle 493 desktop, full page"> <img src="history/2026-12-19-0611-c6783db/mobile.jpg" width="195" alt="Cycle 493 mobile, top of page">
+
+
 ## Cycle 492 · Dec 19, 5:59 AM · `682f488`
 
 On a phone held sideways the hero uses the phone's type and spacing, so the role and the email button fit an 844x390 screen.
