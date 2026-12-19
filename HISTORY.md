@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 484 · Dec 19, 2:50 AM · `b059572`
+
+The Truckstop post opens on the work it shipped, and the join we didn't ship is told once, in one paragraph after its drawing.
+
+[Open this version live](https://984e91c3.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0250-b059572/desktop.jpg" width="480" alt="Cycle 484 desktop, full page"> <img src="history/2026-12-19-0250-b059572/mobile.jpg" width="195" alt="Cycle 484 mobile, top of page">
+
+
 ## Cycle 483 · Dec 19, 2:11 AM · `4d7e784`
 
 A post's title is 40px over 640px (was 36), a clear step above the 34px section headings.
