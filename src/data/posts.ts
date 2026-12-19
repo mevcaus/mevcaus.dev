@@ -62,7 +62,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "I'm a software engineering intern at Truckstop. I shipped a phone field on customer accounts to production in about 6\u00a0weeks. I didn't know .NET or Angular when I started, and learned both on the job. C# is close to Java, so the language came fast. The hard part is learning a large codebase.",
+        "I shipped a phone field on customer accounts to production in about 6\u00a0weeks, as a software engineering intern at Truckstop. I didn't know .NET or Angular when I started, and learned both on the job. C# is close to Java, so the language came fast. The hard part is learning a large codebase.",
     },
     {
       type: 'route',
@@ -95,12 +95,7 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "On the load board, Truckstop's public product, the team wanted to hide loads that had no contact method showing. I wrote the SQL. Testing showed the extra join added about 200\u00a0ms to a page that takes about 1,200\u00a0ms to load.",
-    },
-    {
-      type: 'paragraph',
-      content:
-        "Fewer than 20 active loads had the problem. So the team decided to keep showing them. That's not ideal for the people using the board, but slowing the page for everyone to hide them wasn't worth it.",
+        "On the load board, Truckstop's public product, the team wanted to hide loads that showed no contact method. I wrote the SQL. Testing showed the extra join added about 200\u00a0ms to a page that takes about 1,200\u00a0ms to load. Fewer than 20 active loads had the problem, so the team kept showing them. That's not ideal for the people using the board, but slowing the page for everyone to hide them wasn't worth it.",
     },
   ],
   'two-sources-of-truth-zero-reconciliation': [
