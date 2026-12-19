@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 485 · Dec 19, 2:58 AM · `ee6aca7`
+
+The intro line on /writing now says what the posts are (the choices behind what I've built at Truckstop and on my own), set at a post's dek measure.
+
+[Open this version live](https://9f38c327.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0258-ee6aca7/desktop.jpg" width="480" alt="Cycle 485 desktop, full page"> <img src="history/2026-12-19-0258-ee6aca7/mobile.jpg" width="195" alt="Cycle 485 mobile, top of page">
+
+
 ## Cycle 484 · Dec 19, 2:50 AM · `b059572`
 
 The Truckstop post opens on the work it shipped, and the join we didn't ship is told once, in one paragraph after its drawing.
