@@ -2,9 +2,9 @@
 public/og-image.png, and scripts/og-post.html once per post in
 src/data/postIndex.ts to public/og/<slug>.png.
 
-Needs Python Playwright with Chromium, Pillow, Node 22 (it reads the posts
-from the TypeScript source), and node_modules for the fonts. Run from the
-repo root: python3 scripts/og_image.py
+Needs scripts/requirements.txt, Node 22 (it reads the posts from the
+TypeScript source), and node_modules for the fonts. Run from the repo root:
+python3 scripts/og_image.py
 """
 import json
 import subprocess

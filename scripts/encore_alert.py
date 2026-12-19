@@ -10,8 +10,8 @@ stand-ins. This renders it twice with Playwright at deviceScaleFactor 2:
   alert shrinks to about half its size and its text can't be read, so they
   get the same alert in the HTML's phone layout instead.
 
-Usage (from the repo root, needs Pillow, Playwright with Chromium, and the
-Inter font installed):
+Usage (from the repo root, needs scripts/requirements.txt and the Inter
+font installed):
   python3 scripts/encore_alert.py
 """
 import io

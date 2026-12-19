@@ -70,6 +70,7 @@ mevcaus.dev/
 
 - [Node.js](https://nodejs.org) 22 (see `.node-version`)
 - npm (ships with Node)
+- Python 3.11 or later, only to redraw the images (below)
 
 ### Installation
 
@@ -94,6 +95,20 @@ npm run build
 ```
 
 Type checks the site and the Node files (`npm run typecheck`), then writes the bundle to `build/`, which is what Cloudflare Pages serves. `npm run preview` serves that build locally, though it answers unknown paths with `index.html` and status 200, where Cloudflare answers 404 (the smoke test below serves it like Cloudflare).
+
+### Redrawing the images
+
+The link preview cards and encore's sample alert are drawn from HTML in `scripts/` with Python Playwright, then committed:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r scripts/requirements.txt
+.venv/bin/python -m playwright install chromium
+.venv/bin/python scripts/og_image.py      # public/og-image.png and public/og/<slug>.png
+.venv/bin/python scripts/encore_alert.py  # public/encore-alert.png and its WebPs
+```
+
+`og_image.py` loads the cards' fonts from `node_modules`, so run `npm install` first. `encore_alert.py` also needs the Inter font installed. `src/data/linkPreview.test.ts` fails when a post card's title, lead, or degree, or the home card's degree, no longer matches the site.
 
 ## Checks
 
