@@ -32,13 +32,33 @@ WIDTHS = (668, 1336)
 PHONE_WIDTH = 350
 
 
+def has_inter(page) -> bool:
+    """Whether Chromium can set text in Inter.
+
+    Without Inter the alert would quietly render in a fallback font, and
+    document.fonts.check() can't tell: Chromium answers true for a font
+    that isn't there. So measure a line in Inter with a generic family
+    behind it. One generic may itself be Inter, so try three; if Inter
+    changes no width, it's missing.
+    """
+    return page.evaluate(
+        """() => {
+          const ctx = document.createElement('canvas').getContext('2d');
+          const width = (font) => {
+            ctx.font = `16px ${font}`;
+            return ctx.measureText('encore OK Computer 0123456789').width;
+          };
+          return ['monospace', 'serif', 'sans-serif'].some(
+            (generic) => width(`Inter, ${generic}`) !== width(generic),
+          );
+        }"""
+    )
+
+
 def render(page, width: int, height: int) -> Image.Image:
     page.set_viewport_size({"width": width, "height": height})
     page.goto(HTML.as_uri())
     page.evaluate("document.fonts.ready")
-    # Without Inter the alert would quietly render in a fallback font.
-    if not page.evaluate("document.fonts.check('16px Inter')"):
-        raise SystemExit("Inter isn't installed; the alert would render in a fallback font")
     # For the phone, the viewport is short, so the full page is just the alert.
     png = page.screenshot(full_page=True)
     return Image.open(io.BytesIO(png)).convert("RGB")
@@ -54,6 +74,8 @@ def main() -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(device_scale_factor=2)
+        if not has_inter(page):
+            raise SystemExit("Inter isn't installed; the alert would render in a fallback font")
         wide = render(page, *WIDE)
         phone = render(page, PHONE_WIDTH, 100)
         browser.close()
