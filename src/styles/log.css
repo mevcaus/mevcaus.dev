@@ -28,6 +28,13 @@
   border-top: 1px solid var(--rule);
 }
 
+/* Title-only rows (the home Writing list) sit half as far apart, so two
+   lines of text don't get the room of a full project entry. */
+.log-row-brief + .log-row-brief {
+  margin-top: var(--space-16);
+  padding-top: var(--space-16);
+}
+
 /* A link to a section's first row (#javadropbox) lands with the room the
    rows after it get from their padding, not on the window's edge. */
 .log-row[id]:first-of-type {
@@ -155,14 +162,20 @@
 }
 
 /* A section's closing link (More on GitHub, All writing) gets its own
-   hairline like a row, so it doesn't read as part of the last entry. Its text sits a row gap under the
-   line, and the section ends where its text does (see .log-link). */
+   hairline like a row, so it doesn't read as part of the last entry. Its
+   text sits a row gap under the line, and the section ends where its text
+   does (see .log-link). */
 .section-more {
   margin-top: var(--space-32);
   margin-bottom: calc(var(--link-pad) * -1);
   padding-top: calc(var(--space-32) - var(--link-pad));
   padding-left: var(--log-indent);
   border-top: 1px solid var(--rule);
+}
+
+.log-row-brief + .section-more {
+  margin-top: var(--space-16);
+  padding-top: calc(var(--space-16) - var(--link-pad));
 }
 
 @media (max-width: 720px) {

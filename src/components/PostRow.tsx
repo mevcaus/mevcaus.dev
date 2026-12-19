@@ -13,9 +13,10 @@ interface PostRowProps {
 
 // One post in a log list: the title (a link to the post) and its
 // description, with the date moved to the left column on wide screens.
+// Without the description it's a brief row, set closer to the row before it.
 function PostRow({ post, heading: Heading, showDescription = true }: PostRowProps) {
   return (
-    <article className="log-row">
+    <article className={showDescription ? 'log-row' : 'log-row log-row-brief'}>
       <Heading className="log-title">
         <Link
           className="log-title-link"
