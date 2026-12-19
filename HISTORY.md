@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 477 · Dec 19, 12:56 AM · `39cbdf6`
+
+Each post's link preview card now shows the degree and graduation date under its lead, like the home card, from one shared constant a test checks.
+
+[Open this version live](https://34afb1a6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0056-39cbdf6/desktop.jpg" width="480" alt="Cycle 477 desktop, full page"> <img src="history/2026-12-19-0056-39cbdf6/mobile.jpg" width="195" alt="Cycle 477 mobile, top of page">
+
+
 ## Cycle 476 · Dec 19, 12:48 AM · `971f98c`
 
 Comments in the data files and the copy button now say only what a maintainer needs; the built site is byte-identical to Cycle 475.
