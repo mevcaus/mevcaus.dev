@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 476 · Dec 19, 12:48 AM · `971f98c`
+
+Comments in the data files and the copy button now say only what a maintainer needs; the built site is byte-identical to Cycle 475.
+
+[Open this version live](https://d5a0d802.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0048-971f98c/desktop.jpg" width="480" alt="Cycle 476 desktop, full page"> <img src="history/2026-12-19-0048-971f98c/mobile.jpg" width="195" alt="Cycle 476 mobile, top of page">
+
+
+## Cycle 475 · Dec 19, 12:44 AM · `8683d1b`
+
+The link preview card now shows the degree and graduation date, so iMessage and LinkedIn readers see new grad, Dec. 2026 without opening the link.
+
+[Open this version live](https://2827c3b5.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0044-8683d1b/desktop.jpg" width="480" alt="Cycle 475 desktop, full page"> <img src="history/2026-12-19-0044-8683d1b/mobile.jpg" width="195" alt="Cycle 475 mobile, top of page">
+
+
 ## Cycle 474 · Dec 19, 12:06 AM · `e2eeb54`
 
 On paper, links into the same page and the hero's inline links print as plain words, and the encore figure's Full size link is left off.
