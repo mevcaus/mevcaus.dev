@@ -59,7 +59,7 @@ function WritingPost({ slug }: { slug: string }) {
         <PostBlocks blocks={post.body} date={post.date} updated={post.updated} />
       </div>
 
-      <HiringAsk>
+      <HiringAsk question={post.question}>
         {/* Two lists, so a wrap never strands one link: this post's own
             links, then the way into the rest of the site. */}
         <div className="post-links">

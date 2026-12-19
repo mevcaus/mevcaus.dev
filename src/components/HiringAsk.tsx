@@ -7,13 +7,22 @@ import './HiringAsk.css';
 // The ask that ends every post and the /writing list, since someone who
 // read this far is the reader most likely to write, and the 404, so a stale
 // link still says what role I want. It asks for referrals too: an engineer
-// who read a post usually isn't the one hiring. Anything passed in (a
-// post's way back) goes under it. Copy follows the
+// who read a post usually isn't the one hiring. A post's open question
+// (`question`) follows it, and anything passed in (a post's way back) goes
+// under that. Copy follows the
 // address, as in the hero and Contact, since a mailto link does nothing for
 // someone who reads mail in a browser. A label, where the ask closes a
 // list of log rows (/writing, the 404), fills the left column the rows'
 // dates use.
-function HiringAsk({ label, children }: { label?: string; children?: ReactNode }) {
+function HiringAsk({
+  label,
+  question,
+  children,
+}: {
+  label?: string;
+  question?: string;
+  children?: ReactNode;
+}) {
   const emailLink = useRef<HTMLAnchorElement>(null);
 
   return (
@@ -34,6 +43,7 @@ function HiringAsk({ label, children }: { label?: string; children?: ReactNode }
           shownIn={emailLink}
         />
       </p>
+      {question && <p className="hiring-ask-text hiring-ask-question">{question}</p>}
       {children}
     </footer>
   );

@@ -14,6 +14,11 @@
   overflow-wrap: break-word;
 }
 
+/* A post's open question, its own paragraph, as in Contact. */
+.hiring-ask-question {
+  margin-top: var(--space-16);
+}
+
 /* Copy sits in the sentence, so it can't be a 44px box (.text-link) without
    pushing its line apart. It stays one line tall and its tap area grows
    past the line instead, like .meta-link. */

@@ -39,6 +39,7 @@ function Contact() {
           <InlineText text={LOOKING_FOR} /> Write if you're hiring for one or
           know a team&nbsp;that&nbsp;is.
         </p>
+        {/* The JavaDropbox post ends on the same question (postIndex.ts). */}
         <p className="log-text">
           You can also ask me why I moved JavaDropbox's source of truth, or
           how I'd get newer tickets into the support assistant.

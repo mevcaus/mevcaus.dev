@@ -21,6 +21,9 @@ export interface PostMeta {
   /** The project (projects.ts) the post is about. If it has a public repo,
       the post links it at its end. */
   project?: ProjectId;
+  /** A question the post leaves open, as a line the closing ask
+      (HiringAsk) adds, so it reads as a reason to write. */
+  question?: string;
 }
 
 /** A month a post was updated in. */
@@ -52,6 +55,8 @@ export const POST_INDEX = [
     preview:
       "Since December, JavaDropbox's database decides which files exist. Here's the earlier design, where the filesystem decided, and the four I ruled out.",
     project: 'javadropbox',
+    // Contact.tsx asks the same; change both together.
+    question: "You can also ask me why I moved JavaDropbox's source of truth.",
   },
 ] as const satisfies readonly PostMeta[];
 
