@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 495 · Dec 19, 6:59 AM · `46bb19f`
+
+Engineering only, the page is unchanged: the smoke test now checks the hero's ask and email are on the first screen of common laptop and phone windows.
+
+[Open this version live](https://ea78a426.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0659-46bb19f/desktop.jpg" width="480" alt="Cycle 495 desktop, full page"> <img src="history/2026-12-19-0659-46bb19f/mobile.jpg" width="195" alt="Cycle 495 mobile, top of page">
+
+
 ## Cycle 494 · Dec 19, 6:18 AM · `3d217f7`
 
 The JavaDropbox post's closing ask adds one line inviting readers to ask why its source of truth moved.
