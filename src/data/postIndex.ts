@@ -34,14 +34,11 @@ export function updateId(month: UpdateMonth): string {
 
 export const POST_INDEX = [
   {
-    // Was "One Field, Eight Stops" at /writing/one-field-eight-stops until
-    // Dec 16, 2026. public/_redirects sends the old path here.
     slug: 'shipping-a-feature-end-to-end',
     // No-break spaces keep "End to End" on one line wherever the title wraps.
     title: 'Shipping a Feature End\u00a0to\u00a0End at Truckstop',
     date: '2026-12-14',
     description:
-      // Also the post's meta description and link preview.
       "How a phone field gets from Salesforce to the screen, why every database got it first, and the join we didn't ship.",
   },
   {
@@ -51,8 +48,6 @@ export const POST_INDEX = [
     date: '2026-07-01',
     updated: '2026-12',
     description:
-      // Past tense for the July design, so the December switch reads as a
-      // change, not a contradiction.
       'Files could land on disk with no database row. I ruled out four designs and built a fifth: the filesystem decided what existed, and PostgreSQL added owners and history. Since December, the database decides.',
     preview:
       "Since December, JavaDropbox's database decides which files exist. Here's the earlier design, where the filesystem decided, and the four I ruled out.",

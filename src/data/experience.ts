@@ -27,9 +27,7 @@ export const JOBS: Job[] = [
     paragraphs: [
       "I shipped a new phone field on customer accounts to production. It took about 6\u00a0weeks, start to finish. I've also fixed bugs in the Angular frontend.",
       {
-        // A story here has the same heading as its section in the post
-        // (scripts/smoke.mjs checks). Only the decision is told twice; the
-        // rest of the feature lives in the post.
+        // Same heading as its section in the post (scripts/smoke.mjs checks).
         label: "The join we didn't ship",
         text: "On the load board, Truckstop's public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join added about 200\u00a0ms to a page that takes about 1,200\u00a0ms to load. Fewer than 20 active loads had the problem, so the team decided to keep showing them. Not ideal for users, but not worth slowing the page for everyone.",
       },
@@ -38,7 +36,6 @@ export const JOBS: Job[] = [
     stack: ['Angular', 'TypeScript', 'C#', '.NET', 'Kafka', 'GraphQL', 'SQL', 'Salesforce'],
   },
   {
-    // OIT, so the job doesn't read as the school in Education below.
     org: 'Boise State University, OIT',
     role: 'Zone Support Analyst, IT Help Desk',
     start: '2025-02',
@@ -100,7 +97,7 @@ export const STACK: StackLine[] = [
     items: ['React', 'Angular'],
   },
   {
-    // The tools behind JavaDropbox's 700+ tests (projects.ts).
+    // The tools behind JavaDropbox's tests (JAVADROPBOX_TESTS, projects.ts).
     label: 'Testing',
     items: ['JUnit 5', 'MockMvc', 'Testcontainers', 'Vitest', 'Playwright'],
     proof: { href: '#javadropbox', label: `${JAVADROPBOX_TESTS} tests in JavaDropbox` },

@@ -14,10 +14,7 @@ export interface PostMention {
 }
 
 // The hero's two paragraphs under the name. The ask under them is
-// ROLE_WANTED (contact.ts), shared with Contact and the posts. The proof
-// ends on my own backend stack, right above the backend role I ask for.
-// The production claim links to its write-up, and each stack links to
-// the project built with it.
+// ROLE_WANTED (contact.ts), shared with Contact and the posts.
 export const HERO: { lead: string; proof: (string | ProjectMention | PostMention)[] } = {
   lead: "I'm a software engineering intern at Truckstop, which makes software for freight carriers and brokers. I\u00a0graduated from Boise\u00a0State in December\u00a02026 with a\u00a0BS in computer science.",
   proof: [

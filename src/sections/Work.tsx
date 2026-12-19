@@ -69,8 +69,7 @@ function Work() {
         <JobEntry key={job.org} job={job} />
       ))}
 
-      {/* Titled like Stack below, so the degree doesn't read as a job. The
-          GPA sits beside the degree, where a resume puts it. */}
+      {/* Titled like Stack below, so the degree doesn't read as a job. */}
       <article className="log-row education">
         <h3 className="log-title">Education</h3>
         <p className="log-sub">

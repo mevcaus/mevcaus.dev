@@ -67,11 +67,7 @@ export interface Project {
     (experience.ts), so the two can't drift apart. */
 export const JAVADROPBOX_TESTS = '700+';
 
-/**
- * JavaDropbox's public demo is down for now, so the entry doesn't link it.
- * When it's back up, set this to true and the entry's links lead with
- * "Live demo".
- */
+/** Set to true when the demo is live, to put its "Live demo" link first. */
 const JAVADROPBOX_DEMO_UP: boolean = false;
 
 const JAVADROPBOX_DEMO: SiteLink = { label: 'Live demo', href: 'https://javadropbox.mevcaus.dev' };
@@ -170,7 +166,6 @@ export const PROJECTS: Project[] = [
       full: '/encore-alert.png',
       alt: "A sample encore restock alert in Discord for Radiohead's OK Computer on vinyl: price $34.99, store store.example.com, stock preorder or backorder (stock not tracked), a warning that the variant reads as available whether or not stock exists and checkout may still refuse, and three buttons: Add to cart (desktop), Open Shop app (phone), and Product page",
       subject: "encore's sample alert",
-      // The stock warning is in the image and the last bullet, so not here.
       caption: 'A sample alert with a made-up listing, price, and store.',
       width: 1336,
       height: 756,
