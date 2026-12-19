@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 488 · Dec 19, 3:58 AM · `3fa7afe`
+
+The hero's ask wraps as two even lines wherever it wraps, and the contact form fills its column, so its fields end on the column's edge at every width.
+
+[Open this version live](https://bf3490ca.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0358-3fa7afe/desktop.jpg" width="480" alt="Cycle 488 desktop, full page"> <img src="history/2026-12-19-0358-3fa7afe/mobile.jpg" width="195" alt="Cycle 488 mobile, top of page">
+
+
 ## Cycle 487 · Dec 19, 3:43 AM · `20e459e`
 
 The education row is titled by the degree with its date in the left column like a job's, and the stack lines label themselves without a Stack title.
