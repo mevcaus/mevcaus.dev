@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 489 · Dec 19, 4:07 AM · `ec952b8`
+
+No visible change: the smoke test now checks that the hero's ask wraps as even lines and the contact form's fields end at the column's edge.
+
+[Open this version live](https://18179c70.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0407-ec952b8/desktop.jpg" width="480" alt="Cycle 489 desktop, full page"> <img src="history/2026-12-19-0407-ec952b8/mobile.jpg" width="195" alt="Cycle 489 mobile, top of page">
+
+
 ## Cycle 488 · Dec 19, 3:58 AM · `3fa7afe`
 
 The hero's ask wraps as two even lines wherever it wraps, and the contact form fills its column, so its fields end on the column's edge at every width.
