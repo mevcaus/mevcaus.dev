@@ -98,9 +98,9 @@ ul, ol {
 }
 
 /* A heading a link lands on is focusable only while it has focus
-   (focusLanding in App.tsx). Hug its text, so the ring marks the heading
-   rather than drawing a column-wide box that reads like an input. Lines
-   wrap where they did: a heading that needs two lines still gets the
+   (focusLanding in usePageLanding.ts). Hug its text, so the ring marks the
+   heading rather than drawing a column-wide box that reads like an input.
+   Lines wrap where they did: a heading that needs two lines still gets the
    column's width. */
 :is(h1, h2, h3)[tabindex='-1'] {
   width: fit-content;

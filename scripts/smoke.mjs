@@ -528,7 +528,7 @@ try {
     expect(await kept(), 'opening a post reloaded the page');
     const top = await page.evaluate(() => window.scrollY);
     expect(top === 0, `the post opened at scrollY ${top}, not the top`);
-    // focusLanding in App.tsx, so a screen reader announces the post.
+    // focusLanding in usePageLanding.ts, so a screen reader announces the post.
     const focused = await page.evaluate(() => document.activeElement?.matches('h1.post-title'));
     expect(focused === true, "focus isn't on the post's h1");
 
@@ -548,7 +548,7 @@ try {
     await page.waitForURL(`${origin}/`);
     await page.locator('#work').waitFor();
     expect(await kept(), 'Back reloaded the page');
-    // focusReturn in App.tsx: back on the link the post was opened from.
+    // focusReturn in usePageLanding.ts: back on the link the post was opened from.
     const onLink = await page
       .waitForFunction(
         (href) => document.activeElement?.matches(`#writing .log-title-link[href="${href}"]`),
@@ -605,11 +605,12 @@ try {
   });
 
   // The browser's own #link jump focuses the page itself, so a keyboard
-  // user loses the ring. useSamePageLinkFocus in App.tsx moves focus to the
-  // heading the link lands on, as a link from another page does: a ring by
-  // keyboard, none by mouse. The post's "Updated" link points at the heading
-  // itself, the skip link at main. "#top" stays the browser's, and Back lets
-  // go of the heading, since it restores the scroll position but not focus.
+  // user loses the ring. useSamePageLinkFocus in usePageLanding.ts moves
+  // focus to the heading the link lands on, as a link from another page
+  // does: a ring by keyboard, none by mouse. The post's "Updated" link points
+  // at the heading itself, the skip link at main. "#top" stays the
+  // browser's, and Back lets go of the heading, since it restores the scroll
+  // position but not focus.
   await test('a #link on the same page focuses the heading it lands on', async () => {
     const post = '/writing/two-sources-of-truth-zero-reconciliation';
     const cases = [

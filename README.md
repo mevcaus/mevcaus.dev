@@ -55,7 +55,7 @@ mevcaus.dev/
 │   │   └── snippets/    # The code shown in posts, as plain files
 │   ├── sections/        # One component per page section, each with its CSS
 │   ├── components/      # Shared pieces: header, route line, diagrams, contact form
-│   ├── hooks/           # The theme, the tab title, and landing on a #section
+│   ├── hooks/           # The theme, the tab title, landing on a #section, focus after a link
 │   ├── utils/           # Small pure helpers, each with its own tests
 │   ├── styles/          # Tokens, shared controls, the log layout, the page rail
 │   └── entry-server.tsx # The pages to prerender
