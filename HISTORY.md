@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 478 · Dec 19, 1:00 AM · `abb0066`
+
+The repo now pins the Python image tools and its README says how to redraw the images; the built site is byte-identical to Cycle 477.
+
+[Open this version live](https://bea2219c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0100-abb0066/desktop.jpg" width="480" alt="Cycle 478 desktop, full page"> <img src="history/2026-12-19-0100-abb0066/mobile.jpg" width="195" alt="Cycle 478 mobile, top of page">
+
+
 ## Cycle 477 · Dec 19, 12:56 AM · `39cbdf6`
 
 Each post's link preview card now shows the degree and graduation date under its lead, like the home card, from one shared constant a test checks.
