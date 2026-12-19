@@ -105,7 +105,10 @@
 
   --frame: 1040px;
   --gutter: 32px;
-  --log-rail: 200px;  /* dates and labels beside each entry */
+  /* Dates and labels beside each entry. At least 10rem, so the column
+     grows with its labels when the reader's default text size is larger,
+     but only from 20px: the body column keeps its 680px beside it. */
+  --log-rail: max(200px, 10rem);
   --log-body: 680px;
   /* A post's prose width, about 72 characters a line. Not ch: "0" is
      wider than Plex Sans's average letter, so 68ch gave about 85. In em,
@@ -131,17 +134,24 @@
   --accent-hover: color-mix(in srgb, var(--accent) 80%, var(--text));
 }
 
+/* Width queries are in em (16px each at the default text size: 860px is
+   53.75em), so a reader with a larger default text size gets the layout
+   a narrower window would, instead of large text in columns sized for
+   16px. Queries about pixel facts stay in px: the code and drawing ones in
+   WritingPost.css and RouteLine.css (glyph widths), the rail's 1120px
+   (the 1040px frame), and the Projects figure's (its image's text size). */
+
 /* Tablets keep the log's two columns (log.css stacks them at 720px and
    below) with a narrower label column. 160px still fits the longest word
    in a label, "mevcaus/JavaDropbox", in 13px mono; longer labels wrap. */
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
   :root {
-    --log-rail: 160px;
+    --log-rail: 10rem; /* 160px */
     --log-gap: var(--space-32);
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   :root {
     --fs-name: 2.5rem;       /* 40px */
     --fs-page: 1.75rem;      /* 28px */
@@ -161,7 +171,7 @@
   }
 }
 
-@media (max-width: 374px) {
+@media (max-width: 23.375em) {
   :root {
     --gutter: 16px;
     --fs-code: 0.75rem;      /* 12px */

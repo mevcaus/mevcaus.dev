@@ -334,7 +334,7 @@
    title right, so a title keeps its x when opened from the list. The body
    indents to the title's column (an indent, not a grid, so margins still
    collapse); code boxes and the route break out to the full frame. */
-@media (width > 720px) {
+@media (width > 45em) {
   .post-header {
     display: grid;
     grid-template-columns: var(--log-rail) minmax(0, var(--log-body));
@@ -378,7 +378,7 @@
 
 /* Code gets the full frame width (prose stops at --measure), and on phones
    it runs to the screen edges so fewer lines need to wrap. */
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .post-code {
     --code-pad: var(--gutter);
     margin-inline: calc(var(--gutter) * -1);

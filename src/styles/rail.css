@@ -17,7 +17,7 @@
   --rail-stop-y: calc(var(--section-gap) + var(--fs-section) * 0.6);
 }
 
-@media screen and (width > 640px) {
+@media screen and (width > 40em) {
   .section {
     position: relative;
   }
@@ -72,7 +72,7 @@
 /* From 1120px (the 1040px --frame plus --rail-offset on each side) the
    line, 40px outside the text, keeps about a gutter's width to the
    window's edge (less a classic scrollbar). */
-@media (min-width: 1120px) {
+@media (width >= 1120px) and (width > 40em) {
   .section-title {
     position: relative;
   }
@@ -96,7 +96,7 @@
    stop sits before its home section heading: inline on phones, and from
    641px hanging in the gutter with the line through it (below). Sections
    then outrank the hairlines between their entries. */
-@media (width < 1120px) {
+@media (width < 1120px), (width <= 40em) {
   .hero ~ .section .section-title {
     display: flex;
     align-items: center;
@@ -119,7 +119,7 @@
    rail at 1120px and up. Phones keep it inline: a 16 or 20px gutter
    (tokens.css, at 640px and below) is too narrow, so the two breakpoints
    move together. */
-@media (640px < width < 1120px) {
+@media (40em < width < 1120px) {
   .section {
     /* Through the stop's center: 8px gap, half the stop, half the line. */
     --rail-offset: calc(var(--space-8) + var(--stop) / 2 + var(--rail-line) / 2);
@@ -141,7 +141,7 @@
 /* The line is a background, so forced colors would erase it. Draw it in
    the user's system text color instead, and the last stop's fill too.
    (The open stops are borders, which the browser already keeps.) */
-@media screen and (width > 640px) and (forced-colors: active) {
+@media screen and (width > 40em) and (forced-colors: active) {
   .hero ~ .section::after {
     forced-color-adjust: none;
     background: CanvasText;

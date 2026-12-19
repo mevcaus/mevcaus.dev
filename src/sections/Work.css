@@ -29,7 +29,7 @@
   max-width: calc(100% - 2ch);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .log-row > .stack,
   .stack-line {
     display: block;

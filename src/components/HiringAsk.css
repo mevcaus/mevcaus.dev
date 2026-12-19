@@ -33,7 +33,7 @@
 /* On wide screens the text indents to the log's body column. Under a list
    of log rows (/writing), the hairline runs the full width like the rules
    between the rows, and only the text moves in. */
-@media (width > 720px) {
+@media (width > 45em) {
   .hiring-ask {
     margin-left: var(--log-indent);
   }

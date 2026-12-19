@@ -178,7 +178,7 @@
   padding-top: calc(var(--space-16) - var(--link-pad));
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .log-row {
     display: block;
   }

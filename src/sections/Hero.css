@@ -78,7 +78,7 @@
   gap: var(--space-12);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .hero {
     padding-top: var(--space-24);
   }
@@ -118,7 +118,7 @@
 
 /* Where the log stacks (log.css, 720px and below), a label sits right on
    its text, without the 4px entries use under their titles. */
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .hero-row .log-meta {
     margin-top: 0;
   }

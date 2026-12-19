@@ -914,6 +914,69 @@ try {
     await page.close();
   });
 
+  // With Chrome's "Very large" text (24px, fixed 20px), the width queries
+  // are in em (tokens.css) and the label column in rem, so a label never
+  // runs into the text beside it and the header's links stay one row.
+  await test('with very large default text, labels stay in their column', async () => {
+    const page = await context.newPage();
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Page.enable');
+    await cdp.send('Page.setFontSizes', { fontSizes: { standard: 24, fixed: 20 } });
+    let grids = 0;
+    for (const path of ['/', '/writing', '/writing/two-sources-of-truth-zero-reconciliation']) {
+      await page.goto(`${origin}${path}`);
+      for (const width of [768, 1024, 1280, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        const found = await page.evaluate(async () => {
+          await document.fonts.ready;
+          const over = [];
+          let twoColumns = 0;
+          for (const grid of document.querySelectorAll('.log-row, .stack, .post-header, .hiring-ask-row')) {
+            const tracks = getComputedStyle(grid).gridTemplateColumns.split(' ');
+            if (getComputedStyle(grid).display !== 'grid' || tracks.length !== 2) continue;
+            twoColumns += 1;
+            const edge = grid.getBoundingClientRect().left + parseFloat(tracks[0]);
+            // A .stack-line is display: contents, so its dt and dd are the items.
+            const items = [...grid.children].flatMap((child) =>
+              getComputedStyle(child).display === 'contents' ? [...child.children] : [child],
+            );
+            for (const item of items) {
+              const box = item.getBoundingClientRect();
+              // Only items in the label column: not the body's, and not one
+              // that spans both (the stack list inside its row).
+              if (!box.width || box.left >= edge || box.right > edge + 1) continue;
+              // Text a reader sees: a .visually-hidden span's text still lays
+              // out past its clipped 1px box.
+              const walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT);
+              for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                if (node.parentElement?.closest('.visually-hidden')) continue;
+                const text = document.createRange();
+                text.selectNodeContents(node);
+                const right = Math.max(...[...text.getClientRects()].map((rect) => rect.right));
+                if (right > edge + 1) over.push(`"${node.textContent?.trim()}" by ${Math.round(right - edge)}px`);
+              }
+            }
+          }
+          const tops = new Set(
+            [...document.querySelectorAll('.site-nav a')]
+              .filter((link) => link.getClientRects().length)
+              .flatMap((link) => {
+                const text = document.createRange();
+                text.selectNodeContents(link);
+                return [...text.getClientRects()].map((rect) => Math.round(rect.top));
+              }),
+          );
+          return { over, twoColumns, navRows: tops.size };
+        });
+        grids += found.twoColumns;
+        expect(found.over.length === 0, `${path} at ${width}px: ${found.over.join(', ')} past the label column`);
+        expect(found.navRows === 1, `${path} at ${width}px: the header's links take ${found.navRows} rows`);
+      }
+    }
+    expect(grids > 0, 'no page had two columns at very large text, so nothing was checked');
+    await page.close();
+  });
+
   // Each small link in a post's date column grows its tap area past its
   // line with ::after (WritingPost.css). Measure those boxes, not the text.
   const asideTapAreas = () =>

@@ -135,13 +135,13 @@
   color: var(--text);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .contact .log-meta {
     margin: 0 0 var(--space-8);
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .form-row {
     grid-template-columns: 1fr;
   }

@@ -64,7 +64,7 @@
    checks they match) stays at its 1x width, set from its size as
    --narrow-max, so on wider screens its text doesn't scale up. The cap is
    on the figure, so the caption wraps under the image. */
-@media (max-width: 573px), (min-width: 721px) and (max-width: 789px) {
+@media (max-width: 573px), (width > 45em) and (max-width: 789px) {
   .project-figure {
     max-width: var(--narrow-max, 668px);
   }

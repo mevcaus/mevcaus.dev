@@ -47,7 +47,7 @@
   margin-top: calc(var(--link-pad) * -1);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .not-found-code {
     margin-top: var(--space-8);
   }

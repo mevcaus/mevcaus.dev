@@ -9,23 +9,27 @@ import { closingLinks } from '../utils/closingLinks';
 import { stackList } from '../utils/stackList';
 import './Projects.css';
 
-// The figure's rendered width: the page less the gutters (tokens.css), and
-// from 721px less the log's label column and gap too (log.css). Projects.css
-// caps it at 668px. Update it if a gutter or the label column changes.
+// The figure's rendered width at the default 16px text: the page less the
+// gutters (tokens.css), and from 721px (45.0625em) less the log's label
+// column and gap too (log.css). Projects.css caps it at 668px. The queries
+// are in em like the stylesheets'. Update it if a gutter or the label
+// column changes.
 const FIGURE_SIZES = [
-  '(max-width: 374px) calc(100vw - 32px)',
-  '(max-width: 640px) calc(100vw - 40px)',
-  '(max-width: 720px) calc(100vw - 64px)',
-  '(max-width: 860px) calc(100vw - 256px)',
-  '(max-width: 979px) calc(100vw - 312px)',
+  '(max-width: 23.375em) calc(100vw - 32px)',
+  '(max-width: 40em) calc(100vw - 40px)',
+  '(max-width: 45em) calc(100vw - 64px)',
+  '(max-width: 53.75em) calc(100vw - 256px)',
+  '(max-width: 61.1875em) calc(100vw - 312px)',
   '668px',
 ].join(', ');
 
 // Where the phone version (Figure.narrow) shows: wherever the column
 // (FIGURE_SIZES) is under 534px, below which the wide image's smallest text
-// drops under about 9.5px. Recompute 573 and 789 if FIGURE_SIZES changes.
-// Projects.css uses the same query (figureQuery.test.ts).
-const NARROW_SCREEN = '(max-width: 573px), (min-width: 721px) and (max-width: 789px)';
+// drops under about 9.5px: up to 573px, and from the log's two columns
+// (over 45em, log.css) to 789px. The column widths are pixel facts, so
+// they stay in px. Recompute them if FIGURE_SIZES changes. Projects.css
+// uses the same query (figureQuery.test.ts).
+const NARROW_SCREEN = '(max-width: 573px), (width > 45em) and (max-width: 789px)';
 
 // Where the code lives: a public repo, linked, or a short note. It sits in
 // the left column on wide screens and under the name on phones.
