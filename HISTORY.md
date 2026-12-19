@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 473 · Dec 19, 12:00 AM · `d52f5f5`
+
+A printed page now gives every address in the same small mono as the Writing list, with the stack line set apart below it.
+
+[Open this version live](https://77c0a770.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0000-d52f5f5/desktop.jpg" width="480" alt="Cycle 473 desktop, full page"> <img src="history/2026-12-19-0000-d52f5f5/mobile.jpg" width="195" alt="Cycle 473 mobile, top of page">
+
+
 ## Cycle 472 · Dec 18, 11:53 PM · `c2b50f4`
 
 Comments in the hero, Contact, and Projects code now say only what a maintainer needs; the built site is byte-identical.
