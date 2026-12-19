@@ -34,3 +34,19 @@
 .section-title:has(+ .page-byline) {
   margin-bottom: var(--space-12);
 }
+
+/* Over 640px the byline is one sentence, so it's set like a post's dek
+   (WritingPost.css), not as a mono label, with a step more room under it
+   than the rows get, so it reads as the page's intro and not a row. */
+.page-byline .wide-byline {
+  font-family: var(--font-sans);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+@media (width > 640px) {
+  .page-byline {
+    margin-bottom: var(--space-48);
+  }
+}
