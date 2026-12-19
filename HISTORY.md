@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 491 · Dec 19, 5:19 AM · `8bea48d`
+
+Tabbing into the contact form scrolls far enough to show the whole form down to Send, with each field's label above it.
+
+[Open this version live](https://1bb2f81e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0519-8bea48d/desktop.jpg" width="480" alt="Cycle 491 desktop, full page"> <img src="history/2026-12-19-0519-8bea48d/mobile.jpg" width="195" alt="Cycle 491 mobile, top of page">
+
+
 ## Cycle 490 · Dec 19, 5:10 AM · `e2ad2c8`
 
 Layout breakpoints are in em, so a reader with very large default text gets the narrower layout instead of labels running into titles.
