@@ -145,6 +145,15 @@
   margin-top: var(--space-16);
 }
 
+/* On paper the link row's 44px box is gone (controls.css), so its pull-in
+   would leave the stack line 6px under a printed address, reading as one
+   block. Keep the screen's 16px. */
+@media print {
+  .log-link + .log-stack {
+    margin-top: calc(var(--space-16) + var(--link-pad));
+  }
+}
+
 /* A section's closing link (More on GitHub, All writing) gets its own
    hairline like a row, so it doesn't read as part of the last entry. Its text sits a row gap under the
    line, and the section ends where its text does (see .log-link). */

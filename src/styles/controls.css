@@ -77,10 +77,11 @@
 }
 
 /* On paper a link is only its words, so every TextLink prints its address
-   after them, inline so a long one wraps (`data-address`, one style for
-   all; a #link has none). The resume and profile links (the hero's and
-   Contact's) print one to a line. `ul.` outranks each list's own screen
-   layout, which loads after this file. */
+   after them, inline so a long one wraps (`data-address`; a #link has
+   none), in the small mono of the Writing list's addresses (log.css).
+   The resume and profile links (the hero's and Contact's) print one to a
+   line. `ul.` outranks each list's own screen layout, which loads after
+   this file. */
 @media print {
   a.text-link[data-address] {
     display: inline;
@@ -90,6 +91,8 @@
 
   a.text-link[data-address]::after {
     content: ' ' attr(data-address);
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
     color: var(--text-2);
   }
 
