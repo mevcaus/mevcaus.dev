@@ -854,6 +854,66 @@ try {
     await page.close();
   });
 
+  // The form fills its column (Contact.css), so its fields end where the
+  // column does. A 560px cap stopped them up to 120px short.
+  await test("the contact form's fields end at the column's edge", async () => {
+    const page = await context.newPage();
+    await page.goto(`${origin}/`);
+    await page.locator('#contact summary').click();
+    for (const width of [320, 390, 720, 768, 820, 875, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const edges = await page.evaluate(() => {
+        const details = document.querySelector('.contact-form');
+        const field = document.querySelector('.form-textarea');
+        if (!details || !field) return null;
+        return [details.getBoundingClientRect().right, field.getBoundingClientRect().right];
+      });
+      expect(edges !== null, 'no contact form');
+      if (!edges) continue;
+      const apart = Math.abs(edges[0] - edges[1]);
+      expect(apart < 1, `${width}px: the message field ends ${apart}px from the column's edge`);
+    }
+    await page.close();
+  });
+
+  // The hero's ask is one sentence set with `balance` (Hero.css). Wherever
+  // it wraps, its last line is at least half as long as its longest, so
+  // "in the US." never ends it alone.
+  await test("the hero's ask never ends on a short line", async () => {
+    const page = await context.newPage();
+    await page.goto(`${origin}/`);
+    let wrapped = 0;
+    for (const width of [320, 360, 390, 430, 500, 641, 700, 768, 820, 834, 900, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const lines = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const ask = document.querySelector('.hero-ask');
+        if (!ask) return null;
+        const text = document.createRange();
+        text.selectNodeContents(ask);
+        const byTop = new Map();
+        for (const rect of text.getClientRects()) {
+          if (!rect.width) continue;
+          const top = Math.round(rect.top);
+          const [left, right] = byTop.get(top) ?? [rect.left, rect.right];
+          byTop.set(top, [Math.min(left, rect.left), Math.max(right, rect.right)]);
+        }
+        return [...byTop.values()].map(([left, right]) => right - left);
+      });
+      expect(lines !== null && lines.length > 0, 'no hero ask');
+      if (!lines || lines.length < 2) continue;
+      wrapped += 1;
+      const last = lines[lines.length - 1];
+      const longest = Math.max(...lines);
+      expect(
+        last >= longest / 2,
+        `${width}px: the ask's last line is ${Math.round(last)}px of ${Math.round(longest)}px`,
+      );
+    }
+    expect(wrapped > 0, 'the ask fit on one line at every width, so nothing was checked');
+    await page.close();
+  });
+
   // Each small link in a post's date column grows its tap area past its
   // line with ::after (WritingPost.css). Measure those boxes, not the text.
   const asideTapAreas = () =>
