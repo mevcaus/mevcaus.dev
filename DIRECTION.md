@@ -56,6 +56,7 @@ The route itself, as drawn in the post: one thin line with small open circles fo
   - Name: 56 / 40, weight 600, line height 1.05, letter spacing -0.02em
   - Section heading (Work, Projects, Writing, Contact): 34 / 28, 600 (30 / 28 until Cycle 450, when 22px entry titles flattened the step) (was 22 / 20 until Cycle 130, too close to the 18 / 17 entry titles on a page over 6,000px tall; 30 / 24 until Cycle 432, when one-column entry titles grew)
   - Contact email: 24 / 20, 600 (was 28 / 22, which nearly tied the larger heading)
+  - A post's title (and the 404's heading): 40 / 28, 600 (36 / 28 until Cycle 483, 2px above a section heading)
   - Heading inside a post: 22 / 20, 600
   - Hero lead (the first paragraph under the name): 20 / 18, 400 (from Cycle 133; it was the item title size, only 1px above the proof under it)
   - Item title (job, project, post): 22, 600 at every width over 640px, beside the rail too (`--fs-entry`; 18 beside the rail until Cycle 448, when it read like a bold first line of 17px body text), and 20 at 640 and below

@@ -6,6 +6,33 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 483 · Dec 19, 2:11 AM · `4d7e784`
+
+A post's title is 40px over 640px (was 36), a clear step above the 34px section headings.
+
+[Open this version live](https://3626a36b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0211-4d7e784/desktop.jpg" width="480" alt="Cycle 483 desktop, full page"> <img src="history/2026-12-19-0211-4d7e784/mobile.jpg" width="195" alt="Cycle 483 mobile, top of page">
+
+
+## Cycle 482 · Dec 19, 2:07 AM · `4c26d58`
+
+On /writing over 640px, the line under the heading is set like a post's dek, in sans at 20px, with 48px under it.
+
+[Open this version live](https://2e776892.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0207-4c26d58/desktop.jpg" width="480" alt="Cycle 482 desktop, full page"> <img src="history/2026-12-19-0207-4c26d58/mobile.jpg" width="195" alt="Cycle 482 mobile, top of page">
+
+
+## Cycle 481 · Dec 19, 2:02 AM · `20b3804`
+
+No visible change: scroll and focus after a navigation moved out of App.tsx into one hook, usePageLanding.
+
+[Open this version live](https://b135bbb9.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-0202-20b3804/desktop.jpg" width="480" alt="Cycle 481 desktop, full page"> <img src="history/2026-12-19-0202-20b3804/mobile.jpg" width="195" alt="Cycle 481 mobile, top of page">
+
+
 ## Cycle 480 · Dec 19, 1:56 AM · `32a17c1`
 
 The home Writing list's two title-only rows and its All writing link sit 16px apart instead of 32, so they read as one short list.
