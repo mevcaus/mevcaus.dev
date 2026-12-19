@@ -35,10 +35,12 @@
   margin-bottom: var(--space-12);
 }
 
-/* Over 640px the byline is one sentence, so it's set like a post's dek
-   (WritingPost.css), not as a mono label, with a step more room under it
-   than the rows get, so it reads as the page's intro and not a row. */
+/* Over 640px the byline is two sentences, so it's set like a post's dek
+   (WritingPost.css), measure included, not as a mono label, with a step
+   more room under it than the rows get, so it reads as the page's intro
+   and not a row. */
 .page-byline .wide-byline {
+  max-width: calc(34 * var(--fs-body));
   font-family: var(--font-sans);
   font-size: var(--fs-lead);
   line-height: 1.5;
