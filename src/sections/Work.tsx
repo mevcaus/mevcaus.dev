@@ -69,11 +69,11 @@ function Work() {
         <JobEntry key={job.org} job={job} />
       ))}
 
-      {/* Titled like Stack below, so the degree doesn't read as a job. */}
-      <article className="log-row education">
-        <h3 className="log-title">Education</h3>
+      {/* Titled by the degree, with its date in the left column like a job's. */}
+      <article className="log-row">
+        <h3 className="log-title">{EDUCATION.degree}</h3>
         <p className="log-sub">
-          {EDUCATION.degree}, {EDUCATION.school}, {EDUCATION.gpa}
+          {EDUCATION.school}, {EDUCATION.gpa}
         </p>
         <p className="log-meta">
           <MonthTime value={EDUCATION.end} />
@@ -81,8 +81,10 @@ function Work() {
         <LogText paragraphs={EDUCATION.paragraphs} />
       </article>
 
+      {/* Each line labels itself in the left column, so the heading is
+          only for screen readers. */}
       <div className="log-row">
-        <h3 className="log-title">Stack</h3>
+        <h3 className="visually-hidden">Stack</h3>
         <dl className="stack">
           {STACK.map((line) => (
             <div key={line.label} className="stack-line">

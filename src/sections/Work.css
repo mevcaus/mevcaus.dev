@@ -5,7 +5,6 @@
   display: grid;
   grid-template-columns: var(--log-rail) minmax(0, var(--log-body));
   gap: var(--space-8) var(--log-gap);
-  margin-top: var(--space-12);
   font-family: var(--font-mono);
   font-size: var(--fs-label);
 }
