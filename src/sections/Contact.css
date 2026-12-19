@@ -101,6 +101,12 @@
   border: 1px solid var(--text-3);
   border-radius: var(--radius);
   transition: border-color var(--ease);
+  /* When Tab brings a field into view, its label stays above it and the
+     form down to Send shows below it (254px from Name's bottom edge to
+     Send's at 16px, plus its focus ring), instead of the page stopping
+     with the field on the window's bottom edge. Capped by the window's
+     height, so on a very short one the label still shows. */
+  scroll-margin-block: var(--space-48) min(16.5rem, 100vh - 7rem);
 }
 
 .form-input:focus {
@@ -110,6 +116,8 @@
 .form-textarea {
   min-height: 120px;
   resize: vertical;
+  /* Only Send is below it. */
+  scroll-margin-bottom: 5rem;
 }
 
 .form .button {
