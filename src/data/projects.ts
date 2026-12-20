@@ -92,7 +92,7 @@ export const PROJECTS: Project[] = [
       'My first design made the filesystem the source of truth. Now PostgreSQL decides which files and folders exist. The file tree is one query instead of one per file, and deleting a folder removes the metadata and versions of everything inside it.',
       'Files live in a folder on the server or in S3, and on startup the app cleans up what a crash leaves behind.',
       "Every POST was failing with 403. I traced it to Spring Security's deferred CSRF token loading, which a JSON-only SPA never triggers. I turned off the deferred loading and added an Axios interceptor that sends the token in the `X-XSRF-TOKEN` header.",
-      'The tests (JUnit 5, MockMvc, Vitest, Playwright) run in GitHub Actions, and every database test runs on real PostgreSQL 15 through Testcontainers.',
+      'The tests (JUnit 5, MockMvc, Vitest, Playwright) run in GitHub\u00a0Actions, and every database test runs on real PostgreSQL\u00a015 through Testcontainers.',
     ],
     note: {
       label: 'What I gave up',
@@ -158,7 +158,7 @@ export const PROJECTS: Project[] = [
     ],
     note: {
       label: "What I'm changing",
-      text: "I built it for one Discord server. I'm rebuilding it to be self-serve, so you can add the bot to your own server, pay, and set up tracking yourself. I'm also adding automated deploys and encrypted nightly off-site database backups through GitHub Actions.",
+      text: "I built it for one Discord server. I'm rebuilding it to be self-serve, so you can add the bot to your own server, pay, and set up tracking yourself. I'm also adding automated deploys and encrypted nightly off-site database backups through GitHub\u00a0Actions.",
     },
     figure: {
       // A sample alert (scripts/encore-alert.html), sized by scripts/encore_alert.py.

@@ -41,7 +41,7 @@ export const JOBS: Job[] = [
     start: '2025-02',
     end: '2026-12',
     paragraphs: [
-      `I built our RAG ${nameInProse('support-assistant')} on my own in about a month. About 20 coworkers use it.`,
+      `I built our RAG ${nameInProse('support-assistant')} on my own in about a month. About\u00a020\u00a0coworkers use it.`,
     ],
     link: {
       href: '#support-assistant',
@@ -73,7 +73,7 @@ export const EDUCATION: Degree = {
   gpa: '3.79\u00a0major\u00a0GPA',
   end: '2026-12',
   paragraphs: [
-    "Dean's List with Highest Honors four straight terms, Fall\u00a02024 to Spring\u00a02026.",
+    "Dean's List with Highest Honors four straight terms, Fall\u00a02024\u00a0to Spring\u00a02026.",
     "I started in economics, where a mentor got me into coding. I taught myself, went through Hack\u00a0Reactor, and then made computer science my major. I'm a first-generation college student.",
   ],
 };

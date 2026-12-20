@@ -142,8 +142,12 @@
   max-width: var(--measure);
 }
 
+/* A phrase the data files hold together ("About 20 coworkers") can be
+   wider than a 280px phone's line at very large text; then it breaks
+   rather than scrolling the page, as headings and stack lines do. */
 .log-text {
   margin-top: var(--space-16);
+  overflow-wrap: break-word;
 }
 
 /* A post's description under its title in a list describes the entry, so
