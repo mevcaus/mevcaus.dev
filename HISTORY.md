@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 507 · Dec 20, 3:10 AM · `5eb5603`
+
+On phones and tablets a tap anywhere on a post's row (its description or date, not only its title) opens the post, on /writing and the home page.
+
+[Open this version live](https://105981e6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0310-5eb5603/desktop.jpg" width="480" alt="Cycle 507 desktop, full page"> <img src="history/2026-12-20-0310-5eb5603/mobile.jpg" width="195" alt="Cycle 507 mobile, top of page">
+
+
 ## Cycle 506 · Dec 20, 3:00 AM · `e9c92a3`
 
 On paper a code block's rule now runs from its file name down, and the Truckstop route prints as one whole line ending on the filled Angular stop.
