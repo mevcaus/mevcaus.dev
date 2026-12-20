@@ -98,6 +98,13 @@
   margin-top: var(--space-48);
 }
 
+/* "Back to the July 2026 code", after the update: set like the captions
+   it leads back to. */
+.post-back {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+}
+
 /* Full frame width, like code, so the eight labels have room. Folded
    (960px and below) it stops at the measure (RouteLine.css), except
    beside the log grid, below. */
@@ -139,10 +146,22 @@
 /* The file name grows with the text but stops with the code. At the
    default font size it stays 13px (--fs-label), even over 12px code. */
 .post-code figcaption {
+  /* The update's link back lands here, a little below the window's edge. */
+  scroll-margin-top: var(--space-24);
   padding: var(--space-16) var(--code-pad) 0;
   font-family: var(--font-mono);
   font-size: max(min(13px, var(--fs-label)), min(var(--fs-label), var(--code-size)));
   color: var(--text-3);
+}
+
+/* A caption the update's link back lands on (focusLanding) draws its ring
+   inside the box and over the positioned frame below it, so the ring is
+   whole, also where the box runs to the screen's edges on phones. */
+.post-code figcaption[tabindex='-1'] {
+  position: relative;
+  z-index: 1;
+  outline-offset: -2px;
+  border-radius: var(--radius) var(--radius) 0 0;
 }
 
 /* "as of July 2026": its 44px tap area reaches into the pre's top

@@ -608,7 +608,8 @@ try {
   // user loses the ring. useSamePageLinkFocus in usePageLanding.ts moves
   // focus to the heading the link lands on, as a link from another page
   // does: a ring by keyboard, none by mouse. The post's "Updated" link points
-  // at the heading itself, the skip link at main. "#top" stays the
+  // at the heading itself, the skip link at main, and the update's link back
+  // at a code caption, which takes focus as a heading would. "#top" stays the
   // browser's, and Back lets go of the heading, since it restores the scroll
   // position but not focus.
   await test('a #link on the same page focuses the heading it lands on', async () => {
@@ -619,6 +620,9 @@ try {
       { path: '/', link: 'a.skip-link', heading: 'main h1', key: true },
       { path: '/', link: 'header nav a[href="#projects"]', heading: '#projects h2', key: false },
       { path: post, link: 'a.post-updated', heading: 'h2[id^="update-"]', key: true },
+      // The update's way back lands on the first code caption.
+      { path: post, link: 'a.post-back-link', heading: '#post-code-1', key: true },
+      { path: post, link: 'a.post-back-link', heading: '#post-code-1', key: false },
     ];
     const page = await context.newPage();
     const errors = watchErrors(page);

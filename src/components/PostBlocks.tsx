@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import type { PostBlock } from '../data/posts';
 import { updateId, type UpdateMonth } from '../data/postIndex';
 import { formatMonth } from '../utils/date';
@@ -15,10 +15,28 @@ interface PostBlocksProps {
   updated?: UpdateMonth;
 }
 
-/** The month a code block is from, linked to the update that replaced it. */
+/** The month the code above an update is from, a link down to the update,
+    and what to do when a reader follows it. */
 interface AsOf {
   month: string;
   href: string;
+  follow: (caption: string) => void;
+}
+
+/** What one block needs besides itself. */
+interface BlockContext {
+  updated: UpdateMonth | undefined;
+  /** A code block's caption id ('' for other blocks). */
+  caption: string;
+  /** Set only for code above the update. */
+  asOf: AsOf | null;
+}
+
+/** A code block's caption id, which names its tab stop. Numbered among the
+    code blocks (post-code-1 is the first), so a shared link to one stays
+    put when prose around it changes. A page shows one post, so it's unique. */
+function captionId(n: number): string {
+  return `post-code-${n}`;
 }
 
 /** A post's body, block by block. */
@@ -26,19 +44,36 @@ function PostBlocks({ blocks, date, updated }: PostBlocksProps) {
   // Once a post has an update, the code above it may no longer match the
   // repo, so those captions say which month the code is from and link to
   // the update. The link is one box, so a narrow caption wraps before it.
+  // After the update, the post's last section, a link leads back up to the
+  // caption the reader came down from (the first, until one is followed).
+  const [cameFrom, setCameFrom] = useState<string | null>(null);
   const updateAt = blocks.findIndex((block) => block.type === 'update');
-  const asOf: AsOf | null = updated
-    ? { month: formatMonth(date.slice(0, 7), { long: true }), href: `#${updateId(updated)}` }
-    : null;
-  return <>{blocks.map((block, i) => renderBlock(block, i, updated, updateAt > i ? asOf : null))}</>;
+  const firstCode = blocks.findIndex((block) => block.type === 'code');
+  const month = formatMonth(date.slice(0, 7), { long: true });
+  const asOf: AsOf | null = updated ? { month, href: `#${updateId(updated)}`, follow: setCameFrom } : null;
+  const hasBack = asOf && firstCode >= 0 && firstCode < updateAt;
+  let codeCount = 0;
+  return (
+    <>
+      {blocks.map((block, i) =>
+        renderBlock(block, i, {
+          updated,
+          caption: block.type === 'code' ? captionId(++codeCount) : '',
+          asOf: updateAt > i ? asOf : null,
+        }),
+      )}
+      {hasBack && (
+        <p className="post-back">
+          <a className="link meta-link post-back-link" href={`#${cameFrom ?? captionId(1)}`}>
+            Back to the {month} code
+          </a>
+        </p>
+      )}
+    </>
+  );
 }
 
-function renderBlock(
-  block: PostBlock,
-  index: number,
-  updated: UpdateMonth | undefined,
-  codeAsOf: AsOf | null,
-): ReactElement {
+function renderBlock(block: PostBlock, index: number, { updated, caption, asOf }: BlockContext): ReactElement {
   switch (block.type) {
     case 'paragraph':
       return (
@@ -76,18 +111,16 @@ function renderBlock(
       // The code HTML is highlighted at build time from my own snippets in
       // data/snippets, never from user input, so injecting it is safe. Its
       // tab stop (kept only while it scrolls, see useScrollStops) takes the
-      // caption as its name while it has a stop. A page shows one post, so
-      // the block's index is a unique id.
-      const captionId = `post-code-${index}`;
+      // caption as its name while it has a stop.
       return (
         <figure key={index} className="post-code">
-          <figcaption id={captionId}>
+          <figcaption id={caption}>
             {block.filename || block.language}
-            {codeAsOf && (
+            {asOf && (
               <>
                 ,{' '}
-                <a className="link meta-link" href={codeAsOf.href}>
-                  as of {codeAsOf.month}
+                <a className="link meta-link" href={asOf.href} onClick={() => asOf.follow(caption)}>
+                  as of {asOf.month}
                   <span className="visually-hidden">, see the update</span>
                 </a>
               </>
@@ -95,7 +128,7 @@ function renderBlock(
           </figcaption>
           <div
             className="post-code-frame"
-            dangerouslySetInnerHTML={{ __html: labelCodeBlock(block.content, captionId) }}
+            dangerouslySetInnerHTML={{ __html: labelCodeBlock(block.content, caption) }}
           />
         </figure>
       );

@@ -3,25 +3,27 @@ import { usePathname, useNavigationType, linkLeftFrom } from '../router';
 import { hashTarget } from './useHashScroll';
 
 const HEADING = 'h1, h2, h3';
-// A heading focusLanding focused, which keeps its tabindex until it blurs.
-const LANDED = ':is(h1, h2, h3)[tabindex="-1"]';
+// What a link can land on: a heading, or a code block's caption.
+const LANDING = `${HEADING}, figcaption`;
+// An element focusLanding focused, which keeps its tabindex until it blurs.
+const LANDED = `:is(${LANDING})[tabindex="-1"]`;
 
 /**
  * After a link opens a page or jumps within one, focus moves to the heading
  * the reader lands on: the page's h1, or the heading of the #section the
  * link points at (the same element useHashScroll scrolls to), or that
- * heading itself. A screen reader then announces it, and Tab carries on
- * from there instead of from the top. It only focuses, so it never fights
- * the scroll.
+ * heading itself, or a code caption a post's update links back to. A
+ * screen reader then announces it, and Tab carries on from there instead
+ * of from the top. It only focuses, so it never fights the scroll.
  */
 function focusLanding(hash: string) {
   const landing = hashTarget(hash) ?? document.getElementById('main');
-  const heading = landing?.matches(HEADING) ? landing : landing?.querySelector(HEADING);
-  if (!(heading instanceof HTMLElement)) return;
+  const target = landing?.matches(LANDING) ? landing : landing?.querySelector(HEADING);
+  if (!(target instanceof HTMLElement)) return;
   // Focusable for this one landing only, so a click on it later does nothing.
-  heading.tabIndex = -1;
-  heading.addEventListener('blur', () => heading.removeAttribute('tabindex'), { once: true });
-  heading.focus({ preventScroll: true });
+  target.tabIndex = -1;
+  target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+  target.focus({ preventScroll: true });
 }
 
 /**
