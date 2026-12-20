@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 512 · Dec 20, 5:05 AM · `eb259c7`
+
+No visible change: the hero's email button and Contact's address now come from one EmailLink component that sets the link's exact name itself.
+
+[Open this version live](https://532ff900.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0505-eb259c7/desktop.jpg" width="480" alt="Cycle 512 desktop, full page"> <img src="history/2026-12-20-0505-eb259c7/mobile.jpg" width="195" alt="Cycle 512 mobile, top of page">
+
+
 ## Cycle 511 · Dec 20, 5:01 AM · `d81ce3b`
 
 At 200% text on 280 to 430px phones no page scrolls sideways: the hero's email button breaks after the @, a repo path after its slash, and a post's email and Copy stack.
