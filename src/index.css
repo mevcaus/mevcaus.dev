@@ -127,6 +127,12 @@ ul, ol {
     display: none !important;
   }
 
+  /* The footer doesn't print (Footer.css), so the gap above it could only
+     spill onto a blank last page. */
+  #root > main {
+    padding-bottom: 0;
+  }
+
   /* A heading at the foot of a page, with its content on the next. */
   h1,
   h2,

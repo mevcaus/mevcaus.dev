@@ -424,9 +424,16 @@
    PostBlocks.tsx). The way back up to the code is a link, which means
    nothing on paper. */
 @media print {
+  /* Paper drops the code's background, so a left rule marks the block,
+     and repeats on each page a long block reaches. --text-3, since the
+     hairline gray can drop out on an office printer. */
   .post-code pre {
     orphans: 4;
     widows: 4;
+    border-left: 2px solid var(--text-3);
+    border-radius: 0;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   .post-code[data-short] {

@@ -28,8 +28,10 @@
   column-gap: var(--space-24);
 }
 
+/* How the site is built and hosted means nothing on paper, and on a
+   printed post it could take a page of its own. */
 @media print {
-  .site-footer-links {
+  .site-footer {
     display: none;
   }
 }
