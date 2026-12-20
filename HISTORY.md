@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 515 · Dec 20, 6:17 AM · `0268e7e`
+
+No visible change: Work's data holds phrases together with a small keep helper instead of hand-typed no-break spaces.
+
+[Open this version live](https://5f9e3d97.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0617-0268e7e/desktop.jpg" width="480" alt="Cycle 515 desktop, full page"> <img src="history/2026-12-20-0617-0268e7e/mobile.jpg" width="195" alt="Cycle 515 mobile, top of page">
+
+
 ## Cycle 514 · Dec 20, 6:07 AM · `bfb5d35`
 
 With large text on small phones, the Stack's Testing line keeps its parentheses next to the 700+ tests link instead of floating beside a wrapped box.
