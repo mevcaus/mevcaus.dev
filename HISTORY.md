@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 506 · Dec 20, 3:00 AM · `e9c92a3`
+
+On paper a code block's rule now runs from its file name down, and the Truckstop route prints as one whole line ending on the filled Angular stop.
+
+[Open this version live](https://587a4282.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0300-e9c92a3/desktop.jpg" width="480" alt="Cycle 506 desktop, full page"> <img src="history/2026-12-20-0300-e9c92a3/mobile.jpg" width="195" alt="Cycle 506 mobile, top of page">
+
+
 ## Cycle 505 · Dec 20, 2:17 AM · `9aa9f16`
 
 A printed post no longer prints the site footer or a blank last page, and each printed code block has a left rule, so the JavaDropbox post prints on 6 pages.
