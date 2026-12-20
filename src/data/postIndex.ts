@@ -55,7 +55,9 @@ export const POST_INDEX = [
     preview:
       "Since December, JavaDropbox's database decides which files exist. Here's the earlier design, where the filesystem decided, and the four I ruled out.",
     project: 'javadropbox',
-    // Contact.tsx asks the same; change both together.
+    // Contact.tsx asks the same, with the name from projects.ts. This file
+    // can't import it (projects.ts reads POST_INDEX as it loads), so a
+    // rename has to change this line too.
     question: "You can also ask me why I moved JavaDropbox's source of truth.",
   },
 ] as const satisfies readonly PostMeta[];

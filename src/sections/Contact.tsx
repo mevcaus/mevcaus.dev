@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { EMAIL, LOOKING_FOR, MAILTO, PROFILE_LINKS } from '../data/contact';
+import { nameInProse } from '../data/projects';
 import ContactForm from '../components/ContactForm';
 import CopyButton from '../components/CopyButton';
 import InlineText from '../components/InlineText';
@@ -41,8 +42,8 @@ function Contact() {
         </p>
         {/* The JavaDropbox post ends on the same question (postIndex.ts). */}
         <p className="log-text">
-          You can also ask me why I moved JavaDropbox's source of truth, or
-          how I'd get newer tickets into the support assistant.
+          {`You can also ask me why I moved ${nameInProse('javadropbox')}'s source of truth, ` +
+            `or how I'd get newer tickets into the ${nameInProse('support-assistant')}.`}
         </p>
       </div>
 

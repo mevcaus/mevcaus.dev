@@ -48,6 +48,9 @@ export interface Project {
   /** Anchor for links from elsewhere on the page. */
   id: ProjectId;
   name: string;
+  /** True for a descriptive name ("Support assistant"), which reads
+      lowercase mid-sentence. */
+  lowercaseInProse?: boolean;
   /** Where the code lives: a public GitHub repo ("owner/name"), or a short note. */
   source: { repo: string } | { note: string };
   /** One number that backs the project up, as a short noun phrase, shown
@@ -122,6 +125,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'support-assistant',
     name: 'Support assistant',
+    lowercaseInProse: true,
     // Each fits one line of the 200px column and wraps once in the 160px
     // one on tablets, where "Boise State" stays together.
     source: { note: 'Internal, Boise\u00a0State' },
@@ -183,4 +187,11 @@ export function projectById(id: ProjectId): Project {
   const project = PROJECTS.find((p) => p.id === id);
   if (!project) throw new Error(`No project with id "${id}"`);
   return project;
+}
+
+/** The entry's name as it reads mid-sentence, so prose elsewhere on the
+    page follows a rename here. */
+export function nameInProse(id: ProjectId): string {
+  const { name, lowercaseInProse } = projectById(id);
+  return lowercaseInProse ? name.toLowerCase() : name;
 }

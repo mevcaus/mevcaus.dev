@@ -1,6 +1,6 @@
 import type { SiteLink } from './link';
 import { writeUpLink } from './postIndex';
-import { JAVADROPBOX_TESTS } from './projects';
+import { JAVADROPBOX_TESTS, nameInProse } from './projects';
 import type { LabeledParagraph } from './note';
 
 /** A month as YYYY-MM, so it can go straight into <time dateTime>. */
@@ -41,9 +41,12 @@ export const JOBS: Job[] = [
     start: '2025-02',
     end: '2026-12',
     paragraphs: [
-      'I built our RAG support assistant on my own in about a month. About 20 coworkers use it.',
+      `I built our RAG ${nameInProse('support-assistant')} on my own in about a month. About 20 coworkers use it.`,
     ],
-    link: { href: '#support-assistant', label: 'Projects: how I built the support assistant' },
+    link: {
+      href: '#support-assistant',
+      label: `Projects: how I built the ${nameInProse('support-assistant')}`,
+    },
   },
   {
     org: 'Hack Reactor',
