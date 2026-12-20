@@ -6,6 +6,21 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 505 · Dec 20, 2:17 AM · `9aa9f16`
+
+A printed post no longer prints the site footer or a blank last page, and each printed code block has a left rule, so the JavaDropbox post prints on 6 pages.
+
+[Open this version live](https://bdbf1522.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0217-9aa9f16/desktop.jpg" width="480" alt="Cycle 505 desktop, full page"> <img src="history/2026-12-20-0217-9aa9f16/mobile.jpg" width="195" alt="Cycle 505 mobile, top of page">
+
+The JavaDropbox post printed on Letter paper (6 pages), and pages 3 and 4 larger, with the split code block:
+
+<img src="history/2026-12-20-0217-9aa9f16/print-javadropbox.jpg" width="680" alt="Cycle 505 printout, 6 pages">
+
+<img src="history/2026-12-20-0217-9aa9f16/print-javadropbox-pages-3-4.jpg" width="680" alt="Cycle 505 printout, pages 3 and 4">
+
+
 ## Cycle 504 · Dec 20, 2:11 AM · `71c6413`
 
 A printed JavaDropbox post now lets its long code blocks run onto the next page, so it prints on 7 pages instead of 8 with no half-blank ones, and the screen-only Back link no longer prints.
