@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 508 · Dec 20, 3:14 AM · `f78c3c2`
+
+Contact's form row is labeled "No mail app?" instead of "Or from this page", which no longer followed the Email row.
+
+[Open this version live](https://781429d8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0314-f78c3c2/desktop.jpg" width="480" alt="Cycle 508 desktop, full page"> <img src="history/2026-12-20-0314-f78c3c2/mobile.jpg" width="195" alt="Cycle 508 mobile, top of page">
+
+
 ## Cycle 507 · Dec 20, 3:10 AM · `5eb5603`
 
 On phones and tablets a tap anywhere on a post's row (its description or date, not only its title) opens the post, on /writing and the home page.
