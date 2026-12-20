@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import CopyButton from '../components/CopyButton';
+import EmailAddress from '../components/EmailAddress';
 import InlineText from '../components/InlineText';
 import TextLink from '../components/TextLink';
 import { EMAIL, MAILTO, PROFILE_LINKS, ROLE_WANTED } from '../data/contact';
@@ -44,8 +45,8 @@ function Hero() {
           <ul className="hero-actions profile-links" role="list">
             {/* Copy, since a mailto link does nothing without a mail app. */}
             <li className="hero-email">
-              <a className="button button--primary" href={MAILTO} ref={emailLink}>
-                {EMAIL}
+              <a className="button button--primary" href={MAILTO} ref={emailLink} aria-label={EMAIL}>
+                <EmailAddress />
               </a>
               <CopyButton
                 text={EMAIL}

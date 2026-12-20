@@ -69,7 +69,7 @@ export interface Degree {
 
 export const EDUCATION: Degree = {
   degree: 'BS in Computer Science',
-  school: 'Boise\u00a0State\u00a0University',
+  school: 'Boise\u00a0State University',
   gpa: '3.79\u00a0major\u00a0GPA',
   end: '2026-12',
   paragraphs: [

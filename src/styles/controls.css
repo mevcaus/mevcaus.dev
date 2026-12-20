@@ -5,12 +5,15 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0 var(--space-16);
+  /* The block padding only shows when the label wraps (the email after
+     its @, at very large text on a narrow phone); one line stays 44px. */
+  padding: var(--space-8) var(--space-16);
   border: 1px solid var(--text-3);
   border-radius: var(--radius);
   font-size: var(--fs-small);
   font-weight: 600;
   line-height: 1;
+  text-align: center;
   color: var(--text);
   transition: color var(--ease), background-color var(--ease), border-color var(--ease);
 }

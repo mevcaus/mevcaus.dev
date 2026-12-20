@@ -3,11 +3,11 @@ import { EMAIL, LOOKING_FOR, MAILTO, PROFILE_LINKS } from '../data/contact';
 import { nameInProse } from '../data/projects';
 import ContactForm from '../components/ContactForm';
 import CopyButton from '../components/CopyButton';
+import EmailAddress from '../components/EmailAddress';
 import InlineText from '../components/InlineText';
 import TextLink from '../components/TextLink';
 import './Contact.css';
 
-const [EMAIL_USER, EMAIL_DOMAIN] = EMAIL.split('@');
 
 function Contact() {
   const emailLink = useRef<HTMLAnchorElement>(null);
@@ -23,10 +23,7 @@ function Contact() {
               than the screen, so it may break after the @. The label keeps
               the name exact, since Chromium reads the break as a space. */}
           <a className="link" href={MAILTO} ref={emailLink} aria-label={EMAIL}>
-            <span>
-              {EMAIL_USER}@<wbr />
-              {EMAIL_DOMAIN}
-            </span>
+            <EmailAddress />
           </a>
           <CopyButton
             text={EMAIL}

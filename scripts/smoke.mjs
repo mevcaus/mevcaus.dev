@@ -701,6 +701,14 @@ try {
     await page.goto(`${origin}/writing/two-sources-of-truth-zero-reconciliation`);
     const href = await repoLinks().getAttribute('href');
     expect(href === 'https://github.com/mevcaus/JavaDropbox', `JavaDropbox post links ${href}`);
+    // The path may break after its slash (RepoLink.tsx); its name doesn't.
+    for (const path of ['/writing/two-sources-of-truth-zero-reconciliation', '/']) {
+      await page.goto(`${origin}${path}`);
+      const named = await page
+        .getByRole('link', { name: 'mevcaus/JavaDropbox on GitHub', exact: true })
+        .count();
+      expect(named >= 1, `${path}: no link named "mevcaus/JavaDropbox on GitHub"`);
+    }
     await page.goto(`${origin}/writing/shipping-a-feature-end-to-end`);
     const count = await repoLinks().count();
     expect(count === 0, `Truckstop post has ${count} repo link(s)`);
@@ -780,7 +788,7 @@ try {
     expect(count > 0, 'no left column lines in Projects');
     const misfits = await lines.evaluateAll((elements) =>
       elements.flatMap((line) => {
-        // Only the text that shows: a repo's " on GitHub" is for screen
+        // Only the text that shows: visually hidden text is for screen
         // readers, and runs outside its 1px box.
         const tops = new Set();
         let right = 0;
@@ -1243,17 +1251,21 @@ try {
 
   // A folded phone is 280px wide, and a reader may set a larger default
   // font size. No page may scroll sideways then: long names in the prose
-  // break as a last resort (InlineText.tsx), and the Contact email breaks
-  // after its @. Name the innermost element past the edge.
-  await test('no page scrolls sideways from 280 to 430px, at 16 to 24px text', async () => {
+  // break as a last resort (InlineText.tsx), the hero's and Contact's
+  // email break after the @ (EmailAddress.tsx), a repo's path after its
+  // slash, and a note's Copy wraps under its address (OpenToNote.css).
+  // Name the innermost element past the edge.
+  await test('no page scrolls sideways from 280 to 430px at 16 to 24px text, or from 320px at 32px', async () => {
     const page = await context.newPage();
     const cdp = await context.newCDPSession(page);
-    for (const fontSize of [16, 20, 24]) {
+    for (const fontSize of [16, 20, 24, 32]) {
       await cdp.send('Page.setFontSizes', { fontSizes: { standard: fontSize, fixed: fontSize } });
       for (const path of paths) {
         await page.goto(`${origin}${path}`);
         await page.evaluate(() => document.fonts.ready);
-        for (let width = 280; width <= 430; width += 6) {
+        // 32px is 200% text, as Android's text scaling sets it. Code in
+        // posts fits from 320px up (the code test), so start there.
+        for (let width = fontSize === 32 ? 320 : 280; width <= 430; width += 6) {
           await page.setViewportSize({ width, height: 900 });
           const past = await page.evaluate(() => {
             const edge = document.documentElement.clientWidth;

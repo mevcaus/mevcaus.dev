@@ -43,3 +43,20 @@
     margin-left: var(--space-8);
   }
 }
+
+/* The pair wraps only when the note is narrower than it (very large text
+   on a small phone): Copy goes under the address, flush left, rather than
+   running off the screen. ch here is the note's own mono. */
+.open-note {
+  container-type: inline-size;
+}
+
+@container (width < 20ch) {
+  .open-note-email {
+    white-space: normal;
+  }
+
+  .open-note .text-link--inline {
+    margin-left: 0;
+  }
+}
