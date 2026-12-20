@@ -40,6 +40,7 @@ function HiringAsk({
           text={EMAIL}
           what="email address"
           copiedMessage="Email address copied"
+          inline
           shownIn={emailLink}
         />
       </p>

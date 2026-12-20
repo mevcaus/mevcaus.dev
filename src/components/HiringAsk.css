@@ -19,20 +19,9 @@
   margin-top: var(--space-16);
 }
 
-/* Copy sits in the sentence, so it can't be a 44px box (.text-link) without
-   pushing its line apart. It stays one line tall and its tap area grows
-   past the line instead, like .meta-link. */
-.hiring-ask-text .text-link {
-  position: relative;
-  display: inline-block;
-  min-height: 0;
+/* Copy sits in the sentence (CopyButton's `inline`, controls.css). */
+.hiring-ask-text .text-link--inline {
   margin-left: var(--space-4);
-}
-
-.hiring-ask-text .text-link::after {
-  content: '';
-  position: absolute;
-  inset: calc((44px - 1lh) / -2) 0;
 }
 
 /* On wide screens the text indents to the log's body column. Under a list

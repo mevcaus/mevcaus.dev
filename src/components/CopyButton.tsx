@@ -14,6 +14,9 @@ interface CopyButtonProps {
    * select by dragging).
    */
   shownIn: RefObject<HTMLElement>;
+  /** Inside a line of text: one line tall, with its tap area past the
+      line (`.text-link--inline`, controls.css), instead of a 44px box. */
+  inline?: boolean;
 }
 
 /** Selects an element's text, replacing any other selection. */
@@ -27,7 +30,7 @@ function selectText(element: HTMLElement) {
 }
 
 /** Copies text to the clipboard and says so, out loud too. */
-function CopyButton({ text, what, copiedMessage, shownIn }: CopyButtonProps) {
+function CopyButton({ text, what, copiedMessage, shownIn, inline = false }: CopyButtonProps) {
   const [state, setState] = useState<CopyState>('idle');
   // A second click while it says "Copied" leaves state the same, so the
   // count is what restarts the 2 second reset from the latest click.
@@ -84,7 +87,7 @@ function CopyButton({ text, what, copiedMessage, shownIn }: CopyButtonProps) {
     <>
       <button
         type="button"
-        className="text-link js-only"
+        className={`text-link${inline ? ' text-link--inline' : ''} js-only`}
         data-state={state}
         onClick={copy}
       >
