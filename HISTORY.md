@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 500 · Dec 20, 12:51 AM · `7add1c8`
+
+The JavaDropbox post's December update ends with a link back up to the July code the reader came down from.
+
+[Open this version live](https://f44187e7.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0051-7add1c8/desktop.jpg" width="480" alt="Cycle 500 desktop, full page"> <img src="history/2026-12-20-0051-7add1c8/mobile.jpg" width="195" alt="Cycle 500 mobile, top of page">
+
+
 ## Cycle 499 · Dec 20, 12:14 AM · `25d83e2`
 
 No visible change: the Copy buttons inside a line of text share one style (text-link--inline) instead of two copies.
