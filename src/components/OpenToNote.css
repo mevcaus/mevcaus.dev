@@ -14,3 +14,36 @@
 .open-note .meta-link::after {
   inset: 0 0 calc(1lh - 44px);
 }
+
+/* Copy shares the address's line in the note's own mono, so the two fit
+   the 160px tablet column (15 and 4 characters and a space, 160px where
+   each character is 8px). They stay on one line while it says "Copied",
+   which runs 16px into the gap there for 2 seconds instead of jumping to
+   a line of its own. Its tap area grows down like the address's. */
+.open-note-email {
+  white-space: nowrap;
+}
+
+.open-note .text-link {
+  position: relative;
+  display: inline-block;
+  min-height: 0;
+  margin-top: var(--space-4);
+  font: inherit;
+}
+
+/* Nothing sits right of Copy, so its tap area reaches 8px that way too. */
+.open-note .text-link::after {
+  content: '';
+  position: absolute;
+  inset: 0 -8px calc(1lh - 44px) 0;
+}
+
+/* Where the note is a byline under the title (phones), there's room to
+   set Copy further from the mailto link, so a thumb that misses it
+   doesn't open the mail app. */
+@media (width <= 45em) {
+  .open-note .text-link {
+    margin-left: var(--space-8);
+  }
+}
