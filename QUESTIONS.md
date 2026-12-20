@@ -109,6 +109,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 65. **Work's load board note and the Truckstop post say the same thing (optional).** Three critics (after Cycles 484, 495, and 501) noticed that Work's "The join we didn't ship" paragraph and the post's closing section are nearly word for word, so an engineer who clicks "Write-up" reads it twice. Options: (a) shorten Work's to about two sentences that keep the load board, the SQL you wrote, about 200 ms on a 1,200 ms page, fewer than 20 loads, and the team keeping them, and leave the reasoning to the post; (b) keep Work as is and make the post's section go deeper, which needs question 42 (what testing looked at, and whether an index or a stored flag was weighed); (c) leave both. Which do you prefer?
    Answer:
 
+66. **When Truckstop ends (optional).** A critic after Cycle 515, playing a recruiter deciding whether to forward you, read "Nov. 2026 to Present" beside a role "starting early 2027" and said their first question would be whether you're free then or staying on at Truckstop. If the internship has an end date you're OK sharing, the loop can put it in the date ("Nov. 2026 to Feb. 2027", say) or the hero. If it's open or you'd rather not say, nothing changes.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

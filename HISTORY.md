@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 516 · Dec 20, 6:47 AM · `42dd7a0`
+
+Each project's left column now opens with its proof (700+ tests, the race test, tickets indexed, running since) in ink, with the repo or source under it.
+
+[Open this version live](https://64f1f233.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0647-42dd7a0/desktop.jpg" width="480" alt="Cycle 516 desktop, full page"> <img src="history/2026-12-20-0647-42dd7a0/mobile.jpg" width="195" alt="Cycle 516 mobile, top of page">
+
+
 ## Cycle 515 · Dec 20, 6:17 AM · `0268e7e`
 
 No visible change: Work's data holds phrases together with a small keep helper instead of hand-typed no-break spaces.
