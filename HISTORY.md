@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 510 · Dec 20, 4:46 AM · `6c3c0ab`
+
+Work's Boise State and degree lines break between their facts on desktop, and numbers, dates, and names like GitHub Actions stay on one line.
+
+[Open this version live](https://442de6c0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0446-6c3c0ab/desktop.jpg" width="480" alt="Cycle 510 desktop, full page"> <img src="history/2026-12-20-0446-6c3c0ab/mobile.jpg" width="195" alt="Cycle 510 mobile, top of page">
+
+
 ## Cycle 509 · Dec 20, 3:48 AM · `d08fd2d`
 
 On desktop the home page's Work, Projects, and Contact paragraphs and bullets, and /writing's descriptions and closing ask, stop at a post's line length (about 72 characters, was up to 94).
