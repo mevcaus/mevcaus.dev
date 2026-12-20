@@ -67,7 +67,9 @@ export interface Project {
 }
 
 /** JavaDropbox's automated test count, also linked from the stack list
-    (experience.ts), so the two can't drift apart. */
+    (experience.ts), so the two can't drift apart. A longer count moves
+    the 27ch in Work.css (the smoke test's parens check fails until it
+    does). */
 export const JAVADROPBOX_TESTS = '700+';
 
 /** Set to true when the demo is live, to put its "Live demo" link first. */
