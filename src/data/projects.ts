@@ -86,14 +86,14 @@ export const PROJECTS: Project[] = [
     summary:
       'Self-hosted file storage modeled on Dropbox: a Spring Boot REST API, PostgreSQL, and a React frontend, with file versioning, signed share links, and an audit log.',
     decisions: [
-      'I made PostgreSQL decide which files and folders exist. The file tree is one query instead of one per file, and deleting a folder removes the metadata and versions of everything inside it.',
+      'My first design made the filesystem the source of truth. Now PostgreSQL decides which files and folders exist. The file tree is one query instead of one per file, and deleting a folder removes the metadata and versions of everything inside it.',
       'Files live in a folder on the server or in S3, and on startup the app cleans up what a crash leaves behind.',
       "Every POST was failing with 403. I traced it to Spring Security's deferred CSRF token loading, which a JSON-only SPA never triggers. I turned off the deferred loading and added an Axios interceptor that sends the token in the `X-XSRF-TOKEN` header.",
       'The tests (JUnit 5, MockMvc, Vitest, Playwright) run in GitHub Actions, and every database test runs on real PostgreSQL 15 through Testcontainers.',
     ],
     note: {
       label: 'What I gave up',
-      text: "My first design made the filesystem the source of truth, so files copied into an account's folder outside the app showed up on their own. Now those files wait until an admin runs an import.",
+      text: "Files copied into an account's folder outside the app used to show up on their own. Now they wait until an admin runs an import.",
     },
     links: [
       ...(JAVADROPBOX_DEMO_UP ? [JAVADROPBOX_DEMO] : []),
@@ -150,7 +150,7 @@ export const PROJECTS: Project[] = [
       "Shopify doesn't send me an event for restocks or price drops, so I poll instead, every 30\u00a0seconds with jitter so encore doesn't spam the stores' servers.",
       'I run it on a DigitalOcean droplet under a hardened systemd unit behind Caddy TLS, with Bash and PowerShell scripts for `go vet`, cross-compiling, health checks, and rollback.',
       'I added a 15-minute dead-man switch for failed polls and a `/health` endpoint that returns 503 when the service is degraded.',
-      "Variants that don't track stock read as available whether or not any exists, so checkout may still refuse. I\u00a0alert on them anyway, with a warning, because activity on a listing usually means something is about to change. You can then have encore check that listing every 15\u00a0seconds.",
+      "Variants that don't track stock read as available even when the store has none, so checkout may still refuse. I\u00a0alert on them anyway, with the warning in the sample alert above, because activity on a listing usually means something is about to change. Anyone who gets the alert can then have encore check that listing every 15\u00a0seconds.",
     ],
     note: {
       label: "What I'm changing",

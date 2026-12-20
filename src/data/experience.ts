@@ -29,7 +29,7 @@ export const JOBS: Job[] = [
       {
         // Same heading as its section in the post (scripts/smoke.mjs checks).
         label: "The join we didn't ship",
-        text: "On the load board, Truckstop's public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join added about 200\u00a0ms to a page that takes about 1,200\u00a0ms to load. Fewer than 20 active loads had the problem, so the team decided to keep showing them. Not ideal for users, but not worth slowing the page for everyone.",
+        text: "On the load board, Truckstop's public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join added about 200\u00a0ms to a page that takes about 1,200\u00a0ms to load. Fewer than 20 active loads had the problem, so the team decided to keep showing them. That's not ideal for the people using the board, but hiding them wasn't worth slowing the page for everyone.",
       },
     ],
     link: writeUpLink('shipping-a-feature-end-to-end'),
