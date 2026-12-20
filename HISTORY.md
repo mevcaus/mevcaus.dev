@@ -6,6 +6,21 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 504 · Dec 20, 2:11 AM · `71c6413`
+
+A printed JavaDropbox post now lets its long code blocks run onto the next page, so it prints on 7 pages instead of 8 with no half-blank ones, and the screen-only Back link no longer prints.
+
+[Open this version live](https://7090f3f6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0211-71c6413/desktop.jpg" width="480" alt="Cycle 504 desktop, full page"> <img src="history/2026-12-20-0211-71c6413/mobile.jpg" width="195" alt="Cycle 504 mobile, top of page">
+
+The JavaDropbox post printed on Letter paper, before (8 pages) and after (7 pages):
+
+<img src="history/2026-12-20-0211-71c6413/print-javadropbox-before.jpg" width="680" alt="Cycle 504 printout before, pages 3 to 5 half blank">
+
+<img src="history/2026-12-20-0211-71c6413/print-javadropbox-after.jpg" width="680" alt="Cycle 504 printout after, no half-blank pages">
+
+
 ## Cycle 503 · Dec 20, 2:04 AM · `0cc8b4d`
 
 No visible change: Contact's closing sentence and Work's Boise State entry now take the project names from the Projects data, so a rename can't leave them stale.
