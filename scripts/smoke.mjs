@@ -1252,7 +1252,7 @@ try {
   // A folded phone is 280px wide, and a reader may set a larger default
   // font size. No page may scroll sideways then: long names in the prose
   // break as a last resort (InlineText.tsx), the hero's and Contact's
-  // email break after the @ (EmailAddress.tsx), a repo's path after its
+  // email break after the @ (EmailLink.tsx), a repo's path after its
   // slash, and a note's Copy wraps under its address (OpenToNote.css).
   // Name the innermost element past the edge.
   await test('no page scrolls sideways from 280 to 430px at 16 to 24px text, or from 320px at 32px', async () => {

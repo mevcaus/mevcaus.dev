@@ -1,9 +1,9 @@
 import { useRef } from 'react';
-import { EMAIL, LOOKING_FOR, MAILTO, PROFILE_LINKS } from '../data/contact';
+import { EMAIL, LOOKING_FOR, PROFILE_LINKS } from '../data/contact';
 import { nameInProse } from '../data/projects';
 import ContactForm from '../components/ContactForm';
 import CopyButton from '../components/CopyButton';
-import EmailAddress from '../components/EmailAddress';
+import EmailLink from '../components/EmailLink';
 import InlineText from '../components/InlineText';
 import TextLink from '../components/TextLink';
 import './Contact.css';
@@ -19,12 +19,7 @@ function Contact() {
       <div className="log-row">
         <p className="log-meta">Email</p>
         <p className="contact-email">
-          {/* With large text on a narrow phone the address can be wider
-              than the screen, so it may break after the @. The label keeps
-              the name exact, since Chromium reads the break as a space. */}
-          <a className="link" href={MAILTO} ref={emailLink} aria-label={EMAIL}>
-            <EmailAddress />
-          </a>
+          <EmailLink className="link" linkRef={emailLink} />
           <CopyButton
             text={EMAIL}
             what="email address"
