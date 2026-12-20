@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 513 · Dec 20, 5:47 AM · `7a65bab`
+
+On phones the Stack list has a visible heading, so it no longer reads as part of the degree, and Highest Honors stays on one line.
+
+[Open this version live](https://76f7a45c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0547-7a65bab/desktop.jpg" width="480" alt="Cycle 513 desktop, full page"> <img src="history/2026-12-20-0547-7a65bab/mobile.jpg" width="195" alt="Cycle 513 mobile, top of page">
+
+
 ## Cycle 512 · Dec 20, 5:05 AM · `eb259c7`
 
 No visible change: the hero's email button and Contact's address now come from one EmailLink component that sets the link's exact name itself.
