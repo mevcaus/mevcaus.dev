@@ -29,10 +29,16 @@
   max-width: calc(100% - 2ch);
 }
 
+/* Where the log stacks, the Stack heading shows (Work.tsx), a step above
+   the first label like a job's role under its name. */
 @media (max-width: 45em) {
   .log-row > .stack,
   .stack-line {
     display: block;
+  }
+
+  .stack {
+    margin-top: var(--space-8);
   }
 
   .stack-line + .stack-line {

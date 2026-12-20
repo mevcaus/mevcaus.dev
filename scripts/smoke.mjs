@@ -1012,10 +1012,11 @@ try {
               // that spans both (the stack list inside its row).
               if (!box.width || box.left >= edge || box.right > edge + 1) continue;
               // Text a reader sees: a .visually-hidden span's text still lays
-              // out past its clipped 1px box.
+              // out past its clipped 1px box (and a .visually-hidden-wide
+              // one's, at these two-column widths).
               const walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT);
               for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-                if (node.parentElement?.closest('.visually-hidden')) continue;
+                if (node.parentElement?.closest('.visually-hidden, .visually-hidden-wide')) continue;
                 const text = document.createRange();
                 text.selectNodeContents(node);
                 const right = Math.max(...[...text.getClientRects()].map((rect) => rect.right));

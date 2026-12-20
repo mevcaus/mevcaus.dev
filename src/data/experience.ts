@@ -73,7 +73,7 @@ export const EDUCATION: Degree = {
   gpa: '3.79\u00a0major\u00a0GPA',
   end: '2026-12',
   paragraphs: [
-    "Dean's List with Highest Honors four straight terms, Fall\u00a02024\u00a0to Spring\u00a02026.",
+    "Dean's List with Highest\u00a0Honors four straight terms, Fall\u00a02024\u00a0to Spring\u00a02026.",
     "I started in economics, where a mentor got me into coding. I taught myself, went through Hack\u00a0Reactor, and then made computer science my major. I'm a first-generation college student.",
   ],
 };

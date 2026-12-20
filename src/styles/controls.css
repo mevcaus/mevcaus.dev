@@ -157,6 +157,23 @@
   border: 0;
 }
 
+/* The same, but only where the log has two columns (log.css): for a
+   heading the left column's labels stand in for, which shows where the
+   log stacks. */
+@media (width > 45em) {
+  .visually-hidden-wide {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
 /* Controls that only work with JS (the theme toggle, Copy). The pages are
    prerendered, so without JS they'd show and do nothing. Only the inline
    script in index.html sets data-theme, so no data-theme means no JS ran

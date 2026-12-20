@@ -81,10 +81,13 @@ function Work() {
         <LogText paragraphs={EDUCATION.paragraphs} />
       </article>
 
-      {/* Each line labels itself in the left column, so the heading is
-          only for screen readers. */}
+      {/* With two columns each line labels itself in the left one, like a
+          job's dates, so the heading is for screen readers. Where the log
+          stacks, the labels sit above their lists in the gray mono of the
+          degree's date, so the heading shows, or the lines read as more of
+          the degree. */}
       <div className="log-row">
-        <h3 className="visually-hidden">Stack</h3>
+        <h3 className="log-title visually-hidden-wide">Stack</h3>
         <dl className="stack">
           {STACK.map((line) => (
             <div key={line.label} className="stack-line">
