@@ -285,11 +285,17 @@
     left: var(--dot-x1);
     top: var(--dot-y1);
   }
+}
 
+/* The filled last stop, with reduced motion and on paper. Printing paints
+   a dropped background white, so the fill is kept exact. */
+@media print, (prefers-reduced-motion: reduce) {
   .route-stop:last-child::before {
     animation: none;
     background: var(--accent);
     border-color: var(--accent);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }
 
@@ -318,5 +324,21 @@
     --text-2: CanvasText;
     --accent: Highlight;
     forced-color-adjust: none;
+  }
+}
+
+/* On paper the line shows where the field ends up, as with reduced
+   motion. The dot is hidden, since printing paints its dropped background
+   white, which left a gap in the line wherever it was. The one-line
+   layout (paper over 960px, such as landscape) draws its line as a
+   background, so that keeps its color too. */
+@media print {
+  .route-dot {
+    display: none;
+  }
+
+  .route-stops::before {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }
