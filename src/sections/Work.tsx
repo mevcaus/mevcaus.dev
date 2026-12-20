@@ -4,7 +4,7 @@ import type { LabeledParagraph } from '../data/note';
 import { formatMonth } from '../utils/date';
 import InlineText from '../components/InlineText';
 import TextLink from '../components/TextLink';
-import { stackList } from '../utils/stackList';
+import { stackList } from '../utils/keep';
 import './Work.css';
 
 function MonthTime({ value }: { value: Month }) {

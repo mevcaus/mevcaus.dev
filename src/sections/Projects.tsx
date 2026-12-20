@@ -6,7 +6,7 @@ import TextLink from '../components/TextLink';
 import RepoLink from '../components/RepoLink';
 import InlineText from '../components/InlineText';
 import { closingLinks } from '../utils/closingLinks';
-import { stackList } from '../utils/stackList';
+import { stackList } from '../utils/keep';
 import './Projects.css';
 
 // The figure's rendered width at the default 16px text: the page less the

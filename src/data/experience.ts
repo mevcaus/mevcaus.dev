@@ -1,6 +1,7 @@
 import type { SiteLink } from './link';
 import { writeUpLink } from './postIndex';
 import { JAVADROPBOX_TESTS, nameInProse } from './projects';
+import { keep } from '../utils/keep';
 import type { LabeledParagraph } from './note';
 
 /** A month as YYYY-MM, so it can go straight into <time dateTime>. */
@@ -25,11 +26,11 @@ export const JOBS: Job[] = [
     start: '2026-11',
     end: null,
     paragraphs: [
-      "I shipped a new phone field on customer accounts to production. It took about 6\u00a0weeks, start to finish. I've also fixed bugs in the Angular frontend.",
+      `I shipped a new phone field on customer accounts to production. It took about ${keep('6 weeks')}, start to finish. I've also fixed bugs in the Angular frontend.`,
       {
         // Same heading as its section in the post (scripts/smoke.mjs checks).
         label: "The join we didn't ship",
-        text: "On the load board, Truckstop's public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join added about 200\u00a0ms to a page that takes about 1,200\u00a0ms to load. Fewer than 20 active loads had the problem, so the team decided to keep showing them. That's not ideal for the people using the board, but hiding them wasn't worth slowing the page for everyone.",
+        text: `On the load board, Truckstop's public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join added about ${keep('200 ms')} to a page that takes about ${keep('1,200 ms')} to load. Fewer than 20 active loads had the problem, so the team decided to keep showing them. That's not ideal for the people using the board, but hiding them wasn't worth slowing the page for everyone.`,
       },
     ],
     link: writeUpLink('shipping-a-feature-end-to-end'),
@@ -41,7 +42,7 @@ export const JOBS: Job[] = [
     start: '2025-02',
     end: '2026-12',
     paragraphs: [
-      `I built our RAG ${nameInProse('support-assistant')} on my own in about a month. About\u00a020\u00a0coworkers use it.`,
+      `I built our RAG ${nameInProse('support-assistant')} on my own in about a month. ${keep('About 20 coworkers')} use it.`,
     ],
     link: {
       href: '#support-assistant',
@@ -69,12 +70,15 @@ export interface Degree {
 
 export const EDUCATION: Degree = {
   degree: 'BS in Computer Science',
-  school: 'Boise\u00a0State University',
-  gpa: '3.79\u00a0major\u00a0GPA',
+  // Kept in pieces, so a line can still break inside the whole name or
+  // range at very large text: before "University", and between "to" and
+  // "Spring 2026" (Cycles 510 and 511).
+  school: `${keep('Boise State')} University`,
+  gpa: keep('3.79 major GPA'),
   end: '2026-12',
   paragraphs: [
-    "Dean's List with Highest\u00a0Honors four straight terms, Fall\u00a02024\u00a0to Spring\u00a02026.",
-    "I started in economics, where a mentor got me into coding. I taught myself, went through Hack\u00a0Reactor, and then made computer science my major. I'm a first-generation college student.",
+    `Dean's List with ${keep('Highest Honors')} four straight terms, ${keep('Fall 2024 to')} ${keep('Spring 2026')}.`,
+    `I started in economics, where a mentor got me into coding. I taught myself, went through ${keep('Hack Reactor')}, and then made computer science my major. I'm a first-generation college student.`,
   ],
 };
 
