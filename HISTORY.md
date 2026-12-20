@@ -6,6 +6,19 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 502 · Dec 20, 1:56 AM · `208ba27`
+
+On phones the Truckstop post's route spaces each row's labels evenly, so Salesforce and database no longer read as one label.
+
+[Open this version live](https://f59403ab.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0156-208ba27/desktop.jpg" width="480" alt="Cycle 502 desktop, full page"> <img src="history/2026-12-20-0156-208ba27/mobile.jpg" width="195" alt="Cycle 502 mobile, top of page">
+
+The route on the Truckstop post at 375px, before and after:
+
+<img src="history/2026-12-20-0156-208ba27/route-375-dark-before.jpg" width="335" alt="Cycle 502 route before, Salesforce and database 13px apart"> <img src="history/2026-12-20-0156-208ba27/route-375-dark-after.jpg" width="335" alt="Cycle 502 route after, even gaps">
+
+
 ## Cycle 501 · Dec 20, 1:04 AM · `4582c06`
 
 On a phone, /writing now opens with "I'm Mev Causevic, a software engineering intern at Truckstop" and says what the posts are, as it already did on wider screens.
