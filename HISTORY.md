@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 501 · Dec 20, 1:04 AM · `4582c06`
+
+On a phone, /writing now opens with "I'm Mev Causevic, a software engineering intern at Truckstop" and says what the posts are, as it already did on wider screens.
+
+[Open this version live](https://47196e09.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0104-4582c06/desktop.jpg" width="480" alt="Cycle 501 desktop, full page"> <img src="history/2026-12-20-0104-4582c06/mobile.jpg" width="195" alt="Cycle 501 mobile, top of page">
+
+
 ## Cycle 500 · Dec 20, 12:51 AM · `7add1c8`
 
 The JavaDropbox post's December update ends with a link back up to the July code the reader came down from.

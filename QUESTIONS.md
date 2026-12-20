@@ -106,6 +106,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 64. **Sentence case for the post titles (optional, one is your title).** Every heading on the site is sentence case except the two post titles, "Two Sources of Truth, Zero Reconciliation" (yours) and "Shipping a Feature End to End at Truckstop" (the loop's). A critic in Cycle 496 flagged them as the only Title Case text. The loop won't change your title, and changing only the Truckstop one would make the two disagree on /writing. Say "sentence case both" and the loop will make them "Two sources of truth, zero reconciliation" and "Shipping a feature end to end at Truckstop", or say "leave them".
    Answer:
 
+65. **Work's load board note and the Truckstop post say the same thing (optional).** Three critics (after Cycles 484, 495, and 501) noticed that Work's "The join we didn't ship" paragraph and the post's closing section are nearly word for word, so an engineer who clicks "Write-up" reads it twice. Options: (a) shorten Work's to about two sentences that keep the load board, the SQL you wrote, about 200 ms on a 1,200 ms page, fewer than 20 loads, and the team keeping them, and leave the reasoning to the post; (b) keep Work as is and make the post's section go deeper, which needs question 42 (what testing looked at, and whether an index or a stored flag was weighed); (c) leave both. Which do you prefer?
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
