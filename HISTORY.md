@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 498 · Dec 20, 12:07 AM · `cdee6a0`
+
+Each post's note (and the byline on /writing on phones) has a Copy button after the email address, like the hero, Contact, and the closing ask.
+
+[Open this version live](https://f756ba78.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0007-cdee6a0/desktop.jpg" width="480" alt="Cycle 498 desktop, full page"> <img src="history/2026-12-20-0007-cdee6a0/mobile.jpg" width="195" alt="Cycle 498 mobile, top of page">
+
+
 ## Cycle 497 · Dec 19, 11:56 PM · `cd6f152`
 
 Each post's note gives the email address its own line, a little apart from the ask, so the word Email no longer sits alone in the tablet column.
