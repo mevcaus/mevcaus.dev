@@ -1,6 +1,6 @@
 /* Under a hairline like the one between home page sections. The hairline
    takes the width of where it sits (a post sets its own, WritingPost.css),
-   and the text keeps the log's body width. */
+   and the text stops at the measure, like the paragraphs above it. */
 .hiring-ask {
   margin-top: var(--space-48);
   padding-top: var(--space-32);
@@ -8,7 +8,7 @@
 }
 
 .hiring-ask-text {
-  max-width: var(--log-body);
+  max-width: var(--measure);
   color: var(--text);
   line-height: 1.7;
   overflow-wrap: break-word;

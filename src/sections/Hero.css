@@ -24,6 +24,9 @@
   padding-top: 0;
 }
 
+/* The hero keeps the full column (no --measure): its paragraphs are three
+   lines at most, and at the measure the proof ended on "and in Go." alone,
+   short of the lead and the ask around it. */
 .hero-lead {
   font-size: var(--fs-lead);
   line-height: 1.5;

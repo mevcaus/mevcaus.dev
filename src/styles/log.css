@@ -133,7 +133,15 @@
 }
 
 /* Prose reads in ink, the body color. The grays are for what labels an
-   entry: its subtitle, dates, rail, and stack line. */
+   entry: its subtitle, dates, rail, and stack line. Paragraphs and a
+   project's bullets (Projects.css) stop at a post's measure; titles, stack
+   lines, the figure, and hairlines take the column. */
+.log-text,
+.log-note p,
+.project-decisions {
+  max-width: var(--measure);
+}
+
 .log-text {
   margin-top: var(--space-16);
 }

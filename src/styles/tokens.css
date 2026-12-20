@@ -110,9 +110,10 @@
      but only from 20px: the body column keeps its 680px beside it. */
   --log-rail: max(200px, 10rem);
   --log-body: 680px;
-  /* A post's prose width, about 72 characters a line. Not ch: "0" is
-     wider than Plex Sans's average letter, so 68ch gave about 85. In em,
-     so it follows the body size on phones. */
+  /* A paragraph's width, about 72 characters a line, in a post and in the
+     home page's entries alike. Not ch: "0" is wider than Plex Sans's
+     average letter, so 68ch gave about 85. In em, so it follows the body
+     size on phones (where the column is narrower anyway). */
   --measure: 34em;
   --log-gap: var(--space-48); /* between the two columns */
   --log-indent: calc(var(--log-rail) + var(--log-gap)); /* to the body column */
