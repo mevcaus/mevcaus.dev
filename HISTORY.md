@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 503 · Dec 20, 2:04 AM · `0cc8b4d`
+
+No visible change: Contact's closing sentence and Work's Boise State entry now take the project names from the Projects data, so a rename can't leave them stale.
+
+[Open this version live](https://c13c011d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0204-0cc8b4d/desktop.jpg" width="480" alt="Cycle 503 desktop, full page"> <img src="history/2026-12-20-0204-0cc8b4d/mobile.jpg" width="195" alt="Cycle 503 mobile, top of page">
+
+
 ## Cycle 502 · Dec 20, 1:56 AM · `208ba27`
 
 On phones the Truckstop post's route spaces each row's labels evenly, so Salesforce and database no longer read as one label.
