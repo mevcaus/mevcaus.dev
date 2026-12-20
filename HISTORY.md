@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 499 · Dec 20, 12:14 AM · `25d83e2`
+
+No visible change: the Copy buttons inside a line of text share one style (text-link--inline) instead of two copies.
+
+[Open this version live](https://13d37d61.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0014-25d83e2/desktop.jpg" width="480" alt="Cycle 499 desktop, full page"> <img src="history/2026-12-20-0014-25d83e2/mobile.jpg" width="195" alt="Cycle 499 mobile, top of page">
+
+
 ## Cycle 498 · Dec 20, 12:07 AM · `cdee6a0`
 
 Each post's note (and the byline on /writing on phones) has a Copy button after the email address, like the hero, Contact, and the closing ask.
