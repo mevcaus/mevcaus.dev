@@ -54,7 +54,7 @@ export interface Project {
   /** Where the code lives: a public GitHub repo ("owner/name"), or a short note. */
   source: { repo: string } | { note: string };
   /** One number that backs the project up, as a short noun phrase, shown
-      under the source in the left column. */
+      first in the left column, above the source. */
   proof: string;
   summary: string;
   /** What I did and why, one per item. */

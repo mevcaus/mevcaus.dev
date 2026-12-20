@@ -771,7 +771,7 @@ try {
     await page.close();
   });
 
-  // Each line of a project's left column (the source, then the proof) is
+  // Each line of a project's left column (the proof, then the source) is
   // meant to fit one line of the 200px column. GoProxy's proof is 25
   // characters, which fill it exactly in a browser that rounds Plex Mono to
   // 8px a character (GitHub's headless shell), so this catches a longer one

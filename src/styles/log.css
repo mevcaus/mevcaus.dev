@@ -133,9 +133,10 @@
 }
 
 /* Prose reads in ink, the body color. The grays are for what labels an
-   entry: its subtitle, dates, rail, and stack line. Paragraphs and a
-   project's bullets (Projects.css) stop at a post's measure; titles, stack
-   lines, the figure, and hairlines take the column. */
+   entry: its subtitle, dates, rail, and stack line. The one ink label is a
+   project's proof (Projects.css), the number a skimmer should keep.
+   Paragraphs and a project's bullets stop at a post's measure; titles,
+   stack lines, the figure, and hairlines take the column. */
 .log-text,
 .log-note p,
 .project-decisions {

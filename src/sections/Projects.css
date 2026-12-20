@@ -1,9 +1,14 @@
 /* Additions to the log layout (styles/log.css), which also styles the
    notes. */
 
+/* The number a skimmer keeps ("700+ tests") opens the left column, beside
+   the name, in ink. Where the code lives comes under it. */
 .project-proof {
+  color: var(--text);
+}
+
+.project-source {
   margin-top: var(--space-8);
-  color: var(--text-2);
 }
 
 .project-decisions {

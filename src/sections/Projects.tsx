@@ -31,8 +31,9 @@ const FIGURE_SIZES = [
 // uses the same query (figureQuery.test.ts).
 const NARROW_SCREEN = '(max-width: 573px), (width > 45em) and (max-width: 789px)';
 
-// Where the code lives: a public repo, linked, or a short note. It sits in
-// the left column on wide screens and under the name on phones.
+// Where the code lives: a public repo, linked, or a short note. It sits
+// under the project's proof, in the left column on wide screens and under
+// the name on phones.
 function Source({ source }: { source: Project['source'] }) {
   if ('note' in source) return <>{source.note}</>;
   return <RepoLink repo={source.repo} />;
@@ -50,10 +51,10 @@ function ProjectEntry({ project }: { project: Project }) {
     <article className="log-row" id={project.id}>
       <h3 className="log-title">{project.name}</h3>
       <div className="log-meta">
-        <p>
+        <p className="project-proof">{project.proof}</p>
+        <p className="project-source">
           <Source source={source} />
         </p>
-        <p className="project-proof">{project.proof}</p>
       </div>
       <p className="log-text">
         <InlineText text={project.summary} />
