@@ -21,9 +21,9 @@
   margin-bottom: var(--space-32);
 }
 
-/* /writing's byline, 12px under its h1 (a post's dek sits as far under
-   its title): my name only at 640px and below, where the header's mark
-   hides it (SiteHeader.css). */
+/* /writing's intro, 12px under its h1 (a post's dek sits as far under
+   its title), and on phones the ask under it. At 640px and below, where
+   the header's mark hides my name (SiteHeader.css), the intro says it. */
 .page-byline {
   margin-bottom: var(--space-32);
   font-family: var(--font-mono);
@@ -35,11 +35,11 @@
   margin-bottom: var(--space-12);
 }
 
-/* Over 640px the byline is two sentences, so it's set like a post's dek
-   (WritingPost.css), measure included, not as a mono label, with a step
-   more room under it than the rows get, so it reads as the page's intro
-   and not a row. */
-.page-byline .wide-byline {
+/* The intro is two sentences, so it's set like a post's dek
+   (WritingPost.css), measure included, not as a mono label. Over 640px it
+   gets a step more room under it than the rows get, so it reads as the
+   page's intro and not a row. */
+.page-byline .page-intro {
   max-width: calc(34 * var(--fs-body));
   font-family: var(--font-sans);
   font-size: var(--fs-lead);
@@ -50,5 +50,13 @@
 @media (width > 40em) {
   .page-byline {
     margin-bottom: var(--space-48);
+  }
+}
+
+/* On phones the ask follows it, so it steps down to body size, and both
+   posts' titles still make the first screen. */
+@media (width <= 40em) {
+  .page-byline .page-intro {
+    font-size: var(--fs-body);
   }
 }

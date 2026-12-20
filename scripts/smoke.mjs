@@ -822,10 +822,10 @@ try {
         const mark = await shown('.site-mark-text');
         const byline = await shown('.phone-byline');
         expect(mark !== byline, `${path} at ${width}px: mark text ${mark}, byline ${byline}`);
-        // Where the header names me, /writing still says my job.
+        // /writing says my job and what the posts are on both sides.
         if (path === '/writing') {
-          const job = await shown('.wide-byline');
-          expect(job === mark, `${path} at ${width}px: mark text ${mark}, job line ${job}`);
+          const intro = await shown('.page-intro');
+          expect(intro, `${path} at ${width}px: the intro is hidden`);
         }
       }
     }
