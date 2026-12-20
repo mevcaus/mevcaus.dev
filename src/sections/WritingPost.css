@@ -417,15 +417,28 @@
   }
 }
 
-/* On paper a code block prints whole, with its file name and the
-   sentence that introduces it. The longest is about 25 lines, so the
-   cost is some blank space at a page's foot. */
+/* On paper a code block stays with its file name and the sentence that
+   introduces it. Kept whole, the longest (about 25 lines) left half of
+   two pages blank, so a long block can break across pages like a book's,
+   with at least 4 lines on each side (short ones stay whole, see
+   PostBlocks.tsx). The way back up to the code is a link, which means
+   nothing on paper. */
 @media print {
-  .post-code {
+  .post-code pre {
+    orphans: 4;
+    widows: 4;
+  }
+
+  .post-code[data-short] {
     break-inside: avoid;
   }
 
+  .post-code figcaption,
   .post-body > p:has(+ .post-code) {
     break-after: avoid;
+  }
+
+  .post-back {
+    display: none;
   }
 }

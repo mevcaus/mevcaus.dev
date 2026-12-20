@@ -113,7 +113,7 @@ function renderBlock(block: PostBlock, index: number, { updated, caption, asOf }
       // tab stop (kept only while it scrolls, see useScrollStops) takes the
       // caption as its name while it has a stop.
       return (
-        <figure key={index} className="post-code">
+        <figure key={index} className="post-code" data-short={isShort(block.content) || undefined}>
           <figcaption id={caption}>
             {block.filename || block.language}
             {asOf && (
@@ -134,6 +134,14 @@ function renderBlock(block: PostBlock, index: number, { updated, caption, asOf }
       );
     }
   }
+}
+
+// Short enough to print whole (WritingPost.css). Firefox ignores orphans
+// and widows, so a block that may break could leave one line on a page.
+const SHORT_LINES = 12;
+
+function isShort(html: string): boolean {
+  return (html.match(/class="line"/g) ?? []).length < SHORT_LINES;
 }
 
 export default PostBlocks;
