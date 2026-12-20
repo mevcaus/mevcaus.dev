@@ -103,6 +103,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 63. **One sentence in your JavaDropbox post (optional, your text).** A critic in Cycle 463 read "Files placed externally get degraded metadata, owner shows "system" instead of a username, but they still render." as a comma splice. A possible fix that keeps your words: "Files placed externally get degraded metadata (the owner shows "system" instead of a username), but they still render." It's your post, so the loop won't change it unless you say "yes" (or give your own wording).
    Answer:
 
+64. **Sentence case for the post titles (optional, one is your title).** Every heading on the site is sentence case except the two post titles, "Two Sources of Truth, Zero Reconciliation" (yours) and "Shipping a Feature End to End at Truckstop" (the loop's). A critic in Cycle 496 flagged them as the only Title Case text. The loop won't change your title, and changing only the Truckstop one would make the two disagree on /writing. Say "sentence case both" and the loop will make them "Two sources of truth, zero reconciliation" and "Shipping a feature end to end at Truckstop", or say "leave them".
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

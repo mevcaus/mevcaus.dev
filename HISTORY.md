@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 496 · Dec 19, 11:46 PM · `26e191f`
+
+JavaDropbox's first bullet tells the switch from the filesystem to PostgreSQL, so What I gave up reads as its cost; Work's join note ends on a full sentence; encore's variant bullet points to the sample alert instead of repeating it.
+
+[Open this version live](https://abf6d543.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-2346-26e191f/desktop.jpg" width="480" alt="Cycle 496 desktop, full page"> <img src="history/2026-12-19-2346-26e191f/mobile.jpg" width="195" alt="Cycle 496 mobile, top of page">
+
+
 ## Cycle 495 · Dec 19, 6:59 AM · `46bb19f`
 
 Engineering only, the page is unchanged: the smoke test now checks the hero's ask and email are on the first screen of common laptop and phone windows.
