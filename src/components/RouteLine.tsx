@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
+import { foldStops } from './routeFold';
 import './RouteLine.css';
 
 interface RouteLineProps {
@@ -13,15 +14,14 @@ interface RouteLineProps {
 // get the steps in order; the line, stops, and dot are drawn in CSS. The dot
 // travels once, after the line is mostly on screen.
 //
-// Narrow screens fold the line into two rows that turn at the right edge:
-// the first half runs left to right, the rest comes back right to left.
-// Each stop gets its place across its row (--x, 0 to 1) here, since CSS
-// can't count back. The fold assumes an even number of stops (the site's
-// one route has eight), so the last stop lands on the left edge.
+// Narrow screens fold the line into two rows that turn at the right edge.
+// foldStops works out each stop's place in its row here, since CSS can't
+// count back.
 function RouteLine({ stops, label }: RouteLineProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [started, setStarted] = useState(false);
   const perRow = Math.ceil(stops.length / 2);
+  const folded = foldStops(stops);
 
   useEffect(() => {
     const el = ref.current;
@@ -63,11 +63,12 @@ function RouteLine({ stops, label }: RouteLineProps) {
         {/* Safari drops list semantics when list-style is none, so say it. */}
         <ol className="route-stops" role="list">
           {stops.map((stop, i) => {
-            const back = i >= perRow;
-            const col = back ? 2 * perRow - 1 - i : i;
+            const { back, x, before, others } = folded[i];
             const style = {
               '--i': i,
-              '--x': col / (perRow - 1),
+              '--x': x,
+              '--before': before,
+              '--others': others,
             } as CSSProperties;
             return (
               <li

@@ -162,7 +162,7 @@
    the top row's labels sit above it, the bottom row's below. Each stop's
    --x (0 to 1) is where it sits in its row, and its label shifts left by
    that share of its own width, so the end labels meet the text edges and
-   the rest keep 10px apart down to 360px. */
+   each column's labels line up. */
 @media (width <= 960px) {
   .route {
     --label-h: calc(var(--fs-label) * 1.2);
@@ -230,18 +230,20 @@
   }
 
   .route-stop {
+    --pull: 0px;
     top: 0;
     left: calc(100% * var(--x));
     transform: translateX(
-      calc(-100% * var(--x) + var(--stop) * (var(--x) - 0.5))
+      calc(-100% * var(--x) - var(--pull) + var(--stop) * (var(--x) - 0.5))
     );
     flex-direction: column-reverse;
     align-items: flex-start;
     gap: var(--space-8);
   }
 
+  /* The circle takes the pull back, so it stays on its stop. */
   .route-stop::before {
-    margin-left: calc(var(--x) * (100% - var(--stop)));
+    margin-left: calc(var(--x) * (100% - var(--stop)) + var(--pull));
   }
 
   .route-stop--back {
@@ -251,16 +253,26 @@
   }
 }
 
-/* Smaller labels keep "Salesforce" and "database" (data/truckstopRoute.ts)
-   at least 10px apart: 12px down to 340px, 11px below (12px leaves under
-   5px at 320). */
-@media (width < 360px) {
+/* On phones those shares left "Salesforce" and "database" about 13px
+   apart at 375, against 29 and 49 for the next pairs, so each row's
+   labels get equal gaps instead: a label also moves left by its share of
+   the row's other labels, less the labels left of it (in ch, since the
+   labels are mono). Wider, the gaps are already 48px or more. */
+@media (width < 480px) {
+  .route-stop {
+    --pull: calc((var(--x) * var(--others) - var(--before)) * 1ch);
+  }
+}
+
+/* Smaller labels on the narrowest phones keep the folded rows' gaps at
+   least 10px (data/truckstopRoute.ts): 12px under 340px, 11px under 300. */
+@media (width < 340px) {
   .route {
     --fs-label: 12px;
   }
 }
 
-@media (width < 340px) {
+@media (width < 300px) {
   .route {
     --fs-label: 11px;
   }
