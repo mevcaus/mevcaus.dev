@@ -59,8 +59,9 @@ function Contact() {
       </div>
 
       <div className="log-row contact-form-row">
-        <p className="log-meta">Or from this page</p>
-        {/* Native, so it opens with JS off too. */}
+        {/* For a reader whose mailto link goes nowhere, such as Slack's
+            in-app browser. Native, so it opens with JS off too. */}
+        <p className="log-meta">No mail app?</p>
         <details className="contact-form">
           <summary className="button">Write a message</summary>
           <ContactForm />
