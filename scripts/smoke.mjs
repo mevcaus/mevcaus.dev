@@ -926,6 +926,40 @@ try {
     await page.close();
   });
 
+  // The hero's proof ends on two links, and "PostgreSQL, and in Go." is held
+  // together (Hero.css), so its last line is never "and in Go." alone. These
+  // widths are where it was before the run was held, iPads in portrait among
+  // them. The last line's text reaches at least 35% across the paragraph.
+  await test("the hero's proof never ends on a short line", async () => {
+    const page = await context.newPage();
+    await page.goto(`${origin}/`);
+    for (const width of [350, 360, 450, 460, 560, 580, 810, 820, 834, 850, 870, 890]) {
+      await page.setViewportSize({ width, height: 900 });
+      const fill = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const proof = document.querySelector('.hero-proof');
+        if (!proof) return null;
+        const box = proof.getBoundingClientRect();
+        const lineHeight = parseFloat(getComputedStyle(proof).lineHeight);
+        const text = document.createRange();
+        text.selectNodeContents(proof);
+        // Links are taller boxes than the text around them, so a rect is on
+        // the last line when its middle is.
+        const last = [...text.getClientRects()].filter(
+          (rect) => rect.width && rect.top + rect.height / 2 > box.bottom - lineHeight,
+        );
+        return (Math.max(...last.map((rect) => rect.right)) - box.left) / box.width;
+      });
+      expect(fill !== null, 'no hero proof');
+      if (fill === null) continue;
+      expect(
+        fill >= 0.35,
+        `${width}px: the proof's last line reaches ${Math.round(fill * 100)}% across`,
+      );
+    }
+    await page.close();
+  });
+
   // A recruiter should see the role I want and my email without scrolling.
   // Each size is a window as the browser leaves it, under its toolbars, or
   // a phone's whole screen on its side. Where the button can't fit, the

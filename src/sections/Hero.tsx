@@ -28,6 +28,10 @@ function Hero() {
             {HERO.proof.map((piece, i) =>
               typeof piece === 'string' ? (
                 <InlineText key={i} text={piece} />
+              ) : 'held' in piece ? (
+                <span key={i} className="hero-held">
+                  <InlineText text={piece.held} />
+                </span>
               ) : 'post' in piece ? (
                 <PostLink key={i} {...piece} />
               ) : (
