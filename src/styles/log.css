@@ -66,6 +66,29 @@
   text-decoration-color: currentColor;
 }
 
+/* On touch screens a post's whole row opens it, since people tap the
+   description or the date as often as the title. The cost: a long press
+   on the description opens the link's menu instead of selecting text. A
+   mouse still gets only the title, so the description can be selected.
+   Anything else clickable in a row sits above it. ::after is the printed
+   address (below). */
+@media (pointer: coarse) {
+  .post-row {
+    position: relative;
+  }
+
+  .post-row .log-title-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .post-row :is(a, button):not(.log-title-link) {
+    position: relative;
+    z-index: 1;
+  }
+}
+
 /* On paper a post title is only words, so the post's address prints under
    it, in the mono of the stack lines. */
 @media print {

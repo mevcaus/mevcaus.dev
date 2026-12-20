@@ -1827,6 +1827,43 @@ try {
     await page.close();
   });
 
+  // On touch screens a post's whole row opens it (log.css), so a tap on
+  // its date or description lands on its title link. With a mouse only the
+  // title does, so the description can still be selected. The title stays
+  // the row's only link.
+  await test('on touch screens a tap anywhere on a post row opens the post', async () => {
+    for (const hasTouch of [true, false]) {
+      const phone = await browser.newContext({ hasTouch, isMobile: hasTouch, viewport: { width: 412, height: 780 } });
+      const page = await phone.newPage();
+      for (const path of ['/', '/writing']) {
+        await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
+        const rows = await page.evaluate(() =>
+          [...document.querySelectorAll('.post-row')].map((row) => {
+            const link = row.querySelector('.log-title-link');
+            const parts = [...row.querySelectorAll('.log-meta, .log-dek')];
+            return {
+              title: link?.textContent ?? '',
+              focusable: row.querySelectorAll('a[href], button, input, select, textarea, [tabindex]').length,
+              opens: parts.map((part) => {
+                part.scrollIntoView({ block: 'center' });
+                const box = part.getBoundingClientRect();
+                return document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest('a') === link;
+              }),
+            };
+          }),
+        );
+        expect(rows.length > 0, `${path} has no post rows`);
+        for (const row of rows) {
+          // Anything else clickable needs its own place above the row's link.
+          expect(row.focusable === 1, `${path}: "${row.title}" has ${row.focusable} focusable elements, not 1`);
+          const wrong = row.opens.some((opens) => opens !== hasTouch);
+          expect(!wrong, `${path}, ${hasTouch ? 'touch' : 'mouse'}: "${row.title}" opens from its date or description: ${row.opens}`);
+        }
+      }
+      await phone.close();
+    }
+  });
+
   // The hero's "Go" link is one short word in a sentence, so Hero.css
   // grows its tap area sideways to 44px. A tap 21px left or right of its
   // middle must land on it, and one 13px above or below (a line's height
