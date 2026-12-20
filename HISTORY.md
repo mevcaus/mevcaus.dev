@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 517 · Dec 20, 7:03 AM · `4281936`
+
+On iPads in portrait and some phones the hero's proof no longer ends on "and in Go." alone; "PostgreSQL, and in Go." stays together.
+
+[Open this version live](https://9818ed62.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0703-4281936/desktop.jpg" width="480" alt="Cycle 517 desktop, full page"> <img src="history/2026-12-20-0703-4281936/mobile.jpg" width="195" alt="Cycle 517 mobile, top of page">
+
+
 ## Cycle 516 · Dec 20, 6:47 AM · `42dd7a0`
 
 Each project's left column now opens with its proof (700+ tests, the race test, tickets indexed, running since) in ink, with the repo or source under it.
