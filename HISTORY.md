@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 509 · Dec 20, 3:48 AM · `d08fd2d`
+
+On desktop the home page's Work, Projects, and Contact paragraphs and bullets, and /writing's descriptions and closing ask, stop at a post's line length (about 72 characters, was up to 94).
+
+[Open this version live](https://a75ef1ac.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0348-d08fd2d/desktop.jpg" width="480" alt="Cycle 509 desktop, full page"> <img src="history/2026-12-20-0348-d08fd2d/mobile.jpg" width="195" alt="Cycle 509 mobile, top of page">
+
+
 ## Cycle 508 · Dec 20, 3:14 AM · `f78c3c2`
 
 Contact's form row is labeled "No mail app?" instead of "Or from this page", which no longer followed the Email row.
