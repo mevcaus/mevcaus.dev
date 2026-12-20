@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 511 · Dec 20, 5:01 AM · `d81ce3b`
+
+At 200% text on 280 to 430px phones no page scrolls sideways: the hero's email button breaks after the @, a repo path after its slash, and a post's email and Copy stack.
+
+[Open this version live](https://f3c0c9ad.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0501-d81ce3b/desktop.jpg" width="480" alt="Cycle 511 desktop, full page"> <img src="history/2026-12-20-0501-d81ce3b/mobile.jpg" width="195" alt="Cycle 511 mobile, top of page">
+
+
 ## Cycle 510 · Dec 20, 4:46 AM · `6c3c0ab`
 
 Work's Boise State and degree lines break between their facts on desktop, and numbers, dates, and names like GitHub Actions stay on one line.
