@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 497 · Dec 19, 11:56 PM · `cd6f152`
+
+Each post's note gives the email address its own line, a little apart from the ask, so the word Email no longer sits alone in the tablet column.
+
+[Open this version live](https://3a31e310.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-19-2356-cd6f152/desktop.jpg" width="480" alt="Cycle 497 desktop, full page"> <img src="history/2026-12-19-2356-cd6f152/mobile.jpg" width="195" alt="Cycle 497 mobile, top of page">
+
+
 ## Cycle 496 · Dec 19, 11:46 PM · `26e191f`
 
 JavaDropbox's first bullet tells the switch from the filesystem to PostgreSQL, so What I gave up reads as its cost; Work's join note ends on a full sentence; encore's variant bullet points to the sample alert instead of repeating it.
