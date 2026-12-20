@@ -4,8 +4,13 @@
   text-wrap: balance;
 }
 
-/* The email sits on the note's last line, so its tap area grows down into
-   the gap below instead of over the line above. */
+/* The address sits a little apart from the ask, on the note's last line,
+   so its tap area grows down into the gap below instead of over the line
+   above. */
+.open-note .meta-link {
+  margin-top: var(--space-4);
+}
+
 .open-note .meta-link::after {
   inset: 0 0 calc(1lh - 44px);
 }
