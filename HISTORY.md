@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 514 · Dec 20, 6:07 AM · `bfb5d35`
+
+With large text on small phones, the Stack's Testing line keeps its parentheses next to the 700+ tests link instead of floating beside a wrapped box.
+
+[Open this version live](https://3b4eef32.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-0607-bfb5d35/desktop.jpg" width="480" alt="Cycle 514 desktop, full page"> <img src="history/2026-12-20-0607-bfb5d35/mobile.jpg" width="195" alt="Cycle 514 mobile, top of page">
+
+
 ## Cycle 513 · Dec 20, 5:47 AM · `7a65bab`
 
 On phones the Stack list has a visible heading, so it no longer reads as part of the degree, and Highest Honors stays on one line.
