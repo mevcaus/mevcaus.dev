@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 534 · Dec 21, 6:49 AM · `4bd18dd`
+
+Contact now offers three open questions, adding how Mev is making encore self-serve, so a Go reader has one too.
+
+[Open this version live](https://9767f081.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0649-4bd18dd/desktop.jpg" width="480" alt="Cycle 534 desktop, full page"> <img src="history/2026-12-21-0649-4bd18dd/mobile.jpg" width="195" alt="Cycle 534 mobile, top of page">
+
+
 ## Cycle 533 · Dec 21, 6:15 AM · `65c3a73`
 
 Test only: the smoke check that /writing and each post say the role once now reads the role from contact.ts, so it follows the copy; the pages are the same as Cycle 532.
