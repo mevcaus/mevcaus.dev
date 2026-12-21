@@ -32,10 +32,17 @@ function Contact() {
           <InlineText text={LOOKING_FOR} /> Write if you're hiring for one or
           know a team&nbsp;that&nbsp;is.
         </p>
-        {/* The JavaDropbox post ends on the same question (postIndex.ts). */}
+        {/* Open questions the page leaves, one per language: Java, Go,
+            then Python. InlineText keeps "self-serve" whole on phones. The
+            JavaDropbox post ends on the first question (postIndex.ts). */}
         <p className="log-text">
-          {`You can also ask me why I moved ${nameInProse('javadropbox')}'s source of truth, ` +
-            `or how I'd get newer tickets into the ${nameInProse('support-assistant')}.`}
+          <InlineText
+            text={
+              `You can also ask me why I moved ${nameInProse('javadropbox')}'s source of truth, ` +
+              `how I'm making ${nameInProse('encore')} self-serve, ` +
+              `or how I'd get newer tickets into the ${nameInProse('support-assistant')}.`
+            }
+          />
         </p>
       </div>
 
