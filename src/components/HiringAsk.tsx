@@ -7,20 +7,24 @@ import './HiringAsk.css';
 // The ask that ends every post and the /writing list, since someone who
 // read this far is the reader most likely to write, and the 404, so a stale
 // link still says what role I want. It asks for referrals too: an engineer
-// who read a post usually isn't the one hiring. A post's open question
-// (`question`) follows it, and anything passed in (a post's way back) goes
-// under that. Copy follows the
-// address, as in the hero and Contact, since a mailto link does nothing for
-// someone who reads mail in a browser. A label, where the ask closes a
-// list of log rows (/writing, the 404), fills the left column the rows'
-// dates use.
+// who read a post usually isn't the one hiring. A post's aside already
+// says the role (OpenToNote), so there the ask names only "new grads" and
+// a short post doesn't repeat one sentence a screen apart. A post's open
+// question (`question`) follows it, and anything passed in (a post's way
+// back) goes under that. Copy follows the address, as in the hero and
+// Contact, since a mailto link does nothing for someone who reads mail in
+// a browser. A label, where the ask closes a list of log rows (/writing,
+// the 404), fills the left column the rows' dates use.
 function HiringAsk({
   label,
   question,
+  roleAbove,
   children,
 }: {
   label?: string;
   question?: string;
+  /** The page's top already says the role at every width (a post's aside). */
+  roleAbove?: boolean;
   children?: ReactNode;
 }) {
   const emailLink = useRef<HTMLAnchorElement>(null);
@@ -30,7 +34,13 @@ function HiringAsk({
       {label && <p className="log-meta hiring-ask-label">{label}</p>}
       <p className="hiring-ask-text">
         {/* No-break spaces keep "team that is" together on narrow screens. */}
-        <InlineText text={LOOKING_FOR} /> If you're hiring for one or know a
+        {roleAbove ? (
+          "If you're hiring new grads or know a"
+        ) : (
+          <>
+            <InlineText text={LOOKING_FOR} /> If you're hiring for one or know a
+          </>
+        )}{' '}
         team&nbsp;that&nbsp;is, email me at{' '}
         <a className="link" href={MAILTO} ref={emailLink}>
           {EMAIL}

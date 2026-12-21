@@ -889,6 +889,29 @@ try {
     await page.close();
   });
 
+  // A post's aside says what role I want near the top (OpenToNote), so its
+  // closing ask leaves the role out (HiringAsk's roleAbove): every post
+  // listed on /writing says it once, on both sides of the 640px byline.
+  await test('every post says the role once at every width', async () => {
+    const page = await context.newPage();
+    await page.goto(`${origin}/writing`);
+    const posts = await page.$$eval('.post-row .log-title-link', (links) =>
+      links.map((link) => new URL(/** @type {HTMLAnchorElement} */ (link).href).pathname),
+    );
+    expect(posts.length > 1, `/writing lists ${posts.length} posts`);
+    for (const path of posts) {
+      for (const width of [320, 640, 641, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`${origin}${path}`);
+        const times = await page.evaluate(
+          () => document.body.innerText.replace(/\u00a0/g, ' ').split('starting early 2027').length - 1,
+        );
+        expect(times === 1, `${path} at ${width}px says the role ${times} times`);
+      }
+    }
+    await page.close();
+  });
+
   // On /writing the hairline above the closing ask runs as wide as the
   // rules between the posts, on both sides of the 720px log breakpoint.
   await test("the /writing ask's hairline matches the rows'", async () => {

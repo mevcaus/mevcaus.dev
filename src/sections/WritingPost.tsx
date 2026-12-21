@@ -62,7 +62,7 @@ function WritingPost({ slug }: { slug: string }) {
         <PostBlocks blocks={post.body} date={post.date} updated={post.updated} />
       </div>
 
-      <HiringAsk question={post.question}>
+      <HiringAsk question={post.question} roleAbove>
         {/* This post's code, then the next post with the line /writing
             shows for it (so a reader knows what it's about before leaving
             this one), then the way into the rest of the site. */}
