@@ -741,6 +741,52 @@ try {
     await page.close();
   });
 
+  // A Work story and its section in the write-up share facts but not
+  // sentences, so a reader who clicks through gets something new. Four
+  // reviews (Cycles 484 to 516) caught the two nearly word for word.
+  await test("Work's stories don't copy their write-up sections", async () => {
+    const RUN = 8;
+    /** @param {string} text */
+    const words = (text) =>
+      text
+        .toLowerCase()
+        .replace(/[^a-z0-9' ]+/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean);
+    /** @param {string[]} list */
+    const runs = (list) => new Set(list.slice(0, list.length - RUN + 1).map((_, i) => list.slice(i, i + RUN).join(' ')));
+    const page = await context.newPage();
+    await page.goto(`${origin}/`);
+    const stories = await page.locator('#work article').evaluateAll((articles) =>
+      articles.flatMap((article) => {
+        const post = article.querySelector('.log-link a[href^="/writing/"]')?.getAttribute('href');
+        if (!post) return [];
+        return [...article.querySelectorAll('.log-note')].map((note) => ({
+          post,
+          label: note.querySelector('h4')?.textContent ?? '',
+          text: [...note.querySelectorAll('p')].map((p) => p.textContent ?? '').join(' '),
+        }));
+      }),
+    );
+    expect(stories.length > 0, 'no Work story links to a write-up');
+    for (const { post, label, text } of stories) {
+      await page.goto(`${origin}${post}`);
+      const section = await page.evaluate((heading) => {
+        const h2 = [...document.querySelectorAll('main h2')].find((h) => h.textContent === heading);
+        const parts = [];
+        for (let el = h2?.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) {
+          if (el.tagName === 'P') parts.push(el.textContent ?? '');
+        }
+        return parts.join(' ');
+      }, label);
+      expect(section.length > 0, `${post} has no prose under "${label}"`);
+      const inPost = runs(words(section));
+      const copied = [...runs(words(text))].find((run) => inPost.has(run));
+      expect(!copied, `Work's "${label}" and ${post} share the ${RUN} words "${copied}"`);
+    }
+    await page.close();
+  });
+
   // The load board fork is drawn only in the Truckstop post, right under
   // its heading, so a skimmer sees the decision before the story (the Work
   // entry tells that story in words alone). check-diagrams.mjs checks its

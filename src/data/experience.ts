@@ -29,8 +29,10 @@ export const JOBS: Job[] = [
       `I shipped a new phone field on customer accounts to production. It took about ${keep('6 weeks')}, start to finish. I've also fixed bugs in the Angular frontend.`,
       {
         // Same heading as its section in the post (scripts/smoke.mjs checks).
+        // Only the facts here; the post's section tells the reasoning in
+        // its own words (scripts/smoke.mjs checks they don't copy).
         label: "The join we didn't ship",
-        text: `On the load board, Truckstop's public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join added about ${keep('200 ms')} to a page that takes about ${keep('1,200 ms')} to load. Fewer than 20 active loads had the problem, so the team decided to keep showing them. That's not ideal for the people using the board, but hiding them wasn't worth slowing the page for everyone.`,
+        text: `On the load board, Truckstop's public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join added about ${keep('200 ms')} to a page that loads in about ${keep('1,200 ms')}. Fewer than 20 active loads had the problem, so the team kept showing them.`,
       },
     ],
     link: writeUpLink('shipping-a-feature-end-to-end'),

@@ -92,10 +92,17 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
       type: 'diagram',
       spec: LOAD_BOARD_DIAGRAM,
     },
+    // Work's note gives these facts in short; this tells them as the trade
+    // they were, in different words (scripts/smoke.mjs checks).
     {
       type: 'paragraph',
       content:
-        "On the load board, Truckstop's public product, the team wanted to hide loads that showed no contact method. I wrote the SQL. Testing showed the extra join added about 200\u00a0ms to a page that takes about 1,200\u00a0ms to load. Fewer than 20 active loads had the problem, so the team kept showing them. That's not ideal for the people using the board, but slowing the page for everyone to hide them wasn't worth it.",
+        "Some loads on the load board, Truckstop's public product, show no contact method, and the team wanted them hidden. I wrote the SQL to do it. Testing put the extra join at about 200\u00a0ms, on a page that already takes about 1,200\u00a0ms to load.",
+    },
+    {
+      type: 'paragraph',
+      content:
+        "Hiding them meant a slower page for every visitor, for the sake of fewer than 20 active loads. So the team kept showing them. That's not ideal for the people using the board, but the trade wasn't worth it.",
     },
   ],
   'two-sources-of-truth-zero-reconciliation': [
