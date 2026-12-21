@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 535 · Dec 21, 6:57 AM · `b574533`
+
+No visible change: the project and post data files hold their no-break phrases with keep() instead of raw escapes, and every page renders the same.
+
+[Open this version live](https://52da95a1.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0657-b574533/desktop.jpg" width="480" alt="Cycle 535 desktop, full page"> <img src="history/2026-12-21-0657-b574533/mobile.jpg" width="195" alt="Cycle 535 mobile, top of page">
+
+
 ## Cycle 534 · Dec 21, 6:49 AM · `4bd18dd`
 
 Contact now offers three open questions, adding how Mev is making encore self-serve, so a Go reader has one too.
