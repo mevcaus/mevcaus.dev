@@ -44,7 +44,7 @@ export const JOBS: Job[] = [
     start: '2025-02',
     end: '2026-12',
     paragraphs: [
-      `I built our RAG ${nameInProse('support-assistant')} on my own in about a month. ${keep('About 20 coworkers')} use it.`,
+      `I built our RAG ${nameInProse('support-assistant')} on my own in about a month. ${hold('About 20 coworkers')} use it.`,
     ],
     link: {
       href: '#support-assistant',

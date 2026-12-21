@@ -1020,6 +1020,56 @@ try {
     expectFullLastLine('#work .log-note p', [340, 390, 393, 540, 600, 1024, 1440], 'load board note'),
   );
 
+  // A phrase held on one line (keep or hold, utils/keep.ts) can be wider
+  // than a phone's line at large text. Then it must wrap at a space, never
+  // between two letters of a word ("cowo / rkers"), and a held run must
+  // never stick out past its paragraph. The widths include the first one
+  // above the 14em release (InlineText.css), the tightest fit.
+  await test("Work's paragraphs never break inside a word or stick out at 24 to 32px text", async () => {
+    const page = await context.newPage();
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Page.enable');
+    await page.goto(`${origin}/`);
+    for (const fontSize of [24, 28, 32]) {
+      await cdp.send('Page.setFontSizes', { fontSizes: { standard: fontSize, fixed: fontSize } });
+      const widths = [...Array.from({ length: 26 }, (_, i) => 280 + i * 6), Math.ceil(14 * fontSize) + 1];
+      for (const width of widths) {
+        await page.setViewportSize({ width, height: 900 });
+        const split = await page.evaluate(async () => {
+          await document.fonts.ready;
+          for (const paragraph of document.querySelectorAll('#work .log-text, #work .log-note p')) {
+            const edge = paragraph.getBoundingClientRect().right;
+            for (const held of paragraph.querySelectorAll('.held')) {
+              if (held.getBoundingClientRect().right > edge + 1) return `"${held.textContent}" (sticks out)`;
+            }
+            const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+              const text = /** @type {Text} */ (node).data;
+              let previousTop = null;
+              for (let i = 0; i < text.length; i++) {
+                if (!/[\p{L}\p{N}]/u.test(text[i])) {
+                  previousTop = null;
+                  continue;
+                }
+                const range = document.createRange();
+                range.setStart(node, i);
+                range.setEnd(node, i + 1);
+                const top = range.getClientRects()[0]?.top ?? null;
+                if (previousTop !== null && top !== null && top - previousTop > 4) {
+                  return `"${text.slice(Math.max(0, i - 12), i)} / ${text.slice(i, i + 12)}"`;
+                }
+                previousTop = top;
+              }
+            }
+          }
+          return null;
+        });
+        expect(split === null, `${width}px with ${fontSize}px text: Work breaks inside a word at ${split}`);
+      }
+    }
+    await page.close();
+  });
+
   // A recruiter should see the role I want and my email without scrolling.
   // Each size is a window as the browser leaves it, under its toolbars, or
   // a phone's whole screen on its side. Where the button can't fit, the
