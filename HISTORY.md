@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 530 · Dec 21, 5:02 AM · `2dd7377`
+
+The Stack's Testing line now lists only the tools; the 700+ test count shows once, beside JavaDropbox a screen below, instead of twice.
+
+[Open this version live](https://36799692.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0502-2dd7377/desktop.jpg" width="480" alt="Cycle 530 desktop, full page"> <img src="history/2026-12-21-0502-2dd7377/mobile.jpg" width="195" alt="Cycle 530 mobile, top of page">
+
+
 ## Cycle 529 · Dec 21, 4:47 AM · `45cd862`
 
 Each post now ends with a shorter ask (If you're hiring new grads or know a team that is, email me), since the note at its top already says the role, so the same sentence no longer shows twice.
