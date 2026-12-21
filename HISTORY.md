@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 521 · Dec 21, 12:55 AM · `6fdd452`
+
+At the end of each post, the Read next link now carries the next post's description, so the Truckstop post points engineers at the JavaDropbox post with a reason to click.
+
+[Open this version live](https://56de1e1c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0055-6fdd452/desktop.jpg" width="480" alt="Cycle 521 desktop, full page"> <img src="history/2026-12-21-0055-6fdd452/mobile.jpg" width="195" alt="Cycle 521 mobile, top of page">
+
+
 ## Cycle 520 · Dec 21, 12:14 AM · `087faf7`
 
 At very large text on a phone, Work's Boise State line wraps between words instead of splitting "coworkers"; nothing changes at normal sizes.
