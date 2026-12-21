@@ -22,7 +22,7 @@
 }
 
 /* /writing's intro, 12px under its h1 (a post's dek sits as far under
-   its title), and on phones the ask under it. At 640px and below, where
+   its title), and the note under it (OpenToNote). At 640px and below, where
    the header's mark hides my name (SiteHeader.css), the intro says it. */
 .page-byline {
   margin-bottom: var(--space-32);
@@ -47,13 +47,19 @@
   color: var(--text-2);
 }
 
+/* The note under it keeps the intro's measure, so on wide screens it
+   balances into two lines instead of one longer than the intro. */
+.page-byline .open-note {
+  max-width: calc(34 * var(--fs-body));
+}
+
 @media (width > 40em) {
   .page-byline {
     margin-bottom: var(--space-48);
   }
 }
 
-/* On phones the ask follows it, so it steps down to body size, and both
+/* On phones the note follows it, so it steps down to body size, and both
    posts' titles still make the first screen. */
 @media (width <= 40em) {
   .page-byline .page-intro {

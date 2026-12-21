@@ -889,17 +889,18 @@ try {
     await page.close();
   });
 
-  // A post's aside says what role I want near the top (OpenToNote), so its
-  // closing ask leaves the role out (HiringAsk's roleAbove): every post
-  // listed on /writing says it once, on both sides of the 640px byline.
-  await test('every post says the role once at every width', async () => {
+  // A post's aside and /writing's byline say what role I want near the top
+  // (OpenToNote), so their closing ask leaves the role out (HiringAsk's
+  // roleAbove): /writing and every post it lists say it once, on both sides
+  // of the 640px byline.
+  await test('/writing and every post say the role once at every width', async () => {
     const page = await context.newPage();
     await page.goto(`${origin}/writing`);
     const posts = await page.$$eval('.post-row .log-title-link', (links) =>
       links.map((link) => new URL(/** @type {HTMLAnchorElement} */ (link).href).pathname),
     );
     expect(posts.length > 1, `/writing lists ${posts.length} posts`);
-    for (const path of posts) {
+    for (const path of ['/writing', ...posts]) {
       for (const width of [320, 640, 641, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(`${origin}${path}`);

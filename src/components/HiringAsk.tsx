@@ -7,11 +7,11 @@ import './HiringAsk.css';
 // The ask that ends every post and the /writing list, since someone who
 // read this far is the reader most likely to write, and the 404, so a stale
 // link still says what role I want. It asks for referrals too: an engineer
-// who read a post usually isn't the one hiring. A post's aside already
-// says the role (OpenToNote), so there the ask names only "new grads" and
-// a short post doesn't repeat one sentence a screen apart. A post's open
-// question (`question`) follows it, and anything passed in (a post's way
-// back) goes under that. Copy follows the address, as in the hero and
+// who read a post usually isn't the one hiring. A post's aside and
+// /writing's byline already say the role (OpenToNote), so there the ask
+// names only "new grads" and the page doesn't repeat one sentence a screen
+// apart. A post's open question (`question`) follows it, and anything
+// passed in (a post's way back) goes under that. Copy follows the address, as in the hero and
 // Contact, since a mailto link does nothing for someone who reads mail in
 // a browser. A label, where the ask closes a list of log rows (/writing,
 // the 404), fills the left column the rows' dates use.
@@ -23,7 +23,7 @@ function HiringAsk({
 }: {
   label?: string;
   question?: string;
-  /** The page's top already says the role at every width (a post's aside). */
+  /** The page's top already says the role at every width (OpenToNote). */
   roleAbove?: boolean;
   children?: ReactNode;
 }) {
