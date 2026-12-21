@@ -1,13 +1,16 @@
 /* The page rail: above phone widths one thin line runs down the left of
-   the home page, with an open stop beside each section heading, so the
-   page reads like a log you move down. It starts at the first heading
-   (Work) and ends at the last, whose stop is filled. Only sections that
-   follow the hero draw it, so other pages keep a plain left edge. Static,
+   the home page, with an open stop beside the name and each section
+   heading, so the page reads like a log you move down. It starts at the
+   name, so the first screen shows it, and ends at the last heading
+   (Contact), whose stop is filled. Only the hero and the sections after
+   it draw it, so other pages keep a plain left edge. Static,
    no scroll effects. From 1120px it runs outside the text column; on
    tablets it runs through the stops hanging in the gutter (below). Phones
    keep only the stops, inline before each heading, and paper keeps the
    stops without the line. */
 
+/* The hero's --rail-stop-y is Work's, where the hero's piece ends. */
+.hero,
 .section {
   --rail-offset: 40px; /* from the text edge to the rail */
   --rail-line: 1px;
@@ -42,6 +45,52 @@
     left: calc(var(--gutter) - var(--rail-offset));
     width: var(--rail-line);
     background: var(--rail-color);
+  }
+
+  /* The hero's piece runs from the name's stop down to Work's. The hero
+     has no bottom padding, so Work starts where it ends (Hero.css). Its
+     inner box holds the text edge, so the line sits --rail-offset left
+     of it, as in a section. flow-root keeps the link row's negative
+     bottom margin inside the box, so the box ends where Work begins (the
+     page lays out the same either way). */
+  .hero-inner {
+    position: relative;
+    display: flow-root;
+    /* The name's center, from its size and line height (Hero.css). The
+       line and the stop both use it, so a reader's own line spacing
+       can't pull them apart. */
+    --name-y: calc(var(--fs-name) * var(--name-lh) / 2);
+  }
+
+  .hero-inner::after {
+    content: '';
+    position: absolute;
+    top: var(--name-y);
+    bottom: calc(-1 * var(--rail-stop-y));
+    left: calc(-1 * var(--rail-offset));
+    width: var(--rail-line);
+    background: var(--rail-color);
+  }
+
+  /* The first stop, beside the name. Its own position, not the sections'
+     flex row, so the name keeps its place on the text edge at every
+     width. Filled with the page, so it paints over the line. */
+  .hero-name {
+    position: relative;
+  }
+
+  .hero-name::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: var(--name-y);
+    left: calc(var(--rail-line) / 2 - var(--rail-offset) - var(--stop) / 2);
+    width: var(--stop);
+    height: var(--stop);
+    margin-top: calc(var(--stop) / -2);
+    border: var(--stroke) solid var(--rail-color);
+    border-radius: 50%;
+    background: var(--bg);
   }
 
   /* The last stop ends the line, so its section draws none. "No section
@@ -120,6 +169,7 @@
    (tokens.css, at 640px and below) is too narrow, so the two breakpoints
    move together. */
 @media (40em < width < 1120px) {
+  .hero,
   .section {
     /* Through the stop's center: 8px gap, half the stop, half the line. */
     --rail-offset: calc(var(--space-8) + var(--stop) / 2 + var(--rail-line) / 2);
@@ -142,6 +192,7 @@
    the user's system text color instead, and the last stop's fill too.
    (The open stops are borders, which the browser already keeps.) */
 @media screen and (width > 40em) and (forced-colors: active) {
+  .hero-inner::after,
   .hero ~ .section::after {
     forced-color-adjust: none;
     background: CanvasText;

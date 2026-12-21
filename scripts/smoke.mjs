@@ -1865,6 +1865,18 @@ try {
     const page = await context.newPage();
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(origin, { waitUntil: 'networkidle' });
+    const hero = await page.evaluate(() => {
+      const inner = document.querySelector('.hero-inner');
+      const name = document.querySelector('.hero-name');
+      if (!inner || !name) return { found: false };
+      return {
+        found: true,
+        line: getComputedStyle(inner, '::after').content !== 'none',
+        stop: getComputedStyle(name, '::before').content !== 'none',
+      };
+    });
+    expect(hero.found, 'no .hero-inner or .hero-name on the home page');
+    expect(Boolean(hero.line && hero.stop), `home rail's first piece: ${JSON.stringify(hero)}`);
     const home = await railParts(page);
     expect(home.length > 1, 'fewer than two sections on the home page');
     // The last stop ends the line, so its section draws no piece.
@@ -1878,19 +1890,21 @@ try {
 
   // Above phones the line runs through each stop's center: outside the
   // text from 1120px, through the stops hanging in the gutter on tablets
-  // (rail.css). It starts on the first stop, ends on the last, and every
-  // stop stays inside the window. Pseudo-elements have no box to measure,
-  // so each is placed from its computed style.
+  // (rail.css). It starts on the first stop (the name's), ends on the
+  // last, and every stop stays inside the window. Pseudo-elements have no
+  // box to measure, so each is placed from its computed style. The hero
+  // draws its piece from its inner box, which holds the text edge as a
+  // section does.
   await test('the page rail meets each stop at its center from 641px up', async () => {
     const page = await context.newPage();
     await page.goto(origin, { waitUntil: 'networkidle' });
     for (const width of [641, 768, 1024, 1119, 1120, 1180, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      const rail = await page.locator('main .hero ~ .section').evaluateAll((sections) =>
-        sections.map((section) => {
+      const rail = await page.locator('main .hero-inner, main .hero ~ .section').evaluateAll((parts) =>
+        parts.map((section) => {
           const box = section.getBoundingClientRect();
           const line = getComputedStyle(section, '::after');
-          const heading = /** @type {HTMLElement} */ (section.querySelector('.section-title'));
+          const heading = /** @type {HTMLElement} */ (section.querySelector('.hero-name, .section-title'));
           const head = heading.getBoundingClientRect();
           const stop = getComputedStyle(heading, '::before');
           const size = parseFloat(stop.width);
@@ -1914,7 +1928,8 @@ try {
           };
         })
       );
-      expect(rail.length > 1, `${width}px: no rail sections`);
+      expect(rail.length > 2, `${width}px: no rail sections`);
+      expect(rail[0].hasLine, `${width}px: the hero draws no piece from the name`);
       const last = rail.length - 1;
       expect(!rail[last].hasLine, `${width}px: the last section draws a piece past its stop`);
       for (const [i, part] of rail.entries()) {

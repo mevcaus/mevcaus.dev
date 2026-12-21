@@ -1,4 +1,7 @@
 .hero {
+  /* The name's line height, here so the rail (rail.css) can find the
+     name's center from the hero's box. */
+  --name-lh: 1.05;
   /* No bottom padding: Work's top padding is the gap. */
   padding: var(--space-48) var(--gutter) 0;
 }
@@ -11,7 +14,7 @@
 .hero-name {
   font-size: var(--fs-name);
   font-weight: 600;
-  line-height: 1.05;
+  line-height: var(--name-lh);
   letter-spacing: -0.02em;
   margin-bottom: var(--space-24);
 }
