@@ -30,7 +30,10 @@ export const HERO: {
   lead: string;
   proof: (string | ProjectMention | PostMention | HeldText)[];
 } = {
-  lead: "I'm a software engineering intern at Truckstop, which makes software for freight carriers and brokers. I\u00a0graduated from Boise\u00a0State in December\u00a02026 with a\u00a0BS in computer science.",
+  // "new grad" comes before "intern", so a recruiter skimming a phone doesn't
+  // file me as still in school, and Truckstop is on the first two lines. Each
+  // held pair is short enough to fit a 320px phone at 200% text.
+  lead: "I'm a new grad and a software engineering intern at Truckstop, which makes software for freight carriers and brokers. I\u00a0have a\u00a0BS in computer\u00a0science from Boise\u00a0State, December\u00a02026.",
   proof: [
     "At Truckstop I've ",
     { label: 'shipped a feature to production end\u00a0to\u00a0end', post: 'shipping-a-feature-end-to-end' },
