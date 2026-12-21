@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 531 · Dec 21, 5:47 AM · `ed3290d`
+
+/writing shows the role note under its intro at every width, like a post's aside, and its closing ask now leaves the role out, so the page says it once.
+
+[Open this version live](https://9e6b1b1f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0547-ed3290d/desktop.jpg" width="480" alt="Cycle 531 desktop, full page"> <img src="history/2026-12-21-0547-ed3290d/mobile.jpg" width="195" alt="Cycle 531 mobile, top of page">
+
+
 ## Cycle 530 · Dec 21, 5:02 AM · `2dd7377`
 
 The Stack's Testing line now lists only the tools; the 700+ test count shows once, beside JavaDropbox a screen below, instead of twice.
