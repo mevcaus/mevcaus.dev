@@ -112,6 +112,12 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 66. **When Truckstop ends (optional).** A critic after Cycle 515, playing a recruiter deciding whether to forward you, read "Nov. 2026 to Present" beside a role "starting early 2027" and said their first question would be whether you're free then or staying on at Truckstop. If the internship has an end date you're OK sharing, the loop can put it in the date ("Nov. 2026 to Feb. 2027", say) or the hero. If it's open or you'd rather not say, nothing changes.
    Answer:
 
+67. **The December update in your JavaDropbox post (optional).** A critic after Cycle 520, playing a hiring manager on a phone, read about 1,200 words arguing that the filesystem decides, then found the reversal in five sentences at the bottom that look like any other paragraph. Their idea: show your Update as a short before and after list (the N+1 to one query, orphaned rows to folder delete cleaning up, files on disk to the admin import), plus a one-line note near the top that the design changed in December, pointing to the end. The words would come from your approved Update and the Projects entry, nothing new. OK to do that, or leave the post as it is?
+   Answer:
+
+68. **Why real PostgreSQL in JavaDropbox's tests? (optional)** Since Cycle 532 the tests bullet leads with "Every database test runs on real PostgreSQL 15 through Testcontainers". A reviewer, playing a senior backend engineer, said it only reads as a decision with its reason: what would an in-memory database (like H2) have missed or gotten wrong? For example a query or constraint that behaves differently, or something a test caught. One line in your words and the loop will add "so ..." to the bullet. If there was no specific reason, it stays as it is.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
@@ -209,5 +215,3 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 
 33. **Which stops of the Truckstop route did you write code at? (optional)** A reviewer in Cycle 292 suggested the hero's route line (Salesforce, database, producer, Kafka, consumer, database, GraphQL, Angular) could fill the stops where you wrote code, with a caption like "I wrote code at N of 8", so the site's signature drawing becomes proof of your part. The site already says you shipped it end to end and wrote the SQL. Did you write code at every stop, or which ones? Skip if you'd rather not split it up.
    Answer: (withdrawn in Cycle 297: your Dec 15 note took the route out of the hero, so this no longer applies)
-
-67. **The December update in your JavaDropbox post (optional).** A critic after Cycle 520, playing a hiring manager on a phone, read about 1,200 words arguing that the filesystem decides, then found the reversal in five sentences at the bottom that look like any other paragraph. Their idea: show your Update as a short before and after list (the N+1 to one query, orphaned rows to folder delete cleaning up, files on disk to the admin import), plus a one-line note near the top that the design changed in December, pointing to the end. The words would come from your approved Update and the Projects entry, nothing new. OK to do that, or leave the post as it is?

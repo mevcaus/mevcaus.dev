@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 532 · Dec 21, 6:03 AM · `3b5d8e5`
+
+JavaDropbox's switch to the database is dated December 2026 so it stays clear next year, and its tests bullet leads with real PostgreSQL instead of repeating the Stack's tool list.
+
+[Open this version live](https://f98db31f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0603-3b5d8e5/desktop.jpg" width="480" alt="Cycle 532 desktop, full page"> <img src="history/2026-12-21-0603-3b5d8e5/mobile.jpg" width="195" alt="Cycle 532 mobile, top of page">
+
+
 ## Cycle 531 · Dec 21, 5:47 AM · `ed3290d`
 
 /writing shows the role note under its intro at every width, like a post's aside, and its closing ask now leaves the role out, so the page says it once.
