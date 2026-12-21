@@ -21,33 +21,6 @@
   color: var(--text-2);
 }
 
-/* With large text on a narrow phone the proof link is wider than the
-   line. As the inline-block its tap area makes it, it would wrap as a box,
-   with "(" by its last line and ")" past its right edge. Where the line
-   can't hold the label and its parens (27ch in the dd's mono: the 25
-   characters of "700+ tests in JavaDropbox", projects.ts, and 2), the
-   link flows inline instead, so the parens hug its first and last words.
-   Then it's a link in running text, like the hero's, tapped by its words:
-   a split inline can't place the ::after tap area (its box runs from the
-   first line's start to the last line's end). */
-.stack .meta-link {
-  white-space: normal;
-}
-
-.stack dd {
-  container-type: inline-size;
-}
-
-@container (width < 27ch) {
-  .stack .meta-link {
-    display: inline;
-  }
-
-  .stack .meta-link::after {
-    content: none;
-  }
-}
-
 /* Where the log stacks, the Stack heading shows (Work.tsx), a step above
    the first label like a job's role under its name. */
 @media (max-width: 45em) {

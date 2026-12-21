@@ -88,24 +88,7 @@ function Work() {
           {STACK.map((line) => (
             <div key={line.label} className="stack-line">
               <dt>{line.label}</dt>
-              <dd>
-                {stackList(line.items)}
-                {/* The parens stay on the link's line: its tap area makes it
-                    an inline-block, which a line could otherwise break
-                    beside. */}
-                {line.proof && (
-                  <>
-                    {' '}
-                    <span className="nowrap">
-                      (
-                      <a className="link meta-link" href={line.proof.href}>
-                        {line.proof.label}
-                      </a>
-                      )
-                    </span>
-                  </>
-                )}
-              </dd>
+              <dd>{stackList(line.items)}</dd>
             </div>
           ))}
         </dl>

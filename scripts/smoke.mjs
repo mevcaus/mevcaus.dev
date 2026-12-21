@@ -1346,7 +1346,7 @@ try {
   });
 
   // Links on the home page to an entry (the hero's stacks, Work's link to
-  // the support assistant, the Stack row's tests) must leave its heading
+  // the support assistant) must leave its heading
   // below the window's edge, not under it. A section's first row has no
   // padding above it, so it relies on scroll-margin-top (log.css).
   await test('home page links to an entry leave its heading in view', async () => {
@@ -1448,39 +1448,6 @@ try {
           });
           expect(past === null, `${path} at ${width}px with ${fontSize}px text scrolls sideways: ${past}`);
         }
-      }
-    }
-    await page.close();
-  });
-
-  // Work's Testing line ends "(700+ tests in JavaDropbox)". Where the link
-  // wraps (large text, small phones) it flows inline (Work.css), so "("
-  // sits on its first line and ")" on its last, not both by a wrapped box.
-  await test("the Stack's proof link keeps its parens on its first and last lines", async () => {
-    const page = await context.newPage();
-    const cdp = await context.newCDPSession(page);
-    await page.goto(`${origin}/`);
-    for (const fontSize of [16, 24, 32]) {
-      await cdp.send('Page.setFontSizes', { fontSizes: { standard: fontSize, fixed: fontSize } });
-      await page.evaluate(() => document.fonts.ready);
-      for (let width = 280; width <= 430; width += 10) {
-        await page.setViewportSize({ width, height: 900 });
-        const off = await page.evaluate(() => {
-          const link = document.querySelector('.stack .meta-link');
-          const parens = [...(link?.parentElement?.childNodes ?? [])].filter((node) => node.nodeType === Node.TEXT_NODE);
-          if (!link || parens.length !== 2) return 'no link with a paren on each side';
-          const middle = (/** @type {DOMRect} */ rect) => (rect.top + rect.bottom) / 2;
-          const rectOf = (/** @type {Node} */ node) => {
-            const range = document.createRange();
-            range.selectNodeContents(node);
-            return range.getBoundingClientRect();
-          };
-          const lines = link.getClientRects();
-          const open = middle(rectOf(parens[0])) - middle(lines[0]);
-          const close = middle(rectOf(parens[1])) - middle(lines[lines.length - 1]);
-          return Math.abs(open) > 3 || Math.abs(close) > 3 ? `"(" is ${open}px and ")" ${close}px off its line` : null;
-        });
-        expect(off === null, `at ${width}px with ${fontSize}px text: ${off}`);
       }
     }
     await page.close();
@@ -2024,7 +1991,7 @@ try {
   await test('small links on the home page and /writing have 44px tap areas', async () => {
     const page = await context.newPage();
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const [path, least] of /** @type {const} */ ([['/', 4], ['/writing', 1]])) {
+    for (const [path, least] of /** @type {const} */ ([['/', 3], ['/writing', 1]])) {
       await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
       const links = page.locator('main a.meta-link');
       const count = await links.count();

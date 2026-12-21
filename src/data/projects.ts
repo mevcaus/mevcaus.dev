@@ -69,12 +69,6 @@ export interface Project {
   stack: string[];
 }
 
-/** JavaDropbox's automated test count, also linked from the stack list
-    (experience.ts), so the two can't drift apart. A longer count moves
-    the 27ch in Work.css (the smoke test's parens check fails until it
-    does). */
-export const JAVADROPBOX_TESTS = '700+';
-
 /** Set to true when the demo is live, to put its "Live demo" link first. */
 const JAVADROPBOX_DEMO_UP: boolean = false;
 
@@ -90,7 +84,7 @@ export const PROJECTS: Project[] = [
     id: 'javadropbox',
     name: 'JavaDropbox',
     source: { repo: 'mevcaus/JavaDropbox' },
-    proof: `${JAVADROPBOX_TESTS} tests`,
+    proof: '700+ tests',
     summary:
       'Self-hosted file storage modeled on Dropbox: a Spring Boot REST API, PostgreSQL, and a React frontend, with file versioning, signed share links, and an audit log.',
     keyDecision: {

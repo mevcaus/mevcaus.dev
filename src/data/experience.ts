@@ -1,6 +1,6 @@
 import type { SiteLink } from './link';
 import { writeUpLink } from './postIndex';
-import { JAVADROPBOX_TESTS, nameInProse } from './projects';
+import { nameInProse } from './projects';
 import { hold, keep } from '../utils/keep';
 import type { LabeledParagraph } from './note';
 
@@ -87,8 +87,6 @@ export const EDUCATION: Degree = {
 export interface StackLine {
   label: string;
   items: string[];
-  /** Where the page shows this line's tools in use, linked after them. */
-  proof?: SiteLink;
 }
 
 export const STACK: StackLine[] = [
@@ -106,10 +104,10 @@ export const STACK: StackLine[] = [
     items: ['React', 'Angular'],
   },
   {
-    // The tools behind JavaDropbox's tests (JAVADROPBOX_TESTS, projects.ts).
+    // The tools behind JavaDropbox's tests. Its Projects entry has the
+    // count, so this line doesn't say it a second time a screen above.
     label: 'Testing',
     items: ['JUnit 5', 'MockMvc', 'Testcontainers', 'Vitest', 'Playwright'],
-    proof: { href: '#javadropbox', label: `${JAVADROPBOX_TESTS} tests in JavaDropbox` },
   },
   {
     label: 'Infra and tools',
