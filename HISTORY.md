@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 529 · Dec 21, 4:47 AM · `45cd862`
+
+Each post now ends with a shorter ask (If you're hiring new grads or know a team that is, email me), since the note at its top already says the role, so the same sentence no longer shows twice.
+
+[Open this version live](https://8ca42aa3.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0447-45cd862/desktop.jpg" width="480" alt="Cycle 529 desktop, full page"> <img src="history/2026-12-21-0447-45cd862/mobile.jpg" width="195" alt="Cycle 529 mobile, top of page">
+
+
 ## Cycle 528 · Dec 21, 2:53 AM · `bf5b819`
 
 No visible change: the hero's data file now uses the same keep() and hold() helpers as Work, so its text reads as plain words in the source.
