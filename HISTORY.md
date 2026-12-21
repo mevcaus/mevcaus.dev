@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 524 · Dec 21, 1:43 AM · `4ee2f88`
+
+Each project's key decision now sits under its own heading before the other bullets, and GoProxy's race test joins its concurrency decision.
+
+[Open this version live](https://39353a02.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0143-4ee2f88/desktop.jpg" width="480" alt="Cycle 524 desktop, full page"> <img src="history/2026-12-21-0143-4ee2f88/mobile.jpg" width="195" alt="Cycle 524 mobile, top of page">
+
+
 ## Cycle 523 · Dec 21, 1:19 AM · `af8e57a`
 
 On touch screens a tap on the Read next description at the end of a post opens the next post, as a row on the Writing page does; nothing looks different.
