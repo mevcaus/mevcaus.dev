@@ -6,6 +6,33 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 520 · Dec 21, 12:14 AM · `087faf7`
+
+At very large text on a phone, Work's Boise State line wraps between words instead of splitting "coworkers"; nothing changes at normal sizes.
+
+[Open this version live](https://4d06c354.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0014-087faf7/desktop.jpg" width="480" alt="Cycle 520 desktop, full page"> <img src="history/2026-12-21-0014-087faf7/mobile.jpg" width="195" alt="Cycle 520 mobile, top of page">
+
+
+## Cycle 519 · Dec 21, 12:03 AM · `6d79673`
+
+Work's load board note ends on the whole clause "so we kept showing them." at every width, instead of "showing them." alone.
+
+[Open this version live](https://6f8a4072.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0003-6d79673/desktop.jpg" width="480" alt="Cycle 519 desktop, full page"> <img src="history/2026-12-21-0003-6d79673/mobile.jpg" width="195" alt="Cycle 519 mobile, top of page">
+
+
+## Cycle 518 · Dec 20, 11:45 PM · `866a5be`
+
+Work's load board note is three sentences of facts, and the Truckstop post now tells the same decision as a trade in its own words.
+
+[Open this version live](https://c1f2c87b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-20-2345-866a5be/desktop.jpg" width="480" alt="Cycle 518 desktop, full page"> <img src="history/2026-12-20-2345-866a5be/mobile.jpg" width="195" alt="Cycle 518 mobile, top of page">
+
+
 ## Cycle 517 · Dec 20, 7:03 AM · `4281936`
 
 On iPads in portrait and some phones the hero's proof no longer ends on "and in Go." alone; "PostgreSQL, and in Go." stays together.
