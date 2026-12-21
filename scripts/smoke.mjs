@@ -1894,58 +1894,74 @@ try {
   // last, and every stop stays inside the window. Pseudo-elements have no
   // box to measure, so each is placed from its computed style. The hero
   // draws its piece from its inner box, which holds the text edge as a
-  // section does.
-  await test('the page rail meets each stop at its center from 641px up', async () => {
+  // section does. The phone breakpoint is 40em, so it moves with the
+  // reader's text size (960px at 24px text) while 1120px doesn't: both
+  // sizes are checked, and at the breakpoint itself no line is drawn.
+  await test('the page rail meets each stop at its center above phones, at 16 and 24px text', async () => {
     const page = await context.newPage();
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Page.enable');
     await page.goto(origin, { waitUntil: 'networkidle' });
-    for (const width of [641, 768, 1024, 1119, 1120, 1180, 1440]) {
-      await page.setViewportSize({ width, height: 900 });
-      const rail = await page.locator('main .hero-inner, main .hero ~ .section').evaluateAll((parts) =>
-        parts.map((section) => {
-          const box = section.getBoundingClientRect();
-          const line = getComputedStyle(section, '::after');
-          const heading = /** @type {HTMLElement} */ (section.querySelector('.hero-name, .section-title'));
-          const head = heading.getBoundingClientRect();
-          const stop = getComputedStyle(heading, '::before');
-          const size = parseFloat(stop.width);
-          let stopX;
-          if (stop.position === 'absolute') {
-            stopX = head.left + parseFloat(stop.left) + size / 2;
-          } else {
-            // In the heading's flex row: the stop, the gap, then the text.
-            const range = document.createRange();
-            range.selectNodeContents(heading);
-            stopX = range.getBoundingClientRect().left - parseFloat(getComputedStyle(heading).columnGap) - size / 2;
-          }
-          return {
-            hasLine: line.content !== 'none',
-            lineX: box.left + parseFloat(line.left) + parseFloat(line.width) / 2,
-            lineTop: box.top + parseFloat(line.top),
-            lineBottom: box.top + parseFloat(line.top) + parseFloat(line.height),
-            stopX,
-            stopY: head.top + head.height / 2,
-            size,
-          };
-        })
+    for (const fontSize of [16, 24]) {
+      // Chrome's default sizes are 16 and 13; 24 and 20 is a larger default.
+      await cdp.send('Page.setFontSizes', { fontSizes: { standard: fontSize, fixed: fontSize === 16 ? 13 : 20 } });
+      const phoneMax = 40 * fontSize;
+      await page.setViewportSize({ width: phoneMax, height: 900 });
+      const onPhone = await page.locator('main .hero-inner, main .hero ~ .section').evaluateAll((parts) =>
+        parts.filter((part) => getComputedStyle(part, '::after').content !== 'none').length,
       );
-      expect(rail.length > 2, `${width}px: no rail sections`);
-      expect(rail[0].hasLine, `${width}px: the hero draws no piece from the name`);
-      const last = rail.length - 1;
-      expect(!rail[last].hasLine, `${width}px: the last section draws a piece past its stop`);
-      for (const [i, part] of rail.entries()) {
-        // The last stop has no piece of its own, so it sits on the one before.
-        const lineX = i < last ? part.lineX : rail[i - 1].lineX;
-        expect(Math.abs(lineX - part.stopX) < 1, `${width}px, section ${i}: line at ${lineX}, stop at ${part.stopX}`);
-        expect(part.stopX - part.size / 2 >= 12, `${width}px, section ${i}: stop ${part.stopX - part.size / 2}px from the window's edge`);
-      }
-      // Each piece runs from its section's stop to the next section's, so
-      // the pieces meet under a stop (11px across). Pieces that met on bare
-      // line left a lighter tick at zoom levels like 125%.
-      for (let i = 0; i < last; i++) {
-        const [part, next] = [rail[i], rail[i + 1]];
-        expect(part.hasLine, `${width}px: section ${i} draws no piece`);
-        expect(Math.abs(part.lineTop - part.stopY) < 1.5, `${width}px: section ${i}'s piece starts at ${part.lineTop}, its stop at ${part.stopY}`);
-        expect(Math.abs(part.lineBottom - next.stopY) < 1.5, `${width}px: section ${i}'s piece ends at ${part.lineBottom}, the next stop at ${next.stopY}`);
+      expect(onPhone === 0, `${phoneMax}px at ${fontSize}px text: ${onPhone} rail piece(s) drawn on a phone`);
+      const widths = fontSize === 16 ? [641, 768, 1024, 1119, 1120, 1180, 1440] : [phoneMax + 1, 1024, 1119, 1120, 1440];
+      for (const width of widths) {
+        await page.setViewportSize({ width, height: 900 });
+        const at = `${width}px at ${fontSize}px text`;
+        const rail = await page.locator('main .hero-inner, main .hero ~ .section').evaluateAll((parts) =>
+          parts.map((section) => {
+            const box = section.getBoundingClientRect();
+            const line = getComputedStyle(section, '::after');
+            const heading = /** @type {HTMLElement} */ (section.querySelector('.hero-name, .section-title'));
+            const head = heading.getBoundingClientRect();
+            const stop = getComputedStyle(heading, '::before');
+            const size = parseFloat(stop.width);
+            let stopX;
+            if (stop.position === 'absolute') {
+              stopX = head.left + parseFloat(stop.left) + size / 2;
+            } else {
+              // In the heading's flex row: the stop, the gap, then the text.
+              const range = document.createRange();
+              range.selectNodeContents(heading);
+              stopX = range.getBoundingClientRect().left - parseFloat(getComputedStyle(heading).columnGap) - size / 2;
+            }
+            return {
+              hasLine: line.content !== 'none',
+              lineX: box.left + parseFloat(line.left) + parseFloat(line.width) / 2,
+              lineTop: box.top + parseFloat(line.top),
+              lineBottom: box.top + parseFloat(line.top) + parseFloat(line.height),
+              stopX,
+              stopY: head.top + head.height / 2,
+              size,
+            };
+          })
+        );
+        expect(rail.length > 2, `${at}: no rail sections`);
+        expect(rail[0].hasLine, `${at}: the hero draws no piece from the name`);
+        const last = rail.length - 1;
+        expect(!rail[last].hasLine, `${at}: the last section draws a piece past its stop`);
+        for (const [i, part] of rail.entries()) {
+          // The last stop has no piece of its own, so it sits on the one before.
+          const lineX = i < last ? part.lineX : rail[i - 1].lineX;
+          expect(Math.abs(lineX - part.stopX) < 1, `${at}, section ${i}: line at ${lineX}, stop at ${part.stopX}`);
+          expect(part.stopX - part.size / 2 >= 12, `${at}, section ${i}: stop ${part.stopX - part.size / 2}px from the window's edge`);
+        }
+        // Each piece runs from its section's stop to the next section's, so
+        // the pieces meet under a stop (11px across). Pieces that met on bare
+        // line left a lighter tick at zoom levels like 125%.
+        for (let i = 0; i < last; i++) {
+          const [part, next] = [rail[i], rail[i + 1]];
+          expect(part.hasLine, `${at}: section ${i} draws no piece`);
+          expect(Math.abs(part.lineTop - part.stopY) < 1.5, `${at}: section ${i}'s piece starts at ${part.lineTop}, its stop at ${part.stopY}`);
+          expect(Math.abs(part.lineBottom - next.stopY) < 1.5, `${at}: section ${i}'s piece ends at ${part.lineBottom}, the next stop at ${next.stopY}`);
+        }
       }
     }
     await page.close();
