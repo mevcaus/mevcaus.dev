@@ -1,3 +1,7 @@
+// The hero's text. No runtime imports: site.test.ts loads this file in
+// Node, which can't resolve an import without its extension, so a piece
+// that needs a helper (HeldText) is marked here and Hero.tsx applies it.
+
 import type { PostSlug } from './postIndex';
 import type { ProjectId } from './projects';
 
@@ -13,7 +17,9 @@ export interface PostMention {
   post: PostSlug;
 }
 
-/** Text that holds the words on either side of it on one line (Hero.css). */
+/** Text that holds the words on either side of it on one line. The hero
+    renders it as a `hold()` run (utils/keep.ts), which lets go only with
+    very large text on a phone. */
 export interface HeldText {
   held: string;
 }

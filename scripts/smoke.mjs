@@ -1006,7 +1006,7 @@ try {
   }
 
   // The hero's proof ends on two links, and "PostgreSQL, and in Go." is held
-  // together (Hero.css), so its last line is never "and in Go." alone. These
+  // together (hold() in Hero.tsx), so its last line is never "and in Go." alone. These
   // widths are where it was before the run was held, iPads in portrait among
   // them. The last line's text reaches at least 35% across the paragraph.
   await test("the hero's proof never ends on a short line", () =>
@@ -1024,8 +1024,9 @@ try {
   // than a phone's line at large text. Then it must wrap at a space, never
   // between two letters of a word ("cowo / rkers"), and a held run must
   // never stick out past its paragraph. The widths include the first one
-  // above the 14em release (InlineText.css), the tightest fit.
-  await test("Work's paragraphs never break inside a word or stick out at 24 to 32px text", async () => {
+  // above the 14em release (InlineText.css), the tightest fit. The hero's
+  // proof holds a run between two links, so it's checked too.
+  await test("the hero's proof and Work's paragraphs never break inside a word or stick out at 24 to 32px text", async () => {
     const page = await context.newPage();
     const cdp = await context.newCDPSession(page);
     await cdp.send('Page.enable');
@@ -1037,7 +1038,7 @@ try {
         await page.setViewportSize({ width, height: 900 });
         const split = await page.evaluate(async () => {
           await document.fonts.ready;
-          for (const paragraph of document.querySelectorAll('#work .log-text, #work .log-note p')) {
+          for (const paragraph of document.querySelectorAll('.hero-proof, #work .log-text, #work .log-note p')) {
             const edge = paragraph.getBoundingClientRect().right;
             for (const held of paragraph.querySelectorAll('.held')) {
               if (held.getBoundingClientRect().right > edge + 1) return `"${held.textContent}" (sticks out)`;
@@ -1064,7 +1065,7 @@ try {
           }
           return null;
         });
-        expect(split === null, `${width}px with ${fontSize}px text: Work breaks inside a word at ${split}`);
+        expect(split === null, `${width}px with ${fontSize}px text: the hero or Work breaks inside a word at ${split}`);
       }
     }
     await page.close();
