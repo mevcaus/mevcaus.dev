@@ -13,6 +13,9 @@ import PostBlocks from '../components/PostBlocks';
 import TextLink from '../components/TextLink';
 import './WritingPost.css';
 
+/** The next post's description, which its "Read next" link points to. */
+const NEXT_DEK_ID = 'post-next-dek';
+
 /** The next older post, or the newest after the oldest, so a reader who
     finishes one is pointed at another. None if there's only one. */
 function nextPost(post: Post): Post | null {
@@ -60,22 +63,24 @@ function WritingPost({ slug }: { slug: string }) {
       </div>
 
       <HiringAsk question={post.question}>
-        {/* Two lists, so a wrap never strands one link: this post's own
-            links, then the way into the rest of the site. */}
+        {/* This post's code, then the next post with the line /writing
+            shows for it (so a reader knows what it's about before leaving
+            this one), then the way into the rest of the site. */}
         <div className="post-links">
-          {(code || next) && (
-            <ul className="post-links-row" role="list">
-              {code && (
-                <li>
-                  <TextLink href={githubRepoUrl(code.repo)}>{code.name} on GitHub</TextLink>
-                </li>
-              )}
-              {next && (
-                <li>
-                  <TextLink href={`/writing/${next.slug}`}>Read next: {next.title}</TextLink>
-                </li>
-              )}
-            </ul>
+          {code && (
+            <p className="post-links-row">
+              <TextLink href={githubRepoUrl(code.repo)}>{code.name} on GitHub</TextLink>
+            </p>
+          )}
+          {next && (
+            <div className="post-next">
+              <TextLink href={`/writing/${next.slug}`} describedBy={NEXT_DEK_ID}>
+                Read next: {next.title}
+              </TextLink>
+              <p className="post-next-dek" id={NEXT_DEK_ID}>
+                {next.description}
+              </p>
+            </div>
           )}
           <ul className="post-links-row" role="list">
             {/* A reader who arrived from a shared link finds who I am here,

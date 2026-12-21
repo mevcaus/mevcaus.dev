@@ -331,8 +331,23 @@
 }
 
 /* Links in a row already sit a 44px box apart; the gap shows the split. */
-.post-links-row + .post-links-row {
+.post-links > * + * {
   margin-top: var(--space-8);
+}
+
+/* The next post's description, in the gray /writing gives it, at the
+   link's size so it reads as part of the link above it. The link's 44px
+   box already leaves the gap between them; the padding under it leaves the
+   same gap below as a 44px link would, so the next row sits as far from
+   it as the rows sit from each other. Its width is the ask's above. */
+.post-next {
+  padding-bottom: var(--link-pad);
+}
+
+.post-next-dek {
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  line-height: 1.6;
 }
 
 /* "Read next" wraps on small phones. As in Projects.css, padding keeps a

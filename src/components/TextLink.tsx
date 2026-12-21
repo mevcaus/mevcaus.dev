@@ -6,14 +6,24 @@ import { isInSitePage, printedAddress } from '../utils/inSite';
 // text-link. Pages of this site go through the router, so they don't
 // reload; everything else, the resume PDF included, is a plain link.
 // `data-address` is what print shows after the words (controls.css).
-function TextLink({ href, children }: { href: string; children: ReactNode }) {
+// `describedBy` names a line under the link that says where it leads, so
+// someone tabbing from link to link hears it too.
+function TextLink({
+  href,
+  describedBy,
+  children,
+}: {
+  href: string;
+  describedBy?: string;
+  children: ReactNode;
+}) {
   const address = printedAddress(href) || undefined;
   return isInSitePage(href) ? (
-    <Link className="text-link" to={href} data-address={address}>
+    <Link className="text-link" to={href} data-address={address} aria-describedby={describedBy}>
       {children}
     </Link>
   ) : (
-    <a className="text-link" href={href} data-address={address}>
+    <a className="text-link" href={href} data-address={address} aria-describedby={describedBy}>
       {children}
     </a>
   );
