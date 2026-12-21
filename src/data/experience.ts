@@ -1,7 +1,7 @@
 import type { SiteLink } from './link';
 import { writeUpLink } from './postIndex';
 import { JAVADROPBOX_TESTS, nameInProse } from './projects';
-import { keep } from '../utils/keep';
+import { hold, keep } from '../utils/keep';
 import type { LabeledParagraph } from './note';
 
 /** A month as YYYY-MM, so it can go straight into <time dateTime>. */
@@ -32,7 +32,7 @@ export const JOBS: Job[] = [
         // Only the facts here; the post's section tells the reasoning in
         // its own words (scripts/smoke.mjs checks they don't copy).
         label: "The join we didn't ship",
-        text: `On the load board, Truckstop's public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join added about ${keep('200 ms')} to a page that loads in about ${keep('1,200 ms')}. Fewer than 20 active loads had the problem, so the team kept showing them.`,
+        text: `On the load board, Truckstop's public product, the team wanted to hide loads that show no contact method. I wrote the SQL, but testing showed the extra join added about ${keep('200 ms')} to a page that loads in about ${keep('1,200 ms')}. Fewer than 20 active loads had the problem, ${hold('so we kept showing them.')}`,
       },
     ],
     link: writeUpLink('shipping-a-feature-end-to-end'),

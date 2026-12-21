@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { splitCompounds } from '../utils/compounds';
+import { HELD } from '../utils/keep';
 import './InlineText.css';
 
 interface InlineTextProps {
@@ -11,7 +12,21 @@ interface InlineTextProps {
 // the Work entries, so an identifier or a hyphenated word wraps the same
 // way everywhere.
 function InlineText({ text }: InlineTextProps) {
-  return <>{withInlineCode(text)}</>;
+  return <>{withHeldRuns(text)}</>;
+}
+
+// A run from `hold()` (utils/keep.ts) stays on one line until very large
+// text makes it wider than the line (InlineText.css). Odd pieces are held.
+function withHeldRuns(text: string): ReactNode[] {
+  return text.split(HELD).map((piece, i) =>
+    i % 2 === 1 ? (
+      <span key={i} className="held">
+        {withInlineCode(piece)}
+      </span>
+    ) : (
+      <Fragment key={i}>{withInlineCode(piece)}</Fragment>
+    ),
+  );
 }
 
 // `findAll` reads as an identifier, not a word. Even pieces are prose, odd

@@ -37,3 +37,18 @@
 .inline-code--tight {
   margin-right: -0.15em;
 }
+
+/* A phrase held on one line by `hold()` (utils/keep.ts), so a paragraph
+   never ends on its last word or two alone. With very large text on a
+   phone the phrase is wider than the line, so it wraps at its spaces again
+   instead of breaking inside a word (14em is about the longest held phrase
+   plus the gutters). */
+.held {
+  white-space: nowrap;
+}
+
+@media (max-width: 14em) {
+  .held {
+    white-space: normal;
+  }
+}

@@ -742,8 +742,7 @@ try {
   });
 
   // A Work story and its section in the write-up share facts but not
-  // sentences, so a reader who clicks through gets something new. Four
-  // reviews (Cycles 484 to 516) caught the two nearly word for word.
+  // sentences, so a reader who clicks through gets something new.
   await test("Work's stories don't copy their write-up sections", async () => {
     const RUN = 8;
     /** @param {string} text */
@@ -972,39 +971,54 @@ try {
     await page.close();
   });
 
-  // The hero's proof ends on two links, and "PostgreSQL, and in Go." is held
-  // together (Hero.css), so its last line is never "and in Go." alone. These
-  // widths are where it was before the run was held, iPads in portrait among
-  // them. The last line's text reaches at least 35% across the paragraph.
-  await test("the hero's proof never ends on a short line", async () => {
+  /**
+   * Fails unless the paragraph's last line of text reaches at least 35% across
+   * its box at each width (or the selector finds nothing).
+   * @param {string} selector
+   * @param {number[]} widths
+   * @param {string} name
+   */
+  async function expectFullLastLine(selector, widths, name) {
     const page = await context.newPage();
     await page.goto(`${origin}/`);
-    for (const width of [350, 360, 450, 460, 560, 580, 810, 820, 834, 850, 870, 890]) {
+    for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
-      const fill = await page.evaluate(async () => {
+      const fill = await page.evaluate(async (selector) => {
         await document.fonts.ready;
-        const proof = document.querySelector('.hero-proof');
-        if (!proof) return null;
-        const box = proof.getBoundingClientRect();
-        const lineHeight = parseFloat(getComputedStyle(proof).lineHeight);
+        const paragraph = document.querySelector(selector);
+        if (!paragraph) return null;
+        const box = paragraph.getBoundingClientRect();
+        const lineHeight = parseFloat(getComputedStyle(paragraph).lineHeight);
         const text = document.createRange();
-        text.selectNodeContents(proof);
+        text.selectNodeContents(paragraph);
         // Links are taller boxes than the text around them, so a rect is on
         // the last line when its middle is.
         const last = [...text.getClientRects()].filter(
           (rect) => rect.width && rect.top + rect.height / 2 > box.bottom - lineHeight,
         );
         return (Math.max(...last.map((rect) => rect.right)) - box.left) / box.width;
-      });
-      expect(fill !== null, 'no hero proof');
+      }, selector);
+      expect(fill !== null, `no ${name} (${selector})`);
       if (fill === null) continue;
-      expect(
-        fill >= 0.35,
-        `${width}px: the proof's last line reaches ${Math.round(fill * 100)}% across`,
-      );
+      expect(fill >= 0.35, `${width}px: the ${name}'s last line reaches ${Math.round(fill * 100)}% across`);
     }
     await page.close();
-  });
+  }
+
+  // The hero's proof ends on two links, and "PostgreSQL, and in Go." is held
+  // together (Hero.css), so its last line is never "and in Go." alone. These
+  // widths are where it was before the run was held, iPads in portrait among
+  // them. The last line's text reaches at least 35% across the paragraph.
+  await test("the hero's proof never ends on a short line", () =>
+    expectFullLastLine('.hero-proof', [350, 360, 450, 460, 560, 580, 810, 820, 834, 850, 870, 890], 'proof'),
+  );
+
+  // Work's load board note holds "so we kept showing them." together
+  // (experience.ts), so "showing them." never sits alone. These widths are
+  // where it did before the hold, common phones and desktops among them.
+  await test("Work's load board note never ends on a short line", () =>
+    expectFullLastLine('#work .log-note p', [340, 390, 393, 540, 600, 1024, 1440], 'load board note'),
+  );
 
   // A recruiter should see the role I want and my email without scrolling.
   // Each size is a window as the browser leaves it, under its toolbars, or
