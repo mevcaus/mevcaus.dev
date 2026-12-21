@@ -2,6 +2,7 @@ import { GITHUB_URL } from './contact';
 import type { LabeledParagraph } from './note';
 import type { SiteLink } from './link';
 import { writeUpLink } from './postIndex';
+import { keep } from '../utils/keep';
 
 export interface FigureSource {
   src: string;
@@ -94,7 +95,7 @@ export const PROJECTS: Project[] = [
     decisions: [
       'Files live in a folder on the server or in S3, and on startup the app cleans up what a crash leaves behind.',
       "Every POST was failing with 403. I traced it to Spring Security's deferred CSRF token loading, which a JSON-only SPA never triggers. I turned off the deferred loading and added an Axios interceptor that sends the token in the `X-XSRF-TOKEN` header.",
-      'Every database test runs on real PostgreSQL\u00a015 through Testcontainers, and GitHub\u00a0Actions runs every test, Playwright browser tests too.',
+      `Every database test runs on real ${keep('PostgreSQL 15')} through Testcontainers, and ${keep('GitHub Actions')} runs every test, Playwright browser tests too.`,
     ],
     note: {
       label: 'What I gave up',
@@ -131,7 +132,7 @@ export const PROJECTS: Project[] = [
     lowercaseInProse: true,
     // Each fits one line of the 200px column and wraps once in the 160px
     // one on tablets, where "Boise State" stays together.
-    source: { note: 'Internal, Boise\u00a0State' },
+    source: { note: `Internal, ${keep('Boise State')}` },
     proof: '20,000+ tickets indexed',
     summary: 'A RAG assistant that answers help desk questions from KB articles and past ServiceNow tickets.',
     keyDecision: {
@@ -139,7 +140,7 @@ export const PROJECTS: Project[] = [
       text: 'I exported the tickets and wrote a Python script that uses regex to strip phone numbers, emails, and other personal info from every ticket before it goes into the vector store. To check it, I searched the scrubbed tickets for leftover addresses and phone numbers.',
     },
     decisions: [
-      'I tested other LLMs and picked Claude Sonnet\u00a05 for its mix of cost and quality. The assistant didn\'t need the biggest context window, because the whole KB is chunked for retrieval.',
+      `I tested other LLMs and picked Claude ${keep('Sonnet 5')} for its mix of cost and quality. The assistant didn't need the biggest context window, because the whole KB is chunked for retrieval.`,
       'I automated a weekly refresh: a ServiceNow scheduled job pulls the 100 most popular KB articles and updates the vector store through a REST API.',
     ],
     note: {
@@ -153,21 +154,21 @@ export const PROJECTS: Project[] = [
     id: 'encore',
     name: 'encore',
     source: { note: 'Private repo' },
-    proof: 'Running since Sep.\u00a02026',
+    proof: `Running since ${keep('Sep. 2026')}`,
     summary:
       'A Go service that watches about 300 Shopify listings and posts restocks and price drops to Discord, with one-tap cart links.',
     keyDecision: {
       label: 'Polling with jitter',
-      text: "Shopify doesn't send me an event for restocks or price drops, so I poll instead, every 30\u00a0seconds with jitter so encore doesn't spam the stores' servers.",
+      text: `Shopify doesn't send me an event for restocks or price drops, so I poll instead, every ${keep('30 seconds')} with jitter so encore doesn't spam the stores' servers.`,
     },
     decisions: [
       'I run it on a DigitalOcean droplet under a hardened systemd unit behind Caddy TLS, with Bash and PowerShell scripts for `go vet`, cross-compiling, health checks, and rollback.',
       'I added a 15-minute dead-man switch for failed polls and a `/health` endpoint that returns 503 when the service is degraded.',
-      "Variants that don't track stock read as available even when the store has none, so checkout may still refuse. I\u00a0alert on them anyway, with the warning in the sample alert above, because activity on a listing usually means something is about to change. Anyone who gets the alert can then have encore check that listing every 15\u00a0seconds.",
+      `Variants that don't track stock read as available even when the store has none, so checkout may still refuse. ${keep('I alert')} on them anyway, with the warning in the sample alert above, because activity on a listing usually means something is about to change. Anyone who gets the alert can then have encore check that listing every ${keep('15 seconds')}.`,
     ],
     note: {
       label: "What I'm changing",
-      text: "I built it for one Discord server. I'm rebuilding it to be self-serve, so you can add the bot to your own server, pay, and set up tracking yourself. I'm also adding automated deploys and encrypted nightly off-site database backups through GitHub\u00a0Actions.",
+      text: `I built it for one Discord server. I'm rebuilding it to be self-serve, so you can add the bot to your own server, pay, and set up tracking yourself. I'm also adding automated deploys and encrypted nightly off-site database backups through ${keep('GitHub Actions')}.`,
     },
     figure: {
       // A sample alert (scripts/encore-alert.html), sized by scripts/encore_alert.py.

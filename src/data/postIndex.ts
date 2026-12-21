@@ -1,7 +1,9 @@
 // Titles, dates, and descriptions for every post, newest first. Kept apart
 // from the post bodies (posts.ts) so the home page can list the posts
-// without loading them.
+// without loading them. linkPreview.test.ts imports this file under
+// `node --test`, which needs the .ts extension on runtime imports.
 
+import { keep } from '../utils/keep.ts';
 import type { SiteLink } from './link';
 import type { ProjectId } from './projects';
 
@@ -39,7 +41,7 @@ export const POST_INDEX = [
   {
     slug: 'shipping-a-feature-end-to-end',
     // No-break spaces keep "End to End" on one line wherever the title wraps.
-    title: 'Shipping a Feature End\u00a0to\u00a0End at Truckstop',
+    title: `Shipping a Feature ${keep('End to End')} at Truckstop`,
     date: '2026-12-14',
     description:
       "How a phone field gets from Salesforce to the screen, why every database got it first, and the join we didn't ship.",
@@ -47,13 +49,13 @@ export const POST_INDEX = [
   {
     slug: 'two-sources-of-truth-zero-reconciliation',
     // No-break spaces keep "Sources of Truth" on one line wherever the title wraps.
-    title: 'Two Sources\u00a0of\u00a0Truth, Zero Reconciliation',
+    title: `Two ${keep('Sources of Truth')}, Zero Reconciliation`,
     date: '2026-07-01',
     updated: '2026-12',
     description:
-      'Files could land on disk with no database row. I ruled out four designs and built a fifth: the filesystem decided what existed, and PostgreSQL added owners and history. Since December\u00a02026, the database decides.',
+      `Files could land on disk with no database row. I ruled out four designs and built a fifth: the filesystem decided what existed, and PostgreSQL added owners and history. Since ${keep('December 2026')}, the database decides.`,
     preview:
-      "Since December\u00a02026, JavaDropbox's database decides which files exist. Here's the earlier design, where the filesystem decided, and the four I ruled out.",
+      `Since ${keep('December 2026')}, JavaDropbox's database decides which files exist. Here's the earlier design, where the filesystem decided, and the four I ruled out.`,
     project: 'javadropbox',
     // Contact.tsx asks the same, with the name from projects.ts. This file
     // can't import it (projects.ts reads POST_INDEX as it loads), so a
