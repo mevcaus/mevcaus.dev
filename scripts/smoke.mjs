@@ -16,6 +16,8 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+// Node runs .ts directly (type stripping), and contact.ts imports nothing.
+import { ROLE_PHRASE } from '../src/data/contact.ts';
 
 const BUILD = resolve('build');
 const FORMSPREE = 'https://formspree.io/**';
@@ -892,8 +894,10 @@ try {
   // A post's aside and /writing's byline say what role I want near the top
   // (OpenToNote), so their closing ask leaves the role out (HiringAsk's
   // roleAbove): /writing and every post it lists say it once, on both sides
-  // of the 640px byline.
+  // of the 640px byline. The phrase comes from contact.ts, so the check
+  // follows the copy when it changes.
   await test('/writing and every post say the role once at every width', async () => {
+    const role = ROLE_PHRASE.replace(/\u00a0/g, ' ');
     const page = await context.newPage();
     await page.goto(`${origin}/writing`);
     const posts = await page.$$eval('.post-row .log-title-link', (links) =>
@@ -905,9 +909,10 @@ try {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(`${origin}${path}`);
         const times = await page.evaluate(
-          () => document.body.innerText.replace(/\u00a0/g, ' ').split('starting early 2027').length - 1,
+          (phrase) => document.body.innerText.replace(/\u00a0/g, ' ').split(phrase).length - 1,
+          role,
         );
-        expect(times === 1, `${path} at ${width}px says the role ${times} times`);
+        expect(times === 1, `${path} at ${width}px says "${role}" ${times} times`);
       }
     }
     await page.close();
