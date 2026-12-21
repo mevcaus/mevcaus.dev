@@ -9,7 +9,6 @@ import { postLink } from '../data/postIndex';
 import { projectById } from '../data/projects';
 import { NAME } from '../data/site';
 import { Link } from '../router';
-import { hold } from '../utils/keep';
 import './Hero.css';
 
 function Hero() {
@@ -29,8 +28,6 @@ function Hero() {
             {HERO.proof.map((piece, i) =>
               typeof piece === 'string' ? (
                 <InlineText key={i} text={piece} />
-              ) : 'held' in piece ? (
-                <InlineText key={i} text={hold(piece.held)} />
               ) : 'post' in piece ? (
                 <PostLink key={i} {...piece} />
               ) : (
