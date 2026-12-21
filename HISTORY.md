@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 528 · Dec 21, 2:53 AM · `bf5b819`
+
+No visible change: the hero's data file now uses the same keep() and hold() helpers as Work, so its text reads as plain words in the source.
+
+[Open this version live](https://4acb2424.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0253-bf5b819/desktop.jpg" width="480" alt="Cycle 528 desktop, full page"> <img src="history/2026-12-21-0253-bf5b819/mobile.jpg" width="195" alt="Cycle 528 mobile, top of page">
+
+
+## Cycle 527 · Dec 21, 2:48 AM · `9fd1dbb`
+
+The hero now opens "I'm a new grad and a software engineering intern at Truckstop", so a recruiter skimming a phone doesn't read intern first, and the degree line reads "I have a BS in computer science from Boise State, December 2026."
+
+[Open this version live](https://e254bc9e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0248-9fd1dbb/desktop.jpg" width="480" alt="Cycle 527 desktop, full page"> <img src="history/2026-12-21-0248-9fd1dbb/mobile.jpg" width="195" alt="Cycle 527 mobile, top of page">
+
+
 ## Cycle 526 · Dec 21, 2:04 AM · `cd66fbd`
 
 No visible change: the smoke test now checks the page rail at a 24px default text size too, where the phone breakpoint moves to 960px.
