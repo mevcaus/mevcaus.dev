@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 533 · Dec 21, 6:15 AM · `65c3a73`
+
+Test only: the smoke check that /writing and each post say the role once now reads the role from contact.ts, so it follows the copy; the pages are the same as Cycle 532.
+
+[Open this version live](https://d2534390.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0615-65c3a73/desktop.jpg" width="480" alt="Cycle 533 desktop, full page"> <img src="history/2026-12-21-0615-65c3a73/mobile.jpg" width="195" alt="Cycle 533 mobile, top of page">
+
+
 ## Cycle 532 · Dec 21, 6:03 AM · `3b5d8e5`
 
 JavaDropbox's switch to the database is dated December 2026 so it stays clear next year, and its tests bullet leads with real PostgreSQL instead of repeating the Stack's tool list.
