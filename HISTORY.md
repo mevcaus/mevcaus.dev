@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 526 · Dec 21, 2:04 AM · `cd66fbd`
+
+No visible change: the smoke test now checks the page rail at a 24px default text size too, where the phone breakpoint moves to 960px.
+
+[Open this version live](https://d3664be6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0204-cd66fbd/desktop.jpg" width="480" alt="Cycle 526 desktop, full page"> <img src="history/2026-12-21-0204-cd66fbd/mobile.jpg" width="195" alt="Cycle 526 mobile, top of page">
+
+
+## Cycle 525 · Dec 21, 2:00 AM · `c188323`
+
+The page rail now starts with an open stop beside the name, so its line shows on the first screen at tablet and desktop widths.
+
+[Open this version live](https://3991080b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0200-c188323/desktop.jpg" width="480" alt="Cycle 525 desktop, full page"> <img src="history/2026-12-21-0200-c188323/mobile.jpg" width="195" alt="Cycle 525 mobile, top of page">
+
+
 ## Cycle 524 · Dec 21, 1:43 AM · `4ee2f88`
 
 Each project's key decision now sits under its own heading before the other bullets, and GoProxy's race test joins its concurrency decision.
