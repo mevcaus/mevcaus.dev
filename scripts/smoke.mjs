@@ -2055,6 +2055,44 @@ try {
     }
   });
 
+  // A post's "Read next" description opens the next post on touch screens
+  // (WritingPost.css), as a /writing row does, and never with a mouse. The
+  // links around it keep their own taps.
+  await test('on touch screens a tap on a post\'s "Read next" description opens the next post', async () => {
+    for (const hasTouch of [true, false]) {
+      const phone = await browser.newContext({ hasTouch, isMobile: hasTouch, viewport: { width: 412, height: 780 } });
+      const page = await phone.newPage();
+      for (const path of paths.filter((p) => p.startsWith('/writing/'))) {
+        await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
+        const result = await page.evaluate(() => {
+          const dek = document.querySelector('.post-next-dek');
+          const link = document.querySelector('.post-next a');
+          if (!dek || !link) return null;
+          dek.scrollIntoView({ block: 'center' });
+          const box = dek.getBoundingClientRect();
+          const opens = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest('a') === link;
+          // Each other link's center and its top and bottom edges, 1px in.
+          const covered = [...document.querySelectorAll('.post-links a')]
+            .filter((other) => other !== link)
+            .filter((other) => {
+              const r = other.getBoundingClientRect();
+              const x = r.left + r.width / 2;
+              return [r.top + 1, r.top + r.height / 2, r.bottom - 1].some(
+                (y) => document.elementFromPoint(x, y)?.closest('a') !== other,
+              );
+            })
+            .map((other) => other.textContent);
+          return { opens, covered };
+        });
+        expect(result !== null, `${path} has no "Read next" description`);
+        if (result === null) continue;
+        expect(result.opens === hasTouch, `${path}, ${hasTouch ? 'touch' : 'mouse'}: the description opens the post: ${result.opens}`);
+        expect(result.covered.length === 0, `${path}, ${hasTouch ? 'touch' : 'mouse'}: covered: ${result.covered.join(', ')}`);
+      }
+      await phone.close();
+    }
+  });
+
   // The hero's "Go" link is one short word in a sentence, so Hero.css
   // grows its tap area sideways to 44px. A tap 21px left or right of its
   // middle must land on it, and one 13px above or below (a line's height

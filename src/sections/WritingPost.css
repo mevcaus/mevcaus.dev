@@ -350,6 +350,21 @@
   line-height: 1.6;
 }
 
+/* On touch screens a tap on the description opens the post too, as a
+   /writing row does (log.css). A mouse still gets only the link, so the
+   description can be selected. ::after is the printed address. */
+@media (pointer: coarse) {
+  .post-next {
+    position: relative;
+  }
+
+  .post-next .text-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
 /* "Read next" wraps on small phones. As in Projects.css, padding keeps a
    one-line link's gaps, and balance splits the title evenly. */
 .post-links .text-link {
