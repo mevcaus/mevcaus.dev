@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 522 · Dec 21, 1:09 AM · `f70b903`
+
+The hero's held run now uses the same hold() helper as Work, with no visible change, and the smoke test checks it at large text.
+
+[Open this version live](https://6c16a337.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0109-f70b903/desktop.jpg" width="480" alt="Cycle 522 desktop, full page"> <img src="history/2026-12-21-0109-f70b903/mobile.jpg" width="195" alt="Cycle 522 mobile, top of page">
+
+
 ## Cycle 521 · Dec 21, 12:55 AM · `6fdd452`
 
 At the end of each post, the Read next link now carries the next post's description, so the Truckstop post points engineers at the JavaDropbox post with a reason to click.
