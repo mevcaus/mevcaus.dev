@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 523 · Dec 21, 1:19 AM · `af8e57a`
+
+On touch screens a tap on the Read next description at the end of a post opens the next post, as a row on the Writing page does; nothing looks different.
+
+[Open this version live](https://571f8e9c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-0119-af8e57a/desktop.jpg" width="480" alt="Cycle 523 desktop, full page"> <img src="history/2026-12-21-0119-af8e57a/mobile.jpg" width="195" alt="Cycle 523 mobile, top of page">
+
+
 ## Cycle 522 · Dec 21, 1:09 AM · `f70b903`
 
 The hero's held run now uses the same hold() helper as Work, with no visible change, and the smoke test checks it at large text.
