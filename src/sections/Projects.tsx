@@ -5,6 +5,7 @@ import type { Project } from '../data/projects';
 import TextLink from '../components/TextLink';
 import RepoLink from '../components/RepoLink';
 import InlineText from '../components/InlineText';
+import LabeledNote from '../components/LabeledNote';
 import { closingLinks } from '../utils/closingLinks';
 import { stackList } from '../utils/keep';
 import './Projects.css';
@@ -40,7 +41,7 @@ function Source({ source }: { source: Project['source'] }) {
 }
 
 function ProjectEntry({ project }: { project: Project }) {
-  const { figure, note, source } = project;
+  const { figure, keyDecision, note, source } = project;
   const links = closingLinks(
     project.links,
     'repo' in source ? githubRepoUrl(source.repo) : null,
@@ -105,22 +106,24 @@ function ProjectEntry({ project }: { project: Project }) {
         </figure>
       )}
 
-      <ul className="project-decisions" role="list">
-        {project.decisions.map((text) => (
-          <li key={text}>
-            <InlineText text={text} />
-          </li>
-        ))}
-      </ul>
+      <LabeledNote note={keyDecision} />
 
-      {note && (
-        <div className="log-note">
-          <h4>{note.label}</h4>
-          <p>
-            <InlineText text={note.text} />
-          </p>
-        </div>
+      {/* A heading only screen readers see, so the bullets don't read as
+          part of the key decision's section when moving by heading. */}
+      {project.decisions.length > 0 && (
+        <>
+          <h4 className="visually-hidden">Other details</h4>
+          <ul className="project-decisions" role="list">
+            {project.decisions.map((text) => (
+              <li key={text}>
+                <InlineText text={text} />
+              </li>
+            ))}
+          </ul>
+        </>
       )}
+
+      {note && <LabeledNote note={note} />}
 
       {links.length > 0 && (
         <ul className="log-link project-links" role="list">

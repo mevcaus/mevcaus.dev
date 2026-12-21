@@ -8,7 +8,7 @@ interface InlineTextProps {
 }
 
 // A run of prose from the data files, where text between backticks is code.
-// Used by posts, the projects' decisions and "What I'd change" lines, and
+// Used by posts, the projects' decisions and notes, and
 // the Work entries, so an identifier or a hyphenated word wraps the same
 // way everywhere.
 function InlineText({ text }: InlineTextProps) {

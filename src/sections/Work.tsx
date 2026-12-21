@@ -3,6 +3,7 @@ import type { Job, Month } from '../data/experience';
 import type { LabeledParagraph } from '../data/note';
 import { formatMonth } from '../utils/date';
 import InlineText from '../components/InlineText';
+import LabeledNote from '../components/LabeledNote';
 import TextLink from '../components/TextLink';
 import { stackList } from '../utils/keep';
 import './Work.css';
@@ -23,12 +24,7 @@ function LogText({ paragraphs }: { paragraphs: (string | LabeledParagraph)[] }) 
             <InlineText text={paragraph} />
           </p>
         ) : (
-          <div key={paragraph.text} className="log-note">
-            <h4>{paragraph.label}</h4>
-            <p>
-              <InlineText text={paragraph.text} />
-            </p>
-          </div>
+          <LabeledNote key={paragraph.text} note={paragraph} />
         ),
       )}
     </>
