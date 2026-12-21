@@ -94,7 +94,7 @@ export const PROJECTS: Project[] = [
     decisions: [
       'Files live in a folder on the server or in S3, and on startup the app cleans up what a crash leaves behind.',
       "Every POST was failing with 403. I traced it to Spring Security's deferred CSRF token loading, which a JSON-only SPA never triggers. I turned off the deferred loading and added an Axios interceptor that sends the token in the `X-XSRF-TOKEN` header.",
-      'The tests (JUnit 5, MockMvc, Vitest, Playwright) run in GitHub\u00a0Actions, and every database test runs on real PostgreSQL\u00a015 through Testcontainers.',
+      'Every database test runs on real PostgreSQL\u00a015 through Testcontainers, and GitHub\u00a0Actions runs every test, Playwright browser tests too.',
     ],
     note: {
       label: 'What I gave up',

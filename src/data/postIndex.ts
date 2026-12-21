@@ -51,9 +51,9 @@ export const POST_INDEX = [
     date: '2026-07-01',
     updated: '2026-12',
     description:
-      'Files could land on disk with no database row. I ruled out four designs and built a fifth: the filesystem decided what existed, and PostgreSQL added owners and history. Since December, the database decides.',
+      'Files could land on disk with no database row. I ruled out four designs and built a fifth: the filesystem decided what existed, and PostgreSQL added owners and history. Since December\u00a02026, the database decides.',
     preview:
-      "Since December, JavaDropbox's database decides which files exist. Here's the earlier design, where the filesystem decided, and the four I ruled out.",
+      "Since December\u00a02026, JavaDropbox's database decides which files exist. Here's the earlier design, where the filesystem decided, and the four I ruled out.",
     project: 'javadropbox',
     // Contact.tsx asks the same, with the name from projects.ts. This file
     // can't import it (projects.ts reads POST_INDEX as it loads), so a
