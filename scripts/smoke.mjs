@@ -1447,7 +1447,7 @@ try {
         (href) => document.getElementById(href.slice(1))?.matches('.log-row'),
       ),
     );
-    expect(hrefs.includes('#javadropbox') && hrefs.includes('#goproxy'), `entry links found: ${hrefs.join(', ')}`);
+    expect(hrefs.includes('#javadropbox') && hrefs.includes('#encore'), `entry links found: ${hrefs.join(', ')}`);
     for (const href of hrefs) {
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       await page.locator(`main a[href="${href}"]`).first().click();

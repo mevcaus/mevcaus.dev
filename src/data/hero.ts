@@ -33,7 +33,9 @@ export const HERO: {
     // Keeps "and in Go." from sitting alone on the last line. The no-break
     // space keeps "Go" with it in every browser.
     hold(', and in\u00a0'),
-    { label: 'Go', project: 'goproxy' },
+    // encore, not GoProxy: it's the Go backend I run, which is what the
+    // sentence claims.
+    { label: 'Go', project: 'encore' },
     '.',
   ],
 };
