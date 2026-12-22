@@ -68,14 +68,14 @@
   inset: calc(1lh - 44px) 0 0;
 }
 
-/* A long post's sections (PostContents), under the dek in the title's
-   column: one row of 44px text-links, wrapped at the dek's width (one row
-   from 861px, two on tablets). The list pulls its bottom in by the links'
-   overhang, so the body starts the usual 48px below their words, and the
-   gap keeps their tap areas apart. Phones don't show it yet: there it
-   would push the first paragraph off the first screen. */
+/* A long post's sections (PostContents): one row of 44px text-links,
+   wrapped at the dek's width. On phones the label and the row follow the
+   date column, set apart from its email by more than that column's own
+   gaps; wide screens put them under the dek (below). The list pulls its
+   bottom in by the links' overhang, so the body starts the usual 48px
+   below their words, and the gap keeps their tap areas apart. */
 .post-contents {
-  display: none;
+  margin-top: var(--space-32);
 }
 
 .post-contents-title {
@@ -92,6 +92,14 @@
   margin-bottom: calc(var(--link-pad) * -1);
   padding: 0;
   list-style: none;
+}
+
+/* On phones the label sits right above the links, not a 44px box's
+   overhang away. */
+@media (width <= 45em) {
+  .post-contents ul {
+    margin-top: calc(var(--link-pad) * -1);
+  }
 }
 
 .post-body {
@@ -424,7 +432,6 @@
     grid-row: 3;
     grid-template-columns: subgrid;
     align-items: baseline;
-    margin-top: var(--space-32);
   }
 
   .post-contents ul {

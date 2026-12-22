@@ -1282,12 +1282,14 @@ try {
     await page.close();
   });
 
-  // A post with 3 or more sections lists them under the dek (PostContents):
-  // every h2 in the body, in order, and nothing else. It shows only where
-  // the header has two columns (not on phones yet). Its label sits in the
-  // date column, which hangs down beside the dek, so the label must start
-  // below that column's last line and its links' tap areas, at 16 and 24px
-  // text (24px text moves the two columns to 1080px).
+  // A post with 3 or more sections lists them at its top (PostContents):
+  // every h2 in the body but the update (the date column's "Updated" link
+  // goes there), in order, and nothing else, at every width. On
+  // wide screens its label sits in the date column, which hangs down beside
+  // the dek, so the label must start below that column's last line and its
+  // links' tap areas, at 16 and 24px text (24px text moves the two columns
+  // to 1080px). On phones it follows that column in the page's flow, where
+  // the email's tap area may reach down beside the label (not a link).
   await test('a long post lists its sections and clears the date column', async () => {
     const page = await context.newPage();
     const cdp = await context.newCDPSession(page);
@@ -1301,7 +1303,7 @@ try {
           await page.goto(`${origin}${post}`);
           const found = await page.evaluate(async () => {
             await document.fonts.ready;
-            const headings = [...document.querySelectorAll('.post-body h2')].map((h) => `#${h.id}`);
+            const headings = [...document.querySelectorAll('.post-body h2:not([id^="update-"])')].map((h) => `#${h.id}`);
             const nav = document.querySelector('.post-contents');
             const label = nav?.querySelector('.post-contents-title');
             if (!nav || !label) return { headings, links: null, shown: false, wide: false, gap: 0 };
@@ -1326,14 +1328,14 @@ try {
             continue;
           }
           expect(found.links?.join(' ') === found.headings.join(' '), `${name}: lists ${found.links?.join(' ')}, has ${found.headings.join(' ')}`);
-          expect(found.shown === found.wide, `${name}: the list is ${found.shown ? 'shown' : 'hidden'}, the header ${found.wide ? 'two columns' : 'one'}`);
-          if (!found.shown) continue;
+          expect(found.shown, `${name}: the list is hidden`);
+          if (!found.shown || !found.wide) continue;
           shown += 1;
           expect(found.gap >= 16, `${name}: the list's label starts ${found.gap}px below the date column`);
         }
       }
     }
-    expect(shown > 0, 'no page showed a list, so nothing was checked');
+    expect(shown > 0, 'no page showed a list beside the date column, so the hang was not checked');
     await page.close();
   });
 

@@ -42,8 +42,7 @@ export function updateId(month: UpdateMonth): string {
   return `update-${month}`;
 }
 
-/** The update heading's words ("Update, December 2026"), which the post's
-    "On this page" list repeats. */
+/** The update heading's words ("Update, December 2026"). */
 export function updateTitle(month: UpdateMonth): string {
   return `Update, ${formatMonth(month, { long: true })}`;
 }

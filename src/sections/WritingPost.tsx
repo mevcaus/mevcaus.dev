@@ -57,7 +57,7 @@ function WritingPost({ slug }: { slug: string }) {
         {/* The same line /writing shows, for a reader who arrives from a link. */}
         <p className="post-dek">{post.description}</p>
         <PostAside date={post.date} updated={post.updated} repo={code?.repo ?? null} />
-        <PostContents blocks={post.body} updated={post.updated} />
+        <PostContents blocks={post.body} />
       </header>
 
       <div className="post-body" ref={body}>

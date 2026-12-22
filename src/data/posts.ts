@@ -239,9 +239,9 @@ export interface PostSection {
   title: string;
 }
 
-/** A post's sections in order, each heading and then the update, with the
-    ids PostBlocks gives them. The "On this page" list (PostContents) is
-    built from this, and so is the check below. */
+/** A post's sections in order, each heading and then the update (left
+    out when `updated` is), with the ids PostBlocks gives them. The "On this
+    page" list (PostContents) is built from this, and so is the check below. */
 export function postSections(body: readonly PostBlock[], updated: UpdateMonth | undefined): PostSection[] {
   return body.flatMap((block) => {
     if (block.type === 'heading') return [{ id: sectionId(block.content), title: block.content }];
