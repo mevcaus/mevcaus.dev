@@ -124,6 +124,19 @@
   justify-self: start;
 }
 
+/* Send is outlined, not filled (the hero's email is the page's one filled
+   button), and in the accent, so it ranks above the "Write a message"
+   summary drawn in ink. */
+.form .button[type='submit'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.form .button[type='submit']:hover {
+  border-color: var(--accent-hover);
+  color: var(--accent-hover);
+}
+
 .form .button[aria-disabled='true'] {
   opacity: 0.6;
   cursor: not-allowed;

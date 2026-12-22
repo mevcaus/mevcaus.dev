@@ -100,10 +100,12 @@ function ContactForm() {
       {/* A honeypot. People never see it, but bots that fill every field
           fill this one, and Formspree drops any message where it isn't empty. */}
       <input type="text" name="_gotcha" hidden autoComplete="off" />
-      {/* aria-disabled, not disabled: a disabled button drops keyboard focus. */}
+      {/* Outlined, since the form is the second way to reach me and the
+          hero's email is the page's one filled button. aria-disabled, not
+          disabled: a disabled button drops keyboard focus. */}
       <button
         type="submit"
-        className="button button--primary"
+        className="button"
         aria-disabled={sending}
       >
         {sending ? 'Sending' : 'Send message'}
