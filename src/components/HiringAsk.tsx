@@ -37,7 +37,7 @@ function HiringAsk({
           "If you're hiring new grads or know a"
         ) : (
           <>
-            <InlineText text={LOOKING_FOR} /> If you're hiring for one or know a
+            <InlineText text={LOOKING_FOR} /> If you're hiring or know a
           </>
         )}{' '}
         team&nbsp;that&nbsp;is, email me at{' '}

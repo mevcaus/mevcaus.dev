@@ -29,8 +29,8 @@ function Contact() {
         </p>
         <p className="log-text">
           {/* No-break spaces, so "that is." never ends the line alone. */}
-          <InlineText text={LOOKING_FOR} /> Write if you're hiring for one or
-          know a team&nbsp;that&nbsp;is.
+          <InlineText text={LOOKING_FOR} /> Write if you're hiring or know
+          a team&nbsp;that&nbsp;is.
         </p>
         {/* Open questions the page leaves, one per language: Java, Go,
             then Python. InlineText keeps "self-serve" whole on phones. The

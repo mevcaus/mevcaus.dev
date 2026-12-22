@@ -18,15 +18,17 @@ export const PROFILE_LINKS = [
 // What I'm looking for. index.html's meta tags, the link preview
 // (scripts/og-image.html), and README.md can't import it, so
 // contact.test.ts checks they still say ROLE_PHRASE. The no-break spaces
-// hold only "early 2027" and "the US", so the phrase can still wrap.
+// hold only short pairs ("early 2027", "the US"), so the phrase can still wrap.
 const ROLE = 'new grad backend or full-stack role starting early\u00a02027';
 const WHERE = 'anywhere in the\u00a0US';
 
 /** The role and where, with no sentence around it. */
 export const ROLE_PHRASE = `${ROLE}, ${WHERE}`;
 
-/** The full sentence: Contact, and the ask that ends the 404. */
-export const LOOKING_FOR = `I'm looking for a ${ROLE_PHRASE}.`;
+/** The full sentence: Contact, and the ask that ends the 404. It says I'd
+    move, since "anywhere in the US" alone can read as remote only. The
+    hero's ask has no room for it above the email on a phone held sideways. */
+export const LOOKING_FOR = `I'm looking for a ${ROLE_PHRASE}. I'm\u00a0open to\u00a0relocating.`;
 
 /** Beside the hero's "Looking for" label, so no verb. */
 export const ROLE_WANTED = `A ${ROLE_PHRASE}.`;
