@@ -64,7 +64,7 @@ export const POST_INDEX = [
     date: '2026-07-01',
     updated: '2026-12',
     description:
-      `Files could land on disk with no database row. I ruled out four designs and built a fifth: the filesystem decided what existed, and PostgreSQL added owners and history. Since ${keep('December 2026')}, the database decides.`,
+      `Files could land on disk with no database row. I ruled out four designs and built a fifth: the filesystem decided what existed, and PostgreSQL added owners and history. In ${keep('December 2026')} ${keep('I went')} a different way. Now the database decides.`,
     homeLine: "Why I ruled out four designs, and what I don't love about the fifth.",
     preview:
       `Since ${keep('December 2026')}, JavaDropbox's database decides which files exist. Here's the earlier design, where the filesystem decided, and the four I ruled out.`,
