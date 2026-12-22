@@ -93,11 +93,9 @@
   }
 }
 
-/* The toggle's icon sits centered in a larger target, so flush with the
-   gutter it would end 13px inside the text edge. Pull the target into the
-   gutter so the icon ends where the text, the route, and the footer links
-   do, like the glyph on the left. Never closer than 6px to the screen edge,
-   so the focus ring (2px, 2px out) keeps a 2px gap in a 16px gutter. */
+/* The toggle's target reaches into the gutter, so its icon ends on the
+   text edge like the glyph on the left, but the target never comes closer
+   than 6px to the screen's edge, so its focus ring fits. */
 .site-header-inner .theme-toggle {
   margin-right: max(
     calc((var(--toggle-icon) - var(--toggle-size)) / 2),
@@ -105,10 +103,9 @@
   );
 }
 
-/* Small phones: the glyph, four links, and the toggle still fit on one line.
-   This breakpoint and the next are in em (374px and 319px at the default
-   16px), so they move out when the reader's text is larger and the row
-   needs more room. */
+/* Small phones: the glyph, four links, and the toggle still fit one line.
+   This breakpoint and the next are in em, so they move out when the
+   reader's text is larger. */
 @media (max-width: 23.375em) {
   .site-header-inner {
     gap: 0;

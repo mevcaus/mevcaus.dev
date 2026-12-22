@@ -1,13 +1,8 @@
-/* The page rail: above phone widths one thin line runs down the left of
-   the home page, with an open stop beside the name and each section
-   heading, so the page reads like a log you move down. It starts at the
-   name, so the first screen shows it, and ends at the last heading
-   (Contact), whose stop is filled. Only the hero and the sections after
-   it draw it, so other pages keep a plain left edge. Static,
-   no scroll effects. From 1120px it runs outside the text column; on
-   tablets it runs through the stops hanging in the gutter (below). Phones
-   keep only the stops, inline before each heading, and paper keeps the
-   stops without the line. */
+/* The page rail: one thin line down the left of the home page, with an
+   open stop beside the name and each heading, ending at Contact's filled
+   stop, so the page reads like a log. From 1120px it runs outside the text column; on tablets,
+   through stops hanging in the gutter. Phones and paper keep only the
+   stops. Other pages keep a plain left edge. */
 
 /* The hero's --rail-stop-y is Work's, where the hero's piece ends. */
 .hero,
@@ -48,17 +43,13 @@
   }
 
   /* The hero's piece runs from the name's stop down to Work's. The hero
-     has no bottom padding, so Work starts where it ends (Hero.css). Its
-     inner box holds the text edge, so the line sits --rail-offset left
-     of it, as in a section. flow-root keeps the link row's negative
-     bottom margin inside the box, so the box ends where Work begins (the
-     page lays out the same either way). */
+     has no bottom padding (Hero.css), so Work starts where this box ends,
+     and flow-root keeps the link row's negative margin inside the box. */
   .hero-inner {
     position: relative;
     display: flow-root;
-    /* The name's center, from its size and line height (Hero.css). The
-       line and the stop both use it, so a reader's own line spacing
-       can't pull them apart. */
+    /* The name's center. The line and the stop both use it, so a
+       reader's own line spacing can't pull them apart. */
     --name-y: calc(var(--fs-name) * var(--name-lh) / 2);
   }
 
@@ -72,9 +63,8 @@
     background: var(--rail-color);
   }
 
-  /* The first stop, beside the name. Its own position, not the sections'
-     flex row, so the name keeps its place on the text edge at every
-     width. Filled with the page, so it paints over the line. */
+  /* The first stop, positioned on its own so the name stays on the text
+     edge. Filled with the page, so it paints over the line. */
   .hero-name {
     position: relative;
   }
@@ -108,19 +98,16 @@
     }
   }
 
-  /* The line ends at the last heading (Contact), so that stop is filled
-     in the line's own gray, the way a route fills the stop where it
-     ends. Not the accent: nothing here moves or links. Phones have no
-     line to end, and one filled stop there would read as a bullet. This
-     selector outranks the tablet and desktop stops' --bg fill below. */
+  /* The line ends at Contact, so its stop is filled in the line's gray
+     (not the accent: nothing here moves or links). Phones have no line,
+     so no filled stop. This outranks the --bg fill below. */
   .hero ~ .section:not(:has(~ .section)) .section-title::before {
     background: var(--rail-color);
   }
 }
 
-/* From 1120px (the 1040px --frame plus --rail-offset on each side) the
-   line, 40px outside the text, keeps about a gutter's width to the
-   window's edge (less a classic scrollbar). */
+/* From 1120px (the frame plus the offset on each side) the line has room
+   40px outside the text. */
 @media (width >= 1120px) and (width > 40em) {
   .section-title {
     position: relative;
@@ -141,10 +128,8 @@
   }
 }
 
-/* Below 1120px there's too little room outside the text column, so each
-   stop sits before its home section heading: inline on phones, and from
-   641px hanging in the gutter with the line through it (below). Sections
-   then outrank the hairlines between their entries. */
+/* Below 1120px each stop sits before its heading instead: inline on
+   phones, and hanging in the gutter with the line through it from 641px. */
 @media (width < 1120px), (width <= 40em) {
   .hero ~ .section .section-title {
     display: flex;
@@ -162,12 +147,9 @@
   }
 }
 
-/* Above phone widths the side gutter is 32px, so the stop hangs in it
-   (13px from the section's edge, 8px from the heading) and the heading starts
-   on the text edge like the name, dates, and labels, as it does beside the
-   rail at 1120px and up. Phones keep it inline: a 16 or 20px gutter
-   (tokens.css, at 640px and below) is too narrow, so the two breakpoints
-   move together. */
+/* Above phone widths the stop hangs in the 32px gutter, so the heading
+   starts on the text edge like everything else. Phones' gutter is too
+   narrow, so this breakpoint moves with the gutter's in tokens.css. */
 @media (40em < width < 1120px) {
   .hero,
   .section {
