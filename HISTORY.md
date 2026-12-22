@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 542 · Dec 22, 2:17 AM · `99afe6c`
+
+The JavaDropbox post's description now says the December switch as a change Mev made: In December 2026 I went a different way. Now the database decides.
+
+[Open this version live](https://5f4f919d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0217-99afe6c/desktop.jpg" width="480" alt="Cycle 542 desktop, full page"> <img src="history/2026-12-22-0217-99afe6c/mobile.jpg" width="195" alt="Cycle 542 mobile, top of page">
+
+
 ## Cycle 541 · Dec 22, 2:07 AM · `3979c14`
 
 The On this page row shows on phones too, and it lists only the post's three sections, since the Updated link above already goes to the update.
