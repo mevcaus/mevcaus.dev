@@ -6,6 +6,51 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 559 · Dec 22, 5:14 AM · `4752aa1`
+
+Code only: the link preview test compares the cards' words, not their spacing; the page is unchanged.
+
+[Open this version live](https://1fd54028.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0514-4752aa1/desktop.jpg" width="480" alt="Cycle 559 desktop, full page"> <img src="history/2026-12-22-0514-4752aa1/mobile.jpg" width="195" alt="Cycle 559 mobile, top of page">
+
+
+## Cycle 558 · Dec 22, 5:11 AM · `659c238`
+
+The role phrase keeps in the US together, so the 404 at 390 and /writing at 320 no longer leave the US alone on a line.
+
+[Open this version live](https://b2408b8a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0511-659c238/desktop.jpg" width="480" alt="Cycle 558 desktop, full page"> <img src="history/2026-12-22-0511-659c238/mobile.jpg" width="195" alt="Cycle 558 mobile, top of page">
+
+
+## Cycle 557 · Dec 22, 5:02 AM · `15a832f`
+
+The note at the top of /writing now ends with Open to relocating.
+
+[Open this version live](https://1fcd491f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0502-15a832f/desktop.jpg" width="480" alt="Cycle 557 desktop, full page"> <img src="history/2026-12-22-0502-15a832f/mobile.jpg" width="195" alt="Cycle 557 mobile, top of page">
+
+
+## Cycle 556 · Dec 22, 4:52 AM · `954ed58`
+
+Code only: the project bullets' heading and the notes now share one labeled block component; the page is unchanged.
+
+[Open this version live](https://a26e36b0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0452-954ed58/desktop.jpg" width="480" alt="Cycle 556 desktop, full page"> <img src="history/2026-12-22-0452-954ed58/mobile.jpg" width="195" alt="Cycle 556 mobile, top of page">
+
+
+## Cycle 555 · Dec 22, 4:47 AM · `314ca10`
+
+The JavaDropbox post's line on the home Writing list is in the past tense, so it no longer reads as if the replaced design were current.
+
+[Open this version live](https://d37692ab.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0447-314ca10/desktop.jpg" width="480" alt="Cycle 555 desktop, full page"> <img src="history/2026-12-22-0447-314ca10/mobile.jpg" width="195" alt="Cycle 555 mobile, top of page">
+
+
 ## Cycle 554 · Dec 22, 4:17 AM · `394902b`
 
 Each post's closing ask now opens with "I'm open to relocating."
