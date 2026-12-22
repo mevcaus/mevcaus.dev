@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 539 · Dec 22, 12:58 AM · `e9038df`
+
+No visual change: the home page's sections are named landmarks for screen readers, and each project's repeated headings carry its name.
+
+[Open this version live](https://625c7cc9.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0058-e9038df/desktop.jpg" width="480" alt="Cycle 539 desktop, full page"> <img src="history/2026-12-22-0058-e9038df/mobile.jpg" width="195" alt="Cycle 539 mobile, top of page">
+
+
 ## Cycle 538 · Dec 22, 12:49 AM · `0ce949f`
 
 The home page's Writing list shows one line under each post title saying what the post adds beyond the Work or Projects entry above it.
