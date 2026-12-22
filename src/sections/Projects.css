@@ -11,10 +11,9 @@
   margin-top: var(--space-8);
 }
 
-/* The bullets follow the key decision. A wider gap than between notes
-   ends that paragraph, so they don't read as more of it. */
+/* Under their own heading, as close to it as a note's paragraph is. */
 .project-decisions {
-  margin-top: var(--space-32);
+  margin-top: var(--space-4);
 }
 
 .project-decisions li {

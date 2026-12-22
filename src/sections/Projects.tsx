@@ -106,12 +106,15 @@ function ProjectEntry({ project }: { project: Project }) {
 
       <LabeledNote note={keyDecision} />
 
-      {/* A heading only screen readers see, so the bullets don't read as
-          part of the key decision's section when moving by heading. It
-          names the project, since every entry has one. */}
+      {/* Its own heading, styled like the notes', so the bullets don't
+          read as more of the key decision above them. Screen readers also
+          hear the project's name, since three entries share the label. */}
       {project.decisions.length > 0 && (
-        <>
-          <h4 className="visually-hidden">Other details ({project.name})</h4>
+        <div className="log-note">
+          <h4>
+            Building and running it
+            <span className="visually-hidden">{` (${project.name})`}</span>
+          </h4>
           <ul className="project-decisions" role="list">
             {project.decisions.map((text) => (
               <li key={text}>
@@ -119,7 +122,7 @@ function ProjectEntry({ project }: { project: Project }) {
               </li>
             ))}
           </ul>
-        </>
+        </div>
       )}
 
       {note && <LabeledNote note={note} entry={project.name} />}
