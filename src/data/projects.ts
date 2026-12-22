@@ -63,7 +63,8 @@ export interface Project {
   keyDecision: LabeledParagraph;
   /** The rest of what I did and why, one per item. Can be empty. */
   decisions: string[];
-  /** What I'd change, what a decision gave up, or what's changing. */
+  /** What I'd change, what a decision gave up, what's missing, or what's
+      changing. Each entry's label is its own. */
   note?: LabeledParagraph;
   figure?: Figure;
   links: SiteLink[];
@@ -144,7 +145,7 @@ export const PROJECTS: Project[] = [
       'I automated a weekly refresh: a ServiceNow scheduled job pulls the 100 most popular KB articles and updates the vector store through a REST API.',
     ],
     note: {
-      label: "What I'd change",
+      label: "What it's missing",
       text: "The tickets were a one-time export, so newer ones never reach the assistant. It also has no usage metrics, so I can't tell which answers helped.",
     },
     links: [],

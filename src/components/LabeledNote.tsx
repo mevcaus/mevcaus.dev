@@ -4,10 +4,10 @@ import InlineText from './InlineText';
 interface LabeledNoteProps {
   note: LabeledParagraph;
   /** The name of the entry the note sits in. Projects pass it for every
-      closing note, since its label repeats across entries ("What I'd
-      change"). Only screen readers hear it, so a headings list says
-      "What I'd change (GoProxy)", not the same words twice. In
-      parentheses, since a hidden span is read with a space before it. */
+      closing note, since a label like "What it's missing" means little on
+      its own in a headings list. Only screen readers hear it: "What it's
+      missing (Support assistant)". In parentheses, since a hidden span is
+      read with a space before it. */
   entry?: string;
 }
 
