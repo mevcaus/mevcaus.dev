@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 569 · Dec 22, 7:19 AM · `4b8ebb4`
+
+While the contact form sends, its Send button turns grey and keeps its width.
+
+[Open this version live](https://b7fce271.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0719-4b8ebb4/desktop.jpg" width="480" alt="Cycle 569 desktop, full page"> <img src="history/2026-12-22-0719-4b8ebb4/mobile.jpg" width="195" alt="Cycle 569 mobile, top of page">
+
+
 ## Cycle 568 · Dec 22, 7:13 AM · `d15002e`
 
 In short laptop windows, posts, /writing, and the 404 start 24px under the header like the home page's name, so a post's first screen shows its opening lines.
