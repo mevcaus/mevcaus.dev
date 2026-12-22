@@ -137,8 +137,17 @@
   color: var(--accent-hover);
 }
 
-.form .button[aria-disabled='true'] {
-  opacity: 0.6;
+/* While it sends, Send turns grey rather than fading (a faded outline
+   barely changes). In Plex, 9em is "Send message" with its padding, so
+   "Sending" doesn't shrink it (a wider fallback font can still grow it). */
+.form .button[type='submit'] {
+  min-inline-size: 9em;
+}
+
+.form .button[aria-disabled='true'],
+.form .button[aria-disabled='true']:hover {
+  border-color: var(--text-3);
+  color: var(--text-3);
   cursor: not-allowed;
 }
 
