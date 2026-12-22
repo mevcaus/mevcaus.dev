@@ -63,7 +63,12 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
     {
       type: 'paragraph',
       content:
-        "I shipped a phone field on customer accounts to production in about 6\u00a0weeks, as a software engineering intern at Truckstop. I didn't know .NET or Angular when I started, and learned both on the job. C# is close to Java, so the language came fast. The hard part is learning a large codebase.",
+        "I shipped a phone field on customer accounts to production in about 6\u00a0weeks, as a software engineering intern at Truckstop. The company makes software for freight carriers and brokers.",
+    },
+    {
+      type: 'paragraph',
+      content:
+        "I didn't know .NET or Angular when I started, and learned both on the job. C# is close to Java, so the language came fast. The hard part is learning a large codebase.",
     },
     {
       type: 'route',
