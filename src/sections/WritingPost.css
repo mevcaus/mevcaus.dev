@@ -314,7 +314,7 @@
 }
 
 /* The ask that ends a post, hairline included, ends where the prose
-   above it does. (On /writing it keeps the list's width.) */
+   above it does. (On the 404 it keeps the list's width.) */
 .post .hiring-ask {
   max-width: var(--measure);
 }

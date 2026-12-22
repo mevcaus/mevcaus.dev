@@ -25,7 +25,7 @@ const WHERE = 'anywhere in the\u00a0US';
 /** The role and where, with no sentence around it. */
 export const ROLE_PHRASE = `${ROLE}, ${WHERE}`;
 
-/** The full sentence: Contact, and the ask that ends posts and /writing. */
+/** The full sentence: Contact, and the ask that ends the 404. */
 export const LOOKING_FOR = `I'm looking for a ${ROLE_PHRASE}.`;
 
 /** Beside the hero's "Looking for" label, so no verb. */

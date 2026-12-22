@@ -17,7 +17,7 @@ import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 // Node runs .ts directly (type stripping), and contact.ts imports nothing.
-import { ROLE_PHRASE } from '../src/data/contact.ts';
+import { EMAIL, ROLE_PHRASE } from '../src/data/contact.ts';
 
 const BUILD = resolve('build');
 const FORMSPREE = 'https://formspree.io/**';
@@ -892,10 +892,11 @@ try {
   });
 
   // A post's aside and /writing's byline say what role I want near the top
-  // (OpenToNote), so their closing ask leaves the role out (HiringAsk's
-  // roleAbove): /writing and every post it lists say it once, on both sides
-  // of the 640px byline. The phrase comes from contact.ts, so the check
-  // follows the copy when it changes.
+  // (OpenToNote). A post's closing ask leaves the role out (HiringAsk's
+  // roleAbove), and /writing, about one screen tall, has no closing ask, so
+  // it shows the address once too. /writing and every post it lists say the
+  // role once, on both sides of the 640px byline. The phrases come from
+  // contact.ts, so the check follows the copy when it changes.
   await test('/writing and every post say the role once at every width', async () => {
     const role = ROLE_PHRASE.replace(/\u00a0/g, ' ');
     const page = await context.newPage();
@@ -913,16 +914,22 @@ try {
           role,
         );
         expect(times === 1, `${path} at ${width}px says "${role}" ${times} times`);
+        if (path !== '/writing') continue;
+        const emails = await page.evaluate(
+          (address) => document.body.innerText.split(address).length - 1,
+          EMAIL,
+        );
+        expect(emails === 1, `/writing at ${width}px shows ${EMAIL} ${emails} times`);
       }
     }
     await page.close();
   });
 
-  // On /writing the hairline above the closing ask runs as wide as the
-  // rules between the posts, on both sides of the 720px log breakpoint.
-  await test("the /writing ask's hairline matches the rows'", async () => {
+  // On the 404 the hairline above the closing ask runs as wide as the rules
+  // between its rows, on both sides of the 720px log breakpoint.
+  await test("the 404 ask's hairline matches the rows'", async () => {
     const page = await context.newPage();
-    await page.goto(`${origin}/writing`);
+    await page.goto(`${origin}/smoke-test-missing`);
     for (const width of [390, 720, 721, 768, 860, 861, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       const edges = await page.evaluate(() => {
@@ -932,7 +939,7 @@ try {
         const [a, b] = [row.getBoundingClientRect(), ask.getBoundingClientRect()];
         return { row: [a.left, a.right], ask: [b.left, b.right] };
       });
-      expect(edges !== null, 'no row divider or ask on /writing');
+      expect(edges !== null, 'no row divider or ask on the 404');
       if (!edges) continue;
       const same = edges.row.every((x, i) => Math.abs(x - edges.ask[i]) < 1);
       expect(same, `${width}px: rows span ${edges.row.join(' to ')}, the ask ${edges.ask.join(' to ')}`);
@@ -1163,7 +1170,9 @@ try {
     await cdp.send('Page.enable');
     await cdp.send('Page.setFontSizes', { fontSizes: { standard: 24, fixed: 20 } });
     let grids = 0;
-    for (const path of ['/', '/writing', '/writing/two-sources-of-truth-zero-reconciliation']) {
+    // The 404 for its labeled closing ask (HiringAsk's row).
+    const paths = ['/', '/writing', '/writing/two-sources-of-truth-zero-reconciliation', '/smoke-test-missing'];
+    for (const path of paths) {
       await page.goto(`${origin}${path}`);
       for (const width of [768, 1024, 1280, 1440]) {
         await page.setViewportSize({ width, height: 900 });
@@ -2030,9 +2039,8 @@ try {
     await page.close();
   });
 
-  // On a phone /writing's closing ask is below the first screen, so its
-  // byline carries the email (WritingList). It must end on an iPhone's first
-  // screen under Safari's toolbars (390x664).
+  // /writing's one email is in its byline (WritingList). It must end on an
+  // iPhone's first screen under Safari's toolbars (390x664).
   await test("/writing's email is on a phone's first screen", async () => {
     const page = await context.newPage();
     await page.setViewportSize({ width: 390, height: 664 });

@@ -78,8 +78,8 @@ function NotFound() {
           })}
         </ul>
       </div>
-      {/* What I'm looking for, as /writing ends: a recruiter who followed a
-          stale link learns the role without going home first. The address
+      {/* What I'm looking for: a recruiter who followed a stale link
+          learns the role without going home first. The address
           shows only here, so the report link above can't be mistaken for
           the way to get in touch. */}
       <HiringAsk label="Contact" />
