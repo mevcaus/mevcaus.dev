@@ -4,7 +4,8 @@ import OpenToNote from '../components/OpenToNote';
 import { CURRENT_JOB, NAME, pageTitle } from '../data/site';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
-// Under the h1, my current job and what the posts are, then what I'm
+// Under the h1, my current job (and what Truckstop does, as in the hero
+// and the Truckstop post) and what the posts are, then what I'm
 // looking for and where to write (OpenToNote), at every width, like a
 // post's aside, plus that I'd relocate (posts say that in their closing
 // ask). It has no closing ask: on a laptop the whole list fits one screen,
@@ -21,8 +22,9 @@ function WritingList() {
       </h1>
       <div className="page-byline">
         <p className="page-intro">
-          I'm <span className="phone-byline">{NAME}, </span>a {CURRENT_JOB}. These posts explain the
-          choices behind what I've built there and on my&nbsp;own.
+          I'm <span className="phone-byline">{NAME}, </span>a {CURRENT_JOB}, which makes
+          software for freight carriers and brokers. These posts explain the choices behind
+          what I've built there and on my&nbsp;own.
         </p>
         <OpenToNote relocating />
       </div>
