@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 562 · Dec 22, 6:02 AM · `fe9bf3f`
+
+The Stack list at the end of Work has a small heading across both columns, so it reads as a caption over the list instead of a fifth entry with no date.
+
+[Open this version live](https://f2147278.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0602-fe9bf3f/desktop.jpg" width="480" alt="Cycle 562 desktop, full page"> <img src="history/2026-12-22-0602-fe9bf3f/mobile.jpg" width="195" alt="Cycle 562 mobile, top of page">
+
+
 ## Cycle 561 · Dec 22, 5:56 AM · `240e246`
 
 The Truckstop post now says up top that Truckstop makes software for freight carriers and brokers, and its opening splits into the work and the learning.
