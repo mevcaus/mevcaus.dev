@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 544 · Dec 22, 2:53 AM · `769dd9c`
+
+Comments in the post styles, the hero's text, and Projects cut down to the why; the built site is byte-identical.
+
+[Open this version live](https://5b909be0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0253-769dd9c/desktop.jpg" width="480" alt="Cycle 544 desktop, full page"> <img src="history/2026-12-22-0253-769dd9c/mobile.jpg" width="195" alt="Cycle 544 mobile, top of page">
+
+
 ## Cycle 543 · Dec 22, 2:46 AM · `bccd9cb`
 
 encore's stock warning bullet now states the decision (alert with a warning instead of skipping) and its cost, instead of retelling the sample alert above it.
