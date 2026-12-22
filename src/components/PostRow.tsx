@@ -7,17 +7,17 @@ interface PostRowProps {
   post: PostMeta;
   /** h2 on /writing, h3 under the home page's Writing heading. */
   heading: 'h2' | 'h3';
-  /** Whether the post's description shows under its title. */
-  showDescription?: boolean;
+  /** The line under the title. The post's description unless a list
+      says otherwise (the home page's list passes its `homeLine`). */
+  dek?: string;
 }
 
-// One post in a log list: the title (a link to the post) and its
-// description, with the date moved to the left column on wide screens.
-// Without the description it's a brief row, set closer to the row before it.
+// One post in a log list: the title (a link to the post) and a line on
+// what it covers, with the date moved to the left column on wide screens.
 // On touch screens the whole row opens the post (log.css).
-function PostRow({ post, heading: Heading, showDescription = true }: PostRowProps) {
+function PostRow({ post, heading: Heading, dek = post.description }: PostRowProps) {
   return (
-    <article className={showDescription ? 'log-row post-row' : 'log-row log-row-brief post-row'}>
+    <article className="log-row post-row">
       <Heading className="log-title">
         <Link
           className="log-title-link"
@@ -37,7 +37,7 @@ function PostRow({ post, heading: Heading, showDescription = true }: PostRowProp
           </>
         )}
       </p>
-      {showDescription && <p className="log-text log-dek">{post.description}</p>}
+      <p className="log-text log-dek">{dek}</p>
     </article>
   );
 }

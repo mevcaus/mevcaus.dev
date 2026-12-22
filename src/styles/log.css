@@ -28,13 +28,6 @@
   border-top: 1px solid var(--rule);
 }
 
-/* Title-only rows (the home Writing list) sit half as far apart, so two
-   lines of text don't get the room of a full project entry. */
-.log-row-brief + .log-row-brief {
-  margin-top: var(--space-16);
-  padding-top: var(--space-16);
-}
-
 /* A link to a section's first row (#javadropbox) lands with the room the
    rows after it get from their padding, not on the window's edge. */
 .log-row[id]:first-of-type {
@@ -207,11 +200,6 @@
   padding-top: calc(var(--space-32) - var(--link-pad));
   padding-left: var(--log-indent);
   border-top: 1px solid var(--rule);
-}
-
-.log-row-brief + .section-more {
-  margin-top: var(--space-16);
-  padding-top: calc(var(--space-16) - var(--link-pad));
 }
 
 @media (max-width: 45em) {

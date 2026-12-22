@@ -12,6 +12,10 @@ export interface PostMeta {
   title: string;
   date: string;
   description: string;
+  /** One sentence for the home page's Writing list. The Work or Projects
+      entry above it already tells the story and links here, so this says
+      only what the post adds, where the description would repeat it. */
+  homeLine: string;
   /** The meta and link preview description, when `description` (the list
       summary and the dek) would be cut in a search result before it says
       what's current. Keep it under about 160 characters. */
@@ -45,6 +49,7 @@ export const POST_INDEX = [
     date: '2026-12-14',
     description:
       "How a phone field gets from Salesforce to the screen, why every database got it first, and the join we didn't ship.",
+    homeLine: 'Why I made sure every database had the new field before anything sent it.',
   },
   {
     slug: 'two-sources-of-truth-zero-reconciliation',
@@ -54,6 +59,7 @@ export const POST_INDEX = [
     updated: '2026-12',
     description:
       `Files could land on disk with no database row. I ruled out four designs and built a fifth: the filesystem decided what existed, and PostgreSQL added owners and history. Since ${keep('December 2026')}, the database decides.`,
+    homeLine: "Why I ruled out four designs, and what I don't love about the fifth.",
     preview:
       `Since ${keep('December 2026')}, JavaDropbox's database decides which files exist. Here's the earlier design, where the filesystem decided, and the four I ruled out.`,
     project: 'javadropbox',
