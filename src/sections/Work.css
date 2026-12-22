@@ -2,12 +2,20 @@
 
 .log-row > .stack {
   grid-column: 1 / -1;
-  margin-top: var(--space-12);
+  margin-top: var(--space-8);
   display: grid;
   grid-template-columns: var(--log-rail) minmax(0, var(--log-body));
   gap: var(--space-8) var(--log-gap);
   font-family: var(--font-mono);
   font-size: var(--fs-label);
+}
+
+/* A note heading's size (log.css, .log-note h4), not an entry's title,
+   and across both columns where the log has two, so Stack reads as a
+   caption over the list rather than a fifth entry with no date. */
+.log-title.stack-title {
+  grid-column: 1 / -1;
+  font-size: var(--fs-body);
 }
 
 .stack-line {

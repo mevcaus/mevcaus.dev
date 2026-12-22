@@ -78,9 +78,10 @@ function Work() {
       </article>
 
       {/* A visible heading at every width, so the lines don't read as
-          more of the degree, or on wide screens as one more entry. */}
+          more of the degree, or on wide screens as one more entry. It's a
+          note's size, not a job's, since the list isn't a job. */}
       <div className="log-row">
-        <h3 className="log-title">Stack</h3>
+        <h3 className="log-title stack-title">Stack</h3>
         <dl className="stack">
           {STACK.map((line) => (
             <div key={line.label} className="stack-line">
