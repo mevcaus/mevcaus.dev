@@ -109,10 +109,11 @@ function ProjectEntry({ project }: { project: Project }) {
       <LabeledNote note={keyDecision} />
 
       {/* A heading only screen readers see, so the bullets don't read as
-          part of the key decision's section when moving by heading. */}
+          part of the key decision's section when moving by heading. It
+          names the project, since every entry has one. */}
       {project.decisions.length > 0 && (
         <>
-          <h4 className="visually-hidden">Other details</h4>
+          <h4 className="visually-hidden">Other details, {project.name}</h4>
           <ul className="project-decisions" role="list">
             {project.decisions.map((text) => (
               <li key={text}>
@@ -123,7 +124,7 @@ function ProjectEntry({ project }: { project: Project }) {
         </>
       )}
 
-      {note && <LabeledNote note={note} />}
+      {note && <LabeledNote note={note} entry={project.name} />}
 
       {links.length > 0 && (
         <ul className="log-link project-links" role="list">
@@ -147,8 +148,8 @@ function ProjectEntry({ project }: { project: Project }) {
 
 function Projects() {
   return (
-    <section className="section" id="projects">
-      <h2 className="section-title">Projects</h2>
+    <section className="section" id="projects" aria-labelledby="projects-title">
+      <h2 className="section-title" id="projects-title">Projects</h2>
 
       {PROJECTS.map((project) => (
         <ProjectEntry key={project.id} project={project} />

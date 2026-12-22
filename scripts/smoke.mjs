@@ -717,6 +717,24 @@ try {
     await page.close();
   });
 
+  // A screen reader can jump between the home page's sections by landmark,
+  // and its headings list never shows the same words twice ("What I'd
+  // change" names its project, LabeledNote.tsx).
+  await test("the home page's sections are named landmarks and its headings are unique", async () => {
+    const page = await context.newPage();
+    await page.goto(`${origin}/`);
+    for (const name of ['Work', 'Projects', 'Writing', 'Contact']) {
+      const regions = await page.getByRole('region', { name, exact: true }).count();
+      expect(regions === 1, `${regions} regions named "${name}", not 1`);
+    }
+    const headings = await page
+      .locator('main :is(h1, h2, h3, h4, h5, h6)')
+      .evaluateAll((list) => list.map((heading) => (heading.textContent ?? '').replace(/\s+/g, ' ').trim()));
+    const repeated = headings.filter((text, index) => headings.indexOf(text) !== index);
+    expect(repeated.length === 0, `headings repeated on /: ${[...new Set(repeated)].join(', ')}`);
+    await page.close();
+  });
+
   // A Work entry's stories have the same headings as their sections in the
   // write-up it links (experience.ts says so, but the two files can't share
   // the strings: posts.ts only loads with the post). So every story label in

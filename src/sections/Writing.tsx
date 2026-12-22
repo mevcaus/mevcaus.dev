@@ -13,8 +13,8 @@ const ALL_WRITING = { label: 'All writing', href: '/writing' };
 // page's bundle.
 function Writing() {
   return (
-    <section className="section" id="writing">
-      <h2 className="section-title">Writing</h2>
+    <section className="section" id="writing" aria-labelledby="writing-title">
+      <h2 className="section-title" id="writing-title">Writing</h2>
       {POST_INDEX.map((post) => (
         <PostRow key={post.slug} post={post} heading="h3" dek={post.homeLine} />
       ))}

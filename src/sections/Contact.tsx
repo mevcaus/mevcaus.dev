@@ -13,8 +13,8 @@ function Contact() {
   const emailLink = useRef<HTMLAnchorElement>(null);
 
   return (
-    <section className="section contact" id="contact">
-      <h2 className="section-title">Contact</h2>
+    <section className="section contact" id="contact" aria-labelledby="contact-title">
+      <h2 className="section-title" id="contact-title">Contact</h2>
 
       <div className="log-row">
         <p className="log-meta">Email</p>

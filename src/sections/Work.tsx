@@ -58,8 +58,8 @@ function JobEntry({ job }: { job: Job }) {
 
 function Work() {
   return (
-    <section className="section" id="work">
-      <h2 className="section-title">Work</h2>
+    <section className="section" id="work" aria-labelledby="work-title">
+      <h2 className="section-title" id="work-title">Work</h2>
 
       {JOBS.map((job) => (
         <JobEntry key={job.org} job={job} />
