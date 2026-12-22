@@ -18,9 +18,10 @@ export const PROFILE_LINKS = [
 // What I'm looking for. index.html's meta tags, the link preview
 // (scripts/og-image.html), and README.md can't import it, so
 // contact.test.ts checks they still say ROLE_PHRASE. The no-break spaces
-// hold only short pairs ("early 2027", "the US"), so the phrase can still wrap.
+// hold only short runs ("early 2027", "in the US"), so the phrase can
+// still wrap, but never leaves "the US" alone on a line.
 const ROLE = 'new grad backend or full-stack role starting early\u00a02027';
-const WHERE = 'anywhere in the\u00a0US';
+const WHERE = 'anywhere in\u00a0the\u00a0US';
 
 /** The role and where, with no sentence around it. */
 export const ROLE_PHRASE = `${ROLE}, ${WHERE}`;
