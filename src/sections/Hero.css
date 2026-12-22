@@ -80,8 +80,11 @@
 
 /* Tighter, so the email stays on a phone's first screen upright, and
    comes as close as it can sideways (tokens.css gives both the phone's
-   type). */
-@media (max-width: 40em), (max-height: 30em) and (max-width: 60em) {
+   type). A short laptop window (1280x720 at 125% is about 1024x443 under
+   Chrome's toolbars and the taskbar, 1366x768 about 1093x490) keeps the
+   desktop type and takes only the spacing, which brings the email up
+   onto its first screen. */
+@media (max-width: 40em), (max-height: 32em) {
   .hero {
     padding-top: var(--space-24);
   }

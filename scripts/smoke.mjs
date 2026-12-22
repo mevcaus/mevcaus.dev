@@ -1135,6 +1135,9 @@ try {
     const windows = [
       { name: 'a 1366x768 laptop in Chrome', width: 1366, height: 657, needs: 'email' },
       { name: 'a 1280x800 laptop in Chrome', width: 1280, height: 689, needs: 'email' },
+      // Desktop type, with the short window's spacing (Hero.css).
+      { name: 'a 1280x720 laptop at 125% in Chrome', width: 1024, height: 443, needs: 'email' },
+      { name: 'a 1366x768 laptop at 125% in Chrome', width: 1093, height: 490, needs: 'email' },
       { name: 'an iPhone in Safari', width: 390, height: 664, needs: 'email' },
       { name: 'a 360px Android phone in Chrome', width: 360, height: 648, needs: 'email' },
       { name: 'an iPhone SE in Safari', width: 375, height: 553, needs: 'ask' },
