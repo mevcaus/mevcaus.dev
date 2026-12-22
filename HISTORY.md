@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 568 · Dec 22, 7:13 AM · `d15002e`
+
+In short laptop windows, posts, /writing, and the 404 start 24px under the header like the home page's name, so a post's first screen shows its opening lines.
+
+[Open this version live](https://40715d36.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0713-d15002e/desktop.jpg" width="480" alt="Cycle 568 desktop, full page"> <img src="history/2026-12-22-0713-d15002e/mobile.jpg" width="195" alt="Cycle 568 mobile, top of page">
+
+
+## Cycle 567 · Dec 22, 7:07 AM · `1b3ab94`
+
+The contact form's Send button is outlined in the accent instead of filled, so the hero's email stays the page's one filled button.
+
+[Open this version live](https://3d852460.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0707-1b3ab94/desktop.jpg" width="480" alt="Cycle 567 desktop, full page"> <img src="history/2026-12-22-0707-1b3ab94/mobile.jpg" width="195" alt="Cycle 567 mobile, top of page">
+
+
 ## Cycle 566 · Dec 22, 7:00 AM · `c22d94b`
 
 On short laptop windows (like 1280x720 at 125%) the hero uses its tight spacing, so the email button stays on the first screen.
