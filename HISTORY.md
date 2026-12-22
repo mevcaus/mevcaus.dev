@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 565 · Dec 22, 6:47 AM · `a0d8add`
+
+The email on /writing is the hero's filled button with Copy, and the ask above it is in ink.
+
+[Open this version live](https://0e4bfe84.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0647-a0d8add/desktop.jpg" width="480" alt="Cycle 565 desktop, full page"> <img src="history/2026-12-22-0647-a0d8add/mobile.jpg" width="195" alt="Cycle 565 mobile, top of page">
+
+
 ## Cycle 564 · Dec 22, 6:10 AM · `5ff33d6`
 
 The intro on /writing now says Truckstop makes software for freight carriers and brokers, like the hero and the Truckstop post.
