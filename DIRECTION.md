@@ -58,6 +58,7 @@ The route itself, as drawn in the post: one thin line with small open circles fo
   - Contact email: 24 / 20, 600 (was 28 / 22, which nearly tied the larger heading)
   - A post's title (and the 404's heading): 40 / 28, 600 (36 / 28 until Cycle 483, 2px above a section heading)
   - Heading inside a post: 22 / 20, 600
+  - Note heading (a job's story, a project's decision or notes, and since Cycle 562 the Stack caption, which spans both columns): body size, 600
   - Hero lead (the first paragraph under the name): 20 / 18, 400 (from Cycle 133; it was the item title size, only 1px above the proof under it)
   - Item title (job, project, post): 22, 600 at every width over 640px, beside the rail too (`--fs-entry`; 18 beside the rail until Cycle 448, when it read like a bold first line of 17px body text), and 20 at 640 and below
   - Body: 17 / 16, 400, line height 1.6, max 68ch (a post's prose uses `--measure`, 34em, from Cycle 208: 68ch measured about 85 real characters a line, since ch is the width of "0"; 34em gives about 72)

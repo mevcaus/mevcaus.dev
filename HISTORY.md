@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 561 · Dec 22, 5:56 AM · `240e246`
+
+The Truckstop post now says up top that Truckstop makes software for freight carriers and brokers, and its opening splits into the work and the learning.
+
+[Open this version live](https://9658f6fb.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0556-240e246/desktop.jpg" width="480" alt="Cycle 561 desktop, full page"> <img src="history/2026-12-22-0556-240e246/mobile.jpg" width="195" alt="Cycle 561 mobile, top of page">
+
+
 ## Cycle 560 · Dec 22, 5:48 AM · `645cf97`
 
 Each post's closing ask now opens on the reader ("Hiring new grads, or know a team that is?") and then says I'm open to relocating, before the address.
