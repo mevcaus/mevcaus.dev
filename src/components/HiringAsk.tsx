@@ -8,10 +8,10 @@ import './HiringAsk.css';
 // reader most likely to write, and the 404, so a stale link still says what
 // role I want. It asks for referrals too: an engineer who read a post
 // usually isn't the one hiring. A post's aside already says the role
-// (OpenToNote), so there the ask names only "new grads", after the one
-// thing the aside has no room for, that I'd relocate. A post's open
-// question (`question`) follows it, and anything passed in (a post's way
-// back) goes under that. Copy follows the address, as in the hero and
+// (OpenToNote), so there the ask opens on the reader and adds what the
+// aside has no room for, that I'd relocate, before the address. A post's
+// open question (`question`) follows it, and anything passed in (a post's
+// way back) goes under that. Copy follows the address, as in the hero and
 // Contact, since a mailto link does nothing for someone who reads mail in
 // a browser. A label, where the ask closes a list of log rows (the 404),
 // fills the left column the rows' dates use.
@@ -33,17 +33,19 @@ function HiringAsk({
     <footer className={label ? 'hiring-ask hiring-ask-row' : 'hiring-ask'}>
       {label && <p className="log-meta hiring-ask-label">{label}</p>}
       <p className="hiring-ask-text">
-        {/* No-break spaces keep "team that is" together on narrow screens. */}
+        {/* No-break spaces keep "team that is" together on narrow screens,
+            and in a post "a team that is?" and "Email me at". */}
         {roleAbove ? (
           <>
-            <InlineText text={WILL_MOVE} /> If you're hiring new grads or know a
+            Hiring new grads, or know a&nbsp;team&nbsp;that&nbsp;is?{' '}
+            <InlineText text={WILL_MOVE} /> Email&nbsp;me&nbsp;at{' '}
           </>
         ) : (
           <>
             <InlineText text={LOOKING_FOR} /> If you're hiring or know a
+            team&nbsp;that&nbsp;is, email me at{' '}
           </>
-        )}{' '}
-        team&nbsp;that&nbsp;is, email me at{' '}
+        )}
         <a className="link" href={MAILTO} ref={emailLink}>
           {EMAIL}
         </a>
