@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 549 · Dec 22, 3:21 AM · `0e0f48f`
+
+Work's Truckstop entry now says the phone field was built end to end and shipped in about 6 weeks, so the time has its scope.
+
+[Open this version live](https://be0c423e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0321-0e0f48f/desktop.jpg" width="480" alt="Cycle 549 desktop, full page"> <img src="history/2026-12-22-0321-0e0f48f/mobile.jpg" width="195" alt="Cycle 549 mobile, top of page">
+
+
 ## Cycle 547 · Dec 22, 3:13 AM · `e7487b4`
 
 The support assistant's closing note is labeled What it's missing (it names gaps, not a change), so all four project notes have their own label.
