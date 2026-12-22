@@ -145,7 +145,7 @@ export const PROJECTS: Project[] = [
     ],
     note: {
       label: "What I'd change",
-      text: "The tickets were a one-time export, so newer tickets never reach it. Only the top KB articles refresh. It also has no usage metrics, so I can't tell which answers helped.",
+      text: "The tickets were a one-time export, so newer ones never reach the assistant. It also has no usage metrics, so I can't tell which answers helped.",
     },
     links: [],
     stack: ['Python', 'RAG', 'Claude Sonnet 5', 'ServiceNow', 'REST API'],

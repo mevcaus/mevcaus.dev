@@ -124,7 +124,7 @@ function renderBlock(block: PostBlock, index: number, { updated, caption, asOf }
                 ,{' '}
                 <a className="link meta-link" href={asOf.href} onClick={() => asOf.follow(caption)}>
                   as of {asOf.month}
-                  <span className="visually-hidden">, see the update</span>
+                  <span className="visually-hidden"> (see the update)</span>
                 </a>
               </>
             )}

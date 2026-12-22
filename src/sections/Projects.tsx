@@ -111,7 +111,7 @@ function ProjectEntry({ project }: { project: Project }) {
           names the project, since every entry has one. */}
       {project.decisions.length > 0 && (
         <>
-          <h4 className="visually-hidden">Other details, {project.name}</h4>
+          <h4 className="visually-hidden">Other details ({project.name})</h4>
           <ul className="project-decisions" role="list">
             {project.decisions.map((text) => (
               <li key={text}>
