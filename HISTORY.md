@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 541 · Dec 22, 2:07 AM · `3979c14`
+
+The On this page row shows on phones too, and it lists only the post's three sections, since the Updated link above already goes to the update.
+
+[Open this version live](https://fc75dbff.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0207-3979c14/desktop.jpg" width="480" alt="Cycle 541 desktop, full page"> <img src="history/2026-12-22-0207-3979c14/mobile.jpg" width="195" alt="Cycle 541 mobile, top of page">
+
+
+## Cycle 540 · Dec 22, 1:55 AM · `bc111ec`
+
+The JavaDropbox post shows an On this page row under its description on wide screens, linking its four sections.
+
+[Open this version live](https://b0ed9b8a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0155-bc111ec/desktop.jpg" width="480" alt="Cycle 540 desktop, full page"> <img src="history/2026-12-22-0155-bc111ec/mobile.jpg" width="195" alt="Cycle 540 mobile, top of page">
+
+
 ## Cycle 539 · Dec 22, 12:58 AM · `e9038df`
 
 No visual change: the home page's sections are named landmarks for screen readers, and each project's repeated headings carry its name.
