@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 546 · Dec 22, 3:07 AM · `a0804c4`
+
+Comments in the rail, hero, and header styles cut down to the why; the built site is byte-identical.
+
+[Open this version live](https://4a6a29a8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0307-a0804c4/desktop.jpg" width="480" alt="Cycle 546 desktop, full page"> <img src="history/2026-12-22-0307-a0804c4/mobile.jpg" width="195" alt="Cycle 546 mobile, top of page">
+
+
 ## Cycle 545 · Dec 22, 3:02 AM · `65b00c1`
 
 The support assistant's What I'd change note no longer repeats the refresh bullet above it, and screen readers no longer hear a stray space in three hidden names.
