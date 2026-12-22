@@ -5,7 +5,7 @@ import type { Project } from '../data/projects';
 import TextLink from '../components/TextLink';
 import RepoLink from '../components/RepoLink';
 import InlineText from '../components/InlineText';
-import LabeledNote from '../components/LabeledNote';
+import LabeledNote, { LabeledBlock } from '../components/LabeledNote';
 import { closingLinks } from '../utils/closingLinks';
 import { stackList } from '../utils/keep';
 import './Projects.css';
@@ -106,15 +106,11 @@ function ProjectEntry({ project }: { project: Project }) {
 
       <LabeledNote note={keyDecision} />
 
-      {/* Its own heading, styled like the notes', so the bullets don't
-          read as more of the key decision above them. Screen readers also
-          hear the project's name, since three entries share the label. */}
+      {/* Its own heading, so the bullets don't read as more of the key
+          decision above them. Every project's bullets share the label, so
+          it carries the project's name for screen readers. */}
       {project.decisions.length > 0 && (
-        <div className="log-note">
-          <h4>
-            Building and running it
-            <span className="visually-hidden">{` (${project.name})`}</span>
-          </h4>
+        <LabeledBlock label="Building and running it" entry={project.name}>
           <ul className="project-decisions" role="list">
             {project.decisions.map((text) => (
               <li key={text}>
@@ -122,7 +118,7 @@ function ProjectEntry({ project }: { project: Project }) {
               </li>
             ))}
           </ul>
-        </div>
+        </LabeledBlock>
       )}
 
       {note && <LabeledNote note={note} entry={project.name} />}

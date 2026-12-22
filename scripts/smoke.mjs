@@ -718,8 +718,8 @@ try {
   });
 
   // A screen reader can jump between the home page's sections by landmark,
-  // and its headings list never shows the same words twice (a project's
-  // closing note names its project, LabeledNote.tsx).
+  // and its headings list never shows the same words twice (an entry's
+  // repeated labels carry its name, LabeledNote.tsx).
   await test("the home page's sections are named landmarks and its headings are unique", async () => {
     const page = await context.newPage();
     await page.goto(`${origin}/`);
