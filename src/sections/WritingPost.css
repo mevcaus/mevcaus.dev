@@ -68,6 +68,32 @@
   inset: calc(1lh - 44px) 0 0;
 }
 
+/* A long post's sections (PostContents), under the dek in the title's
+   column: one row of 44px text-links, wrapped at the dek's width (one row
+   from 861px, two on tablets). The list pulls its bottom in by the links'
+   overhang, so the body starts the usual 48px below their words, and the
+   gap keeps their tap areas apart. Phones don't show it yet: there it
+   would push the first paragraph off the first screen. */
+.post-contents {
+  display: none;
+}
+
+.post-contents-title {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--text-3);
+}
+
+.post-contents ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-24);
+  max-width: calc(34 * var(--fs-body));
+  margin-bottom: calc(var(--link-pad) * -1);
+  padding: 0;
+  list-style: none;
+}
+
 .post-body {
   margin-top: var(--space-48);
 }
@@ -389,6 +415,22 @@
     grid-row: 2;
   }
 
+  /* A log row of its own: the label in the date column, beside the first
+     link, and the links under the dek. The date column's last line (the
+     email) ends above the label; the smoke test checks. */
+  .post-contents {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    margin-top: var(--space-32);
+  }
+
+  .post-contents ul {
+    grid-column: 2;
+  }
+
   .post-aside {
     grid-column: 1;
     grid-row: 1;
@@ -445,8 +487,8 @@
    introduces it. Kept whole, the longest (about 25 lines) left half of
    two pages blank, so a long block can break across pages like a book's,
    with at least 4 lines on each side (short ones stay whole, see
-   PostBlocks.tsx). The way back up to the code is a link, which means
-   nothing on paper. */
+   PostBlocks.tsx). The way back up to the code and the "On this page"
+   list are links within the page, which mean nothing on paper. */
 @media print {
   /* Paper drops the code's background, so a left rule marks the block
      from its file name down (a side border runs on through each page a
@@ -471,7 +513,8 @@
     break-after: avoid;
   }
 
-  .post-back {
+  .post-back,
+  .post-contents {
     display: none;
   }
 }

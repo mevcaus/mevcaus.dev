@@ -3,6 +3,7 @@
 // without loading them. linkPreview.test.ts imports this file under
 // `node --test`, which needs the .ts extension on runtime imports.
 
+import { formatMonth } from '../utils/date.ts';
 import { keep } from '../utils/keep.ts';
 import type { SiteLink } from './link';
 import type { ProjectId } from './projects';
@@ -39,6 +40,12 @@ export type UpdateMonth = NonNullable<PostMeta['updated']>;
     "Updated" link at the post's top points to. */
 export function updateId(month: UpdateMonth): string {
   return `update-${month}`;
+}
+
+/** The update heading's words ("Update, December 2026"), which the post's
+    "On this page" list repeats. */
+export function updateTitle(month: UpdateMonth): string {
+  return `Update, ${formatMonth(month, { long: true })}`;
 }
 
 export const POST_INDEX = [

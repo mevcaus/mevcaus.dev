@@ -1,8 +1,9 @@
 import { useState, type ReactElement } from 'react';
 import type { PostBlock } from '../data/posts';
-import { updateId, type UpdateMonth } from '../data/postIndex';
+import { updateId, updateTitle, type UpdateMonth } from '../data/postIndex';
 import { formatMonth } from '../utils/date';
 import { labelCodeBlock } from '../utils/codeBlock';
+import { sectionId } from '../utils/sectionId';
 import Diagram from './marks/Diagram';
 import RouteLine from './RouteLine';
 import InlineText from './InlineText';
@@ -82,8 +83,10 @@ function renderBlock(block: PostBlock, index: number, { updated, caption, asOf }
         </p>
       );
     case 'heading':
+      // The id is the heading's words, for the post's "On this page" list
+      // (PostContents) and for a shared link to the section.
       return (
-        <h2 key={index} className="post-heading">
+        <h2 key={index} id={sectionId(block.content)} className="post-heading">
           {block.content}
         </h2>
       );
@@ -92,7 +95,7 @@ function renderBlock(block: PostBlock, index: number, { updated, caption, asOf }
       if (!updated) throw new Error('An update block needs the post to have an updated month.');
       return (
         <h2 key={index} id={updateId(updated)} className="post-heading">
-          Update, {formatMonth(updated, { long: true })}
+          {updateTitle(updated)}
         </h2>
       );
     case 'route':

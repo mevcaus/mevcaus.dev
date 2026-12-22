@@ -5,8 +5,9 @@ import buildTreeRecursively from './snippets/build-tree-recursively.java?highlig
 import populateNodeFromFileSystem from './snippets/populate-node-from-file-system.java?highlight';
 import populateNodeMetadata from './snippets/populate-node-metadata.java?highlight';
 import uploadMetadataCatch from './snippets/upload-metadata-catch.java?highlight';
-import { POST_INDEX } from './postIndex';
-import type { PostMeta, PostSlug } from './postIndex';
+import { sectionId } from '../utils/sectionId';
+import { POST_INDEX, updateId, updateTitle } from './postIndex';
+import type { PostMeta, PostSlug, UpdateMonth } from './postIndex';
 
 export interface PostCodeBlock {
   type: 'code';
@@ -232,9 +233,28 @@ const BODIES: Record<PostSlug, PostBlock[]> = {
   ],
 };
 
+/** A section of a post: its heading's words and id. */
+export interface PostSection {
+  id: string;
+  title: string;
+}
+
+/** A post's sections in order, each heading and then the update, with the
+    ids PostBlocks gives them. The "On this page" list (PostContents) is
+    built from this, and so is the check below. */
+export function postSections(body: readonly PostBlock[], updated: UpdateMonth | undefined): PostSection[] {
+  return body.flatMap((block) => {
+    if (block.type === 'heading') return [{ id: sectionId(block.content), title: block.content }];
+    if (block.type === 'update' && updated) return [{ id: updateId(updated), title: updateTitle(updated) }];
+    return [];
+  });
+}
+
 // Newest first, in POST_INDEX order. A post's `updated` month and its
 // update block come together, so the top's "Updated" link always has a
-// heading to land on: a mismatch throws here, which fails the build.
+// heading to land on, and every section's id is its own and not empty, so
+// a link in "On this page" can't land on the wrong one. A mismatch throws
+// here, which fails the build.
 export const POSTS: Post[] = POST_INDEX.map((entry) => {
   const meta: PostMeta = entry;
   const body = BODIES[entry.slug];
@@ -243,5 +263,8 @@ export const POSTS: Post[] = POST_INDEX.map((entry) => {
     const found = blocks === 1 ? '1 update block' : `${blocks} update blocks`;
     throw new Error(`${meta.slug}: updated is ${meta.updated ?? 'unset'}, and the body has ${found}`);
   }
+  const ids = postSections(body, meta.updated).map((section) => section.id);
+  const bad = ids.find((id, i) => id === '' || ids.indexOf(id) !== i);
+  if (bad !== undefined) throw new Error(`${meta.slug}: a heading's id is empty or repeated ("${bad}")`);
   return { ...meta, body };
 });

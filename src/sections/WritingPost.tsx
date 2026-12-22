@@ -10,6 +10,7 @@ import { useHashScroll } from '../hooks/useHashScroll';
 import HiringAsk from '../components/HiringAsk';
 import PostAside from '../components/PostAside';
 import PostBlocks from '../components/PostBlocks';
+import PostContents from '../components/PostContents';
 import TextLink from '../components/TextLink';
 import './WritingPost.css';
 
@@ -56,6 +57,7 @@ function WritingPost({ slug }: { slug: string }) {
         {/* The same line /writing shows, for a reader who arrives from a link. */}
         <p className="post-dek">{post.description}</p>
         <PostAside date={post.date} updated={post.updated} repo={code?.repo ?? null} />
+        <PostContents blocks={post.body} updated={post.updated} />
       </header>
 
       <div className="post-body" ref={body}>

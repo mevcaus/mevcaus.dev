@@ -1282,6 +1282,61 @@ try {
     await page.close();
   });
 
+  // A post with 3 or more sections lists them under the dek (PostContents):
+  // every h2 in the body, in order, and nothing else. It shows only where
+  // the header has two columns (not on phones yet). Its label sits in the
+  // date column, which hangs down beside the dek, so the label must start
+  // below that column's last line and its links' tap areas, at 16 and 24px
+  // text (24px text moves the two columns to 1080px).
+  await test('a long post lists its sections and clears the date column', async () => {
+    const page = await context.newPage();
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Page.enable');
+    let shown = 0;
+    for (const fontSize of [16, 24]) {
+      await cdp.send('Page.setFontSizes', { fontSizes: { standard: fontSize, fixed: fontSize } });
+      for (const width of [1920, 1440, 1080, 861, 860, 760, 721, 390]) {
+        await page.setViewportSize({ width, height: 900 });
+        for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
+          await page.goto(`${origin}${post}`);
+          const found = await page.evaluate(async () => {
+            await document.fonts.ready;
+            const headings = [...document.querySelectorAll('.post-body h2')].map((h) => `#${h.id}`);
+            const nav = document.querySelector('.post-contents');
+            const label = nav?.querySelector('.post-contents-title');
+            if (!nav || !label) return { headings, links: null, shown: false, wide: false, gap: 0 };
+            const links = [...nav.querySelectorAll('a')].map((a) => a.getAttribute('href') ?? '');
+            // The date column's lines and the tap areas that grow below them.
+            const ends = [...document.querySelectorAll('.post-aside :is(p, .meta-link, .text-link--inline)')].map((el) => {
+              const box = el.getBoundingClientRect();
+              const after = getComputedStyle(el, '::after').bottom;
+              return box.bottom - (after.endsWith('px') ? parseFloat(after) : 0);
+            });
+            return {
+              headings,
+              links,
+              shown: getComputedStyle(nav).display !== 'none',
+              wide: getComputedStyle(document.querySelector('.post-header') ?? nav).display === 'grid',
+              gap: label.getBoundingClientRect().top - Math.max(...ends),
+            };
+          });
+          const name = `${post} at ${width}px, ${fontSize}px text`;
+          if (found.headings.length < 3) {
+            expect(found.links === null, `${name}: ${found.headings.length} sections, and a list of them`);
+            continue;
+          }
+          expect(found.links?.join(' ') === found.headings.join(' '), `${name}: lists ${found.links?.join(' ')}, has ${found.headings.join(' ')}`);
+          expect(found.shown === found.wide, `${name}: the list is ${found.shown ? 'shown' : 'hidden'}, the header ${found.wide ? 'two columns' : 'one'}`);
+          if (!found.shown) continue;
+          shown += 1;
+          expect(found.gap >= 16, `${name}: the list's label starts ${found.gap}px below the date column`);
+        }
+      }
+    }
+    expect(shown > 0, 'no page showed a list, so nothing was checked');
+    await page.close();
+  });
+
   // A post's title, dek, and body end at one edge (WritingPost.css), so a
   // long title wraps there instead of running past the dek. Measures the
   // title's text lines, since its box is capped whether or not they fit.
