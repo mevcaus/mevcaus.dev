@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 563 · Dec 22, 6:05 AM · `c604e12`
+
+The hero's "Go" now links to encore, the Go backend I run, instead of GoProxy.
+
+[Open this version live](https://d035f0db.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0605-c604e12/desktop.jpg" width="480" alt="Cycle 563 desktop, full page"> <img src="history/2026-12-22-0605-c604e12/mobile.jpg" width="195" alt="Cycle 563 mobile, top of page">
+
+
 ## Cycle 562 · Dec 22, 6:02 AM · `fe9bf3f`
 
 The Stack list at the end of Work has a small heading across both columns, so it reads as a caption over the list instead of a fifth entry with no date.
