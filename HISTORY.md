@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 547 · Dec 22, 3:13 AM · `e7487b4`
+
+The support assistant's closing note is labeled What it's missing (it names gaps, not a change), so all four project notes have their own label.
+
+[Open this version live](https://5412b904.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0313-e7487b4/desktop.jpg" width="480" alt="Cycle 547 desktop, full page"> <img src="history/2026-12-22-0313-e7487b4/mobile.jpg" width="195" alt="Cycle 547 mobile, top of page">
+
+
 ## Cycle 546 · Dec 22, 3:07 AM · `a0804c4`
 
 Comments in the rail, hero, and header styles cut down to the why; the built site is byte-identical.
