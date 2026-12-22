@@ -1,9 +1,7 @@
-import { useRef } from 'react';
-import CopyButton from '../components/CopyButton';
-import EmailLink from '../components/EmailLink';
+import EmailActions from '../components/EmailActions';
 import InlineText from '../components/InlineText';
 import TextLink from '../components/TextLink';
-import { EMAIL, PROFILE_LINKS, ROLE_WANTED } from '../data/contact';
+import { PROFILE_LINKS, ROLE_WANTED } from '../data/contact';
 import { HERO, type PostMention, type ProjectMention } from '../data/hero';
 import { postLink } from '../data/postIndex';
 import { projectById } from '../data/projects';
@@ -12,8 +10,6 @@ import { Link } from '../router';
 import './Hero.css';
 
 function Hero() {
-  const emailLink = useRef<HTMLAnchorElement>(null);
-
   return (
     <section className="hero">
       <div className="hero-inner">
@@ -43,16 +39,7 @@ function Hero() {
             <InlineText text={ROLE_WANTED} />
           </p>
           <ul className="hero-actions profile-links" role="list">
-            {/* Copy, since a mailto link does nothing without a mail app. */}
-            <li className="hero-email">
-              <EmailLink className="button button--primary" linkRef={emailLink} />
-              <CopyButton
-                text={EMAIL}
-                shownIn={emailLink}
-                what="email address"
-                copiedMessage="Email address copied"
-              />
-            </li>
+            <EmailActions as="li" className="hero-email" />
             {PROFILE_LINKS.map(({ label, href }) => (
               <li key={href}>
                 <TextLink href={href}>{label}</TextLink>

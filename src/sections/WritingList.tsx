@@ -1,17 +1,17 @@
 import { POST_INDEX } from '../data/postIndex';
 import PostRow from '../components/PostRow';
-import OpenToNote from '../components/OpenToNote';
+import EmailActions from '../components/EmailActions';
+import InlineText from '../components/InlineText';
+import { OPEN_TO_RELOCATING } from '../data/contact';
 import { CURRENT_JOB, NAME, pageTitle } from '../data/site';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // Under the h1, my current job (and what Truckstop does, as in the hero
-// and the Truckstop post) and what the posts are, then what I'm
-// looking for and where to write (OpenToNote), at every width, like a
-// post's aside, plus that I'd relocate (posts say that in their closing
-// ask). It has no closing ask: on a laptop the whole list fits one screen,
-// so an ask would show the address twice on it, and on a phone the
-// header's Contact link is a tap away. On phones the header hides my name
-// (SiteHeader.css), so the intro names me.
+// and the Truckstop post) and what the posts are, then what I'm looking
+// for, that I'd relocate, and the hero's email button, the page's one way
+// to write. It has no closing ask: on a laptop both posts fit the first
+// screen under it, so an ask would show the address twice there. On
+// phones the header hides my name (SiteHeader.css), so the intro names me.
 function WritingList() {
   useDocumentTitle(pageTitle('Writing'));
 
@@ -26,7 +26,10 @@ function WritingList() {
           software for freight carriers and brokers. These posts explain the choices behind
           what I've built there and on my&nbsp;own.
         </p>
-        <OpenToNote relocating />
+        <p className="page-ask">
+          <InlineText text={OPEN_TO_RELOCATING} />
+        </p>
+        <EmailActions as="p" className="page-ask-actions" />
       </div>
 
       {POST_INDEX.map((post) => (

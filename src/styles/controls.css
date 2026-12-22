@@ -41,6 +41,28 @@
   color: var(--accent);
 }
 
+/* The filled email button and Copy (EmailActions), 12px apart on a row.
+   Copy drops under the email with large text on a small phone. */
+.email-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+/* Print drops backgrounds, which left the button's white text a faint
+   grey, so on paper the address is plain ink at body size. */
+@media print {
+  .email-actions .button {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-size: var(--fs-body);
+  }
+}
+
 /* A link that looks like a link: the accent and a 1px underline, darker
    on hover. Each use sets its own size, and its own underline offset if
    4px doesn't suit that size. Two links keep the text color instead, with

@@ -35,14 +35,9 @@
   inset: 0 -8px calc(1lh - 44px) 0;
 }
 
-/* Where the note is a byline under the title (a post on phones, /writing
-   at every width), there's room to set Copy further from the mailto link,
-   so a thumb that misses it doesn't open the mail app. `:where()` keeps
-   it as specific as the container query below, which sets it back to 0. */
-:where(.page-byline) .open-note .text-link--inline {
-  margin-left: var(--space-8);
-}
-
+/* Where the note is a byline under the post's title (phones), there's
+   room to set Copy further from the mailto link, so a thumb that misses it
+   doesn't open the mail app. The container query below sets it back to 0. */
 @media (width <= 45em) {
   .open-note .text-link--inline {
     margin-left: var(--space-8);

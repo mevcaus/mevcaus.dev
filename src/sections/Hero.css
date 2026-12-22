@@ -70,16 +70,12 @@
   margin-bottom: calc(var(--link-pad) * -1);
 }
 
-/* The email and Copy fill a row, so Resume and the profiles start the
-   next one together, apart from the email like in Contact. On one row,
-   Copy read as a fourth link. Copy saves no room for "Copied", which
-   only grows into the row. */
+/* The email and Copy (.email-actions, controls.css) fill a row, so
+   Resume and the profiles start the next one together, apart from the
+   email like in Contact. On one row, Copy read as a fourth link. Copy
+   saves no room for "Copied", which only grows into the row. */
 .hero-email {
-  display: flex;
-  flex-wrap: wrap; /* Copy drops under the email with large text on a small phone */
   flex-basis: 100%;
-  align-items: center;
-  gap: var(--space-12);
 }
 
 /* Tighter, so the email stays on a phone's first screen upright, and
@@ -107,8 +103,7 @@
   }
 }
 
-/* Print drops backgrounds, which left the email's white text a faint grey.
-   On paper it's the first address in the list (controls.css), in ink. */
+/* On paper the email is the first address in the list (controls.css). */
 @media print {
   .hero-actions {
     margin-bottom: 0;
@@ -117,15 +112,6 @@
   /* The button's line height is 1, so 4px evens it with the lines under it. */
   .hero-email {
     margin-bottom: var(--space-4);
-  }
-
-  .hero-email .button {
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--text);
-    font-size: var(--fs-body);
   }
 }
 

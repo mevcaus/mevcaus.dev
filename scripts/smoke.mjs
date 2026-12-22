@@ -909,8 +909,8 @@ try {
     await page.close();
   });
 
-  // A post's aside and /writing's byline say what role I want near the top
-  // (OpenToNote). A post's closing ask leaves the role out (HiringAsk's
+  // A post's aside (OpenToNote) and /writing's byline say what role I want
+  // near the top. A post's closing ask leaves the role out (HiringAsk's
   // roleAbove), and /writing, about one screen tall, has no closing ask, so
   // it shows the address once too. /writing and every post it lists say the
   // role once, on both sides of the 640px byline. The phrases come from
@@ -1509,9 +1509,10 @@ try {
 
   // A folded phone is 280px wide, and a reader may set a larger default
   // font size. No page may scroll sideways then: long names in the prose
-  // break as a last resort (InlineText.tsx), the hero's and Contact's
-  // email break after the @ (EmailLink.tsx), a repo's path after its
-  // slash, and a note's Copy wraps under its address (OpenToNote.css).
+  // break as a last resort (InlineText.tsx), the hero's, /writing's, and
+  // Contact's email break after the @ (EmailLink.tsx), a repo's path after
+  // its slash, and a post note's Copy wraps under its address
+  // (OpenToNote.css).
   // Name the innermost element past the edge.
   await test('no page scrolls sideways from 280 to 430px at 16 to 24px text, or from 320px at 32px', async () => {
     const page = await context.newPage();
@@ -2074,13 +2075,13 @@ try {
 
   // Links in a line of small type are only about 20px tall, so .meta-link
   // (controls.css) grows their tap area to 44px, centered or toward a gap
-  // (OpenToNote.css grows /writing's phone byline email down). Each area
+  // (OpenToNote.css grows a post's phone byline email down). Each area
   // must be 44px tall, and a tap just inside its top and bottom edges must
-  // land on the link.
-  await test('small links on the home page and /writing have 44px tap areas', async () => {
+  // land on the link. /writing has none since its email became a button.
+  await test('small links on the home page and a post have 44px tap areas', async () => {
     const page = await context.newPage();
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const [path, least] of /** @type {const} */ ([['/', 3], ['/writing', 1]])) {
+    for (const [path, least] of /** @type {const} */ ([['/', 3], ['/writing/shipping-a-feature-end-to-end', 1]])) {
       await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
       const links = page.locator('main a.meta-link');
       const count = await links.count();
