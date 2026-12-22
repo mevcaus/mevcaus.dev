@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from 'react';
-import { EMAIL, LOOKING_FOR, MAILTO } from '../data/contact';
+import { EMAIL, LOOKING_FOR, MAILTO, WILL_MOVE } from '../data/contact';
 import CopyButton from './CopyButton';
 import InlineText from './InlineText';
 import './HiringAsk.css';
@@ -8,7 +8,8 @@ import './HiringAsk.css';
 // reader most likely to write, and the 404, so a stale link still says what
 // role I want. It asks for referrals too: an engineer who read a post
 // usually isn't the one hiring. A post's aside already says the role
-// (OpenToNote), so there the ask names only "new grads". A post's open
+// (OpenToNote), so there the ask names only "new grads", after the one
+// thing the aside has no room for, that I'd relocate. A post's open
 // question (`question`) follows it, and anything passed in (a post's way
 // back) goes under that. Copy follows the address, as in the hero and
 // Contact, since a mailto link does nothing for someone who reads mail in
@@ -34,7 +35,9 @@ function HiringAsk({
       <p className="hiring-ask-text">
         {/* No-break spaces keep "team that is" together on narrow screens. */}
         {roleAbove ? (
-          "If you're hiring new grads or know a"
+          <>
+            <InlineText text={WILL_MOVE} /> If you're hiring new grads or know a
+          </>
         ) : (
           <>
             <InlineText text={LOOKING_FOR} /> If you're hiring or know a

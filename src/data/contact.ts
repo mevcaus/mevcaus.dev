@@ -25,10 +25,13 @@ const WHERE = 'anywhere in the\u00a0US';
 /** The role and where, with no sentence around it. */
 export const ROLE_PHRASE = `${ROLE}, ${WHERE}`;
 
+/** Said wherever there's room for it (not the hero's ask, see below). */
+export const WILL_MOVE = "I'm\u00a0open to\u00a0relocating.";
+
 /** The full sentence: Contact, and the ask that ends the 404. It says I'd
     move, since "anywhere in the US" alone can read as remote only. The
     hero's ask has no room for it above the email on a phone held sideways. */
-export const LOOKING_FOR = `I'm looking for a ${ROLE_PHRASE}. I'm\u00a0open to\u00a0relocating.`;
+export const LOOKING_FOR = `I'm looking for a ${ROLE_PHRASE}. ${WILL_MOVE}`;
 
 /** Beside the hero's "Looking for" label, so no verb. */
 export const ROLE_WANTED = `A ${ROLE_PHRASE}.`;
