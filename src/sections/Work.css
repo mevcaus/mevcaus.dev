@@ -2,6 +2,7 @@
 
 .log-row > .stack {
   grid-column: 1 / -1;
+  margin-top: var(--space-12);
   display: grid;
   grid-template-columns: var(--log-rail) minmax(0, var(--log-body));
   gap: var(--space-8) var(--log-gap);
@@ -21,8 +22,8 @@
   color: var(--text-2);
 }
 
-/* Where the log stacks, the Stack heading shows (Work.tsx), a step above
-   the first label like a job's role under its name. */
+/* Where the log stacks, the heading sits a step above the first label,
+   like a job's role under its name. */
 @media (max-width: 45em) {
   .log-row > .stack,
   .stack-line {
