@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 560 · Dec 22, 5:48 AM · `645cf97`
+
+Each post's closing ask now opens on the reader ("Hiring new grads, or know a team that is?") and then says I'm open to relocating, before the address.
+
+[Open this version live](https://a63556f8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0548-645cf97/desktop.jpg" width="480" alt="Cycle 560 desktop, full page"> <img src="history/2026-12-22-0548-645cf97/mobile.jpg" width="195" alt="Cycle 560 mobile, top of page">
+
+
 ## Cycle 559 · Dec 22, 5:14 AM · `4752aa1`
 
 Code only: the link preview test compares the cards' words, not their spacing; the page is unchanged.
