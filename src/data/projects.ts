@@ -164,7 +164,7 @@ export const PROJECTS: Project[] = [
     decisions: [
       'I run it on a DigitalOcean droplet under a hardened systemd unit behind Caddy TLS, with Bash and PowerShell scripts for `go vet`, cross-compiling, health checks, and rollback.',
       'I added a 15-minute dead-man switch for failed polls and a `/health` endpoint that returns 503 when the service is degraded.',
-      `Variants that don't track stock read as available even when the store has none, so checkout may still refuse. ${keep('I alert')} on them anyway, with the warning in the sample alert above, because activity on a listing usually means something is about to change. Anyone who gets the alert can then have encore check that listing every ${keep('15 seconds')}.`,
+      `For variants that don't track stock, ${keep('I alert')} with a warning that checkout may still refuse, instead of skipping them. Activity on a listing usually means something is about to change, so whoever gets the alert can have encore check that listing every ${keep('15 seconds')}.`,
     ],
     note: {
       label: "What I'm changing",
