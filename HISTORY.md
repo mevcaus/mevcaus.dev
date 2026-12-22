@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 538 · Dec 22, 12:49 AM · `0ce949f`
+
+The home page's Writing list shows one line under each post title saying what the post adds beyond the Work or Projects entry above it.
+
+[Open this version live](https://37133ad6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0049-0ce949f/desktop.jpg" width="480" alt="Cycle 538 desktop, full page"> <img src="history/2026-12-22-0049-0ce949f/mobile.jpg" width="195" alt="Cycle 538 mobile, top of page">
+
+
 ## Cycle 537 · Dec 21, 11:56 PM · `45faec8`
 
 Each post ends with its ask, Read next, and More about me; the Contact link under the ask is gone.
