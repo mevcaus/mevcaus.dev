@@ -68,12 +68,9 @@
   inset: calc(1lh - 44px) 0 0;
 }
 
-/* A long post's sections (PostContents): one row of 44px text-links,
-   wrapped at the dek's width. On phones the label and the row follow the
-   date column, set apart from its email by more than that column's own
-   gaps; wide screens put them under the dek (below). The list pulls its
-   bottom in by the links' overhang, so the body starts the usual 48px
-   below their words, and the gap keeps their tap areas apart. */
+/* A long post's sections (PostContents): one wrapped row of links. The
+   list pulls in by the links' overhang (--link-pad), so the body keeps its
+   gap. */
 .post-contents {
   margin-top: var(--space-32);
 }
@@ -159,11 +156,9 @@
    --code-pad is the side padding (the gutter on phones). */
 .post-code {
   --code-pad: var(--space-24);
-  /* Code follows the reader's font size (--fs-code) until its widest
-     line, --code-cols characters, would no longer fit: Plex Mono is 0.6em
-     wide, less 1px a character for browsers that round each one up.
-     Fitting never takes it below its default size, so the default page is
-     the one scripts/highlight.mjs plans for. 39 is the most its
+  /* Code grows with the reader's font size until its widest line
+     (--code-cols characters of 0.6em Plex Mono) would stop fitting. The
+     -1px covers browsers that round each character up. 39 is the most the
      narrow-phone break points leave. */
   --code-cols: 39;
   --code-size: clamp(
@@ -188,9 +183,9 @@
   color: var(--text-3);
 }
 
-/* A caption the update's link back lands on (focusLanding) draws its ring
-   inside the box and over the positioned frame below it, so the ring is
-   whole, also where the box runs to the screen's edges on phones. */
+/* The update's link back focuses this caption. Its ring is drawn inside
+   the box, so it stays whole where the box meets the screen's edge, and
+   z-index lifts it over the positioned frame below. */
 .post-code figcaption[tabindex='-1'] {
   position: relative;
   z-index: 1;
@@ -218,10 +213,8 @@
   font-family: inherit;
 }
 
-/* A line with nowhere to wrap runs past the edge, so the side padding
-   fades to show the block scrolls (never over a wrapped line). The pre's
-   scroll drives it: it clears at the end, and a block with nothing to
-   scroll has an inactive timeline, so no fade. */
+/* A line too long to wrap scrolls, and the right padding fades to show
+   it. The pre's scroll drives the fade, so it clears at the end. */
 @supports (animation-timeline: scroll()) {
   .post-code-frame {
     position: relative;
@@ -259,11 +252,9 @@
   }
 }
 
-/* System colors would paint the fade as a solid bar and drop the box's
-   background, so the box gets a CanvasText border. Not an outline: the
-   figure is a stacking context (container-type), and the positioned
-   frame inside paints over the figure's outline. The padding gives back the
-   border's 1px, so code keeps its planned width (40 characters at 320). */
+/* Forced colors would paint the fade as a solid bar, so it goes, and a
+   border marks the box (an outline would sit under the frame). The
+   padding gives back the border's 1px, so code keeps its planned width. */
 @media (forced-colors: active) {
   .post-code-frame::after {
     display: none;
@@ -279,11 +270,9 @@
   }
 }
 
-/* A line wraps at the box's edge instead of scrolling (a post may quote
-   any of it) and hangs under its own text: 6ch deeper for code, so it
-   never lines up with a 4 space block, and past the "// " for a comment.
-   scripts/highlight.mjs sets --indent and splits code into parts that
-   don't wrap, with break points between them. */
+/* A long line wraps and hangs under its own text, 6ch deeper so it never
+   lines up with a 4 space indent (3ch for a comment). scripts/highlight.mjs
+   sets --indent and the break points. */
 .post-code .line {
   --hang: calc(var(--indent) + 6ch);
   display: inline-block;
@@ -301,13 +290,9 @@
   white-space: pre;
 }
 
-/* A <wbr> breaks even inside a span that doesn't wrap, so a run's own
-   break points go on wider screens. They stay up to 399px: from 375 the
-   gutter is 20px and code 13px (tokens.css), so at 390 the widest part
-   has under 7px to spare, and a browser that rounds 13px Plex Mono (7.8px)
-   up to 8px a character pushes it 2px past the box. The em keeps them on
-   wider phones with a larger default font size (25em is 400px at 16px and
-   600px at 24px); the px, when the default is smaller. */
+/* The extra break points are for phones under 400px, where a browser
+   that rounds 13px Plex Mono up to 8px a character has no room to spare.
+   In em too, so a larger default font size keeps them. */
 @media (width >= 400px) and (width >= 25em) {
   .post-code .run > wbr {
     display: none;
@@ -320,20 +305,17 @@
   }
 }
 
-/* Under 400px (or 25em), a string that splits at its spaces starts on its
-   own line, so "Failed to save DB" never trails the call before it and
-   reads as an unclosed quote (scripts/highlight.mjs marks it). Generated,
-   so copying is unchanged. */
+/* On narrow phones a string that splits at its spaces starts its own
+   line, so it can't read as an unclosed quote. Copying is unchanged. */
 @media (width < 400px), (width < 25em) {
   .post-code .run-string::before {
     content: '\A';
   }
 }
 
-/* Code in the page's ink (scripts/highlight.mjs), with no hue of its own,
-   so blue still means a link: code in --text, keywords set back in
-   --text-3, and comments alone in --text-2, so a comment that makes the
-   point isn't the faintest line. All AA on --bg-code in both themes. */
+/* Code in the page's ink, so blue still means a link. Keywords step back
+   to --text-3; comments stay in --text-2, since the post quotes them. All
+   AA on --bg-code. */
 .post-code {
   --shiki-foreground: var(--text);
   --shiki-token-constant: var(--text);
@@ -363,11 +345,8 @@
   margin-top: var(--space-8);
 }
 
-/* The next post's description, in the gray /writing gives it, at the
-   link's size so it reads as part of the link above it. The link's 44px
-   box already leaves the gap between them; the padding under it leaves the
-   same gap below as a 44px link would, so the next row sits as far from
-   it as the rows sit from each other. Its width is the ask's above. */
+/* The next post's description, gray as on /writing, at the link's size.
+   The padding leaves the gap under it that a 44px link would. */
 .post-next {
   padding-bottom: var(--link-pad);
 }
@@ -400,10 +379,10 @@
   text-wrap: balance;
 }
 
-/* Wide screens: the log grid, like /writing. The date goes left and the
-   title right, so a title keeps its x when opened from the list. The body
-   indents to the title's column (an indent, not a grid, so margins still
-   collapse); code boxes and the route break out to the full frame. */
+/* Wide screens: the log grid, like /writing, so a title keeps its place
+   when opened from the list. The body indents to the title's column (a
+   margin, not a grid, so margins still collapse); code and the route take
+   the full frame. */
 @media (width > 45em) {
   .post-header {
     display: grid;
@@ -442,10 +421,9 @@
     grid-column: 1;
     grid-row: 1;
     margin-top: 0;
-    /* Lines after the date (the repo, the role, the email) hang beside
-       the dek and first paragraph instead of making the row taller, so
-       the body starts at one height on every post. The smoke test checks
-       they end above the first full-width block. */
+    /* Lines after the date hang beside the dek, so the body starts at the
+       same height on every post. The smoke test checks they end above the
+       first code box or route. */
     height: 1lh;
   }
 
@@ -490,17 +468,12 @@
   }
 }
 
-/* On paper a code block stays with its file name and the sentence that
-   introduces it. Kept whole, the longest (about 25 lines) left half of
-   two pages blank, so a long block can break across pages like a book's,
-   with at least 4 lines on each side (short ones stay whole, see
-   PostBlocks.tsx). The way back up to the code and the "On this page"
-   list are links within the page, which mean nothing on paper. */
+/* On paper a long code block may break across pages, with at least 4
+   lines on each side; short ones stay whole (PostBlocks.tsx). Links
+   within the page are dropped. */
 @media print {
-  /* Paper drops the code's background, so a left rule marks the block
-     from its file name down (a side border runs on through each page a
-     long block reaches). --text-3, since the hairline gray can drop out
-     on an office printer. */
+  /* Paper drops the code's background, so a left rule marks the block,
+     in --text-3 since the hairline gray can drop out in print. */
   .post-code {
     border-left: 2px solid var(--text-3);
     border-radius: 0;

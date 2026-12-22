@@ -10,11 +10,10 @@ import { closingLinks } from '../utils/closingLinks';
 import { stackList } from '../utils/keep';
 import './Projects.css';
 
-// The figure's rendered width at the default 16px text: the page less the
-// gutters (tokens.css), and from 721px (45.0625em) less the log's label
-// column and gap too (log.css). Projects.css caps it at 668px. The queries
-// are in em like the stylesheets'. Update it if a gutter or the label
-// column changes.
+// The figure's width at each breakpoint (16px text), for `sizes`: the page
+// less its gutters, and beside the log's label column less that too. The
+// last entry is Projects.css's 668px cap. Update it if a gutter or the
+// label column changes.
 const FIGURE_SIZES = [
   '(max-width: 23.375em) calc(100vw - 32px)',
   '(max-width: 40em) calc(100vw - 40px)',
@@ -24,12 +23,11 @@ const FIGURE_SIZES = [
   '668px',
 ].join(', ');
 
-// Where the phone version (Figure.narrow) shows: wherever the column
-// (FIGURE_SIZES) is under 534px, below which the wide image's smallest text
-// drops under about 9.5px: up to 573px, and from the log's two columns
-// (over 45em, log.css) to 789px. The column widths are pixel facts, so
-// they stay in px. Recompute them if FIGURE_SIZES changes. Projects.css
-// uses the same query (figureQuery.test.ts).
+// The phone version shows wherever that width is under 534px, where the
+// wide image's smallest text would drop under about 9.5px: up to 573px,
+// and beside the label column up to 789px. Those are px like the gutters,
+// so recompute them if FIGURE_SIZES changes. Projects.css uses the same
+// query (figureQuery.test.ts).
 const NARROW_SCREEN = '(max-width: 573px), (width > 45em) and (max-width: 789px)';
 
 // Where the code lives: a public repo, linked, or a short note. It sits

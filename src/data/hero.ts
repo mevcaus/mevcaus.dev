@@ -23,17 +23,15 @@ export const HERO: {
   lead: string;
   proof: (string | ProjectMention | PostMention)[];
 } = {
-  // "new grad" comes before "intern", so a recruiter skimming a phone doesn't
-  // file me as still in school, and Truckstop is on the first two lines. Each
-  // kept phrase is short enough to fit a 320px phone at 200% text.
+  // Each kept phrase is short enough to fit a 320px phone at 200% text.
   lead: `I'm a new grad and a software engineering intern at Truckstop, which makes software for freight carriers and brokers. ${keep('I have')} ${keep('a BS')} in ${keep('computer science')} from ${keep('Boise State')}, ${keep('December 2026')}.`,
   proof: [
     "At Truckstop I've ",
     { label: `shipped a feature to production ${keep('end to end')}`, post: 'shipping-a-feature-end-to-end' },
     ', from Salesforce and Kafka to the UI, learning .NET and Angular on the job. Outside work I build backends in ',
     { label: `Java with ${keep('Spring Boot')} and PostgreSQL`, project: 'javadropbox' },
-    // "PostgreSQL, and in Go." stays together, so the proof never ends on
-    // "and in Go." alone. The no-break space holds "Go" in every browser.
+    // Keeps "and in Go." from sitting alone on the last line. The no-break
+    // space keeps "Go" with it in every browser.
     hold(', and in\u00a0'),
     { label: 'Go', project: 'goproxy' },
     '.',
