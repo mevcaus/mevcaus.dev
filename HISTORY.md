@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 564 · Dec 22, 6:10 AM · `5ff33d6`
+
+The intro on /writing now says Truckstop makes software for freight carriers and brokers, like the hero and the Truckstop post.
+
+[Open this version live](https://bea1f255.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0610-5ff33d6/desktop.jpg" width="480" alt="Cycle 564 desktop, full page"> <img src="history/2026-12-22-0610-5ff33d6/mobile.jpg" width="195" alt="Cycle 564 mobile, top of page">
+
+
 ## Cycle 563 · Dec 22, 6:05 AM · `c604e12`
 
 The hero's "Go" now links to encore, the Go backend I run, instead of GoProxy.
