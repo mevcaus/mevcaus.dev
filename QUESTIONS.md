@@ -118,6 +118,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 68. **Why real PostgreSQL in JavaDropbox's tests? (optional)** Since Cycle 532 the tests bullet leads with "Every database test runs on real PostgreSQL 15 through Testcontainers". A reviewer, playing a senior backend engineer, said it only reads as a decision with its reason: what would an in-memory database (like H2) have missed or gotten wrong? For example a query or constraint that behaves differently, or something a test caught. One line in your words and the loop will add "so ..." to the bullet. If there was no specific reason, it stays as it is.
    Answer:
 
+69. **Who encore is for (optional).** A critic after Cycle 535, playing a backend tech lead on a phone, read encore's first line ("A Go service that watches about 300 Shopify listings and posts restocks and price drops to Discord, with one-tap cart links.") as a resale checkout bot until the sample alert showed a vinyl record. One plain clause on who uses it (the kind of buyer or community, in your words) would settle that before the image. Who is encore for? If you'd rather not say, it stays as it is.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

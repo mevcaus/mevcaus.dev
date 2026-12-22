@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 536 · Dec 21, 11:46 PM · `e5c4cc1`
+
+/writing ends after its posts, so the address shows once, in the note under the intro.
+
+[Open this version live](https://4c0ac9a0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-2346-e5c4cc1/desktop.jpg" width="480" alt="Cycle 536 desktop, full page"> <img src="history/2026-12-21-2346-e5c4cc1/mobile.jpg" width="195" alt="Cycle 536 mobile, top of page">
+
+
 ## Cycle 535 · Dec 21, 6:57 AM · `b574533`
 
 No visible change: the project and post data files hold their no-break phrases with keep() instead of raw escapes, and every page renders the same.
