@@ -11,6 +11,10 @@ import { CARD_DEGREE, CARD_LEAD } from './contact.ts';
 
 const FIX = 'run python3 scripts/og_image.py';
 
+/** Compares words, not spacing: a moved no-break space can rewrap a card,
+    but a card with the old wrap still says the right words. */
+const plainSpaces = (text: string | undefined) => text?.replaceAll('\u00a0', ' ');
+
 /** The tEXt chunks of a PNG, as key and value (Latin-1, per the spec). */
 function pngText(png: Buffer): Map<string, string> {
   const text = new Map<string, string>();
@@ -38,9 +42,9 @@ describe("each post's link preview", () => {
         assert.fail(`public/og/${post.slug}.png is missing: ${FIX}`);
       }
       const text = pngText(png);
-      assert.equal(text.get('Title'), post.title, `the card's title is out of date: ${FIX}`);
-      assert.equal(text.get('Lead'), CARD_LEAD, `the card's lead is out of date: ${FIX}`);
-      assert.equal(text.get('Degree'), CARD_DEGREE, `the card's degree is out of date: ${FIX}`);
+      assert.equal(plainSpaces(text.get('Title')), plainSpaces(post.title), `the card's title is out of date: ${FIX}`);
+      assert.equal(plainSpaces(text.get('Lead')), plainSpaces(CARD_LEAD), `the card's lead is out of date: ${FIX}`);
+      assert.equal(plainSpaces(text.get('Degree')), plainSpaces(CARD_DEGREE), `the card's degree is out of date: ${FIX}`);
     });
   }
 });
@@ -48,7 +52,7 @@ describe("each post's link preview", () => {
 describe('the home link preview', () => {
   test('its card and alt text give the degree', () => {
     const card = pngText(readFileSync(new URL('../../public/og-image.png', import.meta.url)));
-    assert.equal(card.get('Degree'), CARD_DEGREE, `the home card's degree is out of date: ${FIX}`);
+    assert.equal(plainSpaces(card.get('Degree')), plainSpaces(CARD_DEGREE), `the home card's degree is out of date: ${FIX}`);
     const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
     const alts = [...html.matchAll(/:image:alt" content="([^"]*)"/g)].map((match) => match[1]);
     assert.equal(alts.length, 2, 'index.html should have og:image:alt and twitter:image:alt');
