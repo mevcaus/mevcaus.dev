@@ -588,7 +588,7 @@ try {
     await waitForReact(page);
     const postTitle = await page.title();
     expect(postTitle !== homeTitle, `the post kept the home title "${postTitle}"`);
-    await page.locator('.post-links a[href="/#contact"]').click();
+    await page.locator('header nav a[href="/#contact"]').click();
     await page.waitForURL(`${origin}/#contact`);
     // The URL changes on click, before the home page renders, so wait.
     const onContact = await page

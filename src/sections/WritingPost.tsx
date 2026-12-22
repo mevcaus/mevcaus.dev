@@ -65,10 +65,13 @@ function WritingPost({ slug }: { slug: string }) {
       <HiringAsk question={post.question} roleAbove>
         {/* This post's code, then the next post with the line /writing
             shows for it (so a reader knows what it's about before leaving
-            this one), then the way into the rest of the site. */}
+            this one), then the way into the rest of the site. No Contact
+            link: it only led to what the ask right above gives (the
+            address, and Copy for a reader with no mail app), and LinkedIn
+            is in the footer under it. */}
         <div className="post-links">
           {code && (
-            <p className="post-links-row">
+            <p>
               <TextLink href={githubRepoUrl(code.repo)}>{code.name} on GitHub</TextLink>
             </p>
           )}
@@ -82,16 +85,11 @@ function WritingPost({ slug }: { slug: string }) {
               </p>
             </div>
           )}
-          <ul className="post-links-row" role="list">
-            {/* A reader who arrived from a shared link finds who I am here,
-                since a phone's header shows only the mark. */}
-            <li>
-              <TextLink href="/">More about me</TextLink>
-            </li>
-            <li>
-              <TextLink href="/#contact">Contact</TextLink>
-            </li>
-          </ul>
+          {/* A reader who arrived from a shared link finds who I am here,
+              since a phone's header shows only the mark. */}
+          <p>
+            <TextLink href="/">More about me</TextLink>
+          </p>
         </div>
       </HiringAsk>
     </article>
