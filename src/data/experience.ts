@@ -26,7 +26,7 @@ export const JOBS: Job[] = [
     start: '2026-11',
     end: null,
     paragraphs: [
-      `I shipped a new phone field on customer accounts to production. It took about ${keep('6 weeks')}, start to finish. I've also fixed bugs in the Angular frontend.`,
+      `I built a new phone field on customer accounts ${keep('end to end')} and shipped it to production in about ${keep('6 weeks')}. I've also fixed bugs in the Angular frontend.`,
       {
         // Same heading as its section in the post (scripts/smoke.mjs checks).
         // Only the facts here; the post's section tells the reasoning in
