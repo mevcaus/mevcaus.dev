@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 566 · Dec 22, 7:00 AM · `c22d94b`
+
+On short laptop windows (like 1280x720 at 125%) the hero uses its tight spacing, so the email button stays on the first screen.
+
+[Open this version live](https://04e0523e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0700-c22d94b/desktop.jpg" width="480" alt="Cycle 566 desktop, full page"> <img src="history/2026-12-22-0700-c22d94b/mobile.jpg" width="195" alt="Cycle 566 mobile, top of page">
+
+
 ## Cycle 565 · Dec 22, 6:47 AM · `a0d8add`
 
 The email on /writing is the hero's filled button with Copy, and the ask above it is in ink.
