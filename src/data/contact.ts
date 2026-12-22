@@ -36,8 +36,11 @@ export const LOOKING_FOR = `I'm looking for a ${ROLE_PHRASE}. ${WILL_MOVE}`;
 /** Beside the hero's "Looking for" label, so no verb. */
 export const ROLE_WANTED = `A ${ROLE_PHRASE}.`;
 
-/** The note OpenToNote shows on posts and /writing. */
+/** The note OpenToNote shows on posts. */
 export const OPEN_TO = `Looking for a ${ROLE_PHRASE}.`;
+
+/** The note on /writing, which says I'd move (WILL_MOVE, as a fragment). */
+export const OPEN_TO_RELOCATING = `${OPEN_TO} Open to\u00a0relocating.`;
 
 /** The lead under each post's title on its link preview card
     (scripts/og_image.py) and in the card's alt text. Keep it matching the

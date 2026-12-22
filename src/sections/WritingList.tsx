@@ -6,8 +6,9 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // Under the h1, my current job and what the posts are, then what I'm
 // looking for and where to write (OpenToNote), at every width, like a
-// post's aside. It has no closing ask: on a laptop the whole list fits one
-// screen, so an ask would show the address twice on it, and on a phone the
+// post's aside, plus that I'd relocate (posts say that in their closing
+// ask). It has no closing ask: on a laptop the whole list fits one screen,
+// so an ask would show the address twice on it, and on a phone the
 // header's Contact link is a tap away. On phones the header hides my name
 // (SiteHeader.css), so the intro names me.
 function WritingList() {
@@ -23,7 +24,7 @@ function WritingList() {
           I'm <span className="phone-byline">{NAME}, </span>a {CURRENT_JOB}. These posts explain the
           choices behind what I've built there and on my&nbsp;own.
         </p>
-        <OpenToNote />
+        <OpenToNote relocating />
       </div>
 
       {POST_INDEX.map((post) => (
