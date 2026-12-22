@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 543 · Dec 22, 2:46 AM · `bccd9cb`
+
+encore's stock warning bullet now states the decision (alert with a warning instead of skipping) and its cost, instead of retelling the sample alert above it.
+
+[Open this version live](https://7487d187.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0246-bccd9cb/desktop.jpg" width="480" alt="Cycle 543 desktop, full page"> <img src="history/2026-12-22-0246-bccd9cb/mobile.jpg" width="195" alt="Cycle 543 mobile, top of page">
+
+
 ## Cycle 542 · Dec 22, 2:17 AM · `99afe6c`
 
 The JavaDropbox post's description now says the December switch as a change Mev made: In December 2026 I went a different way. Now the database decides.
