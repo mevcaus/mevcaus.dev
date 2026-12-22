@@ -6,6 +6,51 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 554 · Dec 22, 4:17 AM · `394902b`
+
+Each post's closing ask now opens with "I'm open to relocating."
+
+[Open this version live](https://44cf31d0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0417-394902b/desktop.jpg" width="480" alt="Cycle 554 desktop, full page"> <img src="history/2026-12-22-0417-394902b/mobile.jpg" width="195" alt="Cycle 554 mobile, top of page">
+
+
+## Cycle 553 · Dec 22, 4:12 AM · `6c244dc`
+
+The Stack list at the end of Work now shows its heading on wide screens too, so it no longer reads as an untitled entry.
+
+[Open this version live](https://845040c5.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0412-6c244dc/desktop.jpg" width="480" alt="Cycle 553 desktop, full page"> <img src="history/2026-12-22-0412-6c244dc/mobile.jpg" width="195" alt="Cycle 553 mobile, top of page">
+
+
+## Cycle 552 · Dec 22, 4:07 AM · `05a8ba2`
+
+Each project's bullet list now has its own visible heading, "Building and running it", so it no longer reads as part of the key decision above it.
+
+[Open this version live](https://e609f33c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0407-05a8ba2/desktop.jpg" width="480" alt="Cycle 552 desktop, full page"> <img src="history/2026-12-22-0407-05a8ba2/mobile.jpg" width="195" alt="Cycle 552 mobile, top of page">
+
+
+## Cycle 551 · Dec 22, 3:56 AM · `95a4808`
+
+The home page's link preview text, its structured data, and the README now say I'm open to relocating; the page itself is unchanged.
+
+[Open this version live](https://69e3342a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0356-95a4808/desktop.jpg" width="480" alt="Cycle 551 desktop, full page"> <img src="history/2026-12-22-0356-95a4808/mobile.jpg" width="195" alt="Cycle 551 mobile, top of page">
+
+
+## Cycle 550 · Dec 22, 3:50 AM · `7b9fb6a`
+
+Contact and the 404's closing ask now say I'm open to relocating, and drop the dangling "hiring for one".
+
+[Open this version live](https://6fbd446d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-0350-7b9fb6a/desktop.jpg" width="480" alt="Cycle 550 desktop, full page"> <img src="history/2026-12-22-0350-7b9fb6a/mobile.jpg" width="195" alt="Cycle 550 mobile, top of page">
+
+
 ## Cycle 549 · Dec 22, 3:21 AM · `0e0f48f`
 
 Work's Truckstop entry now says the phone field was built end to end and shipped in about 6 weeks, so the time has its scope.
