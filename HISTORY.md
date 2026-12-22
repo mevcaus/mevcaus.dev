@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 537 · Dec 21, 11:56 PM · `45faec8`
+
+Each post ends with its ask, Read next, and More about me; the Contact link under the ask is gone.
+
+[Open this version live](https://912233df.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-21-2356-45faec8/desktop.jpg" width="480" alt="Cycle 537 desktop, full page"> <img src="history/2026-12-21-2356-45faec8/mobile.jpg" width="195" alt="Cycle 537 mobile, top of page">
+
+
 ## Cycle 536 · Dec 21, 11:46 PM · `e5c4cc1`
 
 /writing ends after its posts, so the address shows once, in the note under the intro.
