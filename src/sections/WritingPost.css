@@ -103,6 +103,14 @@
   margin-top: var(--space-48);
 }
 
+/* In a short window the title sits 24px under the header (section.css),
+   so the body comes up to keep the title with its text. */
+@media (max-height: 32em) {
+  .post-body {
+    margin-top: var(--space-32);
+  }
+}
+
 /* Prose stops short of the title's column (tokens.css says why). */
 .post-body > p {
   max-width: var(--measure);

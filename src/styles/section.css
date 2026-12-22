@@ -77,3 +77,13 @@
     font-size: var(--fs-body);
   }
 }
+
+/* In a short window (32em tall, a laptop at 125%, see Hero.css) the first
+   section of a post, /writing, or the 404 starts as close under the
+   header as the hero's name does, so the title shares the first screen
+   with more than a line of text. */
+@media (max-height: 32em) {
+  main > .section:first-child {
+    padding-top: var(--space-24);
+  }
+}
