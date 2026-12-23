@@ -26,9 +26,6 @@
    the header's mark hides my name (SiteHeader.css), the intro says it. */
 .page-byline {
   margin-bottom: var(--space-32);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  color: var(--text-3);
 }
 
 .section-title:has(+ .page-byline) {
@@ -36,32 +33,30 @@
 }
 
 /* The intro is two sentences, so it's set like a post's dek
-   (WritingPost.css), measure included, not as a mono label. Over 640px it
-   gets a step more room under it than the rows get, so it reads as the
-   page's intro and not a row. */
+   (WritingPost.css), measure included. Over 640px it gets a step more
+   room under it than the rows get, so it reads as the page's intro and
+   not a row. */
 .page-byline .page-intro {
   max-width: calc(34 * var(--fs-body));
-  font-family: var(--font-sans);
   font-size: var(--fs-lead);
   line-height: 1.5;
   color: var(--text-2);
 }
 
-/* The ask under it keeps the intro's measure, so on wide screens it
-   balances into two lines instead of one longer than the intro. It's in
-   ink, not the byline's grey, so it reads with the button it explains. */
+/* The ask is body text in ink, set like the hero's ask, so it reads
+   with the button it explains. 16px under the intro, so on phones, where
+   both are body size, it reads as its own sentence. It keeps the intro's
+   measure, so on wide screens it balances into two lines instead of one
+   longer than the intro. */
 .page-byline .page-ask {
   max-width: calc(34 * var(--fs-body));
-  margin-top: var(--space-12);
-  color: var(--text);
+  margin-top: var(--space-16);
   text-wrap: balance;
 }
 
-/* The email button sits under the ask, as the hero's sits under its own,
-   in the hero's sans rather than the byline's mono. */
+/* The email button sits under the ask, as the hero's sits under its own. */
 .page-ask-actions {
   margin-top: var(--space-16);
-  font-family: var(--font-sans);
 }
 
 @media (width > 40em) {
@@ -70,8 +65,8 @@
   }
 }
 
-/* On phones the note follows it, so it steps down to body size, and both
-   posts' titles still make the first screen. */
+/* On phones the ask follows it, so it steps down to body size, and both
+   posts' titles still make a 390x844 first screen. */
 @media (width <= 40em) {
   .page-byline .page-intro {
     font-size: var(--fs-body);
