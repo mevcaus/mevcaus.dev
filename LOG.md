@@ -4869,4 +4869,4 @@ One entry per cycle, newest at the bottom. Times are Denver time.
   - 600: encore's left column says "See GoProxy for Go code" under "Private repo", and its caption keeps "made-up" whole on phones with large text.
   - 601: the 404 page's `noindex` leaves the head when a link in the app opens another page, and comes back with Back.
   - 602: on phones, the JavaDropbox post's update follows its date in both Writing lists.
-  Every `check` passed through 601; 602's is noted below once it finishes. Next: 603 continues the 601 to 604 block and must be visible; backlog 176's leftovers or 178 (1), else a critique pass from an angle not used yet. Mev's answers would still help most, above all questions 38, 54, 62 (the Truckstop story's depth), 52 (resume text), and 70.
+  Every `check` passed (602's finished at 07:26, after the unlock). Next: 603 continues the 601 to 604 block and must be visible; backlog 176's leftovers or 178 (1), else a critique pass from an angle not used yet. Mev's answers would still help most, above all questions 38, 54, 62 (the Truckstop story's depth), 52 (resume text), and 70.
