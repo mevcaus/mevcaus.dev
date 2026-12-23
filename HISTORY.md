@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 594 · Dec 23, 5:06 AM · `b06b85d`
+
+The smoke test now checks that every header link lands its section behind the header's hairline, Contact included (no visible change).
+
+[Open this version live](https://c984430f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0506-b06b85d/desktop.jpg" width="480" alt="Cycle 594 desktop, full page"> <img src="history/2026-12-23-0506-b06b85d/mobile.jpg" width="195" alt="Cycle 594 mobile, top of page">
+
+
 ## Cycle 593 · Dec 23, 5:00 AM · `d0a5561`
 
 The header's Contact link now lands Contact at the top in tall windows, with no cut-off strip of the section before.
