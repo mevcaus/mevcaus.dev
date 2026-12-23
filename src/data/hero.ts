@@ -2,6 +2,7 @@
 // which needs the .ts extension on runtime imports, so keep.ts has one.
 
 import { hold, keep } from '../utils/keep.ts';
+import { DEGREE } from './site.ts';
 import type { PostSlug } from './postIndex';
 import type { ProjectId } from './projects';
 
@@ -23,8 +24,7 @@ export const HERO: {
   lead: string;
   proof: (string | ProjectMention | PostMention)[];
 } = {
-  // Each kept phrase is short enough to fit a 320px phone at 200% text.
-  lead: `I'm a new grad and a software engineering intern at Truckstop, which makes software for freight carriers and brokers. ${keep('I have')} ${keep('a BS')} in ${keep('computer science')} from ${keep('Boise State')}, ${keep('December 2026')}.`,
+  lead: `I'm a new grad and a software engineering intern at Truckstop, which makes software for freight carriers and brokers. ${DEGREE}`,
   proof: [
     "At Truckstop I've ",
     { label: `shipped a feature to production ${keep('end to end')}`, post: 'shipping-a-feature-end-to-end' },

@@ -58,6 +58,9 @@ export const POST_INDEX = [
     description:
       "How a phone field gets from Salesforce to the screen, why every database got it first, and the join we didn't ship.",
     homeLine: 'Why I made sure every database had the new field before anything sent it.',
+    // The post's decision, in its own words ("a slower page for every
+    // visitor"), as a tradeoff the reader can push on.
+    question: 'You can also ask me when the join would be worth a slower page for every visitor.',
   },
   {
     slug: 'two-sources-of-truth-zero-reconciliation',
