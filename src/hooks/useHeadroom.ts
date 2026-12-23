@@ -69,7 +69,12 @@ export function useHeadroom(ref: RefObject<HTMLElement>) {
 
     const start = () => {
       lastY = window.scrollY;
+      // Turning a phone upright mid-page starts it hidden, without the
+      // slide, so it doesn't flash over the page.
+      header.style.transition = 'none';
       set(lastY <= header.offsetHeight ? 'shown' : 'hidden');
+      void header.offsetHeight;
+      header.style.transition = '';
       window.addEventListener('scroll', onScroll, { passive: true });
       document.addEventListener('focusin', onFocus);
     };

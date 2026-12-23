@@ -137,18 +137,36 @@
   color: var(--accent-hover);
 }
 
-/* While it sends, Send turns grey rather than fading (a faded outline
-   barely changes). In Plex, 9em is "Send message" with its padding, so
-   "Sending" doesn't shrink it (a wider fallback font can still grow it). */
-.form .button[type='submit'] {
-  min-inline-size: 9em;
+/* "Send message" and "Sending…" sit in one cell, so the button is as
+   wide as the wider label in any font and never narrows while it sends.
+   Centered, for when large text wraps "Send message" onto two lines. */
+.send-labels {
+  display: grid;
+  place-items: center;
 }
 
+.send-labels > * {
+  grid-area: 1 / 1;
+}
+
+.send-labels > [data-shown='false'] {
+  visibility: hidden;
+}
+
+/* While it sends, Send turns grey rather than fading (a faded outline
+   barely changes), and its label says so. */
 .form .button[aria-disabled='true'],
 .form .button[aria-disabled='true']:hover {
   border-color: var(--text-3);
   color: var(--text-3);
   cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .form .button[aria-disabled='true'] {
+    border-color: GrayText;
+    color: GrayText;
+  }
 }
 
 .form-error {

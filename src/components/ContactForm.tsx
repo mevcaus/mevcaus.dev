@@ -102,13 +102,18 @@ function ContactForm() {
       <input type="text" name="_gotcha" hidden autoComplete="off" />
       {/* Outlined, since the form is the second way to reach me and the
           hero's email is the page's one filled button. aria-disabled, not
-          disabled: a disabled button drops keyboard focus. */}
+          disabled: a disabled button drops keyboard focus. Both labels
+          share one grid cell, so the button keeps the wider one's width in
+          any font; the one not shown is hidden from screen readers too. */}
       <button
         type="submit"
         className="button"
         aria-disabled={sending}
       >
-        {sending ? 'Sending' : 'Send message'}
+        <span className="send-labels">
+          <span data-shown={!sending}>Send message</span>
+          <span data-shown={sending}>Sending…</span>
+        </span>
       </button>
       {status === 'error' && (
         <p className="form-error" role="alert">

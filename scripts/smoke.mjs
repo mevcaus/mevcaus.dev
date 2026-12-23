@@ -2452,8 +2452,12 @@ try {
 
     /** @type {Record<string, string> | null} */
     let sent = null;
+    /** @type {() => void} */
+    let answer = () => {};
+    const answered = new Promise((done) => (answer = () => done(undefined)));
     await page.route(FORMSPREE, async (route) => {
       sent = route.request().postDataJSON();
+      await answered;
       await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
     });
 
@@ -2473,7 +2477,16 @@ try {
     await page.waitForLoadState('networkidle');
     const kept = await form.getByLabel('Message').inputValue();
     expect(kept === typed.message, `the message field reads "${kept}" after hydration`);
-    await form.getByRole('button', { name: 'Send message' }).click();
+    const send = form.getByRole('button', { name: 'Send message' });
+    const idleWidth = (await send.boundingBox())?.width;
+    await send.click();
+    // While Formspree hasn't answered, the button says so and keeps its
+    // width (both labels share one grid cell, Contact.css).
+    const busy = form.getByRole('button', { name: 'Sending…' });
+    await busy.waitFor({ timeout: 2000 });
+    const busyWidth = (await busy.boundingBox())?.width;
+    expect(idleWidth !== undefined && busyWidth === idleWidth, `Send is ${idleWidth}px wide, then ${busyWidth}px while sending`);
+    answer();
     await page.getByRole('status').filter({ hasText: 'Sent' }).waitFor({ timeout: 5000 });
 
     // The empty honeypot (_gotcha) goes out too; Formspree only drops it filled.
