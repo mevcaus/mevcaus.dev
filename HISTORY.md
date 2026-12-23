@@ -6,6 +6,42 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 581 · Dec 23, 1:16 AM · `dd19067`
+
+Code only: the home link preview's source holds the same words as the site's, and the header's keyframes sit with their feature checks.
+
+[Open this version live](https://bfa94b95.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0116-dd19067/desktop.jpg" width="480" alt="Cycle 581 desktop, full page"> <img src="history/2026-12-23-0116-dd19067/mobile.jpg" width="195" alt="Cycle 581 mobile, top of page">
+
+
+## Cycle 580 · Dec 23, 1:13 AM · `08b9397`
+
+On the home page the sticky header shows Mev's name once the hero's name has scrolled under it.
+
+[Open this version live](https://1549fa22.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0113-08b9397/desktop.jpg" width="480" alt="Cycle 580 desktop, full page"> <img src="history/2026-12-23-0113-08b9397/mobile.jpg" width="195" alt="Cycle 580 mobile, top of page">
+
+
+## Cycle 579 · Dec 23, 1:05 AM · `cbefb65`
+
+Code only: a smoke check that the sticky header never covers a jump target or a focus ring.
+
+[Open this version live](https://bd56dbf6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0105-cbefb65/desktop.jpg" width="480" alt="Cycle 579 desktop, full page"> <img src="history/2026-12-23-0105-cbefb65/mobile.jpg" width="195" alt="Cycle 579 mobile, top of page">
+
+
+## Cycle 578 · Dec 23, 1:02 AM · `4d14064`
+
+The sticky header's hairline shows only once the page has scrolled under it, so the top of each page looks as it did.
+
+[Open this version live](https://a2eb341f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0102-4d14064/desktop.jpg" width="480" alt="Cycle 578 desktop, full page"> <img src="history/2026-12-23-0102-4d14064/mobile.jpg" width="195" alt="Cycle 578 mobile, top of page">
+
+
 ## Cycle 577 · Dec 23, 12:53 AM · `ae55bdc`
 
 The header stays at the top of the page from 641px up, so Contact and the resume are always one click away.
