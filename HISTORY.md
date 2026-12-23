@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 577 · Dec 23, 12:53 AM · `ae55bdc`
+
+The header stays at the top of the page from 641px up, so Contact and the resume are always one click away.
+
+[Open this version live](https://82897afa.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0053-ae55bdc/desktop.jpg" width="480" alt="Cycle 577 desktop, full page"> <img src="history/2026-12-23-0053-ae55bdc/mobile.jpg" width="195" alt="Cycle 577 mobile, top of page">
+
+
 ## Cycle 576 · Dec 23, 12:24 AM · `b52abd3`
 
 At the end of the Truckstop post, Read next shows the JavaDropbox post's two-sentence preview, which names the project.

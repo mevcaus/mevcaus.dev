@@ -88,7 +88,7 @@ Text on a solid accent: `#ffffff` in light (9.5:1), `--bg` in dark (8.2:1). No g
 - Page frame max 1040px. Side padding 32 desktop, 20 mobile.
 - Desktop is two columns: a 200px left rail for section names, dates, and project marks (mono, `--text-3`), and a content column up to 680px. It reads like a log. Tablets (721 to 860px) keep the two columns with a 160px rail and a 32px gap (Cycle 438). Phones (720px and below) are one column with the rail content above each item.
 - No cards, no pill tags, no lone icon buttons. Radius 4px at most (buttons, code blocks). Lists and hairlines do the grouping.
-- Header: route glyph and `mevcaus.dev` in mono on the left. On the right: Work, Projects, Writing, Contact, Resume, and the theme toggle. Not sticky. At 390, hide the wordmark text and the Resume link (it's a hero link right below), so the glyph, four links, and the toggle fit without a hamburger. Every nav target is at least 44px tall.
+- Header: route glyph and `mevcaus.dev` in mono on the left. On the right: Work, Projects, Writing, Contact, Resume, and the theme toggle. Sticky from 641px up in windows over 32em tall (since Cycle 577, after a critic on an iPad mini found 4 screens with no contact path mid-page), with a hairline under it; phones and short windows keep it static. At 390, hide the wordmark text and the Resume link (it's a hero link right below), so the glyph, four links, and the toggle fit without a hamburger. Every nav target is at least 44px tall.
 - Motion: the route dot, and 120ms color changes on hover. No scroll reveals, no hover lifts.
 - Focus: 2px `--accent` outline with a 2px offset on everything focusable.
 
