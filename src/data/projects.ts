@@ -142,11 +142,11 @@ export const PROJECTS: Project[] = [
     },
     decisions: [
       `I tested other LLMs and picked Claude ${keep('Sonnet 5')} for its mix of cost and quality. The assistant didn't need the biggest context window, because the whole KB is chunked for retrieval.`,
-      'I automated a weekly refresh: a ServiceNow scheduled job pulls the 100 most popular KB articles and updates the vector store through a REST API.',
+      'I automated a weekly refresh of the 100 most popular KB articles: a ServiceNow scheduled job pulls them and updates the vector store through a REST API.',
     ],
     note: {
       label: "What it's missing",
-      text: "The tickets were a one-time export, so newer ones never reach the assistant. It also has no usage metrics, so I can't tell which answers helped.",
+      text: "The tickets were a one-time export and only those 100 KB articles refresh, so newer tickets and edits to the other articles never reach the assistant. It also has no usage metrics, so I can't tell which answers helped.",
     },
     links: [],
     stack: ['Python', 'RAG', 'Claude Sonnet 5', 'ServiceNow', 'REST API'],
