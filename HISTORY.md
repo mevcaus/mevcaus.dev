@@ -6,6 +6,51 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 576 · Dec 23, 12:24 AM · `b52abd3`
+
+At the end of the Truckstop post, Read next shows the JavaDropbox post's two-sentence preview, which names the project.
+
+[Open this version live](https://f85b82c1.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0024-b52abd3/desktop.jpg" width="480" alt="Cycle 576 desktop, full page"> <img src="history/2026-12-23-0024-b52abd3/mobile.jpg" width="195" alt="Cycle 576 mobile, top of page">
+
+
+## Cycle 575 · Dec 23, 12:15 AM · `58ff0d0`
+
+Code only: the README says knowledge base articles instead of KB articles; the pages look the same as Cycle 574.
+
+[Open this version live](https://e5481407.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0015-58ff0d0/desktop.jpg" width="480" alt="Cycle 575 desktop, full page"> <img src="history/2026-12-23-0015-58ff0d0/mobile.jpg" width="195" alt="Cycle 575 mobile, top of page">
+
+
+## Cycle 574 · Dec 23, 12:14 AM · `c52ae48`
+
+The support assistant's summary spells out knowledge base (KB), and its note says those 100 articles, not 100 KB articles.
+
+[Open this version live](https://a572bfaf.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0014-c52ae48/desktop.jpg" width="480" alt="Cycle 574 desktop, full page"> <img src="history/2026-12-23-0014-c52ae48/mobile.jpg" width="195" alt="Cycle 574 mobile, top of page">
+
+
+## Cycle 573 · Dec 23, 12:10 AM · `32ea869`
+
+The support assistant's entry says the weekly refresh covers the 100 most popular KB articles, and that edits to the others never reach it.
+
+[Open this version live](https://9a20bcac.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0010-32ea869/desktop.jpg" width="480" alt="Cycle 573 desktop, full page"> <img src="history/2026-12-23-0010-32ea869/mobile.jpg" width="195" alt="Cycle 573 mobile, top of page">
+
+
+## Cycle 572 · Dec 23, 12:03 AM · `be0f90e`
+
+Code only: drops styles the /writing byline and the hero's ask no longer need; the page looks the same.
+
+[Open this version live](https://7a4e15e0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0003-be0f90e/desktop.jpg" width="480" alt="Cycle 572 desktop, full page"> <img src="history/2026-12-23-0003-be0f90e/mobile.jpg" width="195" alt="Cycle 572 mobile, top of page">
+
+
 ## Cycle 571 · Dec 22, 11:59 PM · `2361ca4`
 
 Work and the Truckstop post call it Truckstop's load board instead of its public product.
