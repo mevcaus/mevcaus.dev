@@ -1955,50 +1955,58 @@ try {
       navigator.clipboard.writeText = () => Promise.reject(new Error('denied'));
     });
     const page = await denied.newPage();
-    await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
-    await waitForReact(page);
     const resume = page.locator('.hero-actions a[href$=".pdf"]');
-    const before = await resume.boundingBox();
-    for (const place of ['.hero-email', '.contact-email']) {
-      const button = page.locator(`${place} button.js-only`);
-      await button.click();
-      const failed = await button
-        .filter({ hasText: /^Failed/ })
-        .waitFor({ timeout: 1000 })
-        .then(() => true, () => false);
-      expect(failed, `${place}: after a refused copy it says "${await button.textContent()}"`);
-      const name = await button.evaluate((el) => el.textContent);
-      expect(name === 'Failed to copy email address', `${place}: its name is "${name}"`);
-      const address = (await page.locator(`${place} a`).first().textContent())?.trim() ?? '';
-      const status = await page.locator(`${place} [role="status"]`).textContent();
-      expect(
-        Boolean(address) && (status ?? '').startsWith(`Copy failed. The email address is ${address},`),
-        `${place}: the status says "${status}"`
-      );
-      // The selection must show on the address, even on the hero's button:
-      // against the nearest background that's painted, not a clear one.
-      const colors = await page.locator(`${place} a span`).first().evaluate((span) => {
-        /** @type {Element | null} */
-        let el = span;
-        let own = 'rgba(0, 0, 0, 0)';
-        while (el && own === 'rgba(0, 0, 0, 0)') {
-          own = getComputedStyle(el).backgroundColor;
-          el = el.parentElement;
+    // Every place with a Copy: the home page's hero and Contact, and
+    // /writing's email button, which shares the hero's selection rule.
+    const pages = /** @type {const} */ ([
+      ['/', ['.hero-email', '.contact-email']],
+      ['/writing', ['.page-ask-actions']],
+    ]);
+    for (const [path, places] of pages) {
+      await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
+      await waitForReact(page);
+      const before = path === '/' ? await resume.boundingBox() : null;
+      for (const place of places) {
+        const button = page.locator(`${place} button.js-only`);
+        await button.click();
+        const failed = await button
+          .filter({ hasText: /^Failed/ })
+          .waitFor({ timeout: 1000 })
+          .then(() => true, () => false);
+        expect(failed, `${place}: after a refused copy it says "${await button.textContent()}"`);
+        const name = await button.evaluate((el) => el.textContent);
+        expect(name === 'Failed to copy email address', `${place}: its name is "${name}"`);
+        const address = (await page.locator(`${place} a`).first().textContent())?.trim() ?? '';
+        const status = await page.locator(`${place} [role="status"]`).textContent();
+        expect(
+          Boolean(address) && (status ?? '').startsWith(`Copy failed. The email address is ${address},`),
+          `${place}: the status says "${status}"`
+        );
+        // The selection must show on the address, even on the hero's button:
+        // against the nearest background that's painted, not a clear one.
+        const colors = await page.locator(`${place} a span`).first().evaluate((span) => {
+          /** @type {Element | null} */
+          let el = span;
+          let own = 'rgba(0, 0, 0, 0)';
+          while (el && own === 'rgba(0, 0, 0, 0)') {
+            own = getComputedStyle(el).backgroundColor;
+            el = el.parentElement;
+          }
+          return { selected: getComputedStyle(span, '::selection').backgroundColor, own };
+        });
+        expect(colors.selected !== colors.own, `${place}: the address's selection is ${colors.selected}, the same as its background`);
+        await page.keyboard.press('ControlOrMeta+C');
+        const pasted = await page.evaluate(() => navigator.clipboard.readText());
+        expect(pasted.trim() === address, `${place}: Ctrl+C copied "${pasted}", not "${address}"`);
+        // Plain text only, so the hero's button styles don't paste into an email.
+        const types = await page.evaluate(async () =>
+          (await navigator.clipboard.read()).flatMap((item) => [...item.types])
+        );
+        expect(!types.includes('text/html'), `${place}: Ctrl+C copied ${types.join(', ')}`);
+        if (place === '.hero-email') {
+          const after = await resume.boundingBox();
+          expect(before?.y === after?.y, `Resume wrapped from y ${before?.y} to y ${after?.y}`);
         }
-        return { selected: getComputedStyle(span, '::selection').backgroundColor, own };
-      });
-      expect(colors.selected !== colors.own, `${place}: the address's selection is ${colors.selected}, the same as its background`);
-      await page.keyboard.press('ControlOrMeta+C');
-      const pasted = await page.evaluate(() => navigator.clipboard.readText());
-      expect(pasted.trim() === address, `${place}: Ctrl+C copied "${pasted}", not "${address}"`);
-      // Plain text only, so the hero's button styles don't paste into an email.
-      const types = await page.evaluate(async () =>
-        (await navigator.clipboard.read()).flatMap((item) => [...item.types])
-      );
-      expect(!types.includes('text/html'), `${place}: Ctrl+C copied ${types.join(', ')}`);
-      if (place === '.hero-email') {
-        const after = await resume.boundingBox();
-        expect(before?.y === after?.y, `Resume wrapped from y ${before?.y} to y ${after?.y}`);
       }
     }
     await denied.close();
