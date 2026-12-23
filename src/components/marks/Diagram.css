@@ -29,18 +29,20 @@
   fill: var(--accent);
 }
 
-.diagram-label,
-.diagram-note {
+/* Labels in the lines' ink, the caption lighter and the chosen outcome
+   darkest, as the route inks its caption, stops, and last stop. */
+.diagram-label {
   font-family: var(--font-mono);
   font-size: 12px;
-}
-
-.diagram-label {
   fill: var(--text-2);
 }
 
-.diagram-note {
+.diagram-caption {
   fill: var(--text-3);
+}
+
+.diagram-chosen {
+  fill: var(--text);
 }
 
 /* Forced colors leave SVG fills alone, so the diagrams would keep the
@@ -48,6 +50,7 @@
 @media (forced-colors: active) {
   .diagram {
     --bg: Canvas;
+    --text: CanvasText;
     --text-2: CanvasText;
     --text-3: CanvasText;
     --accent: Highlight;

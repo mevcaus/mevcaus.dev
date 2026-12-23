@@ -36,10 +36,10 @@ function Diagram({ spec }: { spec: DiagramSpec }) {
           r={STOP_RADIUS}
         />
       ))}
-      {spec.labels.map(({ x, y, text, note }) => (
+      {spec.labels.map(({ x, y, text, ink }) => (
         <text
           key={`${x},${y}`}
-          className={note ? 'diagram-note' : 'diagram-label'}
+          className={ink ? `diagram-label diagram-${ink}` : 'diagram-label'}
           x={x}
           y={y}
         >
