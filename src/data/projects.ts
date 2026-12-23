@@ -135,7 +135,7 @@ export const PROJECTS: Project[] = [
     // one on tablets, where "Boise State" stays together.
     source: { note: `Internal, ${keep('Boise State')}` },
     proof: '20,000+ tickets indexed',
-    summary: 'A RAG assistant that answers help desk questions from KB articles and past ServiceNow tickets.',
+    summary: 'A RAG assistant that answers help desk questions from knowledge base (KB) articles and past ServiceNow tickets.',
     keyDecision: {
       label: 'Scrubbing tickets before indexing',
       text: 'I exported the tickets and wrote a Python script that uses regex to strip phone numbers, emails, and other personal info from every ticket before it goes into the vector store. To check it, I searched the scrubbed tickets for leftover addresses and phone numbers.',
@@ -146,7 +146,7 @@ export const PROJECTS: Project[] = [
     ],
     note: {
       label: "What it's missing",
-      text: "The tickets were a one-time export and only those 100 KB articles refresh, so newer tickets and edits to the other articles never reach the assistant. It also has no usage metrics, so I can't tell which answers helped.",
+      text: "The tickets were a one-time export and only those 100 articles refresh, so newer tickets and edits to the other articles never reach the assistant. It also has no usage metrics, so I can't tell which answers helped.",
     },
     links: [],
     stack: ['Python', 'RAG', 'Claude Sonnet 5', 'ServiceNow', 'REST API'],
