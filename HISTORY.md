@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 602 · Dec 23, 7:24 AM · `60b3db0`
+
+On phones, the JavaDropbox post's update now follows its date on one line in both Writing lists, so its row shows two gray lines instead of three.
+
+[Open this version live](https://f922e7e6.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0724-60b3db0/desktop.jpg" width="480" alt="Cycle 602 desktop, full page"> <img src="history/2026-12-23-0724-60b3db0/mobile.jpg" width="195" alt="Cycle 602 mobile, top of page">
+
+
 ## Cycle 601 · Dec 23, 7:15 AM · `eb60baa`
 
 No visible change: the 404 page's noindex tag now leaves when a link in the app opens another page, and comes back with Back.
