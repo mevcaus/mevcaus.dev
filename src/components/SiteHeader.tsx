@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import { Link, usePathname } from '../router';
+import { useHeadroom } from '../hooks/useHeadroom';
 import { matchRoute, routePath } from '../routes';
 import RouteGlyph from './marks/RouteGlyph';
 import ThemeToggle from './ThemeToggle';
@@ -58,9 +60,11 @@ function NavItem({ link, path }: { link: NavLink; path: string | null }) {
 function SiteHeader() {
   const path = routePath(matchRoute(usePathname()));
   const onHome = path === '/';
+  const ref = useRef<HTMLElement>(null);
+  useHeadroom(ref);
 
   return (
-    <header className="site-header">
+    <header className="site-header" ref={ref}>
       <a href="#main" className="skip-link">
         Skip to content
       </a>

@@ -2,9 +2,10 @@
 
 /* From 641px up, in windows over 32em tall, the header stays at the top
    as the page scrolls, so Contact and the resume are one click away from
-   anywhere on a page six or seven screens long. Phones and short windows
-   (a laptop at 125%, a phone held sideways) let it scroll away, since
-   there it would cover a tenth of the screen or more. The hairline marks
+   anywhere on a page six or seven screens long. Short windows (a laptop
+   at 125%, a phone held sideways) let it scroll away, since there it
+   would cover a tenth of the screen or more, and phones held upright
+   hide it while the reader scrolls down (below). The hairline marks
    where the page passes under it. */
 @media (width > 40em) and (height > 32em) {
   .site-header {
@@ -45,11 +46,45 @@
       animation-timeline: scroll();
       animation-range: 0 var(--space-8);
     }
+  }
+}
 
-    @keyframes header-rule {
-      to {
-        --rule-shown: 100%;
-      }
+/* On phones held upright the header sticks too, but steps out of the way
+   (useHeadroom.ts): it slides up while the reader scrolls down and back
+   as soon as they scroll up, so Contact is a tap away from anywhere
+   without covering a tenth of the screen while they read. It shows
+   whenever keyboard focus is inside it. Without JavaScript it scrolls
+   away. */
+.site-header[data-headroom] {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  /* The hairline arrives after hydration, so it mustn't move the page. */
+  margin-bottom: -1px;
+  transition: translate 200ms ease;
+}
+
+/* Keyboard focus, not :focus-within: Android focuses the theme toggle on a
+   tap, which would pin the header for the rest of the page. */
+.site-header[data-headroom='hidden']:not(:has(:focus-visible)) {
+  translate: 0 -100%;
+}
+
+/* The hairline waits for the page to scroll, as on wider screens. */
+@supports (animation-timeline: scroll()) {
+  .site-header[data-headroom] {
+    border-bottom-color: color-mix(in srgb, var(--rule) var(--rule-shown), transparent);
+    animation: header-rule linear both;
+    animation-timeline: scroll();
+    animation-range: 0 var(--space-8);
+  }
+
+  /* Top level, since the sticky header uses it at every width. */
+  @keyframes header-rule {
+    to {
+      --rule-shown: 100%;
     }
   }
 }

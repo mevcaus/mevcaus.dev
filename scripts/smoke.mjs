@@ -697,7 +697,8 @@ try {
   // (SiteHeader.css), and the page's scroll padding keeps what a #link or
   // Tab brings into view below it. If the header ever grows past that
   // padding, a heading or a focus ring (2px, 2px out) would land under it.
-  // Phones and short windows let it scroll away.
+  // Short windows let it scroll away; phones held upright hide it while
+  // the reader scrolls down (useHeadroom.ts, checked below).
   await test('the sticky header never covers a #link target or a focus ring', async () => {
     const page = await context.newPage();
     const errors = watchErrors(page);
@@ -747,14 +748,104 @@ try {
       const y = await page.evaluate(() => window.scrollY);
       expect(y === 3000, `${width}: Shift+Tab inside the header scrolled the page from 3000 to ${y}`);
     }
-    for (const [width, height] of [[390, 844], [1280, 500]]) {
-      await page.setViewportSize({ width, height });
-      await page.evaluate(() => window.scrollTo({ top: 2000, behavior: 'instant' }));
-      const bottom = await headerBottom();
-      expect(bottom <= 0, `${width}x${height}: the header should scroll away, its bottom is at ${bottom}px`);
-    }
+    await page.setViewportSize({ width: 1280, height: 500 });
+    await page.evaluate(() => window.scrollTo({ top: 2000, behavior: 'instant' }));
+    const shortBottom = await headerBottom();
+    expect(shortBottom <= 0, `1280x500: the header should scroll away, its bottom is at ${shortBottom}px`);
     expectNoErrors(errors);
     await page.close();
+  });
+
+  // On phones held upright the header hides while the reader scrolls down
+  // and comes back when they scroll up (useHeadroom.ts). A jump back up
+  // (a #link, Back) or a scroll Tab causes isn't the reader, so it stays
+  // hidden; focus inside it always shows it.
+  await test('on phones the header hides going down and comes back going up', async () => {
+    const page = await context.newPage();
+    const errors = watchErrors(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+    await waitForReact(page);
+    const header = () =>
+      page.evaluate(() => {
+        const el = document.querySelector('.site-header');
+        if (!(el instanceof HTMLElement)) return { state: '', top: NaN, bottom: NaN, y: NaN };
+        const box = el.getBoundingClientRect();
+        return { state: el.dataset.headroom ?? '', top: box.top, bottom: box.bottom, y: window.scrollY };
+      });
+    // The slide is 200ms.
+    const settle = () => page.waitForTimeout(300);
+    const expectState = async (/** @type {string} */ state, /** @type {string} */ after) => {
+      await settle();
+      const now = await header();
+      const shown = now.top === 0 && now.bottom > 0;
+      const hidden = now.bottom <= 0;
+      expect(
+        now.state === state && (state === 'shown' ? shown : hidden),
+        `390x844, after ${after} (scrollY ${now.y}): the header is ${now.state} with its box at ${now.top} to ${now.bottom}px, not ${state}`,
+      );
+    };
+    await expectState('shown', 'load');
+    await page.mouse.wheel(0, 1200);
+    await expectState('hidden', 'scrolling down 1200px');
+    await page.mouse.wheel(0, -4);
+    await expectState('hidden', 'a 4px drag up');
+    await page.mouse.wheel(0, -24);
+    await expectState('hidden', 'a 24px nudge up');
+    await page.mouse.wheel(0, -120);
+    await expectState('shown', 'scrolling up 120px');
+    // Tab doesn't scroll to an element already on screen, so a ring that
+    // lands under the shown header hides it.
+    const under = await page.evaluate(() => {
+      const stops = [...document.querySelectorAll('main a[href], main button, main summary')].filter(
+        (el) => el instanceof HTMLElement && el.getClientRects().length > 0,
+      );
+      const i = Math.floor(stops.length / 2);
+      const [link, next] = /** @type {HTMLElement[]} */ (stops.slice(i, i + 2));
+      if (!link || !next) return null;
+      window.scrollBy({ top: link.getBoundingClientRect().top - 20, behavior: 'instant' });
+      return { name: (link.textContent ?? '').trim().slice(0, 30), i };
+    });
+    expect(under !== null, '390x844: no two focusable stops in main');
+    await settle();
+    // The link is now at 20px; show the header over it as a scroll up would.
+    await page.evaluate((i) => {
+      const header = document.querySelector('.site-header');
+      if (header instanceof HTMLElement) header.dataset.headroom = 'shown';
+      const stops = [...document.querySelectorAll('main a[href], main button, main summary')].filter(
+        (el) => el instanceof HTMLElement && el.getClientRects().length > 0,
+      );
+      /** @type {HTMLElement} */ (stops[i + 1]).focus({ preventScroll: true });
+    }, under?.i ?? 0);
+    await expectState('shown', 'showing the header over a link');
+    await page.keyboard.press('Shift+Tab');
+    await expectState('hidden', `Shift+Tab back to "${under?.name}" at 20px, under the header`);
+    await page.evaluate(() => window.scrollTo({ top: 4000, behavior: 'instant' }));
+    await expectState('hidden', 'a jump down to 4000');
+    await page.evaluate(() => document.getElementById('work')?.scrollIntoView());
+    await expectState('hidden', 'a jump back up to #work');
+    await page.evaluate(() => /** @type {HTMLElement | null} */ (document.querySelector('.site-nav a'))?.focus());
+    await settle();
+    const focused = await header();
+    expect(focused.top === 0, `390x844: with focus on a nav link the header's top is at ${focused.top}px`);
+    await page.evaluate(() => /** @type {HTMLElement | null} */ (document.activeElement)?.blur());
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expectState('shown', 'going back to the top');
+    expectNoErrors(errors);
+    await page.close();
+    // A tap focuses the toggle on Android; that mustn't pin the header.
+    const touch = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    const phone = await touch.newPage();
+    await phone.goto(`${origin}/`, { waitUntil: 'networkidle' });
+    await waitForReact(phone);
+    await phone.tap('.theme-toggle');
+    await phone.tap('.theme-toggle');
+    await phone.evaluate(() => /** @type {HTMLElement | null} */ (document.querySelector('.theme-toggle'))?.focus());
+    await phone.mouse.wheel(0, 2000);
+    await phone.waitForTimeout(300);
+    const pinned = await phone.evaluate(() => document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? -1);
+    expect(pinned <= 0, `390x844: after a tap on the theme toggle and a scroll down the header's bottom is at ${pinned}px`);
+    await touch.close();
   });
 
   // A post names its project by id (postIndex.ts), and WritingPost links
