@@ -1867,7 +1867,8 @@ try {
     const pasted = await page.evaluate(() => navigator.clipboard.readText());
     const mailto = await page.locator('#contact a[href^="mailto:"]').first().getAttribute('href');
     expect(`mailto:${pasted}` === mailto, `copied "${pasted}", the email link is ${mailto}`);
-    const status = page.locator('#contact [role="status"]');
+    // The Copy button's own status (a span), not the form's (a p).
+    const status = page.locator('#contact span[role="status"]');
     const firstStatus = await status.textContent();
     await page.waitForTimeout(1500);
     await button.click();
@@ -2486,6 +2487,9 @@ try {
     await busy.waitFor({ timeout: 2000 });
     const busyWidth = (await busy.boundingBox())?.width;
     expect(idleWidth !== undefined && busyWidth === idleWidth, `Send is ${idleWidth}px wide, then ${busyWidth}px while sending`);
+    // Said wherever focus is, from a status outside the busy form.
+    const said = await page.locator('#contact p[role="status"]').textContent();
+    expect(said === 'Sending your message.', `while sending, the form's status says "${said}"`);
     answer();
     await page.getByRole('status').filter({ hasText: 'Sent' }).waitFor({ timeout: 5000 });
 

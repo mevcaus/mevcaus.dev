@@ -53,75 +53,82 @@ function ContactForm() {
   }
 
   return (
-    // action and method make it a plain POST to Formspree when JS hasn't run
-    // (the home page is prerendered); handleSubmit sends it with fetch.
-    <form
-      className="form"
-      action={FORMSPREE_ENDPOINT}
-      method="POST"
-      onSubmit={handleSubmit}
-      aria-label="Contact form"
-      aria-busy={sending}
-    >
-      <div className="form-row">
-        <label className="form-field">
-          <span className="form-label">Your name</span>
-          <input
-            className="form-input"
-            type="text"
-            name="name"
-            autoComplete="name"
-            readOnly={sending}
-            required
-          />
-        </label>
-        <label className="form-field">
-          <span className="form-label">Your email</span>
-          <input
-            className="form-input"
-            type="email"
-            name="email"
-            autoComplete="email"
-            readOnly={sending}
-            required
-          />
-        </label>
-      </div>
-      <label className="form-field">
-        <span className="form-label">Message</span>
-        <textarea
-          className="form-input form-textarea"
-          name="message"
-          rows={5}
-          readOnly={sending}
-          required
-        />
-      </label>
-      {/* A honeypot. People never see it, but bots that fill every field
-          fill this one, and Formspree drops any message where it isn't empty. */}
-      <input type="text" name="_gotcha" hidden autoComplete="off" />
-      {/* Outlined, since the form is the second way to reach me and the
-          hero's email is the page's one filled button. aria-disabled, not
-          disabled: a disabled button drops keyboard focus. Both labels
-          share one grid cell, so the button keeps the wider one's width in
-          any font; the one not shown is hidden from screen readers too. */}
-      <button
-        type="submit"
-        className="button"
-        aria-disabled={sending}
+    <>
+      {/* action and method make it a plain POST to Formspree when JS hasn't
+          run (the home page is prerendered); handleSubmit sends it with fetch. */}
+      <form
+        className="form"
+        action={FORMSPREE_ENDPOINT}
+        method="POST"
+        onSubmit={handleSubmit}
+        aria-label="Contact form"
+        aria-busy={sending}
       >
-        <span className="send-labels">
-          <span data-shown={!sending}>Send message</span>
-          <span data-shown={sending}>Sending…</span>
-        </span>
-      </button>
-      {status === 'error' && (
-        <p className="form-error" role="alert">
-          That didn't send. Try again, or email me at{' '}
-          <a href={MAILTO}>{EMAIL}</a>.
-        </p>
-      )}
-    </form>
+        <div className="form-row">
+          <label className="form-field">
+            <span className="form-label">Your name</span>
+            <input
+              className="form-input"
+              type="text"
+              name="name"
+              autoComplete="name"
+              readOnly={sending}
+              required
+            />
+          </label>
+          <label className="form-field">
+            <span className="form-label">Your email</span>
+            <input
+              className="form-input"
+              type="email"
+              name="email"
+              autoComplete="email"
+              readOnly={sending}
+              required
+            />
+          </label>
+        </div>
+        <label className="form-field">
+          <span className="form-label">Message</span>
+          <textarea
+            className="form-input form-textarea"
+            name="message"
+            rows={5}
+            readOnly={sending}
+            required
+          />
+        </label>
+        {/* A honeypot. People never see it, but bots that fill every field
+            fill this one, and Formspree drops any message where it isn't empty. */}
+        <input type="text" name="_gotcha" hidden autoComplete="off" />
+        {/* Outlined, since the form is the second way to reach me and the
+            hero's email is the page's one filled button. aria-disabled, not
+            disabled: a disabled button drops keyboard focus. Both labels
+            share one grid cell, so the button keeps the wider one's width in
+            any font; the one not shown is hidden from screen readers too. */}
+        <button
+          type="submit"
+          className="button"
+          aria-disabled={sending}
+        >
+          <span className="send-labels">
+            <span data-shown={!sending}>Send message</span>
+            <span data-shown={sending}>Sending…</span>
+          </span>
+        </button>
+        {status === 'error' && (
+          <p className="form-error" role="alert">
+            That didn't send. Try again, or email me at{' '}
+            <a href={MAILTO}>{EMAIL}</a>.
+          </p>
+        )}
+      </form>
+      {/* Says the form is sending wherever focus is (Enter in a field leaves
+          it there). Outside the form, since the form is aria-busy meanwhile. */}
+      <p className="visually-hidden" role="status">
+        {sending ? 'Sending your message.' : ''}
+      </p>
+    </>
   );
 }
 
