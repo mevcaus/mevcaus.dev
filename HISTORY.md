@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 595 · Dec 23, 5:52 AM · `7b054c0`
+
+Each project's bullet list has its own heading, named from what its bullets cover, instead of the same "Building and running it" three times.
+
+[Open this version live](https://003feb6f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0552-7b054c0/desktop.jpg" width="480" alt="Cycle 595 desktop, full page"> <img src="history/2026-12-23-0552-7b054c0/mobile.jpg" width="195" alt="Cycle 595 mobile, top of page">
+
+
 ## Cycle 594 · Dec 23, 5:06 AM · `b06b85d`
 
 The smoke test now checks that every header link lands its section behind the header's hairline, Contact included (no visible change).
