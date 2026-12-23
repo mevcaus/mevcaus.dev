@@ -693,6 +693,70 @@ try {
     await page.close();
   });
 
+  // From 641px up in windows over 32em tall the header sticks
+  // (SiteHeader.css), and the page's scroll padding keeps what a #link or
+  // Tab brings into view below it. If the header ever grows past that
+  // padding, a heading or a focus ring (2px, 2px out) would land under it.
+  // Phones and short windows let it scroll away.
+  await test('the sticky header never covers a #link target or a focus ring', async () => {
+    const page = await context.newPage();
+    const errors = watchErrors(page);
+    const headerBottom = () => page.evaluate(() => document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? -1);
+    for (const [width, height] of [[1440, 900], [744, 1133]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+      await waitForReact(page);
+      const hrefs = await page.evaluate(() =>
+        [...new Set([...document.querySelectorAll('a[href^="#"]:not(.skip-link)')].map((a) => a.getAttribute('href') ?? ''))].filter(
+          (href) => href !== '#top',
+        ),
+      );
+      expect(hrefs.length >= 6, `${width}: only ${hrefs.length} #links on /`);
+      for (const href of hrefs) {
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        await page.locator(`a[href="${href}"]`).first().click();
+        await page.waitForFunction((h) => location.hash === h, href, { timeout: 2000 });
+        await page.waitForTimeout(100);
+        const bottom = await headerBottom();
+        const top = await page.evaluate((id) => {
+          const target = document.getElementById(id);
+          return target?.querySelector('h2, h3')?.getBoundingClientRect().top ?? target?.getBoundingClientRect().top ?? null;
+        }, href.slice(1));
+        expect(bottom > 0 && top !== null && top >= bottom, `${width}: ${href} puts its heading at ${top}px, under the header's bottom at ${bottom}px`);
+      }
+      // Shift+Tab back up the page from the footer: every ring clears it.
+      await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+      await page.evaluate(() => /** @type {HTMLElement | null} */ (document.querySelector('footer a'))?.focus());
+      const covered = [];
+      for (let i = 0; i < 80; i += 1) {
+        await page.keyboard.press('Shift+Tab');
+        const stop = await page.evaluate(() => {
+          const el = document.activeElement;
+          if (!el || el === document.body || el.closest('.site-header')) return null;
+          return { name: (el.textContent ?? '').trim().slice(0, 30), top: el.getBoundingClientRect().top };
+        });
+        if (!stop) break;
+        const bottom = await headerBottom();
+        if (stop.top - 4 < bottom) covered.push(`"${stop.name}" at ${Math.round(stop.top)}px`);
+      }
+      expect(covered.length === 0, `${width}: rings under the header (bottom ${await headerBottom()}px): ${covered.join(', ')}`);
+      // Tabbing inside the header mid-page leaves the page where it is.
+      await page.evaluate(() => window.scrollTo({ top: 3000, behavior: 'instant' }));
+      await page.locator('.theme-toggle').focus();
+      for (let i = 0; i < 3; i += 1) await page.keyboard.press('Shift+Tab');
+      const y = await page.evaluate(() => window.scrollY);
+      expect(y === 3000, `${width}: Shift+Tab inside the header scrolled the page from 3000 to ${y}`);
+    }
+    for (const [width, height] of [[390, 844], [1280, 500]]) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => window.scrollTo({ top: 2000, behavior: 'instant' }));
+      const bottom = await headerBottom();
+      expect(bottom <= 0, `${width}x${height}: the header should scroll away, its bottom is at ${bottom}px`);
+    }
+    expectNoErrors(errors);
+    await page.close();
+  });
+
   // A post names its project by id (postIndex.ts), and WritingPost links
   // that project's public repo at the end. A misspelled id is a type error
   // (ProjectId), so this checks the link itself: the JavaDropbox post has it
