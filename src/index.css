@@ -24,6 +24,10 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  /* Tab to a link just under the window's bottom edge scrolls it only
+     into view, flush with the edge, which cuts off its focus ring (2px,
+     2px out). 8px leaves the whole ring on screen. */
+  scroll-padding-bottom: var(--space-8);
 }
 
 body {

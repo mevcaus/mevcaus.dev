@@ -105,8 +105,9 @@
      form down to Send shows below it (254px from Name's bottom edge to
      Send's at 16px, plus its focus ring), instead of the page stopping
      with the field on the window's bottom edge. Capped by the window's
-     height, so on a very short one the label still shows. */
-  scroll-margin-block: var(--space-48) min(16.5rem, 100vh - 7rem);
+     height, so on a very short one the label still shows. The page's own
+     8px of bottom scroll padding (index.css) counts toward it. */
+  scroll-margin-block: var(--space-48) calc(min(16.5rem, 100vh - 7rem) - var(--space-8));
 }
 
 .form-input:focus {
@@ -116,8 +117,8 @@
 .form-textarea {
   min-height: 120px;
   resize: vertical;
-  /* Only Send is below it. */
-  scroll-margin-bottom: 5rem;
+  /* Only Send is below it (less the page's 8px, as above). */
+  scroll-margin-bottom: calc(5rem - var(--space-8));
 }
 
 .form .button {
