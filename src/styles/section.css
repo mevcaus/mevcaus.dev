@@ -36,7 +36,7 @@
    (WritingPost.css), measure included. Over 640px it gets a step more
    room under it than the rows get, so it reads as the page's intro and
    not a row. */
-.page-byline .page-intro {
+.page-intro {
   max-width: calc(34 * var(--fs-body));
   font-size: var(--fs-lead);
   line-height: 1.5;
@@ -48,7 +48,7 @@
    both are body size, it reads as its own sentence. It keeps the intro's
    measure, so on wide screens it balances into two lines instead of one
    longer than the intro. */
-.page-byline .page-ask {
+.page-ask {
   max-width: calc(34 * var(--fs-body));
   margin-top: var(--space-16);
   text-wrap: balance;
@@ -68,7 +68,7 @@
 /* On phones the ask follows it, so it steps down to body size, and both
    posts' titles still make a 390x844 first screen. */
 @media (width <= 40em) {
-  .page-byline .page-intro {
+  .page-intro {
     font-size: var(--fs-body);
   }
 }

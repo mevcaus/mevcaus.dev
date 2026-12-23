@@ -74,7 +74,7 @@ export const EDUCATION: Degree = {
   degree: 'BS in Computer Science',
   // Kept in pieces, so a line can still break inside the whole name or
   // range at very large text: before "University", and between "to" and
-  // "Spring 2026" (Cycles 510 and 511).
+  // "Spring 2026".
   school: `${keep('Boise State')} University`,
   gpa: keep('3.79 major GPA'),
   end: '2026-12',

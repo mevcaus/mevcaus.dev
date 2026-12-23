@@ -54,7 +54,6 @@
 /* One sentence, so even lines at every width it wraps: the break falls
    after "role", and "in the US." never ends it alone. */
 .hero-ask {
-  color: var(--text);
   text-wrap: balance;
 }
 
