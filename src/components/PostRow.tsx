@@ -40,12 +40,14 @@ function PostRow({ post, heading: Heading, dek = post.description }: PostRowProp
           </>
         )}
         <time dateTime={post.date}>{formatDate(post.date)}</time>
-        {/* A post that changed since, so its title isn't taken as current. */}
+        {/* A post that changed since, so its title isn't taken as current:
+            its own line beside the title, and after the date where the
+            label sits under the title (log.css). */}
         {post.updated && (
-          <>
-            <br />
-            Updated <time dateTime={post.updated}>{formatMonth(post.updated)}</time>
-          </>
+          <span className="log-meta-updated">
+            <span className="log-meta-comma">, </span>
+            updated <time dateTime={post.updated}>{formatMonth(post.updated)}</time>
+          </span>
         )}
       </p>
       <p className="log-text log-dek">{dek}</p>

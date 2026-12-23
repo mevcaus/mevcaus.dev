@@ -125,6 +125,23 @@
   text-wrap: balance;
 }
 
+/* A post's update (PostRow) is its own line in the label column, and where
+   the label sits under the title (the 45em rule below) it follows the date
+   ("July 1, 2026, updated Dec. 2026"), so a phone doesn't stack three gray
+   lines between the title and the description. ::first-letter works only
+   on a block, so "Updated" is capitalized on its own line alone. */
+.log-meta-updated {
+  display: block;
+}
+
+.log-meta-updated::first-letter {
+  text-transform: uppercase;
+}
+
+.log-meta-comma {
+  display: none;
+}
+
 /* Prose reads in ink, the body color. The grays are for what labels an
    entry: its subtitle, dates, rail, and stack line. The one ink label is a
    project's proof (Projects.css), the number a skimmer should keep.
@@ -213,5 +230,20 @@
 
   .log-meta {
     margin-top: var(--space-4);
+  }
+
+  .log-meta-updated,
+  .log-meta-comma {
+    display: inline;
+  }
+
+  /* With large text the line breaks only after the comma, never leaving
+     "2026" or "Dec. 2026" alone (balance skips a label with a <br>). */
+  .log-meta-updated {
+    white-space: nowrap;
+  }
+
+  .log-meta-comma {
+    white-space: normal;
   }
 }
