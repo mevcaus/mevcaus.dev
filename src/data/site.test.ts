@@ -1,8 +1,8 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CURRENT_JOB } from './site.ts';
-import { CARD_LEAD } from './contact.ts';
+import { CURRENT_JOB, DEGREE } from './site.ts';
+import { CARD_DEGREE, CARD_LEAD } from './contact.ts';
 import { HERO } from './hero.ts';
 
 // The job I have now is prose in places that can't import CURRENT_JOB:
@@ -55,5 +55,26 @@ describe('the current job everywhere it is written', () => {
     assert.ok(lead, 'scripts/og-image.html has no lead paragraph');
     assertSays(lead[1], 'the link preview');
     assertSays(read('README.md'), 'README.md');
+  });
+});
+
+// The degree is a sentence on the page (DEGREE: the hero, /writing) and a
+// short line on the link preview cards (CARD_DEGREE), which abbreviates
+// the month. If one changes, this fails until the other says the same.
+describe('the degree everywhere it is written', () => {
+  const MONTH = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? (\d{4})\b/;
+
+  test('the page and the link preview cards name the same degree, school, and month', () => {
+    const page = plain(DEGREE);
+    const card = plain(CARD_DEGREE);
+    for (const part of ['bs in computer science', 'boise state']) {
+      assert.ok(page.includes(part), `DEGREE (site.ts) doesn't say "${part}"`);
+      assert.ok(card.includes(part), `CARD_DEGREE (contact.ts) doesn't say "${part}"`);
+    }
+    const [, pageMonth, pageYear] = page.match(MONTH) ?? [];
+    const [, cardMonth, cardYear] = card.match(MONTH) ?? [];
+    assert.ok(pageMonth && cardMonth, 'DEGREE or CARD_DEGREE has no month and year');
+    assert.equal(cardMonth, pageMonth, 'the cards and the page name different months');
+    assert.equal(cardYear, pageYear, 'the cards and the page name different years');
   });
 });
