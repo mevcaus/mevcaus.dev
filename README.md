@@ -98,7 +98,7 @@ Type checks the site and the Node files (`npm run typecheck`), then writes the b
 
 ### Redrawing the images
 
-The link preview cards and encore's sample alert are drawn from HTML in `scripts/` with Python Playwright, then committed:
+The link preview cards and encore's sample alert are drawn from HTML in `scripts/`, and the home screen icons from `public/favicon.svg`, with Python Playwright, then committed:
 
 ```bash
 python3 -m venv .venv
@@ -106,6 +106,7 @@ python3 -m venv .venv
 .venv/bin/python -m playwright install chromium
 .venv/bin/python scripts/og_image.py      # public/og-image.png and public/og/<slug>.png
 .venv/bin/python scripts/encore_alert.py  # public/encore-alert.png and its WebPs
+.venv/bin/python scripts/touch_icon.py    # public/apple-touch-icon.png and the manifest's icons, from favicon.svg
 ```
 
 `og_image.py` loads the cards' fonts from `node_modules`, so run `npm install` first. `encore_alert.py` also needs the Inter font installed. `src/data/linkPreview.test.ts` fails when a post card's title, lead, or degree, or the home card's degree, no longer matches the site.
