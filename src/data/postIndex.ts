@@ -19,7 +19,9 @@ export interface PostMeta {
   homeLine: string;
   /** The meta and link preview description, when `description` (the list
       summary and the dek) would be cut in a search result before it says
-      what's current. Keep it under about 160 characters. */
+      what's current. Keep it under about 160 characters. The "Read next"
+      at the end of the post before it shows it too, since a reader there
+      has no context. */
   preview?: string;
   /** The month (YYYY-MM) of a later update. The lists and the post's top
       show "Updated <month>", and the post's update block (posts.ts) takes

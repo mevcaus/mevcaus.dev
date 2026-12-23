@@ -14,7 +14,8 @@ import PostContents from '../components/PostContents';
 import TextLink from '../components/TextLink';
 import './WritingPost.css';
 
-/** The next post's description, which its "Read next" link points to. */
+/** What the next post is about (its preview or description), which its
+    "Read next" link points to. */
 const NEXT_DEK_ID = 'post-next-dek';
 
 /** The next older post, or the newest after the oldest, so a reader who
@@ -65,12 +66,12 @@ function WritingPost({ slug }: { slug: string }) {
       </div>
 
       <HiringAsk question={post.question} roleAbove>
-        {/* This post's code, then the next post with the line /writing
-            shows for it (so a reader knows what it's about before leaving
-            this one), then the way into the rest of the site. No Contact
-            link: it only led to what the ask right above gives (the
-            address, and Copy for a reader with no mail app), and LinkedIn
-            is in the footer under it. */}
+        {/* This post's code, then the next post with its preview, or else
+            the line /writing shows for it (so a reader knows what it's
+            about before leaving this one), then the way into the rest of
+            the site. No Contact link: it only led to what the ask right
+            above gives (the address, and Copy for a reader with no mail
+            app), and LinkedIn is in the footer under it. */}
         <div className="post-links">
           {code && (
             <p>
@@ -83,7 +84,7 @@ function WritingPost({ slug }: { slug: string }) {
                 Read next: {next.title}
               </TextLink>
               <p className="post-next-dek" id={NEXT_DEK_ID}>
-                {next.description}
+                {next.preview ?? next.description}
               </p>
             </div>
           )}
