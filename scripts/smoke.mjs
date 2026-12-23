@@ -763,6 +763,26 @@ try {
         }, href.slice(1));
         expect(bottom > 0 && top !== null && top >= bottom, `${width}: ${href} puts its heading at ${top}px, under the header's bottom at ${bottom}px`);
       }
+      // The header's own links land each section's top edge behind the
+      // hairline, so no strip of the section before shows under it. That
+      // includes Contact, the last section, which can only scroll that far
+      // because of its min-height (SiteHeader.css).
+      const sectionLinks = await page.evaluate(() =>
+        [...document.querySelectorAll('.site-header nav a[href^="#"]')].map((a) => a.getAttribute('href') ?? ''),
+      );
+      expect(sectionLinks.includes('#contact'), `${width}: the header has no #contact link (${sectionLinks.join(', ')})`);
+      for (const href of sectionLinks) {
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        await page.locator(`.site-header nav a[href="${href}"]`).click();
+        await page.waitForFunction((h) => location.hash === h, href, { timeout: 2000 });
+        await page.waitForTimeout(100);
+        const bottom = await headerBottom();
+        const top = await page.evaluate((id) => document.getElementById(id)?.getBoundingClientRect().top ?? null, href.slice(1));
+        expect(
+          top !== null && top <= bottom && top >= bottom - 2,
+          `${width}: the header's ${href} puts the section's top at ${top}px, not behind the hairline at ${bottom}px`,
+        );
+      }
       // Shift+Tab back up the page from the footer: every ring clears it.
       await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
       await page.evaluate(() => /** @type {HTMLElement | null} */ (document.querySelector('footer a'))?.focus());
