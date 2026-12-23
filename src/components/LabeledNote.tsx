@@ -5,10 +5,10 @@ import InlineText from './InlineText';
 interface LabeledBlockProps {
   label: string;
   /** The name of the entry the block sits in. Pass it when the label
-      repeats across entries ("Building and running it") or means little on
-      its own in a headings list ("What it's missing"). Only screen readers
-      hear it: "What it's missing (Support assistant)". In parentheses,
-      since a hidden span is read with a space before it. */
+      repeats across entries or means little on its own in a headings list
+      ("What it's missing"). Only screen readers hear it: "What it's
+      missing (Support assistant)". In parentheses, since a hidden span is
+      read with a space before it. */
   entry?: string;
   children: ReactNode;
 }

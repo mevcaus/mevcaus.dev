@@ -107,12 +107,13 @@ function ProjectEntry({ project }: { project: Project }) {
       <LabeledNote note={keyDecision} />
 
       {/* Its own heading, so the bullets don't read as more of the key
-          decision above them. Every project's bullets share the label, so
-          it carries the project's name for screen readers. */}
-      {project.decisions.length > 0 && (
-        <LabeledBlock label="Building and running it" entry={project.name}>
+          decision above them. A list of topics means little alone in a
+          headings list, so it carries the project's name for screen
+          readers. */}
+      {project.decisions && (
+        <LabeledBlock label={project.decisions.label} entry={project.name}>
           <ul className="project-decisions" role="list">
-            {project.decisions.map((text) => (
+            {project.decisions.items.map((text) => (
               <li key={text}>
                 <InlineText text={text} />
               </li>

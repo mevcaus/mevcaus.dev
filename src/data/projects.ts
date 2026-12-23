@@ -61,8 +61,10 @@ export interface Project {
   /** The choice that shaped the project most, under a heading that names
       it. It comes before the other decisions, so a skimmer finds it first. */
   keyDecision: LabeledParagraph;
-  /** The rest of what I did and why, one per item. Can be empty. */
-  decisions: string[];
+  /** The rest of what I did and why, one per item, under a heading that
+      says what they cover (each project's own, so the four entries don't
+      share one skeleton). */
+  decisions?: { label: string; items: [string, ...string[]] };
   /** What I'd change, what a decision gave up, what's missing, or what's
       changing. Each entry's label is its own. */
   note?: LabeledParagraph;
@@ -93,11 +95,14 @@ export const PROJECTS: Project[] = [
       label: 'Moving the source of truth',
       text: 'My first design made the filesystem the source of truth. Now PostgreSQL decides which files and folders exist. The file tree is one query instead of one per file, and deleting a folder removes the metadata and versions of everything inside it.',
     },
-    decisions: [
-      'Files live in a folder on the server or in S3, and on startup the app cleans up what a crash leaves behind.',
-      "Every POST was failing with 403. I traced it to Spring Security's deferred CSRF token loading, which a JSON-only SPA never triggers. I turned off the deferred loading and added an Axios interceptor that sends the token in the `X-XSRF-TOKEN` header.",
-      `Every database test runs on real ${keep('PostgreSQL 15')} through Testcontainers, and ${keep('GitHub Actions')} runs every test, Playwright browser tests too.`,
-    ],
+    decisions: {
+      label: 'Storage, a CSRF bug, and testing',
+      items: [
+        'Files live in a folder on the server or in S3, and on startup the app cleans up what a crash leaves behind.',
+        "Every POST was failing with 403. I traced it to Spring Security's deferred CSRF token loading, which a JSON-only SPA never triggers. I turned off the deferred loading and added an Axios interceptor that sends the token in the `X-XSRF-TOKEN` header.",
+        `Every database test runs on real ${keep('PostgreSQL 15')} through Testcontainers, and ${keep('GitHub Actions')} runs every test, Playwright browser tests too.`,
+      ],
+    },
     note: {
       label: 'What I gave up',
       text: "Files copied into an account's folder outside the app used to show up on their own. Now they wait until an admin runs an import.",
@@ -119,7 +124,6 @@ export const PROJECTS: Project[] = [
       label: 'Sharing state across goroutines',
       text: "I used `sync/atomic` for the round robin index and each backend's connection count, since a mutex would be overkill for a single counter. Each backend's alive flag sits behind a `sync.RWMutex`. The health checker writes it rarely and every request reads it, so reads don't block each other. The tests run under `go test -race`, and one hits the counters from 1,000 goroutines and checks the exact totals.",
     },
-    decisions: [],
     note: {
       label: "What I'd change",
       text: 'When a backend is down, round robin hands its whole share to the next one in line, which then gets double traffic. Picking only among live backends would spread it evenly.',
@@ -140,10 +144,13 @@ export const PROJECTS: Project[] = [
       label: 'Scrubbing tickets before indexing',
       text: 'I exported the tickets and wrote a Python script that uses regex to strip phone numbers, emails, and other personal info from every ticket before it goes into the vector store. To check it, I searched the scrubbed tickets for leftover addresses and phone numbers.',
     },
-    decisions: [
-      `I tested other LLMs and picked Claude ${keep('Sonnet 5')} for its mix of cost and quality. The assistant didn't need the biggest context window, because the whole KB is chunked for retrieval.`,
-      'I automated a weekly refresh of the 100 most popular KB articles: a ServiceNow scheduled job pulls them and updates the vector store through a REST API.',
-    ],
+    decisions: {
+      label: 'Picking the model and a weekly refresh',
+      items: [
+        `I tested other LLMs and picked Claude ${keep('Sonnet 5')} for its mix of cost and quality. The assistant didn't need the biggest context window, because the whole KB is chunked for retrieval.`,
+        'I automated a weekly refresh of the 100 most popular KB articles: a ServiceNow scheduled job pulls them and updates the vector store through a REST API.',
+      ],
+    },
     note: {
       label: "What it's missing",
       text: "The tickets were a one-time export and only those 100 articles refresh, so newer tickets and edits to the other articles never reach the assistant. It also has no usage metrics, so I can't tell which answers helped.",
@@ -162,11 +169,14 @@ export const PROJECTS: Project[] = [
       label: 'Polling with jitter',
       text: `Shopify doesn't send me an event for restocks or price drops, so I poll instead, every ${keep('30 seconds')} with jitter so encore doesn't spam the stores' servers.`,
     },
-    decisions: [
-      'I run it on a DigitalOcean droplet under a hardened systemd unit behind Caddy TLS, with Bash and PowerShell scripts for `go vet`, cross-compiling, health checks, and rollback.',
-      'I added a 15-minute dead-man switch for failed polls and a `/health` endpoint that returns 503 when the service is degraded.',
-      `For variants that don't track stock, ${keep('I alert')} with a warning that checkout may still refuse, instead of skipping them. Activity on a listing usually means something is about to change, so whoever gets the alert can have encore check that listing every ${keep('15 seconds')}.`,
-    ],
+    decisions: {
+      label: "Running it, and stock that isn't tracked",
+      items: [
+        'I run it on a DigitalOcean droplet under a hardened systemd unit behind Caddy TLS, with Bash and PowerShell scripts for `go vet`, cross-compiling, health checks, and rollback.',
+        'I added a 15-minute dead-man switch for failed polls and a `/health` endpoint that returns 503 when the service is degraded.',
+        `For variants that don't track stock, ${keep('I alert')} with a warning that checkout may still refuse, instead of skipping them. Activity on a listing usually means something is about to change, so whoever gets the alert can have encore check that listing every ${keep('15 seconds')}.`,
+      ],
+    },
     note: {
       label: "What I'm changing",
       text: `I built it for one Discord server. I'm rebuilding it to be self-serve, so you can add the bot to your own server, pay, and set up tracking yourself. I'm also adding automated deploys and encrypted nightly off-site database backups through ${keep('GitHub Actions')}.`,
