@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 601 · Dec 23, 7:15 AM · `eb60baa`
+
+No visible change: the 404 page's noindex tag now leaves when a link in the app opens another page, and comes back with Back.
+
+[Open this version live](https://a7600a6f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0715-eb60baa/desktop.jpg" width="480" alt="Cycle 601 desktop, full page"> <img src="history/2026-12-23-0715-eb60baa/mobile.jpg" width="195" alt="Cycle 601 mobile, top of page">
+
+
 ## Cycle 600 · Dec 23, 7:09 AM · `f792281`
 
 encore's entry now says to see GoProxy for Go code under Private repo, and its caption keeps made-up whole on phones with large text.
