@@ -1,5 +1,6 @@
 import { Link } from '../router';
 import type { PostMeta } from '../data/postIndex';
+import { projectById } from '../data/projects';
 import { formatDate, formatMonth } from '../utils/date';
 import { printedAddress } from '../utils/inSite';
 
@@ -16,6 +17,9 @@ interface PostRowProps {
 // what it covers, with the date moved to the left column on wide screens.
 // On touch screens the whole row opens the post (log.css).
 function PostRow({ post, heading: Heading, dek = post.description }: PostRowProps) {
+  // A project's post names the project first in the date column, beside
+  // the title, since its title doesn't.
+  const project = post.project && projectById(post.project).name;
   return (
     <article className="log-row post-row">
       <Heading className="log-title">
@@ -28,6 +32,13 @@ function PostRow({ post, heading: Heading, dek = post.description }: PostRowProp
         </Link>
       </Heading>
       <p className="log-meta">
+        {project && (
+          <>
+            <span className="visually-hidden">About </span>
+            {project}
+            <br />
+          </>
+        )}
         <time dateTime={post.date}>{formatDate(post.date)}</time>
         {/* A post that changed since, so its title isn't taken as current. */}
         {post.updated && (
