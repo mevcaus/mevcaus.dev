@@ -34,6 +34,20 @@
     scroll-margin-top: calc(-1 * (var(--space-8) + 1px));
   }
 
+  /* Contact is the last section, so in any window taller than it, the
+     space under it, and the footer (from 887px at 1440 wide) the page
+     couldn't scroll that far: the header's Contact link stopped short,
+     and at 1440x900 left a strip of "All writing" cut off under the
+     hairline. Contact fills at least the window less the header (its top
+     edge lands 1px up, behind the hairline), main's bottom padding, and
+     the footer (Footer.css: its 44px row, the padding around it, and its
+     own rule, which cancels that 1px). 100vh is the largest viewport on
+     phones and tablets, so toolbars coming and going can't undo it. */
+  #contact {
+    --page-end: calc(var(--section-gap) + 44px + var(--space-16) + var(--space-32));
+    min-height: calc(100vh - var(--header-height) - var(--page-end));
+  }
+
   /* The header's own links and toggle sit inside that padding, so Tab
      between them would scroll the page up to "reveal" them. */
   .site-header :is(a, button) {
