@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 598 · Dec 23, 6:17 AM · `b8ef199`
+
+No visible change: the smoke test now checks that a refused copy shows the selected address on /writing's email button too.
+
+[Open this version live](https://2be3d622.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0617-b8ef199/desktop.jpg" width="480" alt="Cycle 598 desktop, full page"> <img src="history/2026-12-23-0617-b8ef199/mobile.jpg" width="195" alt="Cycle 598 mobile, top of page">
+
+
 ## Cycle 597 · Dec 23, 6:11 AM · `9b42a31`
 
 Saving the site to a phone's home screen now shows the site's mark and "Mev Causevic" instead of a page thumbnail or a letter tile labeled "Mevludin".
