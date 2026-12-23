@@ -6,6 +6,33 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 591 · Dec 23, 4:15 AM · `8ab4b74`
+
+A unit test now checks that the page and the link preview cards give the same degree (no visible change).
+
+[Open this version live](https://dbfa1902.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0415-8ab4b74/desktop.jpg" width="480" alt="Cycle 591 desktop, full page"> <img src="history/2026-12-23-0415-8ab4b74/mobile.jpg" width="195" alt="Cycle 591 mobile, top of page">
+
+
+## Cycle 590 · Dec 23, 4:14 AM · `4727bad`
+
+Tab to a link at the window's bottom edge no longer cuts off its focus ring.
+
+[Open this version live](https://41147e3a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0414-4727bad/desktop.jpg" width="480" alt="Cycle 590 desktop, full page"> <img src="history/2026-12-23-0414-4727bad/mobile.jpg" width="195" alt="Cycle 590 mobile, top of page">
+
+
+## Cycle 589 · Dec 23, 4:03 AM · `215095d`
+
+The load board drawing's two numbers are no longer its faintest text, and the chosen outcome is inked like the route's last stop.
+
+[Open this version live](https://0797140f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0403-215095d/desktop.jpg" width="480" alt="Cycle 589 desktop, full page"> <img src="history/2026-12-23-0403-215095d/mobile.jpg" width="195" alt="Cycle 589 mobile, top of page">
+
+
 ## Cycle 588 · Dec 23, 3:56 AM · `6197050`
 
 /writing's intro now ends on the degree, and the Truckstop post ends on a question about the join.
