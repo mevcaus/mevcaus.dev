@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 597 · Dec 23, 6:11 AM · `9b42a31`
+
+Saving the site to a phone's home screen now shows the site's mark and "Mev Causevic" instead of a page thumbnail or a letter tile labeled "Mevludin".
+
+Preview: preview link not ready yet (see the Cloudflare check on the commit)
+
+<img src="history/2026-12-23-0611-9b42a31/desktop.jpg" width="480" alt="Cycle 597 desktop, full page"> <img src="history/2026-12-23-0611-9b42a31/mobile.jpg" width="195" alt="Cycle 597 mobile, top of page">
+
+
 ## Cycle 596 · Dec 23, 5:59 AM · `1a03a7c`
 
 The JavaDropbox post now names its project beside its title in both Writing lists, since neither its title nor its home line says JavaDropbox.
