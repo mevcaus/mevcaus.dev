@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 586 · Dec 23, 3:18 AM · `e77d011`
+
+Jumping to a section from the header no longer shows a cut-off strip of the section before it under the header.
+
+[Open this version live](https://0595630b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0318-e77d011/desktop.jpg" width="480" alt="Cycle 586 desktop, full page"> <img src="history/2026-12-23-0318-e77d011/mobile.jpg" width="195" alt="Cycle 586 mobile, top of page">
+
+
 ## Cycle 585 · Dec 23, 3:08 AM · `d63dc0f`
 
 Back from a post returns to where the reader was, even after they used a header link to jump to a section.
