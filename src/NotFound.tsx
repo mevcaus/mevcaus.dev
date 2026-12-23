@@ -5,6 +5,7 @@ import { POST_INDEX, postLink } from './data/postIndex';
 import { NAME, pageTitle } from './data/site';
 import { useDocumentTitle } from './hooks/useDocumentTitle';
 import { useHydrated } from './hooks/useHydrated';
+import { useNoIndex } from './hooks/useNoIndex';
 import HiringAsk from './components/HiringAsk';
 import TextLink from './components/TextLink';
 import './NotFound.css';
@@ -21,6 +22,7 @@ function NotFound() {
   // takes over.
   const hydrated = useHydrated();
   useDocumentTitle(pageTitle('Not found'));
+  useNoIndex();
   // The email names the broken path, so reporting it takes one tap. The
   // path stays encoded, so it's the exact link to fix (and can't carry a
   // line break). The prerendered HTML can't know it, so it leaves it out.

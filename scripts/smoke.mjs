@@ -492,6 +492,32 @@ try {
     await page.close();
   });
 
+  // src/hooks/useNoIndex.ts: the 404 page's noindex goes when a link in the
+  // app leaves it, and comes back with Back.
+  await test("the 404 page's noindex stays on the 404 page", async () => {
+    const page = await context.newPage();
+    const url = `${origin}/smoke-test-missing`;
+    const errors = watchErrors(page, url);
+    await page.goto(url, { waitUntil: 'networkidle' });
+    await waitForReact(page);
+    const robots = () =>
+      page.evaluate(() =>
+        Array.from(document.querySelectorAll('meta[name="robots"]'), (meta) => meta.getAttribute('content')),
+      );
+    const at404 = await robots();
+    expect(at404.join() === 'noindex', `the 404 page's robots tags are [${at404.join()}]`);
+    await page.locator('.not-found-posts a').first().click();
+    await page.locator('h1.post-title').waitFor();
+    const atPost = await robots();
+    expect(atPost.length === 0, `a post opened from the 404 page has robots tags [${atPost.join()}]`);
+    await page.goBack();
+    await page.locator('#not-found-title').waitFor();
+    const back = await robots();
+    expect(back.join() === 'noindex', `back on the 404 page, the robots tags are [${back.join()}]`);
+    expectNoErrors(errors);
+    await page.close();
+  });
+
   // src/routes.ts: a mistyped post address is the 404 page, as the server
   // says, and React takes over 404.html there instead of rendering again.
   await test('an unknown post is the 404 page and keeps its address', async () => {
