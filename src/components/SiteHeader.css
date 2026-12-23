@@ -25,6 +25,15 @@
     scroll-padding-top: var(--header-clear);
   }
 
+  /* A #link to a section or a project puts its top edge behind the
+     hairline. The 8px of padding is room for a focus ring; above a
+     section or an entry it would only show a strip of what comes before
+     (a link row's underlines, or the entry's own rule). Its heading still
+     lands well clear. */
+  main :is(section, article)[id] {
+    scroll-margin-top: calc(-1 * (var(--space-8) + 1px));
+  }
+
   /* The header's own links and toggle sit inside that padding, so Tab
      between them would scroll the page up to "reveal" them. */
   .site-header :is(a, button) {
