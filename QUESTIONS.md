@@ -121,6 +121,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 69. **Who encore is for (optional).** A critic after Cycle 535, playing a backend tech lead on a phone, read encore's first line ("A Go service that watches about 300 Shopify listings and posts restocks and price drops to Discord, with one-tap cart links.") as a resale checkout bot until the sample alert showed a vinyl record. One plain clause on who uses it (the kind of buyer or community, in your words) would settle that before the image. Who is encore for? If you'd rather not say, it stays as it is.
    Answer:
 
+70. **What to say once it's 2027 (optional).** The site asks for "a new grad backend or full-stack role starting early 2027" in the hero, Contact, /writing, each post, the 404, the link preview cards, and the page's meta tags. A critic in Cycle 571, playing an engineering manager, noted it has about two months left before it reads stale. When early 2027 arrives, what should it say instead (for example "starting now", "starting spring 2027", or a month)? One line is enough, and the loop will change it everywhere at once.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?

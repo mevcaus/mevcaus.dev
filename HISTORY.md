@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 571 · Dec 22, 11:59 PM · `2361ca4`
+
+Work and the Truckstop post call it Truckstop's load board instead of its public product.
+
+[Open this version live](https://1403e447.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-2359-2361ca4/desktop.jpg" width="480" alt="Cycle 571 desktop, full page"> <img src="history/2026-12-22-2359-2361ca4/mobile.jpg" width="195" alt="Cycle 571 mobile, top of page">
+
+
+## Cycle 570 · Dec 22, 11:42 PM · `5af487a`
+
+The ask on /writing is body text in ink like the hero's, not a small mono line.
+
+[Open this version live](https://06e3d1a9.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-22-2342-5af487a/desktop.jpg" width="480" alt="Cycle 570 desktop, full page"> <img src="history/2026-12-22-2342-5af487a/mobile.jpg" width="195" alt="Cycle 570 mobile, top of page">
+
+
 ## Cycle 569 · Dec 22, 7:19 AM · `4b8ebb4`
 
 While the contact form sends, its Send button turns grey and keeps its width.
