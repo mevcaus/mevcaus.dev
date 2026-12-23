@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 600 · Dec 23, 7:09 AM · `f792281`
+
+encore's entry now says to see GoProxy for Go code under Private repo, and its caption keeps made-up whole on phones with large text.
+
+[Open this version live](https://6c3017e0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0709-f792281/desktop.jpg" width="480" alt="Cycle 600 desktop, full page"> <img src="history/2026-12-23-0709-f792281/mobile.jpg" width="195" alt="Cycle 600 mobile, top of page">
+
+
 ## Cycle 599 · Dec 23, 6:48 AM · `089fc51`
 
 A mistyped post address now shows the 404 page, which lists the posts, instead of quietly becoming /writing.
