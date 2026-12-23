@@ -45,6 +45,12 @@
       animation-timeline: scroll();
       animation-range: 0 var(--space-8);
     }
+
+    @keyframes header-rule {
+      to {
+        --rule-shown: 100%;
+      }
+    }
   }
 }
 
@@ -71,22 +77,22 @@
       animation-timeline: --hero-name;
       animation-range: exit 0% exit 100%;
     }
-  }
-}
 
-@keyframes mark-name {
-  0% {
-    display: none;
-  }
+    @keyframes mark-name {
+      0% {
+        display: none;
+      }
 
-  1% {
-    display: inline;
-    opacity: 0;
-  }
+      1% {
+        display: inline;
+        opacity: 0;
+      }
 
-  100% {
-    display: inline;
-    opacity: 1;
+      100% {
+        display: inline;
+        opacity: 1;
+      }
+    }
   }
 }
 
@@ -94,12 +100,6 @@
   syntax: '<percentage>';
   inherits: false;
   initial-value: 0%;
-}
-
-@keyframes header-rule {
-  to {
-    --rule-shown: 100%;
-  }
 }
 
 /* Hidden until a keyboard user tabs to it. */
