@@ -1955,6 +1955,19 @@ try {
         Boolean(address) && (status ?? '').startsWith(`Copy failed. The email address is ${address},`),
         `${place}: the status says "${status}"`
       );
+      // The selection must show on the address, even on the hero's button:
+      // against the nearest background that's painted, not a clear one.
+      const colors = await page.locator(`${place} a span`).first().evaluate((span) => {
+        /** @type {Element | null} */
+        let el = span;
+        let own = 'rgba(0, 0, 0, 0)';
+        while (el && own === 'rgba(0, 0, 0, 0)') {
+          own = getComputedStyle(el).backgroundColor;
+          el = el.parentElement;
+        }
+        return { selected: getComputedStyle(span, '::selection').backgroundColor, own };
+      });
+      expect(colors.selected !== colors.own, `${place}: the address's selection is ${colors.selected}, the same as its background`);
       await page.keyboard.press('ControlOrMeta+C');
       const pasted = await page.evaluate(() => navigator.clipboard.readText());
       expect(pasted.trim() === address, `${place}: Ctrl+C copied "${pasted}", not "${address}"`);

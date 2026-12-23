@@ -35,8 +35,10 @@
 
 /* The page's selection colors are the button's own, so selected text on
    it would look unselected, whether dragged or selected by a refused copy
-   (CopyButton). Invert them here. */
-.button--primary::selection {
+   (CopyButton). Invert them here, and on the span inside the email
+   button, which the page's own ::selection would otherwise match. */
+.button--primary::selection,
+.button--primary ::selection {
   background: var(--on-accent);
   color: var(--accent);
 }
