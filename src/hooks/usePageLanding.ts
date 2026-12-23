@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { usePathname, useNavigationType, linkLeftFrom } from '../router';
+import { usePathname, useNavigationType, linkLeftFrom, takeScrollLeftFrom } from '../router';
 import { hashTarget } from './useHashScroll';
 
 const HEADING = 'h1, h2, h3';
@@ -96,13 +96,19 @@ export function usePageLanding() {
       // The first load and #anchor jumps keep the path, and their focus.
       if (left !== pathname) {
         focusReturn(hash);
-        // Back or Forward to an entry a #link made: Chromium then moves focus
-        // to the page itself, in the same task. Put it back a frame later,
-        // unless the reader has clicked somewhere meanwhile.
+        // Back or Forward to an entry a #link made: Chromium moves focus to
+        // the page itself, in the same task, and the first time it comes
+        // back to that entry it jumps to the #section instead of where the
+        // reader was. Put both back a frame later, before it's painted,
+        // unless the reader has clicked meanwhile.
         if (hash) {
           const cancel = () => cancelAnimationFrame(frame);
           const frame = requestAnimationFrame(() => {
             window.removeEventListener('pointerdown', cancel, true);
+            const y = takeScrollLeftFrom();
+            if (y !== null && Math.abs(window.scrollY - y) > 1) {
+              window.scrollTo({ top: y, behavior: 'instant' });
+            }
             if (document.activeElement === document.body) focusReturn(hash);
           });
           window.addEventListener('pointerdown', cancel, { capture: true, once: true });

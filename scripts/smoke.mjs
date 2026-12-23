@@ -569,8 +569,46 @@ try {
       left,
     );
     expect(between.length === 0, `Back glided through ${between.length} frames (${between.slice(0, 3).join(', ')}) on its way to ${left}`);
+
     expectNoErrors(errors);
     await page.close();
+
+    // After a header #link the entry keeps its #projects. On a page that
+    // hasn't been Back before, Chromium then jumps there instead of where
+    // the reader was, and so would useHashScroll on the remount; both are
+    // put back (usePageLanding.ts, useHashScroll.ts).
+    const fresh = await context.newPage();
+    const freshErrors = watchErrors(fresh);
+    await fresh.goto(origin, { waitUntil: 'networkidle' });
+    await waitForReact(fresh);
+    await fresh.locator('header nav a[href="#projects"]').click();
+    await fresh.waitForURL(`${origin}/#projects`);
+    const freshLink = fresh.locator('#writing .log-title-link').first();
+    await freshLink.scrollIntoViewIfNeeded();
+    const leftAgain = await fresh.evaluate(() => window.scrollY);
+    await freshLink.click();
+    await fresh.waitForURL(/\/writing\/[^/]+$/);
+    await fresh.locator('h1.post-title').waitFor();
+    await fresh.goBack();
+    await fresh.waitForURL(`${origin}/#projects`);
+    await fresh.locator('#work').waitFor();
+    // A jump would come a moment after Back, so wait past it.
+    await fresh.waitForTimeout(500);
+    const backAgain = await fresh.evaluate(() => window.scrollY);
+    expect(Math.abs(backAgain - leftAgain) < 2, `after a header link, Back landed at scrollY ${backAgain}, the reader left from ${leftAgain}`);
+    // The entry forgets that position once used, so a later Back that the
+    // browser restores on its own isn't sent back to it.
+    await fresh.evaluate(() => window.scrollTo({ top: 1000, behavior: 'instant' }));
+    await fresh.goForward();
+    await fresh.locator('h1.post-title').waitFor();
+    await fresh.goBack();
+    await fresh.waitForURL(`${origin}/#projects`);
+    await fresh.locator('#work').waitFor();
+    await fresh.waitForTimeout(500);
+    const backLater = await fresh.evaluate(() => window.scrollY);
+    expect(Math.abs(backLater - 1000) < 2, `a second Back landed at scrollY ${backLater}, the reader left from 1000`);
+    expectNoErrors(freshErrors);
+    await fresh.close();
   });
 
   // Every page but home sets its title with useDocumentTitle, which puts the

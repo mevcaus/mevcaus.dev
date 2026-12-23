@@ -145,13 +145,19 @@ function linksTo(href: string): HTMLAnchorElement[] {
 interface LinkMemory {
   href: string;
   index: number;
+  /** Where the page was scrolled when the link was clicked, until Back uses it. */
+  scrollY?: number;
 }
 
 // Saved on the history entry being left, so Back can find the link again.
 function rememberLink(link: HTMLAnchorElement) {
   const href = link.getAttribute('href') ?? '';
-  const memory: LinkMemory = { href, index: linksTo(href).indexOf(link) };
+  const memory: LinkMemory = { href, index: linksTo(href).indexOf(link), scrollY: window.scrollY };
   window.history.replaceState({ ...(window.history.state as object | null), link: memory }, '');
+}
+
+function linkMemory(): LinkMemory | undefined {
+  return (window.history.state as { link?: LinkMemory } | null)?.link;
 }
 
 /**
@@ -159,8 +165,21 @@ function rememberLink(link: HTMLAnchorElement) {
  * one was. The page has just re-rendered it.
  */
 export function linkLeftFrom(): HTMLAnchorElement | null {
-  const memory = (window.history.state as { link?: LinkMemory } | null)?.link;
+  const memory = linkMemory();
   return memory ? (linksTo(memory.href)[memory.index] ?? null) : null;
+}
+
+/**
+ * After Back or Forward, where the page was scrolled when it was left by a
+ * link. Read once: the entry then forgets it, so a later Back that the
+ * browser restores correctly isn't sent to an old position.
+ */
+export function takeScrollLeftFrom(): number | null {
+  const memory = linkMemory();
+  if (memory?.scrollY === undefined) return null;
+  const { scrollY, ...link } = memory;
+  window.history.replaceState({ ...(window.history.state as object), link }, '');
+  return scrollY;
 }
 
 export function Redirect({ to }: { to: string }) {

@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { useNavigationType } from '../router';
 
 // Sections that were folded into Work. Old links to them land there.
 const OLD_IDS: Record<string, string> = {
@@ -7,15 +8,29 @@ const OLD_IDS: Record<string, string> = {
   skills: 'work',
 };
 
+// Whether a page using this hook has mounted in this document yet. The
+// first load is a POP too, and a shared #link needs its jump.
+let loaded = false;
+
 /**
  * The page renders after the browser has already looked for the #fragment,
  * so a shared link like /#projects would open at the top. This jumps to it
  * once the sections exist. Later hash changes in an open tab only need help
  * for the old ids, since the browser scrolls to ids that exist on its own.
+ *
+ * Back and Forward to a page don't jump: the reader goes back where they
+ * were (the browser restores it, and usePageLanding.ts corrects Chromium
+ * where it doesn't), and a jump to a #fragment left by a header link they
+ * used earlier would undo that.
  */
 export function useHashScroll() {
+  // How this page was opened. The effect runs once, on mount.
+  const navigationType = useNavigationType();
+  const openedBy = useRef(navigationType);
   useEffect(() => {
-    scrollToHash('open');
+    const restored = loaded && openedBy.current === 'POP';
+    loaded = true;
+    if (!restored) scrollToHash('open');
     const onHashChange = () => scrollToHash('change');
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
