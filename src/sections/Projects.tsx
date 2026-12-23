@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { githubRepoUrl } from '../data/contact';
-import { GITHUB_PROFILE, PROJECTS } from '../data/projects';
+import { GITHUB_PROFILE, PROJECTS, projectById } from '../data/projects';
 import type { Project } from '../data/projects';
 import TextLink from '../components/TextLink';
 import RepoLink from '../components/RepoLink';
@@ -30,12 +30,35 @@ const FIGURE_SIZES = [
 // query (figureQuery.test.ts).
 const NARROW_SCREEN = '(max-width: 573px), (width > 45em) and (max-width: 789px)';
 
-// Where the code lives: a public repo, linked, or a short note. It sits
+// Where the code lives: a public repo, linked, or a short note, and for a
+// private project, the entry with public code in its language. It sits
 // under the project's proof, in the left column on wide screens and under
 // the name on phones.
+// Each line is its own paragraph, so the smoke test can check that each
+// fits on one line.
 function Source({ source }: { source: Project['source'] }) {
-  if ('note' in source) return <>{source.note}</>;
-  return <RepoLink repo={source.repo} />;
+  if ('repo' in source) {
+    return (
+      <p className="project-source">
+        <RepoLink repo={source.repo} />
+      </p>
+    );
+  }
+  const { note, publicCode } = source;
+  return (
+    <>
+      <p className="project-source">{note}</p>
+      {publicCode && (
+        <p>
+          See{' '}
+          <a className="link meta-link" href={`#${publicCode.project}`}>
+            {projectById(publicCode.project).name}
+          </a>{' '}
+          for {publicCode.language} code
+        </p>
+      )}
+    </>
+  );
 }
 
 function ProjectEntry({ project }: { project: Project }) {
@@ -51,9 +74,7 @@ function ProjectEntry({ project }: { project: Project }) {
       <h3 className="log-title">{project.name}</h3>
       <div className="log-meta">
         <p className="project-proof">{project.proof}</p>
-        <p className="project-source">
-          <Source source={source} />
-        </p>
+        <Source source={source} />
       </div>
       <p className="log-text">
         <InlineText text={project.summary} />
@@ -96,7 +117,8 @@ function ProjectEntry({ project }: { project: Project }) {
           </picture>
           {/* A visible link: a linked image doesn't say it opens a bigger one. */}
           <figcaption>
-            {figure.caption}{' '}
+            {/* As prose, so "made-up" doesn't break at its hyphen. */}
+            <InlineText text={figure.caption} />{' '}
             <a className="link meta-link figure-full" href={figure.full}>
               Full size<span className="visually-hidden">{` image of ${figure.subject}`}</span>
             </a>

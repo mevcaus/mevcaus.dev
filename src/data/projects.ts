@@ -52,8 +52,10 @@ export interface Project {
   /** True for a descriptive name ("Support assistant"), which reads
       lowercase mid-sentence. */
   lowercaseInProse?: boolean;
-  /** Where the code lives: a public GitHub repo ("owner/name"), or a short note. */
-  source: { repo: string } | { note: string };
+  /** Where the code lives: a public GitHub repo ("owner/name"), or a short
+      note. A private project can point to another entry whose public code
+      is in the same language, so a reader who came for code finds some. */
+  source: { repo: string } | { note: string; publicCode?: { language: string; project: ProjectId } };
   /** One number that backs the project up, as a short noun phrase, shown
       first in the left column, above the source. */
   proof: string;
@@ -161,7 +163,8 @@ export const PROJECTS: Project[] = [
   {
     id: 'encore',
     name: 'encore',
-    source: { note: 'Private repo' },
+    // The hero's "Go" lands here, so this points to Go I can show.
+    source: { note: 'Private repo', publicCode: { language: 'Go', project: 'goproxy' } },
     proof: `Running since ${keep('Sep. 2026')}`,
     summary:
       'A Go service that watches about 300 Shopify listings and posts restocks and price drops to Discord, with one-tap cart links.',
