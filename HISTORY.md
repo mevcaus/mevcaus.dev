@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 585 · Dec 23, 3:08 AM · `d63dc0f`
+
+Back from a post returns to where the reader was, even after they used a header link to jump to a section.
+
+[Open this version live](https://b57cbfac.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0308-d63dc0f/desktop.jpg" width="480" alt="Cycle 585 desktop, full page"> <img src="history/2026-12-23-0308-d63dc0f/mobile.jpg" width="195" alt="Cycle 585 mobile, top of page">
+
+
 ## Cycle 584 · Dec 23, 2:17 AM · `5249f26`
 
 The contact form tells screen readers it's sending, wherever focus is.
