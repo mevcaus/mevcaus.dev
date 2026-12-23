@@ -6,6 +6,33 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 584 · Dec 23, 2:17 AM · `5249f26`
+
+The contact form tells screen readers it's sending, wherever focus is.
+
+[Open this version live](https://676021b9.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0217-5249f26/desktop.jpg" width="480" alt="Cycle 584 desktop, full page"> <img src="history/2026-12-23-0217-5249f26/mobile.jpg" width="195" alt="Cycle 584 mobile, top of page">
+
+
+## Cycle 583 · Dec 23, 2:06 AM · `9f2ff1e`
+
+The contact form's Send button keeps its width in any font and reads Sending… while it sends, and the phone header no longer flashes when a phone is turned upright.
+
+[Open this version live](https://fce8c17f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0206-9f2ff1e/desktop.jpg" width="480" alt="Cycle 583 desktop, full page"> <img src="history/2026-12-23-0206-9f2ff1e/mobile.jpg" width="195" alt="Cycle 583 mobile, top of page">
+
+
+## Cycle 582 · Dec 23, 1:54 AM · `0d373a6`
+
+On phones the header hides while you scroll down and comes back when you scroll up, so Contact is a tap away mid-page.
+
+[Open this version live](https://6f16bf5d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0154-0d373a6/desktop.jpg" width="480" alt="Cycle 582 desktop, full page"> <img src="history/2026-12-23-0154-0d373a6/mobile.jpg" width="195" alt="Cycle 582 mobile, top of page">
+
+
 ## Cycle 581 · Dec 23, 1:16 AM · `dd19067`
 
 Code only: the home link preview's source holds the same words as the site's, and the header's keyframes sit with their feature checks.
