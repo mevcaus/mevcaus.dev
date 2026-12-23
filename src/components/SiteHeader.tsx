@@ -68,10 +68,14 @@ function SiteHeader() {
         {/* Off the home page the mark shows my name, so a post opened from a
             link says whose it is (the address bar already shows the
             domain). On the home page the hero's name sits right under it,
-            so the mark is only the glyph, as on phones. */}
+            so the mark is only the glyph, as on phones, until the hero's
+            name scrolls under the sticky header (SiteHeader.css). */}
         {onHome ? (
-          <a href="#top" className="site-mark" aria-label={`${NAME}, top of page`}>
+          <a href="#top" className="site-mark site-mark--home" aria-label={`${NAME}, top of page`}>
             <RouteGlyph />
+            <span className="site-mark-text" aria-hidden="true">
+              {NAME}
+            </span>
           </a>
         ) : (
           <Link to="/" className="site-mark" aria-label={`${NAME}, home`}>

@@ -945,8 +945,9 @@ try {
 
   // The header's mark hides its text at 640px and below, and a .phone-byline
   // shows only there (both in SiteHeader.css), so check a post and /writing name
-  // the author exactly once on each side of it. The home page's mark has no
-  // text (the hero's name is right under it).
+  // the author exactly once on each side of it. The home page's mark shows
+  // no text while the hero's name is on screen, and shows it once the name
+  // has scrolled under the sticky header.
   await test('a post and /writing name the author once at every width', async () => {
     const page = await context.newPage();
     /** @param {string} selector */
@@ -967,9 +968,16 @@ try {
       }
     }
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(origin);
-    const homeMark = await page.locator('.site-mark-text').count();
-    expect(homeMark === 0, `the home page's mark has text`);
+    await page.goto(origin, { waitUntil: 'networkidle' });
+    expect(!(await shown('.site-mark-text')), `the home page's mark shows text at the top, over the hero's name`);
+    await page.evaluate(() => window.scrollTo({ top: 400, behavior: 'instant' }));
+    const named = await page
+      .waitForFunction(() => {
+        const text = document.querySelector('.site-mark-text');
+        return text !== null && text.getClientRects().length > 0 && getComputedStyle(text).opacity === '1';
+      }, null, { timeout: 2000 })
+      .then(() => true, () => false);
+    expect(named, `the home page's mark doesn't show my name once the hero's name is under the header`);
     await page.close();
   });
 

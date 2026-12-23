@@ -19,7 +19,8 @@
      header (its padding, one 44px row, and the hairline) plus 8px, so a
      focus ring (2px, 2px out) clears the hairline too. */
   :root {
-    --header-clear: calc(2 * var(--space-12) + 44px + 1px + var(--space-8));
+    --header-height: calc(2 * var(--space-12) + 44px + 1px);
+    --header-clear: calc(var(--header-height) + var(--space-8));
     scroll-padding-top: var(--header-clear);
   }
 
@@ -44,6 +45,48 @@
       animation-timeline: scroll();
       animation-range: 0 var(--space-8);
     }
+  }
+}
+
+/* On the home page the mark is the glyph alone, since the hero's name is
+   right under it. Where the header sticks, the name fades into the mark
+   as the hero's name slides under the header (a view timeline on the h1,
+   Hero.css), so a reader halfway down still sees whose page it is.
+   Without view timelines the mark stays the glyph. */
+.site-mark--home .site-mark-text {
+  display: none;
+}
+
+@media (width > 40em) and (height > 32em) {
+  @supports (animation-timeline: view()) {
+    :root {
+      timeline-scope: --hero-name;
+    }
+
+    /* Shown here so it can animate (a display: none element can't);
+       the first keyframe hides it again. */
+    .site-mark--home .site-mark-text {
+      display: inline;
+      animation: mark-name linear both;
+      animation-timeline: --hero-name;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes mark-name {
+  0% {
+    display: none;
+  }
+
+  1% {
+    display: inline;
+    opacity: 0;
+  }
+
+  100% {
+    display: inline;
+    opacity: 1;
   }
 }
 

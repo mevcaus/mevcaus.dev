@@ -19,6 +19,15 @@
   margin-bottom: var(--space-24);
 }
 
+/* The sticky header's mark shows my name while this one is under the
+   header (SiteHeader.css): the timeline's top edge is the header's. */
+@media (width > 40em) and (height > 32em) {
+  .hero-name {
+    view-timeline: --hero-name block;
+    view-timeline-inset: var(--header-height) 0;
+  }
+}
+
 /* Hero rows are log rows (log.css) without the hairline between them.
    Three classes, so this beats .log-row + .log-row in any load order. */
 .log-row.hero-row + .hero-row {
