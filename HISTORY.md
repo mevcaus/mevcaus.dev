@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 599 · Dec 23, 6:48 AM · `089fc51`
+
+A mistyped post address now shows the 404 page, which lists the posts, instead of quietly becoming /writing.
+
+[Open this version live](https://e76abc7e.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0648-089fc51/desktop.jpg" width="480" alt="Cycle 599 desktop, full page"> <img src="history/2026-12-23-0648-089fc51/mobile.jpg" width="195" alt="Cycle 599 mobile, top of page">
+
+
 ## Cycle 598 · Dec 23, 6:17 AM · `b8ef199`
 
 No visible change: the smoke test now checks that a refused copy shows the selected address on /writing's email button too.
