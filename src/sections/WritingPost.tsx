@@ -1,9 +1,9 @@
 import { useRef } from 'react';
-import { Redirect } from '../router';
-import { POSTS, type Post } from '../data/posts';
+import { POSTS, postBySlug, type Post } from '../data/posts';
+import type { PostSlug } from '../data/postIndex';
 import { PROJECTS } from '../data/projects';
 import { githubRepoUrl } from '../data/contact';
-import { SITE_TITLE, pageTitle } from '../data/site';
+import { pageTitle } from '../data/site';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useScrollStops } from '../hooks/useScrollStops';
 import { useHashScroll } from '../hooks/useHashScroll';
@@ -32,21 +32,15 @@ function projectRepo(post: Post): { name: string; repo: string } | null {
   return { name: project.name, repo: project.source.repo };
 }
 
-function WritingPost({ slug }: { slug: string }) {
-  const post = POSTS.find((p) => p.slug === slug);
+function WritingPost({ slug }: { slug: PostSlug }) {
+  const post = postBySlug(slug);
 
-  // Hooks run before the early return; an unknown slug redirects to
-  // /writing, which sets its own title.
-  useDocumentTitle(post ? pageTitle(post.title) : SITE_TITLE);
+  useDocumentTitle(pageTitle(post.title));
   const body = useRef<HTMLDivElement>(null);
   useScrollStops(body, '.post-code pre', slug);
   // A shared link to the update heading jumps there instead of gliding
   // through the whole post.
   useHashScroll();
-
-  if (!post) {
-    return <Redirect to="/writing" />;
-  }
 
   const next = nextPost(post);
   const code = projectRepo(post);

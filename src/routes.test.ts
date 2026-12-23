@@ -17,12 +17,31 @@ describe('matchRoute', () => {
     assert.deepEqual(matchRoute('/writing/'), { page: 'writing' });
     assert.deepEqual(matchRoute('/Writing'), { page: 'writing' });
     assert.deepEqual(matchRoute('/RESUME/'), { page: 'resume' });
-    assert.deepEqual(matchRoute('/writing/some-post/'), { page: 'post', slug: 'some-post' });
+    assert.deepEqual(matchRoute('/Writing/shipping-a-feature-end-to-end/'), {
+      page: 'post',
+      slug: 'shipping-a-feature-end-to-end',
+    });
   });
 
-  test('decodes the slug, and keeps it as is when it is not valid encoding', () => {
-    assert.deepEqual(matchRoute('/writing/caf%C3%A9'), { page: 'post', slug: 'café' });
-    assert.deepEqual(matchRoute('/writing/100%'), { page: 'post', slug: '100%' });
+  test('matches a post by its decoded slug', () => {
+    assert.deepEqual(matchRoute('/writing/shipping%2Da-feature-end-to-end'), {
+      page: 'post',
+      slug: 'shipping-a-feature-end-to-end',
+    });
+  });
+
+  test('a slug that is not a post is not found, as the server answers', () => {
+    // A typo, another case, an old slug Cloudflare redirects before the app
+    // loads, and encoding that doesn't decode.
+    for (const path of [
+      '/writing/shiping-a-feature-end-to-end',
+      '/writing/Shipping-A-Feature-End-To-End',
+      '/writing/one-field-eight-stops',
+      '/writing/caf%C3%A9',
+      '/writing/100%',
+    ]) {
+      assert.deepEqual(matchRoute(path), { page: 'notFound' }, path);
+    }
   });
 
   test('anything else is not found', () => {
@@ -47,12 +66,15 @@ describe('routePath', () => {
     assert.equal(routePath(matchRoute('/')), '/');
     assert.equal(routePath(matchRoute('/RESUME/')), '/resume');
     assert.equal(routePath(matchRoute('/Writing')), '/writing');
-    assert.equal(routePath(matchRoute('/Writing/some-post/')), '/writing/some-post');
-    assert.equal(routePath(matchRoute('/writing/a%2Fb')), '/writing/a%2Fb');
+    assert.equal(
+      routePath(matchRoute('/Writing/shipping-a-feature-end-to-end/')),
+      '/writing/shipping-a-feature-end-to-end',
+    );
   });
 
   test('gives the 404 page no path', () => {
     assert.equal(routePath(matchRoute('/writing/a/b')), null);
+    assert.equal(routePath(matchRoute('/writing/a%2Fb')), null);
     assert.equal(routePath(matchRoute('/missing')), null);
   });
 });

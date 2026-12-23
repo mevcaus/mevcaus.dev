@@ -85,6 +85,11 @@ export const POST_INDEX = [
 
 export type PostSlug = (typeof POST_INDEX)[number]['slug'];
 
+/** Whether a path's slug is a post (routes.ts sends any other to the 404). */
+export function isPostSlug(slug: string): slug is PostSlug {
+  return POST_INDEX.some((meta) => meta.slug === slug);
+}
+
 /** A post's path and title, by slug, so a link elsewhere on the site can't
     name a post that was renamed or removed (that's a type error). */
 export function postLink(slug: PostSlug): { href: string; title: string } {

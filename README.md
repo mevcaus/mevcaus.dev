@@ -31,7 +31,7 @@ This repo is the code for the site: my work, projects, writing, resume, and a wa
 - **Post bodies are a `Record<PostSlug, PostBlock[]>`.** A post in the index with no body, or a body with no post, is a type error instead of a broken page.
 - **Code in posts is plain files, highlighted at build time.** A post imports `src/data/snippets/*.java` with `?highlight`, and a small Vite plugin (`vite.config.ts`) runs Shiki on it. The browser gets colored HTML and never downloads a highlighter.
 - **The drawings opt out of forced colors.** Windows High Contrast would erase the route's line and dot (they're backgrounds), so the route and the load board diagram set `forced-color-adjust: none` and draw in the user's system colors.
-- **No router library.** Four pages don't need one. `src/routes.ts` turns a path into a typed route and `App.tsx` switches over it, so a new page that isn't rendered is a type error. `src/router.tsx` covers the rest: links that don't reload, Back and Forward, and a redirect. Dropping React Router took the gzipped main bundle from 69 KB to 57 KB.
+- **No router library.** Four pages don't need one. `src/routes.ts` turns a path into a typed route and `App.tsx` switches over it, so a new page that isn't rendered is a type error, and an address under `/writing/` with no post behind it is the 404 page, with the server's status. `src/router.tsx` covers the rest: links that don't reload, and Back and Forward. Dropping React Router took the gzipped main bundle from 69 KB to 57 KB.
 - **Every list says `role="list"`.** The reset turns off list markers, and Safari then stops announcing a list as a list without it.
 
 ## Tech Stack

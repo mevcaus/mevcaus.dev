@@ -273,3 +273,11 @@ export const POSTS: Post[] = POST_INDEX.map((entry) => {
   if (bad !== undefined) throw new Error(`${meta.slug}: a heading's id is empty or repeated ("${bad}")`);
   return { ...meta, body };
 });
+
+/** A post by its slug. routes.ts matches only real slugs, so a post page
+    always has one. */
+export function postBySlug(slug: PostSlug): Post {
+  const post = POSTS.find((entry) => entry.slug === slug);
+  if (!post) throw new Error(`no post ${slug}`);
+  return post;
+}

@@ -60,9 +60,9 @@ function NotFound() {
         </ul>
       </div>
       {/* The newest posts by name, so a reader who followed a stale link
-          (an unknown /writing/ path already goes to /writing) gets to the
-          writing in one tap. The index only, not the post bodies. Labeled
-          in the left column, like the log's other labels. */}
+          or mistyped a post's address gets to the writing in one tap. The
+          index only, not the post bodies. Labeled in the left column, like
+          the log's other labels. */}
       <div className="log-row">
         <h2 className="log-meta not-found-label" id="not-found-writing">
           Writing

@@ -11,12 +11,12 @@ import { flushSync } from 'react-dom';
 import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from 'react';
 
 // The few pieces of a router this site uses: the current path, how the
-// browser got there, in-app links, and a redirect. README.md says why it
-// isn't a library.
+// browser got there, and in-app links. README.md says why it isn't a
+// library.
 
 // POP is the first load and Back or Forward, where the browser restores the
-// scroll position itself. PUSH is a link click, REPLACE a redirect or a link
-// to the page you're on.
+// scroll position itself. PUSH is a link click, REPLACE a link to the page
+// you're on.
 export type NavigationType = 'POP' | 'PUSH' | 'REPLACE';
 
 interface Location {
@@ -180,10 +180,4 @@ export function takeScrollLeftFrom(): number | null {
   const { scrollY, ...link } = memory;
   window.history.replaceState({ ...(window.history.state as object), link }, '');
   return scrollY;
-}
-
-export function Redirect({ to }: { to: string }) {
-  const { navigate } = useRouter();
-  useEffect(() => navigate(to, { replace: true }), [navigate, to]);
-  return null;
 }

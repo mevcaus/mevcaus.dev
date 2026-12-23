@@ -485,20 +485,38 @@ try {
     };
     const atList = await current('/Writing');
     expect(atList === 'page', `at /Writing, aria-current is ${atList}`);
-    const atMissing = await current('/writing/a/b');
-    expect(atMissing === null, `at /writing/a/b (a 404), aria-current is ${atMissing}`);
+    for (const missing of ['/writing/a/b', '/writing/smoke-test-missing']) {
+      const atMissing = await current(missing);
+      expect(atMissing === null, `at ${missing} (a 404), aria-current is ${atMissing}`);
+    }
     await page.close();
   });
 
-  await test('an unknown post goes to /writing', async () => {
+  // src/routes.ts: a mistyped post address is the 404 page, as the server
+  // says, and React takes over 404.html there instead of rendering again.
+  await test('an unknown post is the 404 page and keeps its address', async () => {
     const page = await context.newPage();
-    const url = `${origin}/writing/smoke-test-missing`;
+    const path = '/writing/smoke-test-missing';
+    const url = `${origin}${path}`;
     const errors = watchErrors(page, url);
+    // The state turns "interactive" when parsing ends, before the module
+    // script runs, so this marks the served HTML's heading.
+    await page.addInitScript(() => {
+      document.addEventListener('readystatechange', () => {
+        if (document.readyState !== 'interactive') return;
+        document.querySelector('#not-found-title')?.setAttribute('data-smoke', 'served');
+      });
+    });
     const response = await page.goto(url, { waitUntil: 'networkidle' });
     expect(response?.status() === 404, `the status is ${response?.status()}, not 404`);
     await waitForReact(page);
     const { pathname } = new URL(page.url());
-    expect(pathname === '/writing', `ended at ${pathname}`);
+    expect(pathname === path, `ended at ${pathname}`);
+    await page.locator('.not-found-code code', { hasText: path }).waitFor({ timeout: 2000 });
+    const kept = await page.locator('#not-found-title[data-smoke="served"]').count();
+    expect(kept === 1, 'the app rendered the 404 page again instead of taking over its HTML');
+    const posts = await page.locator('.not-found-posts a').count();
+    expect(posts > 0, 'the 404 page lists no posts');
     expectNoErrors(errors);
     await page.close();
   });

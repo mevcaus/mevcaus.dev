@@ -1,10 +1,15 @@
 // Every page the app can show, as data. App.tsx switches over this, so a
-// new page here is a type error there until it has a case.
+// new page here is a type error there until it has a case. routes.test.ts
+// loads this file under `node --test`, which needs the .ts extension on
+// runtime imports.
+
+import { isPostSlug, type PostSlug } from './data/postIndex.ts';
+
 export type Route =
   | { page: 'home' }
   | { page: 'resume' }
   | { page: 'writing' }
-  | { page: 'post'; slug: string }
+  | { page: 'post'; slug: PostSlug }
   | { page: 'notFound' };
 
 /** Where the 404 page is prerendered (build/404.html). Cloudflare Pages
@@ -13,9 +18,9 @@ export const NOT_FOUND_PATH = '/404';
 
 /**
  * A trailing slash and the case of the section don't matter, so /Writing/
- * still opens /writing, and the slug arrives decoded. Whether the slug is a
- * real post is WritingPost's call (it sends unknown ones to /writing), so
- * this needs no post list.
+ * still opens /writing. A post's slug is matched decoded and exactly, and
+ * one that isn't a post is the 404 page, the same page (and status) the
+ * server answers with, so a mistyped post address says what happened.
  */
 export function matchRoute(pathname: string): Route {
   const path = pathname.replace(/\/+$/, '');
@@ -31,7 +36,8 @@ export function matchRoute(pathname: string): Route {
     return { page: 'notFound' };
   }
 
-  if (section === 'writing') return { page: 'post', slug: safeDecode(second) };
+  const slug = safeDecode(second);
+  if (section === 'writing' && isPostSlug(slug)) return { page: 'post', slug };
   return { page: 'notFound' };
 }
 
@@ -48,7 +54,7 @@ export function routePath(route: Route): string | null {
     case 'writing':
       return '/writing';
     case 'post':
-      return `/writing/${encodeURIComponent(route.slug)}`;
+      return `/writing/${route.slug}`;
     case 'notFound':
       return null;
   }

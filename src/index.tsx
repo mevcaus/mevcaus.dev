@@ -20,10 +20,9 @@ const app = (
 );
 
 // Prerendered pages (scripts/prerender.mjs) arrive with their HTML, so React
-// takes it over. 404.html arrives at every unknown path, and React takes it
-// over wherever the app shows the 404 page too. Where the app shows
-// something else (/Writing, or an unknown post, which goes to /writing), it
-// renders from scratch.
+// takes it over. 404.html arrives at every unknown path, a mistyped post's
+// included, and React takes it over wherever the app shows the 404 page too.
+// Where the app shows something else (/Writing), it renders from scratch.
 const served = container.dataset.path;
 const { pathname } = window.location;
 const canHydrate =
