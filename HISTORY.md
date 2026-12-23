@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 587 · Dec 23, 3:26 AM · `2dc14c6`
+
+After a refused copy, the hero's email button now shows its address as selected, so a reader can see it and copy it by hand.
+
+[Open this version live](https://8ec19b66.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0326-2dc14c6/desktop.jpg" width="480" alt="Cycle 587 desktop, full page"> <img src="history/2026-12-23-0326-2dc14c6/mobile.jpg" width="195" alt="Cycle 587 mobile, top of page">
+
+
 ## Cycle 586 · Dec 23, 3:18 AM · `e77d011`
 
 Jumping to a section from the header no longer shows a cut-off strip of the section before it under the header.
