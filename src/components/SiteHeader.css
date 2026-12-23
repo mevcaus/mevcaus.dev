@@ -28,6 +28,35 @@
   .site-header :is(a, button) {
     scroll-margin-top: calc(-1 * var(--header-clear));
   }
+
+  /* Nothing passes under the header until the page scrolls, so the
+     hairline fades in over the first 8px of scroll, and a page too short
+     to scroll never shows it. It follows the scroll position rather than
+     a clock, so it never plays on its own. `--rule-shown` is how much of
+     the hairline's color shows; mixing it into --rule here, rather than
+     animating the color, keeps a theme change live. Browsers without
+     scroll timelines keep the hairline throughout, and forced colors
+     always draw it. */
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      border-bottom-color: color-mix(in srgb, var(--rule) var(--rule-shown), transparent);
+      animation: header-rule linear both;
+      animation-timeline: scroll();
+      animation-range: 0 var(--space-8);
+    }
+  }
+}
+
+@property --rule-shown {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes header-rule {
+  to {
+    --rule-shown: 100%;
+  }
 }
 
 /* Hidden until a keyboard user tabs to it. */
