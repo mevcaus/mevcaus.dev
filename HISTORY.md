@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 588 · Dec 23, 3:56 AM · `6197050`
+
+/writing's intro now ends on the degree, and the Truckstop post ends on a question about the join.
+
+[Open this version live](https://5b1c8e53.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0356-6197050/desktop.jpg" width="480" alt="Cycle 588 desktop, full page"> <img src="history/2026-12-23-0356-6197050/mobile.jpg" width="195" alt="Cycle 588 mobile, top of page">
+
+
 ## Cycle 587 · Dec 23, 3:26 AM · `2dc14c6`
 
 After a refused copy, the hero's email button now shows its address as selected, so a reader can see it and copy it by hand.
