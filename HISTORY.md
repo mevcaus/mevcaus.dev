@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 596 · Dec 23, 5:59 AM · `1a03a7c`
+
+The JavaDropbox post now names its project beside its title in both Writing lists, since neither its title nor its home line says JavaDropbox.
+
+[Open this version live](https://6a46392d.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0559-1a03a7c/desktop.jpg" width="480" alt="Cycle 596 desktop, full page"> <img src="history/2026-12-23-0559-1a03a7c/mobile.jpg" width="195" alt="Cycle 596 mobile, top of page">
+
+
 ## Cycle 595 · Dec 23, 5:52 AM · `7b054c0`
 
 Each project's bullet list has its own heading, named from what its bullets cover, instead of the same "Building and running it" three times.
