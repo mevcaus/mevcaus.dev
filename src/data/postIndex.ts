@@ -70,8 +70,9 @@ export const POST_INDEX = [
     updated: '2026-12',
     description:
       `Files could land on disk with no database row. I ruled out four designs and built a fifth: the filesystem decided what existed, and PostgreSQL added owners and history. In ${keep('December 2026')} ${keep('I went')} a different way. Now the database decides.`,
-    // Past tense: the Projects entry says the design changed in December.
-    homeLine: "Why I ruled out four designs, and what I didn't love about the fifth.",
+    // "Earlier": the Projects entry says PostgreSQL decides now, so this
+    // names the post's design as the one that was replaced.
+    homeLine: "My earlier design, what I didn't love about it, and the four I ruled out.",
     preview:
       `Since ${keep('December 2026')}, JavaDropbox's database decides which files exist. Here's the earlier design, where the filesystem decided, and the four I ruled out.`,
     project: 'javadropbox',
