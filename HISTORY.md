@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 593 · Dec 23, 5:00 AM · `d0a5561`
+
+The header's Contact link now lands Contact at the top in tall windows, with no cut-off strip of the section before.
+
+[Open this version live](https://856933b7.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0500-d0a5561/desktop.jpg" width="480" alt="Cycle 593 desktop, full page"> <img src="history/2026-12-23-0500-d0a5561/mobile.jpg" width="195" alt="Cycle 593 mobile, top of page">
+
+
+## Cycle 592 · Dec 23, 4:49 AM · `036b298`
+
+The home page's Writing line for the JavaDropbox post now calls its design the earlier one, so it no longer reads as current.
+
+[Open this version live](https://20585961.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-23-0449-036b298/desktop.jpg" width="480" alt="Cycle 592 desktop, full page"> <img src="history/2026-12-23-0449-036b298/mobile.jpg" width="195" alt="Cycle 592 mobile, top of page">
+
+
 ## Cycle 591 · Dec 23, 4:15 AM · `8ab4b74`
 
 A unit test now checks that the page and the link preview cards give the same degree (no visible change).
