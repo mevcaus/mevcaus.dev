@@ -9,6 +9,8 @@ interface PostAsideProps {
   updated?: UpdateMonth;
   /** The repo ("owner/name") of the project the post is about, if public. */
   repo: string | null;
+  /** Whether the note says where I work (OpenToNote). */
+  job: boolean;
 }
 
 // A post's date, author, and repo, then what I'm looking for and where to
@@ -16,7 +18,7 @@ interface PostAsideProps {
 // wide screens, under it on phones (WritingPost.css). The byline is shown
 // only on phones, where the header's mark is just its glyph, on the date's
 // line so the first screen stays short.
-function PostAside({ date, updated, repo }: PostAsideProps) {
+function PostAside({ date, updated, repo, job }: PostAsideProps) {
   return (
     <div className="post-aside">
       <p className="post-meta">
@@ -35,7 +37,7 @@ function PostAside({ date, updated, repo }: PostAsideProps) {
           </span>
         )}
       </p>
-      <OpenToNote />
+      <OpenToNote job={job} />
     </div>
   );
 }

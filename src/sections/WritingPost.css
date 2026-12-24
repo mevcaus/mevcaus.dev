@@ -452,6 +452,21 @@
     height: 1lh;
   }
 
+  /* Over "On this page" there's no room to hang, so the date column spans
+     the title and dek instead, and when it's the longer of the two the
+     dek's row grows (it's the flexible one): the title and dek stay put
+     and the list moves down. The margin keeps the email's tap area 16px
+     above the list's label; the smoke test checks. */
+  .post-header:has(.post-contents) {
+    grid-template-rows: auto 1fr;
+  }
+
+  .post-header:has(.post-contents) .post-aside {
+    grid-row: 1 / span 2;
+    height: auto;
+    margin-bottom: var(--space-8);
+  }
+
   .post-body > :not(.post-code, .post-route) {
     margin-left: var(--log-indent);
   }

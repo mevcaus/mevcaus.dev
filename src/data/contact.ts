@@ -37,15 +37,17 @@ export const LOOKING_FOR = `I'm looking for a ${ROLE_PHRASE}. ${WILL_MOVE}`;
 /** Beside the hero's "Looking for" label, so no verb. */
 export const ROLE_WANTED = `A ${ROLE_PHRASE}.`;
 
-/** The note OpenToNote shows on posts. */
+/** The role, as a fragment, for the cards' lead and the notes on posts and /writing. */
 export const OPEN_TO = `Looking for a ${ROLE_PHRASE}.`;
 
 /** The note on /writing, which says I'd move (WILL_MOVE, as a fragment). */
 export const OPEN_TO_RELOCATING = `${OPEN_TO} Open to\u00a0relocating.`;
 
 /** The lead under each post's title on its link preview card
-    (scripts/og_image.py) and in the card's alt text. Keep it matching the
-    home card's lead (scripts/og-image.html). */
+    (scripts/og_image.py) and in the card's alt text, and the note in each
+    post's date column (OpenToNote), so someone who opens a shared post
+    reads what its card said. Keep it matching the home card's lead
+    (scripts/og-image.html). */
 export const CARD_LEAD = `Software engineering intern at Truckstop. ${OPEN_TO}`;
 
 /** The degree line under the lead on every link preview card

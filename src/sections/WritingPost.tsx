@@ -51,7 +51,9 @@ function WritingPost({ slug }: { slug: PostSlug }) {
         <h1 className="post-title">{post.title}</h1>
         {/* The same line /writing shows, for a reader who arrives from a link. */}
         <p className="post-dek">{post.description}</p>
-        <PostAside date={post.date} updated={post.updated} repo={code?.repo ?? null} />
+        {/* A post about one of my projects says where I work; the
+            Truckstop post's title already does. */}
+        <PostAside date={post.date} updated={post.updated} repo={code?.repo ?? null} job={post.project !== undefined} />
         <PostContents blocks={post.body} />
       </header>
 
