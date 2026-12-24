@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 606 · Dec 24, 1:10 AM · `f1d616d`
+
+In the Writing lists, screen readers on wide screens now hear the comma between the JavaDropbox post's date and its update; the page looks the same.
+
+[Open this version live](https://df9f7f6f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0110-f1d616d/desktop.jpg" width="480" alt="Cycle 606 desktop, full page"> <img src="history/2026-12-24-0110-f1d616d/mobile.jpg" width="195" alt="Cycle 606 mobile, top of page">
+
+
 ## Cycle 605 · Dec 24, 12:59 AM · `2bb5e9b`
 
 Code only: posts are looked up by slug in a map built once, so the lookup can't miss; nothing on the page changed.
