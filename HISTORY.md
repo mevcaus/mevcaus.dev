@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 621 · Dec 24, 7:08 AM · `b0ec521`
+
+A new smoke check makes sure the footer's Source on GitHub link keeps its screen reader name, for this site, on every page; nothing on the page changed.
+
+[Open this version live](https://6377dc35.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0708-b0ec521/desktop.jpg" width="480" alt="Cycle 621 desktop, full page"> <img src="history/2026-12-24-0708-b0ec521/mobile.jpg" width="195" alt="Cycle 621 mobile, top of page">
+
+
 ## Cycle 620 · Dec 24, 7:03 AM · `53112bc`
 
 With JavaScript off, the contact form now says above Send that sending finishes on Formspree's page, and on touch screens a tap on a post's section heading no longer jumps the page.
