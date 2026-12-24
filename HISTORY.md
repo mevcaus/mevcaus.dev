@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 610 · Dec 24, 2:45 AM · `f3ecaf9`
+
+Copy beside the email address is now grey like the header's links (ink in a post's byline note), with the accent only on hover, so it no longer reads as a second link; Copied turns ink and Failed red.
+
+[Open this version live](https://0d59e472.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0245-f3ecaf9/desktop.jpg" width="480" alt="Cycle 610 desktop, full page"> <img src="history/2026-12-24-0245-f3ecaf9/mobile.jpg" width="195" alt="Cycle 610 mobile, top of page">
+
+
 ## Cycle 609 · Dec 24, 2:09 AM · `fbcc349`
 
 Nothing on the page changed: one smoke test now checks the 404 page on both an unknown path and a mistyped post address.
