@@ -274,10 +274,12 @@ export const POSTS: Post[] = POST_INDEX.map((entry) => {
   return { ...meta, body };
 });
 
+/** Each post by its slug. POSTS has one post per POST_INDEX entry, so every
+    PostSlug has one here. */
+const POSTS_BY_SLUG = Object.fromEntries(POSTS.map((post) => [post.slug, post])) as Record<PostSlug, Post>;
+
 /** A post by its slug. routes.ts matches only real slugs, so a post page
     always has one. */
 export function postBySlug(slug: PostSlug): Post {
-  const post = POSTS.find((entry) => entry.slug === slug);
-  if (!post) throw new Error(`no post ${slug}`);
-  return post;
+  return POSTS_BY_SLUG[slug];
 }

@@ -92,12 +92,17 @@ export function isPostSlug(slug: string): slug is PostSlug {
   return POST_INDEX.some((meta) => meta.slug === slug);
 }
 
+/** Each post's entry by its slug. PostSlug is the list of POST_INDEX's
+    slugs, so every one has an entry here and a lookup can't miss. */
+const INDEX_BY_SLUG = Object.fromEntries(POST_INDEX.map((meta) => [meta.slug, meta])) as Record<
+  PostSlug,
+  PostMeta
+>;
+
 /** A post's path and title, by slug, so a link elsewhere on the site can't
     name a post that was renamed or removed (that's a type error). */
 export function postLink(slug: PostSlug): { href: string; title: string } {
-  const post = POST_INDEX.find((meta) => meta.slug === slug);
-  if (!post) throw new Error(`no post ${slug}`);
-  return { href: `/writing/${slug}`, title: post.title };
+  return { href: `/writing/${slug}`, title: INDEX_BY_SLUG[slug].title };
 }
 
 /** A link to a post from the entry it's about. It names the post by its

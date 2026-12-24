@@ -1,6 +1,7 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { matchRoute, routePath, safeDecode } from './routes.ts';
+import { POST_INDEX, postLink } from './data/postIndex.ts';
 
 describe('matchRoute', () => {
   test('matches each page', () => {
@@ -76,5 +77,15 @@ describe('routePath', () => {
     assert.equal(routePath(matchRoute('/writing/a/b')), null);
     assert.equal(routePath(matchRoute('/writing/a%2Fb')), null);
     assert.equal(routePath(matchRoute('/missing')), null);
+  });
+});
+
+describe('postLink', () => {
+  test("links every post at the path the router opens it at, by the post's own title", () => {
+    for (const meta of POST_INDEX) {
+      const { href, title } = postLink(meta.slug);
+      assert.deepEqual(matchRoute(href), { page: 'post', slug: meta.slug });
+      assert.equal(title, meta.title);
+    }
   });
 });
