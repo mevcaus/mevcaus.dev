@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 609 · Dec 24, 2:09 AM · `fbcc349`
+
+Nothing on the page changed: one smoke test now checks the 404 page on both an unknown path and a mistyped post address.
+
+[Open this version live](https://a26e014b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0209-fbcc349/desktop.jpg" width="480" alt="Cycle 609 desktop, full page"> <img src="history/2026-12-24-0209-fbcc349/mobile.jpg" width="195" alt="Cycle 609 mobile, top of page">
+
+
 ## Cycle 608 · Dec 24, 2:04 AM · `fee7970`
 
 On the 404 page the gap above the closing Contact row now matches the gap above the Writing row, and Copy in every closing ask is the size of the sentence it sits in.
