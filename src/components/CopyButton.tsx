@@ -87,7 +87,7 @@ function CopyButton({ text, what, copiedMessage, shownIn, inline = false }: Copy
     <>
       <button
         type="button"
-        className={`text-link${inline ? ' text-link--inline' : ''} js-only`}
+        className={`text-link text-action${inline ? ' text-link--inline' : ''} js-only`}
         data-state={state}
         onClick={copy}
       >

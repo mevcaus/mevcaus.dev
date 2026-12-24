@@ -1,6 +1,9 @@
 .open-note {
   margin-top: var(--space-12);
   color: var(--text-2);
+  /* The grey Copy would take (controls.css) is this text's own, so here
+     Copy is ink with the grey underline, like a post title's link. */
+  --action-color: var(--text);
   text-wrap: balance;
 }
 

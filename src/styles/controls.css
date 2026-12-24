@@ -70,7 +70,8 @@
    4px doesn't suit that size. Two links keep the text color instead, with
    the same 1px underline 4px down: a post title (.log-title-link, a grey
    underline, accent on hover) and the header's current page
-   (.site-nav a[aria-current], the underline in the text color). */
+   (.site-nav a[aria-current], the underline in the text color). Copy is
+   drawn as a text link but isn't one, so it's grey (.text-action, below). */
 .link,
 .text-link {
   color: var(--accent);
@@ -94,13 +95,35 @@
   font-size: var(--fs-small);
 }
 
-/* The Copy button (drawn as a text link, CopyButton.tsx) reads as a status
-   while it says "Copied" or "Failed", not as a link with that name.
-   One selector more specific than :hover, so hovering doesn't bring the
-   accent back. */
-.text-link[data-state]:not([data-state='idle']) {
-  color: var(--text-2);
+/* Copy (CopyButton.tsx) is an action, not a link, so it doesn't wear a
+   link's accent: grey like the header's links, underlined in the label
+   grey, and the accent on hover like them. Beside the address it no
+   longer reads as a second link. A use whose own text is that grey sets
+   `--action-color` (OpenToNote.css). Hover only where a pointer hovers,
+   so a tapped Copy doesn't stay blue on a phone. */
+.text-link.text-action {
+  color: var(--action-color, var(--text-2));
+  text-decoration-color: var(--text-3);
+}
+
+@media (hover: hover) {
+  .text-link.text-action:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* While it says "Copied" or "Failed" it reads as a status, not as a
+   button with that name: no underline, ink for done, red for refused.
+   After :hover and as specific, so hovering doesn't bring the accent
+   back. */
+.text-link.text-action:not([data-state='idle']) {
+  color: var(--text);
   text-decoration-color: transparent;
+}
+
+.text-link.text-action[data-state='failed'] {
+  color: var(--error);
 }
 
 /* On paper a link is only its words, so every TextLink prints its address
