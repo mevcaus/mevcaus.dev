@@ -34,7 +34,7 @@ function Contact() {
         </p>
         {/* Open questions the page leaves, one per language: Java, Go,
             then Python. InlineText keeps "self-serve" whole on phones. The
-            JavaDropbox post ends on the first question (postIndex.ts). */}
+            JavaDropbox post ends on a narrower one (postIndex.ts). */}
         <p className="log-text">
           <InlineText
             text={

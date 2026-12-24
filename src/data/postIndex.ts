@@ -73,13 +73,15 @@ export const POST_INDEX = [
     // "Earlier": the Projects entry says PostgreSQL decides now, so this
     // names the post's design as the one that was replaced.
     homeLine: "My earlier design, what I didn't love about it, and the four I ruled out.",
+    // This file can't import the name from projects.ts (projects.ts reads
+    // POST_INDEX as it loads), so a rename has to change this line too.
     preview:
-      `Since ${keep('December 2026')}, JavaDropbox's database decides which files exist. Here's the earlier design, where the filesystem decided, and the four I ruled out.`,
+      `Since ${keep('December 2026')}, JavaDropbox's database decides which files exist. I explain the earlier design, where the filesystem decided, and the four I ruled out.`,
     project: 'javadropbox',
-    // Contact.tsx asks the same, with the name from projects.ts. This file
-    // can't import it (projects.ts reads POST_INDEX as it loads), so a
-    // rename has to change this line too.
-    question: "You can also ask me why I moved JavaDropbox's source of truth.",
+    // The update ends on startup cleaning up after a crash without saying
+    // what it removes, which is what an engineer who read that far asks
+    // next. Contact asks the broader "why I moved" for readers who haven't.
+    question: `You can also ask me what startup cleans up ${keep('after a crash')}.`,
   },
 ] as const satisfies readonly PostMeta[];
 
