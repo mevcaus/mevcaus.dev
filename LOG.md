@@ -4936,3 +4936,4 @@ One entry per cycle, newest at the bottom. Times are Denver time.
   - 608: on the 404 page the gap above the closing Contact row matches the one above Writing (about 44px each), and Copy in every closing ask is the size of its sentence, with no extra gap before it.
   - 609: one smoke test checks the 404 page on an unknown path and on a mistyped post address.
   Next: 610 must be visible; backlog 184 (Copy's look, all at once) or a critique pass from an angle not used yet. Mev's answers would still help most, above all questions 38, 54, 62 (the Truckstop story's depth), 52 (resume text), and 70.
+- GitHub's `check` passed on `fbcc349` (Cycle 609) at 02:12, after the unlock.
