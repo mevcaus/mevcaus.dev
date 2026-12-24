@@ -134,6 +134,7 @@
 }
 
 .post-heading {
+  position: relative; /* for the "#" its link shows (below) */
   max-width: var(--log-body);
   font-size: var(--fs-heading);
   font-weight: 600;
@@ -145,6 +146,54 @@
 
 .post-body > * + .post-heading {
   margin-top: var(--space-48);
+}
+
+/* A heading's words link to its own section (PostBlocks.tsx). At rest it
+   is the heading's ink with no underline, so the page reads as before. A
+   mouse over it underlines it; a mouse or keyboard focus shows a mono "#"
+   in the margin to its left, the mark for a link to this spot (focus has
+   its ring, so no underline too). The "#" is out of flow, so showing it
+   moves nothing, and its empty alt text keeps it out of the heading's
+   name. */
+.heading-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.heading-link::before {
+  content: '#' / '';
+  position: absolute;
+  right: 100%;
+  padding-right: var(--space-8);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  opacity: 0;
+}
+
+.heading-link:focus-visible::before {
+  opacity: 1;
+}
+
+/* Up to 45em the heading starts at the page's 16 to 20px margin, too
+   narrow for the "#", so there the underline and the ring mark the link. */
+@media (width <= 45em) {
+  .heading-link::before {
+    content: none;
+  }
+}
+
+@media (hover: hover) {
+  .heading-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--text-3);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  .heading-link:hover::before {
+    opacity: 1;
+  }
 }
 
 /* "Back to the July 2026 code", after the update: set like the captions

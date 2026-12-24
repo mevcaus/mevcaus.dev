@@ -1594,6 +1594,47 @@ try {
     await page.close();
   });
 
+  // Each section heading's words link to the section itself
+  // (PostBlocks.tsx), and the "#" its link shows on hover and focus has
+  // empty alt text, so a screen reader names the heading and its link by
+  // the heading's words alone, at a width that draws the "#" and one that
+  // doesn't. Names come from Chromium's accessibility tree, which counts
+  // CSS generated content.
+  await test("a post's section headings link to themselves and keep their names", async () => {
+    const page = await context.newPage();
+    const cdp = await context.newCDPSession(page);
+    let checked = 0;
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
+        await page.goto(`${origin}${post}`);
+        const headings = await page.$$eval('.post-body h2', (h2s) =>
+          h2s.map((h2) => ({
+            id: h2.id,
+            text: h2.textContent ?? '',
+            links: [...h2.querySelectorAll('a')].map((a) => a.getAttribute('href')),
+          })),
+        );
+        expect(headings.length > 0, `${post}: no section headings`);
+        const { root } = await cdp.send('DOM.getDocument', { depth: 0 });
+        /** @param {string} role */
+        const names = async (role) =>
+          (await cdp.send('Accessibility.queryAXTree', { nodeId: root.nodeId, role })).nodes.map((node) => String(node.name?.value ?? ''));
+        const headingNames = await names('heading');
+        const linkNames = await names('link');
+        for (const { id, text, links } of headings) {
+          const name = `${post} at ${width}px, "${text}"`;
+          expect(links.length === 1 && links[0] === `#${id}`, `${name}: links ${links.join(', ') || 'nowhere'}, not #${id}`);
+          expect(headingNames.includes(text), `${name}: no heading named exactly that (${headingNames.filter((n) => n.includes(text)).join(' | ')})`);
+          expect(linkNames.includes(text), `${name}: no link named exactly that (${linkNames.filter((n) => n.includes(text)).join(' | ')})`);
+          checked += 1;
+        }
+      }
+    }
+    expect(checked > 0, 'no section heading was checked');
+    await page.close();
+  });
+
   // A post's title, dek, and body end at one edge (WritingPost.css), so a
   // long title wraps there instead of running past the dek. Measures the
   // title's text lines, since its box is capped whether or not they fit.

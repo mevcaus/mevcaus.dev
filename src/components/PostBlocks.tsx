@@ -74,6 +74,21 @@ function PostBlocks({ blocks, date, updated }: PostBlocksProps) {
   );
 }
 
+/** A section heading whose words link to the section itself, so a reader
+    can copy a link to one part of a post ("The join we didn't ship") from
+    the heading, the way most technical writing allows. At rest it looks
+    like any heading; a pointer or a keyboard shows the "#" beside it
+    (WritingPost.css). */
+function SectionHeading({ id, title }: { id: string; title: string }) {
+  return (
+    <h2 id={id} className="post-heading">
+      <a className="heading-link" href={`#${id}`}>
+        {title}
+      </a>
+    </h2>
+  );
+}
+
 function renderBlock(block: PostBlock, index: number, { updated, caption, asOf }: BlockContext): ReactElement {
   switch (block.type) {
     case 'paragraph':
@@ -85,19 +100,11 @@ function renderBlock(block: PostBlock, index: number, { updated, caption, asOf }
     case 'heading':
       // The id is the heading's words, for the post's "On this page" list
       // (PostContents) and for a shared link to the section.
-      return (
-        <h2 key={index} id={sectionId(block.content)} className="post-heading">
-          {block.content}
-        </h2>
-      );
+      return <SectionHeading key={index} id={sectionId(block.content)} title={block.content} />;
     case 'update':
       // posts.ts checks this on import; this keeps the type honest.
       if (!updated) throw new Error('An update block needs the post to have an updated month.');
-      return (
-        <h2 key={index} id={updateId(updated)} className="post-heading">
-          {updateTitle(updated)}
-        </h2>
-      );
+      return <SectionHeading key={index} id={updateId(updated)} title={updateTitle(updated)} />;
     case 'route':
       return (
         <div key={index} className="post-route">
