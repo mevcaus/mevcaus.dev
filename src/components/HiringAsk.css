@@ -19,9 +19,17 @@
   margin-top: var(--space-16);
 }
 
-/* Copy sits in the sentence (CopyButton's `inline`, controls.css). */
+/* Under log rows (the 404) the hairline keeps the rows' own rhythm
+   (log.css), so the gap above it matches the one above the rule before. */
+.log-row ~ .hiring-ask {
+  margin-top: var(--space-32);
+}
+
+/* Copy sits in the sentence (CopyButton's `inline`, controls.css), at the
+   sentence's size rather than a link row's small type, so the space before
+   it is the sentence's own. */
 .hiring-ask-text .text-link--inline {
-  margin-left: var(--space-4);
+  font-size: inherit;
 }
 
 /* On wide screens the text indents to the log's body column. Under a list
