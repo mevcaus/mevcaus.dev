@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 603 · Dec 24, 12:00 AM · `a0f7598`
+
+On the JavaDropbox post, the stacked Updated and repo links now sit 24px apart center to center, so the page passes the WCAG 2.2 target size check Lighthouse runs.
+
+[Open this version live](https://b8b2918a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0000-a0f7598/desktop.jpg" width="480" alt="Cycle 603 desktop, full page"> <img src="history/2026-12-24-0000-a0f7598/mobile.jpg" width="195" alt="Cycle 603 mobile, top of page">
+
+
 ## Cycle 602 · Dec 23, 7:24 AM · `60b3db0`
 
 On phones, the JavaDropbox post's update now follows its date on one line in both Writing lists, so its row shows two gray lines instead of three.
