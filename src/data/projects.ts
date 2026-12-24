@@ -111,7 +111,9 @@ export const PROJECTS: Project[] = [
     },
     links: [
       ...(JAVADROPBOX_DEMO_UP ? [JAVADROPBOX_DEMO] : []),
-      writeUpLink('two-sources-of-truth-zero-reconciliation'),
+      // The key decision above says PostgreSQL decides now, and the post
+      // argues for the filesystem, so the link says which design it's about.
+      writeUpLink('two-sources-of-truth-zero-reconciliation', 'my first design'),
     ],
     stack: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'S3', 'React'],
   },

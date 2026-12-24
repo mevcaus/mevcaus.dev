@@ -151,7 +151,11 @@ function ProjectEntry({ project }: { project: Project }) {
           {links.map((link) => (
             <li key={link.href}>
               <TextLink href={link.href}>
-                {link.label}
+                {/* One span, so the label wraps as one line of text inside
+                    the link's flex box (controls.css). */}
+                <span>
+                  <InlineText text={link.label} />
+                </span>
                 {link.hiddenContext && (
                   <span className="visually-hidden">{link.hiddenContext}</span>
                 )}

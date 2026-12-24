@@ -4,7 +4,7 @@
 // `node --test`, which needs the .ts extension on runtime imports.
 
 import { formatMonth } from '../utils/date.ts';
-import { keep } from '../utils/keep.ts';
+import { hold, keep } from '../utils/keep.ts';
 import type { SiteLink } from './link';
 import type { ProjectId } from './projects';
 
@@ -109,8 +109,18 @@ export function postLink(slug: PostSlug): { href: string; title: string } {
 
 /** A link to a post from the entry it's about. It names the post by its
     title, as the Writing list and "Read next" do, so a reader can tell it's
-    one of the posts listed there and not another piece of writing. */
-export function writeUpLink(slug: PostSlug): SiteLink {
+    one of the posts listed there and not another piece of writing. `about`
+    says what the post covers when the entry above it has moved on (the
+    JavaDropbox post explains a design the entry says was replaced). */
+export function writeUpLink(slug: PostSlug, about?: string): SiteLink {
   const { href, title } = postLink(slug);
-  return { label: `Write-up: ${title}`, href };
+  if (!about) return { label: `Write-up: ${title}`, href };
+  // After the longer lead, a phone line ended on the title's first word
+  // ("...design: Two / Sources of Truth"), so it holds to the next run. A
+  // `keep` phrase is one run, so the match is `[^ ]`, not `\S`, which stops
+  // at its no-break spaces. A one-word title is left as it is. Only Projects
+  // passes `about`, and it renders labels with InlineText, which reads the
+  // hold.
+  const held = title.replace(/^[^ ]+ [^ ]+/, (run) => hold(run));
+  return { label: `Write-up on ${about}: ${held}`, href };
 }
