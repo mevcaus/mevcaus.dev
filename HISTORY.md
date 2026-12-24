@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 608 · Dec 24, 2:04 AM · `fee7970`
+
+On the 404 page the gap above the closing Contact row now matches the gap above the Writing row, and Copy in every closing ask is the size of the sentence it sits in.
+
+[Open this version live](https://af44fcd1.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0204-fee7970/desktop.jpg" width="480" alt="Cycle 608 desktop, full page"> <img src="history/2026-12-24-0204-fee7970/mobile.jpg" width="195" alt="Cycle 608 mobile, top of page">
+
+
 ## Cycle 607 · Dec 24, 1:51 AM · `275eeaa`
 
 The Truckstop entry's stack line now leads with SQL and the backend (SQL, C#, .NET, Kafka, GraphQL), then Angular, TypeScript, and Salesforce.
