@@ -89,6 +89,12 @@
   transition: translate 200ms ease;
 }
 
+/* For one reflow when it starts (useHeadroom.ts), so a header that
+   starts hidden mid-page doesn't slide. */
+.site-header[data-headroom-instant] {
+  transition: none;
+}
+
 /* Keyboard focus, not :focus-within: Android focuses the theme toggle on a
    tap, which would pin the header for the rest of the page. */
 .site-header[data-headroom='hidden']:not(:has(:focus-visible)) {

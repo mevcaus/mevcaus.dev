@@ -872,6 +872,9 @@ try {
       );
     };
     await expectState('shown', 'load');
+    // Starting it leaves nothing inline on the header, only data flags.
+    const style = await page.locator('.site-header').getAttribute('style');
+    expect(style === null, `390x844: the header has style="${style}" after it starts`);
     await page.mouse.wheel(0, 1200);
     await expectState('hidden', 'scrolling down 1200px');
     await page.mouse.wheel(0, -4);

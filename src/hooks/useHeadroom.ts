@@ -70,11 +70,12 @@ export function useHeadroom(ref: RefObject<HTMLElement>) {
     const start = () => {
       lastY = window.scrollY;
       // Turning a phone upright mid-page starts it hidden, without the
-      // slide, so it doesn't flash over the page.
-      header.style.transition = 'none';
+      // slide (data-headroom-instant, SiteHeader.css), so it doesn't flash
+      // over the page. The reflow applies it before the flag goes.
+      header.dataset.headroomInstant = '';
       set(lastY <= header.offsetHeight ? 'shown' : 'hidden');
       void header.offsetHeight;
-      header.style.transition = '';
+      delete header.dataset.headroomInstant;
       window.addEventListener('scroll', onScroll, { passive: true });
       document.addEventListener('focusin', onFocus);
     };
