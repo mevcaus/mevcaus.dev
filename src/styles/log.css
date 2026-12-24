@@ -138,8 +138,20 @@
   text-transform: uppercase;
 }
 
-.log-meta-comma {
-  display: none;
+/* Where the update has its own line, the comma is clipped away rather
+   than display: none, so a screen reader still gets it and pauses after
+   the date. It stays in the line (not absolute, like .visually-hidden), so
+   copying the label doesn't put it on a line of its own; its margin takes
+   back its 1px, and overflow: hidden keeps its baseline on the line's. */
+@media (width > 45em) {
+  .log-meta-comma {
+    display: inline-block;
+    width: 1px;
+    height: 1px;
+    margin-right: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 /* Prose reads in ink, the body color. The grays are for what labels an
@@ -232,18 +244,11 @@
     margin-top: var(--space-4);
   }
 
-  .log-meta-updated,
-  .log-meta-comma {
-    display: inline;
-  }
-
-  /* With large text the line breaks only after the comma, never leaving
-     "2026" or "Dec. 2026" alone (balance skips a label with a <br>). */
+  /* With large text the line breaks only after the comma (outside this
+     span), never leaving "2026" or "Dec. 2026" alone (balance skips a
+     label with a <br>). */
   .log-meta-updated {
+    display: inline;
     white-space: nowrap;
-  }
-
-  .log-meta-comma {
-    white-space: normal;
   }
 }
