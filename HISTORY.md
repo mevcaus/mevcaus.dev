@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 616 · Dec 24, 5:09 AM · `a661216`
+
+JavaDropbox's write-up link now says it covers my first design, and the footer's source link tells screen readers it's this site's code.
+
+[Open this version live](https://368a9a0a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0509-a661216/desktop.jpg" width="480" alt="Cycle 616 desktop, full page"> <img src="history/2026-12-24-0509-a661216/mobile.jpg" width="195" alt="Cycle 616 mobile, top of page">
+
+
 ## Cycle 615 · Dec 24, 4:00 AM · `ae0d7b4`
 
 With a mouse, a post's date and the note under it are no longer covered by the Updated and repo links' tap areas; touch screens keep their 44px areas.
