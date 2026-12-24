@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 615 · Dec 24, 4:00 AM · `ae0d7b4`
+
+With a mouse, a post's date and the note under it are no longer covered by the Updated and repo links' tap areas; touch screens keep their 44px areas.
+
+[Open this version live](https://69c9febb.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0400-ae0d7b4/desktop.jpg" width="480" alt="Cycle 615 desktop, full page"> <img src="history/2026-12-24-0400-ae0d7b4/mobile.jpg" width="195" alt="Cycle 615 mobile, top of page">
+
+
 ## Cycle 614 · Dec 24, 3:46 AM · `fa909ea`
 
 The JavaDropbox post's closing question now reads what the app cleans up when it restarts after a crash, so startup can't read as a company.
