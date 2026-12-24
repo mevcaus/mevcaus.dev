@@ -36,7 +36,9 @@ export const JOBS: Job[] = [
       },
     ],
     link: writeUpLink('shipping-a-feature-end-to-end'),
-    stack: ['Angular', 'TypeScript', 'C#', '.NET', 'Kafka', 'GraphQL', 'SQL', 'Salesforce'],
+    // Backend first, to match the backend half of the role I ask for, with
+    // SQL ahead of C# like the Stack section's Languages line.
+    stack: ['SQL', 'C#', '.NET', 'Kafka', 'GraphQL', 'Angular', 'TypeScript', 'Salesforce'],
   },
   {
     org: 'Boise State University, OIT',
