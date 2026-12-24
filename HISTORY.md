@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 607 · Dec 24, 1:51 AM · `275eeaa`
+
+The Truckstop entry's stack line now leads with SQL and the backend (SQL, C#, .NET, Kafka, GraphQL), then Angular, TypeScript, and Salesforce.
+
+[Open this version live](https://12ca0eb7.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0151-275eeaa/desktop.jpg" width="480" alt="Cycle 607 desktop, full page"> <img src="history/2026-12-24-0151-275eeaa/mobile.jpg" width="195" alt="Cycle 607 mobile, top of page">
+
+
 ## Cycle 606 · Dec 24, 1:10 AM · `f1d616d`
 
 In the Writing lists, screen readers on wide screens now hear the comma between the JavaDropbox post's date and its update; the page looks the same.
