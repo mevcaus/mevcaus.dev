@@ -439,44 +439,52 @@ try {
     await page.close();
   });
 
+  // src/routes.ts: an unknown path, and a mistyped post address under
+  // /writing/, are the 404 page with the server's status at their own
+  // address, and React takes over 404.html there instead of rendering again.
   await test('an unknown path shows the 404 HTML before the JS, then keeps it', async () => {
-    const page = await context.newPage();
-    const url = `${origin}/smoke-test-missing`;
-    const errors = watchErrors(page, url);
-    let heldBack = false;
-    let release = () => {};
-    const held = new Promise((done) => (release = () => done(undefined)));
-    await page.route(
-      (u) => u.pathname === entry,
-      async (route) => {
-        heldBack = true;
-        await held;
-        await route.continue();
+    for (const path of ['/smoke-test-missing', '/writing/smoke-test-missing']) {
+      const page = await context.newPage();
+      const url = `${origin}${path}`;
+      const errors = watchErrors(page, url);
+      let heldBack = false;
+      let release = () => {};
+      const held = new Promise((done) => (release = () => done(undefined)));
+      await page.route(
+        (u) => u.pathname === entry,
+        async (route) => {
+          heldBack = true;
+          await held;
+          await route.continue();
+        }
+      );
+      try {
+        const response = await page.goto(url, { waitUntil: 'commit' });
+        expect(response?.status() === 404, `${path}: the status is ${response?.status()}, not 404`);
+        // Parsing is done (and the inline script has run) once the state
+        // leaves "loading"; the held module script runs after that.
+        await page.waitForFunction(() => document.readyState !== 'loading');
+        expect(heldBack, `${path}: ${entry} was never requested, so the JS may have run already`);
+        const heading = page.locator('#not-found-title');
+        expect((await heading.count()) === 1, `${path}: no 404 heading before the JS runs`);
+        // The HTML can't know the path, so its email subject leaves it out.
+        const report = await page.locator('.not-found-links a[href^="mailto:"]').getAttribute('href');
+        expect(report === REPORT_HREF, `${path}: before the JS, the 404's email link is ${report}`);
+        await heading.evaluate((h1) => h1.setAttribute('data-smoke', 'kept'));
+      } finally {
+        release();
       }
-    );
-    try {
-      await page.goto(url, { waitUntil: 'commit' });
-      // Parsing is done (and the inline script has run) once the state
-      // leaves "loading"; the held module script runs after that.
-      await page.waitForFunction(() => document.readyState !== 'loading');
-      expect(heldBack, `${entry} was never requested, so the JS may have run already`);
-      const heading = page.locator('#not-found-title');
-      expect((await heading.count()) === 1, 'no 404 heading before the JS runs');
-      // The HTML can't know the path, so its email subject leaves it out.
-      const report = await page.locator('.not-found-links a[href^="mailto:"]').getAttribute('href');
-      expect(report === REPORT_HREF, `before the JS, the 404's email link is ${report}`);
-      await heading.evaluate((h1) => h1.setAttribute('data-smoke', 'kept'));
-    } finally {
-      release();
+      // The path shows only once hydration is done.
+      await page.locator('.not-found-code code', { hasText: path }).waitFor({ timeout: 2000 });
+      const { pathname } = new URL(page.url());
+      expect(pathname === path, `${path}: ended at ${pathname}`);
+      const kept = await page.locator('#not-found-title[data-smoke="kept"]').count();
+      expect(kept === 1, `${path}: the app rendered the 404 page again instead of taking over its HTML`);
+      const posts = await page.locator('.not-found-posts a').count();
+      expect(posts > 0, `${path}: the 404 page lists no posts`);
+      expectNoErrors(errors);
+      await page.close();
     }
-    // The path shows only once hydration is done.
-    await page
-      .locator('.not-found-code code', { hasText: '/smoke-test-missing' })
-      .waitFor({ timeout: 2000 });
-    const kept = await page.locator('#not-found-title[data-smoke="kept"]').count();
-    expect(kept === 1, 'the app rendered the 404 page again instead of taking over its HTML');
-    expectNoErrors(errors);
-    await page.close();
   });
 
   await test('the header marks Writing by the page shown, not the URL', async () => {
@@ -519,35 +527,6 @@ try {
     await page.locator('#not-found-title').waitFor();
     const back = await robots();
     expect(back.join() === 'noindex', `back on the 404 page, the robots tags are [${back.join()}]`);
-    expectNoErrors(errors);
-    await page.close();
-  });
-
-  // src/routes.ts: a mistyped post address is the 404 page, as the server
-  // says, and React takes over 404.html there instead of rendering again.
-  await test('an unknown post is the 404 page and keeps its address', async () => {
-    const page = await context.newPage();
-    const path = '/writing/smoke-test-missing';
-    const url = `${origin}${path}`;
-    const errors = watchErrors(page, url);
-    // The state turns "interactive" when parsing ends, before the module
-    // script runs, so this marks the served HTML's heading.
-    await page.addInitScript(() => {
-      document.addEventListener('readystatechange', () => {
-        if (document.readyState !== 'interactive') return;
-        document.querySelector('#not-found-title')?.setAttribute('data-smoke', 'served');
-      });
-    });
-    const response = await page.goto(url, { waitUntil: 'networkidle' });
-    expect(response?.status() === 404, `the status is ${response?.status()}, not 404`);
-    await waitForReact(page);
-    const { pathname } = new URL(page.url());
-    expect(pathname === path, `ended at ${pathname}`);
-    await page.locator('.not-found-code code', { hasText: path }).waitFor({ timeout: 2000 });
-    const kept = await page.locator('#not-found-title[data-smoke="served"]').count();
-    expect(kept === 1, 'the app rendered the 404 page again instead of taking over its HTML');
-    const posts = await page.locator('.not-found-posts a').count();
-    expect(posts > 0, 'the 404 page lists no posts');
     expectNoErrors(errors);
     await page.close();
   });
