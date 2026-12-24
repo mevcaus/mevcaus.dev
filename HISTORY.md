@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 618 · Dec 24, 5:47 AM · `4650dbb`
+
+The JavaDropbox post's date column now opens with "Software engineering intern at Truckstop.", like its link preview card, so someone who opens it from a shared link knows who wrote it.
+
+[Open this version live](https://404c4f4c.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0547-4650dbb/desktop.jpg" width="480" alt="Cycle 618 desktop, full page"> <img src="history/2026-12-24-0547-4650dbb/mobile.jpg" width="195" alt="Cycle 618 mobile, top of page">
+
+
 ## Cycle 617 · Dec 24, 5:13 AM · `3881ff0`
 
 A unit test now checks that every write-up link shows the post's whole title and holds its first two words together; the page doesn't change.
