@@ -342,11 +342,12 @@ try {
   // "incomplete", not as a violation; those colors were measured by hand.
   const axeScript = fileURLToPath(import.meta.resolve('axe-core/axe.min.js'));
   for (const path of paths) {
-    await test(`${path} has no axe violations at 1440 and 390, light and dark`, async () => {
+    await test(`${path} has no axe violations at 1440, 390, and 320, light and dark`, async () => {
       /** @type {string[]} */
       const found = [];
       for (const colorScheme of /** @type {const} */ (['light', 'dark'])) {
-        for (const width of [1440, 390]) {
+        // 320: where a post's "Updated" and repo links stack on phones.
+        for (const width of [1440, 390, 320]) {
           const context = await browser.newContext({ colorScheme, viewport: { width, height: 900 } });
           const page = await context.newPage();
           await page.goto(origin + path, { waitUntil: 'networkidle' });
@@ -356,7 +357,11 @@ try {
             const axe = /** @type {typeof import('axe-core')} */ (
               /** @type {Window & { axe?: unknown }} */ (window).axe
             );
-            const results = await axe.run(document, { resultTypes: ['violations'] });
+            // target-size (WCAG 2.2) is off by default in axe, but Lighthouse runs it.
+            const results = await axe.run(document, {
+              resultTypes: ['violations'],
+              rules: { 'target-size': { enabled: true } },
+            });
             return results.violations.map(
               (rule) => `${rule.id}: ${rule.nodes.map((node) => node.target.join(' ')).join(', ')}`
             );

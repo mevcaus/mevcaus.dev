@@ -47,11 +47,13 @@
 
 /* "Updated" and the repo share a line where the column has room (phones),
    which keeps a post's first screen a line shorter, and wrap in the narrow
-   column beside the title. The gap keeps their tap areas apart. */
+   column beside the title. The gaps keep their tap areas apart: stacked,
+   their boxes sit at least 24px apart center to center (WCAG 2.2 target
+   size), since axe and Lighthouse measure the box, not the ::after. */
 .post-meta-links {
   display: flex;
   flex-wrap: wrap;
-  column-gap: var(--space-16);
+  gap: var(--space-4) var(--space-16);
 }
 
 /* The repo sits on the line under the date, so its tap area grows down
@@ -423,6 +425,13 @@
 
   .post-contents ul {
     grid-column: 2;
+  }
+
+  /* "Updated" and the repo stack here, 4px apart (above), so the note
+     comes 4px closer and its email still ends 16px above the "On this
+     page" label at 860px (the smoke test checks). */
+  .post-meta:has(.post-updated ~ .meta-link) + .open-note {
+    margin-top: var(--space-8);
   }
 
   .post-aside {
