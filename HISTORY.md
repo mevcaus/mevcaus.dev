@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 604 · Dec 24, 12:54 AM · `a118451`
+
+The JavaDropbox post now ends by inviting the question its update leaves open (what startup cleans up after a crash), and its Read next text under the Truckstop post no longer says "Here's" about another page.
+
+[Open this version live](https://f1bc70fd.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0054-a118451/desktop.jpg" width="480" alt="Cycle 604 desktop, full page"> <img src="history/2026-12-24-0054-a118451/mobile.jpg" width="195" alt="Cycle 604 mobile, top of page">
+
+
 ## Cycle 603 · Dec 24, 12:00 AM · `a0f7598`
 
 On the JavaDropbox post, the stacked Updated and repo links now sit 24px apart center to center, so the page passes the WCAG 2.2 target size check Lighthouse runs.
