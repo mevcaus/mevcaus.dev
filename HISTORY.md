@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 612 · Dec 24, 3:05 AM · `9593d3d`
+
+The home page's search snippet is 155 characters (was 167), so a search result keeps anywhere in the US; the page itself looks the same.
+
+[Open this version live](https://a13db9e0.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0305-9593d3d/desktop.jpg" width="480" alt="Cycle 612 desktop, full page"> <img src="history/2026-12-24-0305-9593d3d/mobile.jpg" width="195" alt="Cycle 612 mobile, top of page">
+
+
 ## Cycle 611 · Dec 24, 2:59 AM · `f332a32`
 
 On short phones like an iPhone SE (375x548 in Safari) the header and hero are tighter and the Now label is heard but not shown, so the email button is on the first screen.
