@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 605 · Dec 24, 12:59 AM · `2bb5e9b`
+
+Code only: posts are looked up by slug in a map built once, so the lookup can't miss; nothing on the page changed.
+
+[Open this version live](https://d8061f99.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0059-2bb5e9b/desktop.jpg" width="480" alt="Cycle 605 desktop, full page"> <img src="history/2026-12-24-0059-2bb5e9b/mobile.jpg" width="195" alt="Cycle 605 mobile, top of page">
+
+
 ## Cycle 604 · Dec 24, 12:54 AM · `a118451`
 
 The JavaDropbox post now ends by inviting the question its update leaves open (what startup cleans up after a crash), and its Read next text under the Truckstop post no longer says "Here's" about another page.
