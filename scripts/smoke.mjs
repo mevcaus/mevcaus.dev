@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 // Node runs .ts directly (type stripping), and contact.ts imports nothing.
 import { EMAIL, ROLE_PHRASE } from '../src/data/contact.ts';
+import { SOURCE_URL } from '../src/data/site.ts';
 
 const BUILD = resolve('build');
 const FORMSPREE = 'https://formspree.io/**';
@@ -2291,6 +2292,33 @@ try {
     await page.goBack();
     await page.locator('#contact').waitFor();
     await expectOnce('/ (after Back)');
+    await page.close();
+  });
+
+  // The footer's link to this site's code shows "Source on GitHub" and is
+  // named "Source on GitHub for this site" (Footer.tsx), since in a list of
+  // links the short name could be my GitHub profile. Names come from the
+  // accessibility tree, so a lost visually hidden span fails here.
+  await test("the footer's source link says it's this site's code", async () => {
+    const page = await context.newPage();
+    for (const path of paths) {
+      await page.goto(`${origin}${path}`);
+      const footer = page.locator('footer');
+      const toSource = footer.locator(`a[href="${SOURCE_URL}"]`);
+      expect((await toSource.count()) === 1, `${path}: the footer links the source ${await toSource.count()} times`);
+      const named = footer.getByRole('link', { name: 'Source on GitHub for this site', exact: true });
+      expect((await named.count()) === 1, `${path}: the footer's source link is named "${await toSource.first().getAttribute('aria-label') ?? (await toSource.first().textContent())}"`);
+      // What's drawn: the text outside the visually hidden span, and that
+      // span clipped to a pixel (innerText counts clipped text too).
+      const { shown, hiddenWidth } = await toSource.evaluate((a) => {
+        const copy = /** @type {HTMLElement} */ (a.cloneNode(true));
+        copy.querySelectorAll('.visually-hidden').forEach((node) => node.remove());
+        const hidden = a.querySelector('.visually-hidden');
+        return { shown: (copy.textContent ?? '').trim(), hiddenWidth: hidden ? hidden.getBoundingClientRect().width : -1 };
+      });
+      expect(shown === 'Source on GitHub', `${path}: the footer's source link shows "${shown}"`);
+      expect(hiddenWidth >= 0 && hiddenWidth <= 1, `${path}: "for this site" is ${hiddenWidth}px wide, not hidden`);
+    }
     await page.close();
   });
 
