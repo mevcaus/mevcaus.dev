@@ -213,3 +213,9 @@
 :root:not([data-theme]) .js-only {
   display: none !important;
 }
+
+/* The reverse: a line only for a page that no JS ran on (the contact
+   form's note that Send ends on Formspree's page). */
+:root[data-theme] .no-js-only {
+  display: none !important;
+}

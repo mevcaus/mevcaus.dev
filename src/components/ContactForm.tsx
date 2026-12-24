@@ -101,6 +101,14 @@ function ContactForm() {
         {/* A honeypot. People never see it, but bots that fill every field
             fill this one, and Formspree drops any message where it isn't empty. */}
         <input type="text" name="_gotcha" hidden autoComplete="off" />
+        {/* Without JS the form posts straight to Formspree, the service that
+            delivers it, and the visitor finishes on Formspree's own page, so
+            say so before the button, where it's read before pressing. Hidden
+            once the inline script runs (controls.css); if the bundle then
+            fails, the form still posts the same way. */}
+        <p className="form-hint no-js-only">
+          JavaScript is off, so sending will open Formspree's page to finish.
+        </p>
         {/* Outlined, since the form is the second way to reach me and the
             hero's email is the page's one filled button. aria-disabled, not
             disabled: a disabled button drops keyboard focus. Both labels

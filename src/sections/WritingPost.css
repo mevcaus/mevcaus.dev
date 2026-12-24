@@ -183,6 +183,16 @@
   }
 }
 
+/* On a touch screen nothing shows the link, so a tap meant to stop a
+   scroll or to select a word would jump the page and add a step to Back.
+   There the heading is only a heading to taps; a keyboard still reaches
+   the link. */
+@media (hover: none) {
+  .heading-link {
+    pointer-events: none;
+  }
+}
+
 @media (hover: hover) {
   .heading-link:hover {
     text-decoration: underline;

@@ -184,6 +184,11 @@
   color: var(--text);
 }
 
+.form-hint {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
 @media (max-width: 45em) {
   .contact .log-meta {
     margin: 0 0 var(--space-8);
