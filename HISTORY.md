@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 613 · Dec 24, 3:09 AM · `475f3c4`
+
+Code only: the phone header's start no longer leaves an empty style attribute on it; the page looks the same.
+
+[Open this version live](https://bcce85fa.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0309-475f3c4/desktop.jpg" width="480" alt="Cycle 613 desktop, full page"> <img src="history/2026-12-24-0309-475f3c4/mobile.jpg" width="195" alt="Cycle 613 mobile, top of page">
+
+
 ## Cycle 612 · Dec 24, 3:05 AM · `9593d3d`
 
 The home page's search snippet is 155 characters (was 167), so a search result keeps anywhere in the US; the page itself looks the same.
