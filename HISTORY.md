@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 619 · Dec 24, 6:53 AM · `68ca900`
+
+Each section heading in a post now links to itself, with a # in the margin on hover or keyboard focus, so a reader can share one section such as The join we didn't ship.
+
+[Open this version live](https://cc0023ca.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0653-68ca900/desktop.jpg" width="480" alt="Cycle 619 desktop, full page"> <img src="history/2026-12-24-0653-68ca900/mobile.jpg" width="195" alt="Cycle 619 mobile, top of page">
+
+
 ## Cycle 618 · Dec 24, 5:47 AM · `4650dbb`
 
 The JavaDropbox post's date column now opens with "Software engineering intern at Truckstop.", like its link preview card, so someone who opens it from a shared link knows who wrote it.
