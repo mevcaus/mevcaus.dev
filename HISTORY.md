@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 611 · Dec 24, 2:59 AM · `f332a32`
+
+On short phones like an iPhone SE (375x548 in Safari) the header and hero are tighter and the Now label is heard but not shown, so the email button is on the first screen.
+
+[Open this version live](https://c72cdc3a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0259-f332a32/desktop.jpg" width="480" alt="Cycle 611 desktop, full page"> <img src="history/2026-12-24-0259-f332a32/mobile.jpg" width="195" alt="Cycle 611 mobile, top of page">
+
+
 ## Cycle 610 · Dec 24, 2:45 AM · `f3ecaf9`
 
 Copy beside the email address is now grey like the header's links (ink in a post's byline note), with the accent only on hover, so it no longer reads as a second link; Copied turns ink and Failed red.
