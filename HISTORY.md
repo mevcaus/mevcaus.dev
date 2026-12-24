@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 617 · Dec 24, 5:13 AM · `3881ff0`
+
+A unit test now checks that every write-up link shows the post's whole title and holds its first two words together; the page doesn't change.
+
+[Open this version live](https://cd473751.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0513-3881ff0/desktop.jpg" width="480" alt="Cycle 617 desktop, full page"> <img src="history/2026-12-24-0513-3881ff0/mobile.jpg" width="195" alt="Cycle 617 mobile, top of page">
+
+
 ## Cycle 616 · Dec 24, 5:09 AM · `a661216`
 
 JavaDropbox's write-up link now says it covers my first design, and the footer's source link tells screen readers it's this site's code.
