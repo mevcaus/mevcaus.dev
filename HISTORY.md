@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 620 · Dec 24, 7:03 AM · `53112bc`
+
+With JavaScript off, the contact form now says above Send that sending finishes on Formspree's page, and on touch screens a tap on a post's section heading no longer jumps the page.
+
+[Open this version live](https://a6cd2298.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0703-53112bc/desktop.jpg" width="480" alt="Cycle 620 desktop, full page"> <img src="history/2026-12-24-0703-53112bc/mobile.jpg" width="195" alt="Cycle 620 mobile, top of page">
+
+
 ## Cycle 619 · Dec 24, 6:53 AM · `68ca900`
 
 Each section heading in a post now links to itself, with a # in the margin on hover or keyboard focus, so a reader can share one section such as The join we didn't ship.
