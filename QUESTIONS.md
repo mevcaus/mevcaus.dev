@@ -124,6 +124,12 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 70. **What to say once it's 2027 (optional).** The site asks for "a new grad backend or full-stack role starting early 2027" in the hero, Contact, /writing, each post, the 404, the link preview cards, and the page's meta tags. A critic in Cycle 571, playing an engineering manager, noted it has about two months left before it reads stale. When early 2027 arrives, what should it say instead (for example "starting now", "starting spring 2027", or a month)? One line is enough, and the loop will change it everywhere at once.
    Answer:
 
+71. **Boise State on the first screen? (optional)** Four critics in a row (after Cycles 566, 595, 614, and 618), playing recruiters and engineers on laptops and an iPad, ranked this first: the first screen names Truckstop twice and Boise State only for your degree, so your OIT job and the support assistant about 20 coworkers use start 1.4 to 2 screens down. Your Dec 15 note took the support assistant out of the hero, so the loop has left it. Would you like one short hero line on the OIT job (for example "From Feb. 2025 to Dec. 2026 I also worked at Boise State's OIT help desk, where I built a RAG support assistant about 20 coworkers use."), or keep the hero as it is? Yes or no is enough.
+   Answer:
+
+72. **Resume in the phone header? (optional)** On phones the header hides "Resume (PDF)" to fit (desktop shows it on every page), so someone reading a post on a phone finds your resume only in the footer. Critics asked for it after Cycles 422, 495, 607, and 619. The loop held off because the current PDF predates Truckstop. Once your new PDF is in, should phones show "Resume" in the header, in place of "Work" (which starts right under the hero)? Yes or no is enough.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
