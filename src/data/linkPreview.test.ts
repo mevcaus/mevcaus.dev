@@ -60,13 +60,24 @@ describe('the home link preview', () => {
   });
 });
 
+// Search results cut a description at about 160 characters. Link previews
+// (og, twitter) show more, so they keep the degree's month.
+describe('the home meta description', () => {
+  test('fits a search result', () => {
+    const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+    const meta = html.match(/name="description"\s+content="([^"]*)"/);
+    assert.ok(meta, 'index.html has no meta description');
+    assert.ok(meta[1].length <= 160, `${meta[1].length} characters, over 160; shorten it in index.html`);
+  });
+});
+
 // Search results cut a description at about 160 characters, so a post whose
 // description runs longer gives its meta tags a shorter `preview`.
 describe("each post's meta description", () => {
   for (const post of POST_INDEX) {
     test(`${post.slug} fits a search result`, () => {
       const meta = 'preview' in post ? post.preview : post.description;
-      assert.ok(meta.length <= 160, `${meta.length} characters; give the post a shorter preview`);
+      assert.ok(meta.length <= 160, `${meta.length} characters, over 160; give the post a shorter preview`);
     });
   }
 });
