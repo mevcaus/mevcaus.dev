@@ -80,8 +80,10 @@ export const POST_INDEX = [
     project: 'javadropbox',
     // The update ends on startup cleaning up after a crash without saying
     // what it removes, which is what an engineer who read that far asks
-    // next. Contact asks the broader "why I moved" for readers who haven't.
-    question: `You can also ask me what startup cleans up ${keep('after a crash')}.`,
+    // next. It names the app and when, so it reads on its own away from the
+    // update. Contact asks the broader "why I moved" for readers who
+    // haven't.
+    question: `You can also ask me what the app cleans up when it restarts ${keep('after a crash')}.`,
   },
 ] as const satisfies readonly PostMeta[];
 
