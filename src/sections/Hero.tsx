@@ -16,7 +16,7 @@ function Hero() {
         <h1 className="hero-name">{NAME}</h1>
 
         <div className="log-row hero-row">
-          <p className="log-meta">Now</p>
+          <p className="log-meta hero-now">Now</p>
           <p className="hero-lead">
             <InlineText text={HERO.lead} />
           </p>

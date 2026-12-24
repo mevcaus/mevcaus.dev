@@ -188,10 +188,11 @@
   padding: var(--space-12) var(--gutter);
 }
 
-/* In a short window (a phone held sideways, a laptop at 125%), the 44px
-   targets nearly set the header's height alone: 4px above them keeps
-   their focus ring (2px, 2px out) inside the window. */
-@media (max-height: 32em) {
+/* In a short window (a phone held sideways, a laptop at 125%, or a short
+   phone like an iPhone SE in Safari, 375x548), the 44px targets nearly
+   set the header's height alone: 4px above them keeps their focus ring
+   (2px, 2px out) inside the window. */
+@media (max-height: 32em), (width < 40em) and (max-height: 35em) {
   .site-header-inner {
     padding-block: var(--space-4) 0;
   }

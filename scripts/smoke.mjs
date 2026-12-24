@@ -1389,7 +1389,8 @@ try {
       { name: 'a 1366x768 laptop at 125% in Chrome', width: 1093, height: 490, needs: 'email' },
       { name: 'an iPhone in Safari', width: 390, height: 664, needs: 'email' },
       { name: 'a 360px Android phone in Chrome', width: 360, height: 648, needs: 'email' },
-      { name: 'an iPhone SE in Safari', width: 375, height: 553, needs: 'ask' },
+      // Its header and hero are tighter, and "Now" is hidden (Hero.css).
+      { name: 'an iPhone SE in Safari', width: 375, height: 548, needs: 'email' },
       // Phones on their side take the phone's type (tokens.css). 844x390
       // has 5px to spare.
       { name: "an iPhone 14's whole screen, sideways", width: 844, height: 390, needs: 'email' },

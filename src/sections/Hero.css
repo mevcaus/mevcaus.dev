@@ -107,6 +107,29 @@
   }
 }
 
+/* A short phone upright (an iPhone SE in Safari is 375x548): with the
+   header's short padding (SiteHeader.css), 8px above the name, and "Now"
+   heard but not shown, the email is on the first screen. The lead opens
+   "I'm a new grad", so it reads without its label. */
+@media (width < 40em) and (max-height: 35em) {
+  .hero {
+    padding-top: var(--space-8);
+  }
+
+  /* .visually-hidden (controls.css), only here. */
+  .hero-now {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
 /* Sideways, the nav's 44px row already sits over the name. */
 @media (width > 40em) and (max-width: 60em) and (max-height: 30em) {
   .hero {
