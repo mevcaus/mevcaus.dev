@@ -1631,29 +1631,65 @@ try {
     await page.close();
   });
 
-  // "Updated" sits between the date and the repo, so its area grows up and
-  // the repo's grows down (WritingPost.css). Each must be 44px tall and
-  // neither may cover the other, at both widths.
+  // "Updated" sits between the date and the repo, so on touch screens its
+  // area grows up and the repo's grows down (WritingPost.css). Each must be
+  // 44px tall and neither may cover the other, at both widths.
   await test("a post's date column links have their own 44px tap areas", async () => {
+    // hasTouch gives (pointer: coarse), the 44px areas' gate.
+    const touch = await browser.newContext({ hasTouch: true });
+    try {
+      const page = await touch.newPage();
+      for (const width of [1440, 390, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
+          await page.goto(`${origin}${post}`);
+          const areas = await page.evaluate(`(${asideTapAreas})()`);
+          for (const [i, a] of areas.entries()) {
+            const height = a.bottom - a.top;
+            // NaN (an inset that isn't a length) fails here instead of passing.
+            expect(height >= 43.5, `${post} at ${width}px: ${a.name} is ${height}px tall`);
+            for (const b of areas.slice(i + 1)) {
+              // Stacked, or side by side on one line ("Updated" and the repo
+              // share a line where the column has room).
+              const apart =
+                a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5 ||
+                a.right <= b.left + 0.5 || b.right <= a.left + 0.5;
+              expect(apart, `${post} at ${width}px: ${a.name} and ${b.name} overlap`);
+            }
+          }
+        }
+      }
+    } finally {
+      await touch.close();
+    }
+  });
+
+  // With a mouse, the date column's links are only their words, so
+  // pointing at the date above them or the note's first line below them
+  // finds no link (WritingPost.css).
+  await test("with a mouse a post's date and note aren't part of its links", async () => {
     const page = await context.newPage();
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
         await page.goto(`${origin}${post}`);
-        const areas = await page.evaluate(`(${asideTapAreas})()`);
-        for (const [i, a] of areas.entries()) {
-          const height = a.bottom - a.top;
-          // NaN (an inset that isn't a length) fails here instead of passing.
-          expect(height >= 43.5, `${post} at ${width}px: ${a.name} is ${height}px tall`);
-          for (const b of areas.slice(i + 1)) {
-            // Stacked, or side by side on one line ("Updated" and the repo
-            // share a line where the column has room).
-            const apart =
-              a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5 ||
-              a.right <= b.left + 0.5 || b.right <= a.left + 0.5;
-            expect(apart, `${post} at ${width}px: ${a.name} and ${b.name} overlap`);
-          }
-        }
+        const hits = await page.evaluate(() => {
+          if (!document.querySelector('.post-meta-links .meta-link')) return [];
+          const date = /** @type {Element} */ (document.querySelector('.post-meta > time'));
+          const note = /** @type {Element} */ (document.querySelector('.post-aside .open-note'));
+          const first = document.createRange();
+          const text = /** @type {Text} */ (document.createTreeWalker(note, NodeFilter.SHOW_TEXT).nextNode());
+          first.setStart(text, 0);
+          first.setEnd(text, 1);
+          return [['the date', date.getBoundingClientRect()], ["the note's first line", first.getBoundingClientRect()]]
+            .map(([name, box]) => {
+              const at = /** @type {DOMRect} */ (box);
+              const hit = document.elementFromPoint(at.left + at.width / 2, at.top + at.height / 2);
+              return [name, hit?.closest('a')?.textContent ?? ''];
+            })
+            .filter(([, link]) => link !== '');
+        });
+        expect(hits.length === 0, `${post} at ${width}px: ${hits.map(([name, link]) => `${name} is in "${link}"`).join(', ')}`);
       }
     }
     await page.close();

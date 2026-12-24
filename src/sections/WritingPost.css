@@ -56,18 +56,26 @@
   gap: var(--space-4) var(--space-16);
 }
 
-/* The repo sits on the line under the date, so its tap area grows down
-   into the gap below instead of over the line above (OpenToNote.css does
-   the same for the email). */
-.post-aside .meta-link::after {
-  inset: 0 0 calc(1lh - 44px);
+/* The date column's links ("Updated" and the repo) are only their words
+   to a mouse, so pointing at the date above them or the note below them
+   doesn't land on a link. They sit 4px apart, so their centers stay more
+   than 24px apart (WCAG 2.2 target size). */
+.post-meta-links .meta-link::after {
+  inset: 0;
 }
 
-/* "Updated" sits right under the date with the repo beside or below it, so
-   its tap area grows up over the date line (no link there, only the date
-   and, on phones, the byline) instead of down over the repo's. */
-.post-aside .meta-link.post-updated::after {
-  inset: calc(1lh - 44px) 0 0;
+/* On touch screens each grows to 44px: the repo's down into the gap and
+   the note's first line (OpenToNote.css grows the note's email the same
+   way), and "Updated"'s up over the date line (no link there, only the
+   date and, on phones, the byline), so neither covers the other. */
+@media (pointer: coarse) {
+  .post-meta-links .meta-link::after {
+    inset: 0 0 calc(1lh - 44px);
+  }
+
+  .post-meta-links .meta-link.post-updated::after {
+    inset: calc(1lh - 44px) 0 0;
+  }
 }
 
 /* A long post's sections (PostContents): one wrapped row of links. The
