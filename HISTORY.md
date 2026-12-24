@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 614 · Dec 24, 3:46 AM · `fa909ea`
+
+The JavaDropbox post's closing question now reads what the app cleans up when it restarts after a crash, so startup can't read as a company.
+
+[Open this version live](https://e10d073b.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-0346-fa909ea/desktop.jpg" width="480" alt="Cycle 614 desktop, full page"> <img src="history/2026-12-24-0346-fa909ea/mobile.jpg" width="195" alt="Cycle 614 mobile, top of page">
+
+
 ## Cycle 613 · Dec 24, 3:09 AM · `475f3c4`
 
 Code only: the phone header's start no longer leaves an empty style attribute on it; the page looks the same.
