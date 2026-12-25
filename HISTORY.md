@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 634 · Dec 25, 4:59 AM · `d0e42a7`
+
+On phones each section's stop hangs outside its heading too, so a focused heading's ring hugs the word; pages look the same at rest.
+
+[Open this version live](https://b14e479f.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0459-d0e42a7/desktop.jpg" width="480" alt="Cycle 634 desktop, full page"> <img src="history/2026-12-25-0459-d0e42a7/mobile.jpg" width="195" alt="Cycle 634 mobile, top of page">
+
+
 ## Cycle 633 · Dec 25, 4:22 AM · `46d849e`
 
 On tablets each section's rail stop hangs outside its heading, so the focus ring after a header link hugs the word instead of boxing the stop and the line; every page is pixel-identical otherwise.
