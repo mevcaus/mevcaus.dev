@@ -28,7 +28,9 @@ export const HERO: {
   proof: [
     "At Truckstop I've ",
     { label: `shipped a feature to production ${keep('end to end')}`, post: 'shipping-a-feature-end-to-end' },
-    ', from Salesforce and Kafka to the UI, learning .NET and Angular on the job. Outside work I build backends in ',
+    // "I learned", not "learning": it's done, and the feature shipped in it.
+    // A sentence of its own keeps the proof's line count at every width.
+    ', from Salesforce and Kafka to the UI. I learned .NET and Angular on the job. Outside work I build backends in ',
     { label: `Java with ${keep('Spring Boot')} and PostgreSQL`, project: 'javadropbox' },
     // Keeps "and in Go." from sitting alone on the last line. The no-break
     // space keeps "Go" with it in every browser.

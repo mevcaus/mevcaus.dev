@@ -71,6 +71,16 @@
   }
 }
 
+/* A reader who asks for more contrast (macOS Increase contrast, some e-ink
+   browsers) gets dates and labels in the second gray, 7.7:1 and 9.4:1.
+   Both selectors match :root at the fallback's specificity, after it. */
+@media (prefers-contrast: more) {
+  :root:not([data-theme]),
+  :root[data-theme] {
+    --text-3: var(--text-2);
+  }
+}
+
 :root {
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;

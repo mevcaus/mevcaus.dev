@@ -52,3 +52,20 @@ describe('tokens.css fallback colors', () => {
     });
   }
 });
+
+describe('tokens.css with more contrast', () => {
+  const start = css.indexOf('@media (prefers-contrast: more)');
+  const block = css.slice(start, css.indexOf('}', start) + 1);
+
+  test('labels take the second gray', () => {
+    assert.ok(start >= 0, 'no prefers-contrast block');
+    assert.match(block, /\{\s*--text-3:\s*var\(--text-2\);\s*\}/);
+  });
+
+  // The fallback's dark blocks are (0,2,0), so the override needs selectors
+  // as specific and a place after them, or old Safari drops it.
+  test('it comes after the fallback, as specific as its dark blocks', () => {
+    assert.ok(start > fallbackStart && start > css.lastIndexOf(":root:not([data-theme]) {"), 'before the fallback');
+    assert.match(block, /:root:not\(\[data-theme\]\),\s*:root\[data-theme\]\s*\{/);
+  });
+});
