@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 629 · Dec 25, 2:48 AM · `bfab645`
+
+Copy buttons, the footer's source link, and the JavaDropbox post's code caption links carry their full names in aria-label instead of hidden text, so Find in page stops only on words a reader can see.
+
+[Open this version live](https://b4a0e839.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0248-bfab645/desktop.jpg" width="480" alt="Cycle 629 desktop, full page"> <img src="history/2026-12-25-0248-bfab645/mobile.jpg" width="195" alt="Cycle 629 mobile, top of page">
+
+
 ## Cycle 628 · Dec 25, 2:13 AM · `571c3ad`
 
 Project note headings and the encore figure's Full size link carry their hidden words in their accessible names, so Find in page on the home page stops on no invisible text for any project name.
