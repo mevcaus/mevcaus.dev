@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 622 · Dec 24, 11:46 PM · `cfa64c8`
+
+The load board drawing in the Truckstop post now gives each path its cost (slows the page about 200 ms, affects fewer than 20 loads), so it reads as a trade.
+
+[Open this version live](https://d968f7ee.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-2346-cfa64c8/desktop.jpg" width="480" alt="Cycle 622 desktop, full page"> <img src="history/2026-12-24-2346-cfa64c8/mobile.jpg" width="195" alt="Cycle 622 mobile, top of page">
+
+
 ## Cycle 621 · Dec 24, 7:08 AM · `b0ec521`
 
 A new smoke check makes sure the footer's Source on GitHub link keeps its screen reader name, for this site, on every page; nothing on the page changed.
