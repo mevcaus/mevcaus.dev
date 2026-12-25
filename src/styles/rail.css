@@ -106,13 +106,19 @@
   }
 }
 
-/* From 1120px (the frame plus the offset on each side) the line has room
-   40px outside the text. */
-@media (width >= 1120px) and (width > 40em) {
-  .section-title {
+/* Above phones each stop hangs left of its heading, out of the heading's
+   box, so the heading starts on the text edge and a focus ring after a
+   header link hugs the word, not the stop. From 1120px (the frame plus
+   the offset on each side) the line has room 40px outside the text; on
+   tablets the stop sits in the gutter, 8px from the word (--rail-offset
+   below). */
+@media (width > 40em) {
+  .hero ~ .section .section-title {
     position: relative;
   }
 
+  /* Filled with the page and above the line, so the line stops at the
+     circle instead of crossing it. */
   .hero ~ .section .section-title::before {
     content: '';
     position: absolute;
@@ -128,9 +134,9 @@
   }
 }
 
-/* Below 1120px each stop sits before its heading instead: inline on
-   phones, and hanging in the gutter with the line through it from 641px. */
-@media (width < 1120px), (width <= 40em) {
+/* Phones' 20px gutter is too narrow to hang it in, so each stop sits
+   inline before its heading. */
+@media (width <= 40em) {
   .hero ~ .section .section-title {
     display: flex;
     align-items: center;
@@ -147,26 +153,14 @@
   }
 }
 
-/* Above phone widths the stop hangs in the 32px gutter, so the heading
-   starts on the text edge like everything else. Phones' gutter is too
-   narrow, so this breakpoint moves with the gutter's in tokens.css. */
+/* On tablets the line runs through the stops hanging in the 32px gutter.
+   Phones' gutter is too narrow, so this breakpoint moves with the
+   gutter's in tokens.css. */
 @media (40em < width < 1120px) {
   .hero,
   .section {
     /* Through the stop's center: 8px gap, half the stop, half the line. */
     --rail-offset: calc(var(--space-8) + var(--stop) / 2 + var(--rail-line) / 2);
-  }
-
-  .hero ~ .section .section-title {
-    gap: var(--space-8);
-    margin-left: calc(-1 * (var(--stop) + var(--space-8)));
-  }
-
-  /* Positioned and filled, so it paints over the line, not under it. */
-  .hero ~ .section .section-title::before {
-    position: relative;
-    z-index: 1;
-    background: var(--bg);
   }
 }
 

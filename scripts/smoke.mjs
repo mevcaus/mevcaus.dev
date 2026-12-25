@@ -2523,21 +2523,16 @@ try {
             const head = heading.getBoundingClientRect();
             const stop = getComputedStyle(heading, '::before');
             const size = parseFloat(stop.width);
-            let stopX;
-            if (stop.position === 'absolute') {
-              stopX = head.left + parseFloat(stop.left) + size / 2;
-            } else {
-              // In the heading's flex row: the stop, the gap, then the text.
-              const range = document.createRange();
-              range.selectNodeContents(heading);
-              stopX = range.getBoundingClientRect().left - parseFloat(getComputedStyle(heading).columnGap) - size / 2;
-            }
             return {
+              // Out of the heading's box, so a focus ring hugs the word.
+              absolute: stop.position === 'absolute',
+              headLeft: head.left,
+              textEdge: box.left + parseFloat(getComputedStyle(section).paddingLeft),
               hasLine: line.content !== 'none',
               lineX: box.left + parseFloat(line.left) + parseFloat(line.width) / 2,
               lineTop: box.top + parseFloat(line.top),
               lineBottom: box.top + parseFloat(line.top) + parseFloat(line.height),
-              stopX,
+              stopX: head.left + parseFloat(stop.left) + size / 2,
               stopY: head.top + head.height / 2,
               size,
             };
@@ -2552,6 +2547,8 @@ try {
           const lineX = i < last ? part.lineX : rail[i - 1].lineX;
           expect(Math.abs(lineX - part.stopX) < 1, `${at}, section ${i}: line at ${lineX}, stop at ${part.stopX}`);
           expect(part.stopX - part.size / 2 >= 12, `${at}, section ${i}: stop ${part.stopX - part.size / 2}px from the window's edge`);
+          expect(part.absolute, `${at}, section ${i}: the stop is inside its heading's box`);
+          expect(Math.abs(part.headLeft - part.textEdge) < 1, `${at}, section ${i}: heading at ${part.headLeft}, text edge at ${part.textEdge}`);
         }
         // Each piece runs from its section's stop to the next section's, so
         // the pieces meet under a stop (11px across). Pieces that met on bare
