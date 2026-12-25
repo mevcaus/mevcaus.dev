@@ -2668,6 +2668,33 @@ try {
     await page.close();
   });
 
+  // Find in page searches hidden text too, so a search for "Java" used to
+  // stop on the hero link's invisible " (JavaDropbox)". Where a link goes
+  // is in its aria-label now: no hidden text, and a name that starts with
+  // the words drawn.
+  await test("the hero's links name where they go without hidden text", async () => {
+    const page = await context.newPage();
+    await page.goto(origin, { waitUntil: 'networkidle' });
+    const links = await page.locator('.hero-proof a').evaluateAll((as) =>
+      as.map((a) => {
+        const href = a.getAttribute('href') ?? '';
+        const target = href.startsWith('#') ? document.getElementById(href.slice(1))?.querySelector('h3') : null;
+        return {
+          drawn: /** @type {HTMLElement} */ (a).innerText.replace(/\u00a0/g, ' '),
+          all: (a.textContent ?? '').replace(/\u00a0/g, ' '),
+          where: target ? (target.textContent ?? '').trim() : 'write-up',
+        };
+      }),
+    );
+    expect(links.length === 3, `found ${links.length} links in the hero's proof`);
+    for (const { drawn, all, where } of links) {
+      expect(all === drawn, `"${drawn}" has text that isn't drawn: "${all}"`);
+      const named = page.getByRole('link', { name: `${drawn} (${where})`, exact: true });
+      expect((await named.count()) === 1, `no link named "${drawn} (${where})"`);
+    }
+    await page.close();
+  });
+
   // The Copy after the address where a post ends sits inside a sentence,
   // so HiringAsk.css grows its tap area past the line instead.
   await test("the post ending's Copy has a 44px tap area and copies the address", async () => {

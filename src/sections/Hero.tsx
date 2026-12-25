@@ -52,15 +52,20 @@ function Hero() {
   );
 }
 
+// What a screen reader hears for a hero link: its words, then where it
+// goes. In aria-label, not a hidden span, so Find in page doesn't stop on
+// text nobody can see. It starts with the visible words, for voice control.
+// Translators skip aria-label, a fair trade on an English page.
+const spoken = (label: string, where: string) => `${label.replace(/\u00a0/g, ' ')} (${where})`;
+
 // A stack named in the hero ("Go"), linked to its project. A
 // one-word label can't wrap, so its tap area grows sideways (Hero.css).
 function ProjectLink({ label, project }: ProjectMention) {
   const { name } = projectById(project);
   const oneWord = !/[\s/-]/.test(label);
   return (
-    <a className={oneWord ? 'link hero-word-link' : 'link'} href={`#${project}`}>
+    <a className={oneWord ? 'link hero-word-link' : 'link'} href={`#${project}`} aria-label={spoken(label, name)}>
       {label}
-      <span className="visually-hidden">{` (${name})`}</span>
     </a>
   );
 }
@@ -68,9 +73,8 @@ function ProjectLink({ label, project }: ProjectMention) {
 // The hero's production claim, linked to its write-up.
 function PostLink({ label, post }: PostMention) {
   return (
-    <Link className="link" to={postLink(post).href}>
+    <Link className="link" to={postLink(post).href} aria-label={spoken(label, 'write-up')}>
       {label}
-      <span className="visually-hidden"> (write-up)</span>
     </Link>
   );
 }
