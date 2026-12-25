@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 625 · Dec 25, 1:02 AM · `c4c0b1d`
+
+With no CSS (styles off or a failed stylesheet) the page now reads right: small toggle icons, no sideways scroll from the encore image, a drawn load board fork, and the email and Copy as two words; with CSS nothing changed.
+
+[Open this version live](https://4eefcd46.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0102-c4c0b1d/desktop.jpg" width="480" alt="Cycle 625 desktop, full page"> <img src="history/2026-12-25-0102-c4c0b1d/mobile.jpg" width="195" alt="Cycle 625 mobile, top of page">
+
+
 ## Cycle 624 · Dec 25, 12:51 AM · `c26e1b8`
 
 A printed post now names Mev on its date line and ends with its closing links and their addresses, so paper says who wrote it and where the site is.
