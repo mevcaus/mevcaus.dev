@@ -7,8 +7,8 @@ interface LabeledBlockProps {
   /** The name of the entry the block sits in. Pass it when the label
       repeats across entries or means little on its own in a headings list
       ("What it's missing"). Only screen readers hear it: "What it's
-      missing (Support assistant)". In parentheses, since a hidden span is
-      read with a space before it. */
+      missing (Support assistant)". It's in aria-label, not a hidden span,
+      so Find in page doesn't stop on text nobody can see. */
   entry?: string;
   children: ReactNode;
 }
@@ -18,10 +18,7 @@ interface LabeledBlockProps {
 export function LabeledBlock({ label, entry, children }: LabeledBlockProps) {
   return (
     <div className="log-note">
-      <h4>
-        {label}
-        {entry && <span className="visually-hidden">{` (${entry})`}</span>}
-      </h4>
+      <h4 aria-label={entry ? `${label.replace(/\u00a0/g, ' ')} (${entry})` : undefined}>{label}</h4>
       {children}
     </div>
   );

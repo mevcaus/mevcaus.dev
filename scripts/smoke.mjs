@@ -2672,7 +2672,7 @@ try {
   // stop on the hero link's invisible " (JavaDropbox)". Where a link goes
   // is in its aria-label now: no hidden text, and a name that starts with
   // the words drawn.
-  await test("the hero's links name where they go without hidden text", async () => {
+  await test("the hero's links and project notes name their place without hidden text", async () => {
     const page = await context.newPage();
     await page.goto(origin, { waitUntil: 'networkidle' });
     const links = await page.locator('.hero-proof a').evaluateAll((as) =>
@@ -2692,6 +2692,26 @@ try {
       const named = page.getByRole('link', { name: `${drawn} (${where})`, exact: true });
       expect((await named.count()) === 1, `no link named "${drawn} (${where})"`);
     }
+    // The same for the note headings that carry their project's name.
+    const notes = await page.locator('#projects .log-note h4[aria-label]').evaluateAll((h4s) =>
+      h4s.map((h4) => ({
+        drawn: /** @type {HTMLElement} */ (h4).innerText.replace(/\u00a0/g, ' '),
+        all: (h4.textContent ?? '').replace(/\u00a0/g, ' '),
+        where: (h4.closest('article')?.querySelector('h3')?.textContent ?? '').trim(),
+      })),
+    );
+    expect(notes.length >= 4, `only ${notes.length} note headings carry a project's name`);
+    for (const { drawn, all, where } of notes) {
+      expect(all === drawn, `"${drawn}" has text that isn't drawn: "${all}"`);
+      const named = page.getByRole('heading', { name: `${drawn} (${where})`, exact: true });
+      expect((await named.count()) === 1, `no heading named "${drawn} (${where})"`);
+    }
+    const full = page.getByRole('link', { name: "Full size image of encore's sample alert", exact: true });
+    expect((await full.count()) === 1 && (await full.textContent())?.trim() === 'Full size', 'the figure link lost its name or shows more than "Full size"');
+    const hidden = await page.locator('main .visually-hidden').allTextContents();
+    const projects = await page.locator('#projects article h3').allTextContents();
+    const leaks = hidden.filter((text) => projects.some((name) => text.includes(name)));
+    expect(leaks.length === 0, `hidden text names a project: ${leaks.join(' | ')}`);
     await page.close();
   });
 

@@ -113,8 +113,10 @@ function ProjectEntry({ project }: { project: Project }) {
           <figcaption>
             {/* As prose, so "made-up" doesn't break at its hyphen. */}
             <InlineText text={figure.caption} />{' '}
-            <a className="link meta-link figure-full" href={figure.full}>
-              Full size<span className="visually-hidden">{` image of ${figure.subject}`}</span>
+            {/* The rest of its name in aria-label, so Find in page doesn't
+                stop on hidden text. */}
+            <a className="link meta-link figure-full" href={figure.full} aria-label={`Full size image of ${figure.subject}`}>
+              Full size
             </a>
           </figcaption>
         </figure>
