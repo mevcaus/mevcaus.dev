@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 624 · Dec 25, 12:51 AM · `c26e1b8`
+
+A printed post now names Mev on its date line and ends with its closing links and their addresses, so paper says who wrote it and where the site is.
+
+[Open this version live](https://b9939c21.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0051-c26e1b8/desktop.jpg" width="480" alt="Cycle 624 desktop, full page"> <img src="history/2026-12-25-0051-c26e1b8/mobile.jpg" width="195" alt="Cycle 624 mobile, top of page">
+
+
 ## Cycle 623 · Dec 24, 11:56 PM · `7df556e`
 
 JavaDropbox and GoProxy link their repos once, from the top of each entry, so every project ends the same way and a keyboard reaches each repo once.
