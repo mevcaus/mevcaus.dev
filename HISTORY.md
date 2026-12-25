@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 631 · Dec 25, 3:16 AM · `171da98`
+
+With the page's root text raised (130% on a 390px phone), the header's links move to a second row instead of pushing the theme toggle off screen; at default text nothing changes.
+
+[Open this version live](https://8fa08d2a.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0316-171da98/desktop.jpg" width="480" alt="Cycle 631 desktop, full page"> <img src="history/2026-12-25-0316-171da98/mobile.jpg" width="195" alt="Cycle 631 mobile, top of page">
+
+
 ## Cycle 630 · Dec 25, 3:03 AM · `bd4bdca`
 
 The email button's focus ring is ink instead of the button's own blue, so it reads as a ring rather than a thicker border, and a printed post puts 'by Mev Causevic' on its own line under the date.
