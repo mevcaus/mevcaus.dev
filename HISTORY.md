@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 628 · Dec 25, 2:13 AM · `571c3ad`
+
+Project note headings and the encore figure's Full size link carry their hidden words in their accessible names, so Find in page on the home page stops on no invisible text for any project name.
+
+[Open this version live](https://9588cb12.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0213-571c3ad/desktop.jpg" width="480" alt="Cycle 628 desktop, full page"> <img src="history/2026-12-25-0213-571c3ad/mobile.jpg" width="195" alt="Cycle 628 mobile, top of page">
+
+
 ## Cycle 627 · Dec 25, 2:00 AM · `1225ae2`
 
 The hero's three links carry where they go in their accessible names instead of hidden text, so a Find in page search for Java no longer stops on invisible words.
