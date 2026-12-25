@@ -33,27 +33,27 @@ export interface DiagramSpec {
 
 // Truckstop's load board decision. The straight path (hide them) is
 // dashed because the team didn't take it; the detour is solid, ends on the
-// filled dot, and says what happened in the past tense. The numbers under
-// each path are the tradeoff, so they're never drawn lighter than the
-// path's own label. Labels sit right
-// of the two ends at x=100, so "fewer than 20 active loads" ends at 287.
+// filled dot, and says what happened in the past tense. Under each path is
+// its cost, said the same way on both, so the two read as a trade rather
+// than two measurements. They're never drawn lighter than the path's own
+// label. Labels sit 12px right of the two ends.
 // The top label's text ends about 12px above the first stop, the gap the
 // post's route leaves between a label and its stop.
 export const LOAD_BOARD_DIAGRAM: DiagramSpec = {
   width: 288,
   height: 108,
-  lines: ['M6 32 V82 H88'],
-  dashed: ['M6 32 H88'],
+  lines: ['M6 32 V82 H78'],
+  dashed: ['M6 32 H78'],
   stops: [
     { x: 6, y: 32 },
-    { x: 88, y: 32 },
-    { x: 88, y: 82, filled: true },
+    { x: 78, y: 32 },
+    { x: 78, y: 82, filled: true },
   ],
   labels: [
     { x: 0, y: 12, text: 'loads that show no contact method', ink: 'caption' },
-    { x: 100, y: 36, text: 'hide them' },
-    { x: 100, y: 52, text: 'join: about 200 ms slower' },
-    { x: 100, y: 86, text: 'kept showing them', ink: 'chosen' },
-    { x: 100, y: 102, text: 'fewer than 20 active loads' },
+    { x: 90, y: 36, text: 'hide them' },
+    { x: 90, y: 52, text: 'slows the page about 200 ms' },
+    { x: 90, y: 86, text: 'kept showing them', ink: 'chosen' },
+    { x: 90, y: 102, text: 'affects fewer than 20 loads' },
   ],
 };
