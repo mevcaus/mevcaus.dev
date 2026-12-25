@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 637 · Dec 25, 6:05 AM · `da80f99`
+
+Dragging a window across 1120px no longer makes the home page's rail jump: from 1068 to 1120 it holds at the window's edge, then slides out with it.
+
+[Open this version live](https://cd38be68.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0605-da80f99/desktop.jpg" width="480" alt="Cycle 637 desktop, full page"> <img src="history/2026-12-25-0605-da80f99/mobile.jpg" width="195" alt="Cycle 637 mobile, top of page">
+
+
 ## Cycle 636 · Dec 25, 5:52 AM · `9ce15a0`
 
 In Reader view the home page keeps the hero's role line and contact links and the Contact heading, and no label is left naming nothing; the page itself looks the same.
