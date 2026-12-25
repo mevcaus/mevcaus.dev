@@ -2105,11 +2105,63 @@ try {
     await clip.close();
   });
 
-  // When the clipboard refuses, Copy says "Failed". In the hero and in
-  // Contact, the address is then selected, so Ctrl+C copies it as plain
-  // text (checked by pressing it), and the status says the address. At
-  // 721px, the narrowest width with two columns, the wider word must not
-  // move the hero's links.
+  // In-app browsers (a link in a LinkedIn message opens one) often refuse
+  // the Clipboard API or leave it out. Copy then selects the address and
+  // uses the older copy command: it says "Copied", the clipboard holds the
+  // address as plain text, and nothing is left selected. The test reads and
+  // clears the clipboard through the API the page can no longer see.
+  /** @typedef {Window & typeof globalThis & { smokeClipboard: Clipboard }} SmokeWindow */
+  await test('a refused or missing Clipboard API still copies the address', async () => {
+    for (const missing of [false, true]) {
+      const how = missing ? 'a missing' : 'a refused';
+      const context = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        permissions: ['clipboard-read', 'clipboard-write'],
+      });
+      await context.addInitScript((leaveOut) => {
+        const clipboard = navigator.clipboard;
+        Object.defineProperty(window, 'smokeClipboard', { value: clipboard });
+        if (leaveOut) Object.defineProperty(Navigator.prototype, 'clipboard', { get: () => undefined });
+        else clipboard.writeText = () => Promise.reject(new Error('denied'));
+      }, missing);
+      const page = await context.newPage();
+      await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+      await waitForReact(page);
+      for (const place of ['.hero-email', '.contact-email']) {
+        // Cleared first, so each place proves its own copy. The test uses
+        // the clipboard the init script saved, out of the page's sight, and
+        // write(), which the refused case leaves alone.
+        await page.evaluate(() =>
+          (/** @type {SmokeWindow} */ (window)).smokeClipboard.write([
+            new ClipboardItem({ 'text/plain': new Blob(['cleared'], { type: 'text/plain' }) }),
+          ])
+        );
+        const button = page.locator(`${place} button.js-only`);
+        await button.click();
+        const copied = await button
+          .filter({ hasText: /^Copied$/ })
+          .waitFor({ timeout: 1000 })
+          .then(() => true, () => false);
+        expect(copied, `${place}: with ${how} Clipboard API it says "${await button.textContent()}"`);
+        const { pasted, types } = await page.evaluate(async () => {
+          const clip = (/** @type {SmokeWindow} */ (window)).smokeClipboard;
+          const items = await clip.read();
+          return { pasted: await clip.readText(), types: items.flatMap((item) => [...item.types]) };
+        });
+        expect(pasted === 'mev@mevcaus.dev', `${place}: with ${how} Clipboard API the copy put "${pasted}" on the clipboard`);
+        expect(!types.includes('text/html'), `${place}: with ${how} Clipboard API the copy held ${types.join(', ')}`);
+        const selected = await page.evaluate(() => window.getSelection()?.toString() ?? '');
+        expect(selected === '', `${place}: "${selected}" is still selected after the copy`);
+      }
+      await context.close();
+    }
+  });
+
+  // When both the Clipboard API and the copy command refuse, Copy says
+  // "Failed". In the hero and in Contact, the address is then selected, so
+  // Ctrl+C copies it as plain text (checked by pressing it), and the
+  // status says the address. At 721px, the narrowest width with two
+  // columns, the wider word must not move the hero's links.
   await test('a failed copy selects the address', async () => {
     const denied = await browser.newContext({
       viewport: { width: 721, height: 900 },
@@ -2117,6 +2169,8 @@ try {
     });
     await denied.addInitScript(() => {
       navigator.clipboard.writeText = () => Promise.reject(new Error('denied'));
+      // Only the page's own command refuses; Ctrl+C below still copies.
+      document.execCommand = () => false;
     });
     const page = await denied.newPage();
     const resume = page.locator('.hero-actions a[href$=".pdf"]');

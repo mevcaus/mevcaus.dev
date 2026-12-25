@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 
 type CopyState = 'idle' | 'copied' | 'failed';
 
@@ -10,8 +10,9 @@ interface CopyButtonProps {
   copiedMessage: string;
   /**
    * The element showing the text. If the clipboard refuses, its text is
-   * selected, so Ctrl+C or Cmd+C copies it (a mailto link is hard to
-   * select by dragging).
+   * selected for the older copy command, and stays selected if that fails
+   * too, so Ctrl+C or Cmd+C copies it (a mailto link is hard to select by
+   * dragging).
    */
   shownIn: RefObject<HTMLElement>;
   /** Inside a line of text: one line tall, with its tap area past the
@@ -29,18 +30,42 @@ function selectText(element: HTMLElement) {
   selection.addRange(range);
 }
 
+/**
+ * Copies the selection with the older copy command, for browsers that
+ * refuse the Clipboard API or don't have it (in-app browsers, like the
+ * one a LinkedIn message opens, often refuse). Returns whether it copied.
+ */
+function copySelection(): boolean {
+  try {
+    // Deprecated, but the only copy those browsers allow. It needs the
+    // tap's user activation, so a refusal that comes late ends in Failed.
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  }
+}
+
 /** Copies text to the clipboard and says so, out loud too. */
 function CopyButton({ text, what, copiedMessage, shownIn, inline = false }: CopyButtonProps) {
   const [state, setState] = useState<CopyState>('idle');
   // A second click while it says "Copied" leaves state the same, so the
   // count is what restarts the 2 second reset from the latest click.
   const [copies, setCopies] = useState(0);
+  // True during this button's own copy command, so the listener below
+  // writes the text without reading the selection back, which a browser
+  // may render with extra line breaks.
+  const copying = useRef(false);
 
   // Copying the selected address by hand (after a refused copy, or by
   // dragging) would put the link's HTML on the clipboard too, and on the
   // hero that's a styled button pasted into an email body. Plain text only.
   useEffect(() => {
     const onCopy = (event: ClipboardEvent) => {
+      if (copying.current && event.clipboardData) {
+        event.clipboardData.setData('text/plain', text);
+        event.preventDefault();
+        return;
+      }
       const element = shownIn.current;
       const selection = window.getSelection();
       if (!element || !selection?.anchorNode || !element.contains(selection.anchorNode)) return;
@@ -59,13 +84,24 @@ function CopyButton({ text, what, copiedMessage, shownIn, inline = false }: Copy
   }, [state, copies]);
 
   const copy = async () => {
+    let copied = false;
     try {
       await navigator.clipboard.writeText(text);
-      setState('copied');
+      copied = true;
     } catch {
-      if (shownIn.current) selectText(shownIn.current);
-      setState('failed');
+      // Refused: select the text and try the older command, which the
+      // copy listener above keeps to plain text. If that copies too, the
+      // selection goes; if not, it stays for Ctrl+C or Cmd+C.
+      const element = shownIn.current;
+      if (element) {
+        selectText(element);
+        copying.current = true;
+        copied = copySelection();
+        copying.current = false;
+        if (copied) window.getSelection()?.removeAllRanges();
+      }
     }
+    setState(copied ? 'copied' : 'failed');
     setCopies((n) => n + 1);
   };
 
