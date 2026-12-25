@@ -71,6 +71,8 @@ export interface Project {
       changing. Each entry's label is its own. */
   note?: LabeledParagraph;
   figure?: Figure;
+  /** Links that end the entry, like a write-up or a live demo. Not the
+      repo: `source` links it at the top, and once is enough. */
   links: SiteLink[];
   stack: string[];
 }

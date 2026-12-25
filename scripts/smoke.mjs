@@ -962,6 +962,26 @@ try {
     await page.close();
   });
 
+  // A project with public code links its repo once, at the top of its entry
+  // (Source in Projects.tsx), so a keyboard reaches it once. The section's
+  // "More projects on GitHub" sits outside every entry.
+  await test('each project links its repo once', async () => {
+    const page = await context.newPage();
+    await page.goto(`${origin}/`);
+    const entries = await page.evaluate(() =>
+      [...document.querySelectorAll('#projects article')].map((entry) => ({
+        id: entry.id,
+        repos: [...entry.querySelectorAll('a[href^="https://github.com/"]')].map((a) => a.getAttribute('href')),
+      })),
+    );
+    const withRepo = entries.filter(({ repos }) => repos.length > 0).map(({ id }) => id);
+    expect(withRepo.join() === 'javadropbox,goproxy', `projects that link a repo: ${withRepo.join(', ') || 'none'}`);
+    for (const { id, repos } of entries) {
+      expect(new Set(repos).size === repos.length, `${id} links ${repos.join(', ')}`);
+    }
+    await page.close();
+  });
+
   // A screen reader can jump between the home page's sections by landmark,
   // and its headings list never shows the same words twice (an entry's
   // repeated labels carry its name, LabeledNote.tsx).

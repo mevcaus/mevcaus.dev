@@ -1,12 +1,10 @@
 import type { CSSProperties } from 'react';
-import { githubRepoUrl } from '../data/contact';
 import { GITHUB_PROFILE, PROJECTS, projectById } from '../data/projects';
 import type { Project } from '../data/projects';
 import TextLink from '../components/TextLink';
 import RepoLink from '../components/RepoLink';
 import InlineText from '../components/InlineText';
 import LabeledNote, { LabeledBlock } from '../components/LabeledNote';
-import { closingLinks } from '../utils/closingLinks';
 import { stackList } from '../utils/keep';
 import './Projects.css';
 
@@ -33,7 +31,8 @@ const NARROW_SCREEN = '(max-width: 573px), (width > 45em) and (max-width: 789px)
 // Where the code lives: a public repo, linked, or a short note, and for a
 // private project, the entry with public code in its language. It sits
 // under the project's proof, in the left column on wide screens and under
-// the name on phones.
+// the name on phones. It's the entry's only link to its repo, so the code
+// is one click from the top and a keyboard reaches it once.
 // Each line is its own paragraph, so the smoke test can check that each
 // fits on one line.
 function Source({ source }: { source: Project['source'] }) {
@@ -62,12 +61,7 @@ function Source({ source }: { source: Project['source'] }) {
 }
 
 function ProjectEntry({ project }: { project: Project }) {
-  const { figure, keyDecision, note, source } = project;
-  const links = closingLinks(
-    project.links,
-    'repo' in source ? githubRepoUrl(source.repo) : null,
-    project.name,
-  );
+  const { figure, keyDecision, links, note, source } = project;
 
   return (
     <article className="log-row" id={project.id}>
@@ -156,9 +150,6 @@ function ProjectEntry({ project }: { project: Project }) {
                 <span>
                   <InlineText text={link.label} />
                 </span>
-                {link.hiddenContext && (
-                  <span className="visually-hidden">{link.hiddenContext}</span>
-                )}
               </TextLink>
             </li>
           ))}
