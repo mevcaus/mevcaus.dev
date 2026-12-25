@@ -2106,8 +2106,8 @@ try {
           .waitFor({ timeout: 1000 })
           .then(() => true, () => false);
         expect(failed, `${place}: after a refused copy it says "${await button.textContent()}"`);
-        const name = await button.evaluate((el) => el.textContent);
-        expect(name === 'Failed to copy email address', `${place}: its name is "${name}"`);
+        const named = page.locator(place).getByRole('button', { name: 'Failed to copy email address', exact: true });
+        expect((await named.count()) === 1, `${place}: no button named "Failed to copy email address"`);
         const address = (await page.locator(`${place} a`).first().textContent())?.trim() ?? '';
         const status = await page.locator(`${place} [role="status"]`).textContent();
         expect(
@@ -2352,7 +2352,7 @@ try {
   // The footer's link to this site's code shows "Source on GitHub" and is
   // named "Source on GitHub for this site" (Footer.tsx), since in a list of
   // links the short name could be my GitHub profile. Names come from the
-  // accessibility tree, so a lost visually hidden span fails here.
+  // accessibility tree, so a lost aria-label fails here.
   await test("the footer's source link says it's this site's code", async () => {
     const page = await context.newPage();
     for (const path of paths) {
@@ -2362,16 +2362,9 @@ try {
       expect((await toSource.count()) === 1, `${path}: the footer links the source ${await toSource.count()} times`);
       const named = footer.getByRole('link', { name: 'Source on GitHub for this site', exact: true });
       expect((await named.count()) === 1, `${path}: the footer's source link is named "${await toSource.first().getAttribute('aria-label') ?? (await toSource.first().textContent())}"`);
-      // What's drawn: the text outside the visually hidden span, and that
-      // span clipped to a pixel (innerText counts clipped text too).
-      const { shown, hiddenWidth } = await toSource.evaluate((a) => {
-        const copy = /** @type {HTMLElement} */ (a.cloneNode(true));
-        copy.querySelectorAll('.visually-hidden').forEach((node) => node.remove());
-        const hidden = a.querySelector('.visually-hidden');
-        return { shown: (copy.textContent ?? '').trim(), hiddenWidth: hidden ? hidden.getBoundingClientRect().width : -1 };
-      });
-      expect(shown === 'Source on GitHub', `${path}: the footer's source link shows "${shown}"`);
-      expect(hiddenWidth >= 0 && hiddenWidth <= 1, `${path}: "for this site" is ${hiddenWidth}px wide, not hidden`);
+      // What's drawn is all its text: no hidden words for Find in page.
+      const shown = ((await toSource.textContent()) ?? '').trim();
+      expect(shown === 'Source on GitHub', `${path}: the footer's source link has the text "${shown}"`);
     }
     await page.close();
   });
@@ -2708,10 +2701,41 @@ try {
     }
     const full = page.getByRole('link', { name: "Full size image of encore's sample alert", exact: true });
     expect((await full.count()) === 1 && (await full.textContent())?.trim() === 'Full size', 'the figure link lost its name or shows more than "Full size"');
-    const hidden = await page.locator('main .visually-hidden').allTextContents();
-    const projects = await page.locator('#projects article h3').allTextContents();
-    const leaks = hidden.filter((text) => projects.some((name) => text.includes(name)));
-    expect(leaks.length === 0, `hidden text names a project: ${leaks.join(' | ')}`);
+    await page.close();
+  });
+
+  // The same on every page, as an allowlist: hidden text is left only where
+  // nothing drawn can carry a name. That's a live region (role="status",
+  // empty until it speaks), the theme toggle's name (an icon-only button),
+  // and a post row's "About " before its project (it sits in a paragraph,
+  // which can't take an aria-label). Anything else names itself with
+  // aria-label, so Find in page for "email" or "update" stops only on words
+  // a reader can see.
+  await test('hidden text is only a status, the theme toggle, or a post row\'s "About"', async () => {
+    const page = await context.newPage();
+    for (const path of paths) {
+      await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
+      await waitForReact(page);
+      // The toggle's name is on every page, so none found means the class
+      // was renamed and this check would pass on nothing.
+      const all = await page.locator('.visually-hidden').count();
+      expect(all > 0, `${path}: no .visually-hidden elements at all`);
+      const stray = await page.locator('.visually-hidden').evaluateAll((spans) =>
+        spans
+          .filter(
+            (span) =>
+              span.getAttribute('role') !== 'status' &&
+              !span.closest('.theme-toggle') &&
+              !(span.closest('.log-meta') && span.textContent === 'About '),
+          )
+          .map((span) => span.textContent ?? ''),
+      );
+      expect(stray.length === 0, `${path}: hidden text "${stray.join('", "')}"`);
+      // Every Copy still says what it copies, with only "Copy" drawn.
+      const drawn = await page.locator('button.text-action').filter({ hasText: /^Copy$/ }).count();
+      const named = await page.getByRole('button', { name: 'Copy email address', exact: true }).count();
+      expect(drawn === named, `${path}: ${drawn} Copy buttons, ${named} named "Copy email address"`);
+    }
     await page.close();
   });
 

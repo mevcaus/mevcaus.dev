@@ -7,23 +7,38 @@ import { isInSitePage, printedAddress } from '../utils/inSite';
 // reload; everything else, the resume PDF included, is a plain link.
 // `data-address` is what print shows after the words (controls.css).
 // `describedBy` names a line under the link that says where it leads, so
-// someone tabbing from link to link hears it too.
+// someone tabbing from link to link hears it too. `name` is a fuller name
+// that starts with the words drawn (hidden text would catch Find in page).
 function TextLink({
   href,
   describedBy,
+  name,
   children,
 }: {
   href: string;
   describedBy?: string;
+  name?: string;
   children: ReactNode;
 }) {
   const address = printedAddress(href) || undefined;
   return isInSitePage(href) ? (
-    <Link className="text-link" to={href} data-address={address} aria-describedby={describedBy}>
+    <Link
+      className="text-link"
+      to={href}
+      data-address={address}
+      aria-describedby={describedBy}
+      aria-label={name}
+    >
       {children}
     </Link>
   ) : (
-    <a className="text-link" href={href} data-address={address} aria-describedby={describedBy}>
+    <a
+      className="text-link"
+      href={href}
+      data-address={address}
+      aria-describedby={describedBy}
+      aria-label={name}
+    >
       {children}
     </a>
   );

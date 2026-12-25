@@ -8,7 +8,7 @@ interface FooterProps {
 }
 
 // One line on every page: what the site runs on and where its code is
-// (screen readers hear "for this site", since in a list of links "Source on
+// (its name says "for this site", since in a list of links "Source on
 // GitHub" could be my profile), plus the resume, since the
 // header drops its Resume link on phones, and LinkedIn, since posts and
 // /writing have no other link to it. The home page leaves those two out:
@@ -22,8 +22,8 @@ function Footer({ home }: FooterProps) {
         </p>
         <ul className="site-footer-links" role="list">
           <li>
-            <TextLink href={SOURCE_URL}>
-              Source on GitHub<span className="visually-hidden"> for this site</span>
+            <TextLink href={SOURCE_URL} name="Source on GitHub for this site">
+              Source on GitHub
             </TextLink>
           </li>
           {!home && (

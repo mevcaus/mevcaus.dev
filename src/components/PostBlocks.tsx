@@ -19,7 +19,8 @@ interface PostBlocksProps {
 /** The month the code above an update is from, a link down to the update,
     and what to do when a reader follows it. */
 interface AsOf {
-  month: string;
+  /** What the caption's link draws, "as of July 2026"; its name adds where it goes. */
+  words: string;
   href: string;
   follow: (caption: string) => void;
 }
@@ -51,7 +52,7 @@ function PostBlocks({ blocks, date, updated }: PostBlocksProps) {
   const updateAt = blocks.findIndex((block) => block.type === 'update');
   const firstCode = blocks.findIndex((block) => block.type === 'code');
   const month = formatMonth(date.slice(0, 7), { long: true });
-  const asOf: AsOf | null = updated ? { month, href: `#${updateId(updated)}`, follow: setCameFrom } : null;
+  const asOf: AsOf | null = updated ? { words: `as of ${month}`, href: `#${updateId(updated)}`, follow: setCameFrom } : null;
   const hasBack = asOf && firstCode >= 0 && firstCode < updateAt;
   let codeCount = 0;
   return (
@@ -129,9 +130,13 @@ function renderBlock(block: PostBlock, index: number, { updated, caption, asOf }
             {asOf && (
               <>
                 ,{' '}
-                <a className="link meta-link" href={asOf.href} onClick={() => asOf.follow(caption)}>
-                  as of {asOf.month}
-                  <span className="visually-hidden"> (see the update)</span>
+                <a
+                  className="link meta-link"
+                  href={asOf.href}
+                  aria-label={`${asOf.words} (see the update)`}
+                  onClick={() => asOf.follow(caption)}
+                >
+                  {asOf.words}
                 </a>
               </>
             )}

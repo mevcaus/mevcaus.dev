@@ -72,6 +72,10 @@ function CopyButton({ text, what, copiedMessage, shownIn, inline = false }: Copy
   // "Failed" is no wider than "Copied", so a failure shifts the links
   // beside it no further than a success does.
   const label = { idle: 'Copy', copied: 'Copied', failed: 'Failed' }[state];
+  // The full name is an aria-label, not hidden text, so Find in page for
+  // "email" stops only on words a reader can see. It starts with the
+  // drawn word, so voice control's "click Copy" still finds it.
+  const name = { idle: `Copy ${what}`, copied: undefined, failed: `Failed to copy ${what}` }[state];
   // A live region speaks only when its text changes, so a second copy within
   // 2 seconds adds or drops a trailing no-break space to be heard again.
   const announcement =
@@ -89,11 +93,10 @@ function CopyButton({ text, what, copiedMessage, shownIn, inline = false }: Copy
         type="button"
         className={`text-link text-action${inline ? ' text-link--inline' : ''} js-only`}
         data-state={state}
+        aria-label={name}
         onClick={copy}
       >
         {label}
-        {state === 'idle' && <span className="visually-hidden"> {what}</span>}
-        {state === 'failed' && <span className="visually-hidden"> to copy {what}</span>}
       </button>
       <span className="visually-hidden" role="status">
         {announcement}
