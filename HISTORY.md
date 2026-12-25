@@ -6,6 +6,24 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 640 · Dec 25, 7:18 AM · `b0d43b3`
+
+Code only: the 404 owns its contact row so the closing ask is always plain paragraphs, and the smoke test reads the site footer by class; pages look the same.
+
+[Open this version live](https://1596b396.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0718-b0d43b3/desktop.jpg" width="480" alt="Cycle 640 desktop, full page"> <img src="history/2026-12-25-0718-b0d43b3/mobile.jpg" width="195" alt="Cycle 640 mobile, top of page">
+
+
+## Cycle 639 · Dec 25, 7:05 AM · `c0ac916`
+
+A post's closing ask and email address now stay in Reader view, and the links under it drop out; the page looks the same.
+
+[Open this version live](https://5cc3f7ae.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0705-c0ac916/desktop.jpg" width="480" alt="Cycle 639 desktop, full page"> <img src="history/2026-12-25-0705-c0ac916/mobile.jpg" width="195" alt="Cycle 639 mobile, top of page">
+
+
 ## Cycle 638 · Dec 25, 6:14 AM · `807613a`
 
 The README explains why Reader view shapes the home page's markup and lists the Reader and rail checks; comments say what Readability really does. The page is unchanged.
