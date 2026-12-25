@@ -379,10 +379,11 @@ try {
 
   // Reader view (Firefox runs this same library, and Safari's likely
   // descends from the same original) keeps what a page reads as, not what
-  // it looks like. It drops a block that's mostly links, or a heading or
-  // list whose id or class says "contact", which once took the hero's role
-  // line and the Contact heading out and left "Resume and profiles" naming
-  // nothing. Pinned in package.json: a new version can score blocks another way.
+  // it looks like. It drops a block whose text is over a fifth links, or a
+  // heading or list whose id or class says "contact", which once took the
+  // hero's role line and the Contact heading out and left "Resume and
+  // profiles" naming nothing. Pinned in package.json: a new version can
+  // score blocks another way.
   const readabilityScript = fileURLToPath(import.meta.resolve('@mozilla/readability/Readability.js'));
   await test('Reader view keeps every heading, the hero\'s role, every home address, and no label alone', async () => {
     const context = await browser.newContext();
