@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 636 · Dec 25, 5:52 AM · `9ce15a0`
+
+In Reader view the home page keeps the hero's role line and contact links and the Contact heading, and no label is left naming nothing; the page itself looks the same.
+
+[Open this version live](https://353ad7fd.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0552-9ce15a0/desktop.jpg" width="480" alt="Cycle 636 desktop, full page"> <img src="history/2026-12-25-0552-9ce15a0/mobile.jpg" width="195" alt="Cycle 636 mobile, top of page">
+
+
 ## Cycle 635 · Dec 25, 5:11 AM · `0f07047`
 
 On short phones the hero's Now label is left out rather than hidden, so Find in page no longer stops on invisible text; the page looks the same.
