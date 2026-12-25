@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 630 · Dec 25, 3:03 AM · `bd4bdca`
+
+The email button's focus ring is ink instead of the button's own blue, so it reads as a ring rather than a thicker border, and a printed post puts 'by Mev Causevic' on its own line under the date.
+
+[Open this version live](https://f34f42fc.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0303-bd4bdca/desktop.jpg" width="480" alt="Cycle 630 desktop, full page"> <img src="history/2026-12-25-0303-bd4bdca/mobile.jpg" width="195" alt="Cycle 630 mobile, top of page">
+
+
 ## Cycle 629 · Dec 25, 2:48 AM · `bfab645`
 
 Copy buttons, the footer's source link, and the JavaDropbox post's code caption links carry their full names in aria-label instead of hidden text, so Find in page stops only on words a reader can see.
