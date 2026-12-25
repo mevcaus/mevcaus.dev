@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 632 · Dec 25, 4:02 AM · `76a3f5e`
+
+Copy beside the email falls back to the browser's older copy command when the Clipboard API is refused or missing, as in LinkedIn's in-app browser, so it says Copied instead of a red Failed.
+
+[Open this version live](https://b840f9ee.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0402-76a3f5e/desktop.jpg" width="480" alt="Cycle 632 desktop, full page"> <img src="history/2026-12-25-0402-76a3f5e/mobile.jpg" width="195" alt="Cycle 632 mobile, top of page">
+
+
 ## Cycle 631 · Dec 25, 3:16 AM · `171da98`
 
 With the page's root text raised (130% on a 390px phone), the header's links move to a second row instead of pushing the theme toggle off screen; at default text nothing changes.
