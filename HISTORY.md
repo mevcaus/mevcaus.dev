@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 635 · Dec 25, 5:11 AM · `0f07047`
+
+On short phones the hero's Now label is left out rather than hidden, so Find in page no longer stops on invisible text; the page looks the same.
+
+[Open this version live](https://27639e95.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0511-0f07047/desktop.jpg" width="480" alt="Cycle 635 desktop, full page"> <img src="history/2026-12-25-0511-0f07047/mobile.jpg" width="195" alt="Cycle 635 mobile, top of page">
+
+
 ## Cycle 634 · Dec 25, 4:59 AM · `d0e42a7`
 
 On phones each section's stop hangs outside its heading too, so a focused heading's ring hugs the word; pages look the same at rest.
