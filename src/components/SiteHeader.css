@@ -289,10 +289,17 @@
   );
 }
 
-/* Small phones: the glyph, four links, and the toggle still fit one line.
-   This breakpoint and the next are in em, so they move out when the
-   reader's text is larger. */
-@media (max-width: 23.375em) {
+/* The two narrow breakpoints below ask the header's own width in rem, so
+   they move out when the reader's text is larger, however it was set: a
+   media query's em follows only the browser's default size, so with the
+   page's root size raised (130% at 390px) the row pushed the toggle off
+   screen. */
+.site-header {
+  container: site-header / inline-size;
+}
+
+/* Small phones: the glyph, four links, and the toggle still fit one line. */
+@container site-header (max-width: 23.375rem) {
   .site-header-inner {
     gap: 0;
   }
@@ -315,7 +322,7 @@
 /* Under 320px (a folded phone is 280): the row needs about 305px, so the
    links take a second row under the glyph and the toggle instead of
    pushing the toggle off screen. */
-@media (max-width: 19.9375em) {
+@container site-header (max-width: 19.9375rem) {
   .site-header-inner {
     flex-wrap: wrap;
   }

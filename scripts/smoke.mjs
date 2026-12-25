@@ -1899,6 +1899,38 @@ try {
     await page.close();
   });
 
+  // Text can also grow through the page's root size (some phone text
+  // settings, a reader extension), which media queries in em don't follow.
+  // The header's narrow rules are container queries in rem (SiteHeader.css),
+  // so the theme toggle stays on screen then too.
+  await test('the header keeps the toggle on screen with the root text at 110 to 150%', async () => {
+    const page = await context.newPage();
+    for (const path of ['/', '/writing', '/writing/shipping-a-feature-end-to-end']) {
+      // Up to 560px: at 150% the one-row compact header runs that wide.
+      for (const width of [320, 360, 375, 390, 412, 430, 480, 560]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
+        for (const scale of [110, 120, 130, 150]) {
+          const result = await page.evaluate(async (percent) => {
+            document.documentElement.style.fontSize = `${percent}%`;
+            await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            const toggle = document.querySelector('.site-header .theme-toggle');
+            const edge = document.documentElement.clientWidth;
+            const header = document.querySelector('.site-header');
+            return {
+              right: toggle ? Math.round(toggle.getBoundingClientRect().right) : -1,
+              edge,
+              wide: header ? Math.round(header.scrollWidth) : -1,
+            };
+          }, scale);
+          expect(result.right > 0 && result.right <= result.edge, `${path} at ${width}px, ${scale}% root text: the toggle ends at ${result.right} of ${result.edge}px`);
+          expect(result.wide <= result.edge, `${path} at ${width}px, ${scale}% root text: the header is ${result.wide}px wide`);
+        }
+      }
+    }
+    await page.close();
+  });
+
   // Code blocks are tab stops only while they scroll (useScrollStops): none
   // at default text settings, and each one that scrolls once the code is
   // forced larger, as a minimum font size would. A stop is a group named by
