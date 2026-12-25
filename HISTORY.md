@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 626 · Dec 25, 1:50 AM · `ccc4e43`
+
+The hero says I learned .NET and Angular on the job (was "learning"), and dates and labels turn darker when a reader's system asks for more contrast.
+
+[Open this version live](https://8ac3f2fc.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0150-ccc4e43/desktop.jpg" width="480" alt="Cycle 626 desktop, full page"> <img src="history/2026-12-25-0150-ccc4e43/mobile.jpg" width="195" alt="Cycle 626 mobile, top of page">
+
+
 ## Cycle 625 · Dec 25, 1:02 AM · `c4c0b1d`
 
 With no CSS (styles off or a failed stylesheet) the page now reads right: small toggle icons, no sideways scroll from the encore image, a drawn load board fork, and the email and Copy as two words; with CSS nothing changed.

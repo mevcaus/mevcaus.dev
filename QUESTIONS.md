@@ -130,6 +130,9 @@ Answer by writing on the `Answer:` line (edit this file on GitHub, branch `loop-
 72. **Resume in the phone header? (optional)** On phones the header hides "Resume (PDF)" to fit (desktop shows it on every page), so someone reading a post on a phone finds your resume only in the footer. Critics asked for it after Cycles 422, 495, 607, and 619. The loop held off because the current PDF predates Truckstop. Once your new PDF is in, should phones show "Resume" in the header, in place of "Work" (which starts right under the hero)? Yes or no is enough.
    Answer:
 
+73. **Is JavaDropbox's S3 Amazon S3? (optional)** A critic in Cycle 626, playing a recruiter who searches the page with Ctrl+F, typed "AWS" and found nothing on any page, though JavaDropbox's storage can be S3. If it talks to Amazon S3 (not only an S3-compatible store like MinIO), the loop can write "Amazon S3" in the bullet and "AWS S3" in the stack line, so a search for AWS finds it. Yes or no is enough.
+   Answer:
+
 ## Answered
 
 1. **encore subscribers.** The live site says shop-watch has "10 paying subscribers." In October you said 2 remained after Shopify blocking. What is the true number now, and should the site call it encore?
