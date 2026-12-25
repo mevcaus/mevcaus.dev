@@ -21,65 +21,51 @@ import './HiringAsk.css';
 // paragraph: over 80 characters and under a quarter links, or under 80
 // with no links that ends a sentence with a period. As a footer the ask
 // fell short, so a reader there reached the end with no way to write. The
-// smoke test checks both posts. With a label (the
-// 404) the ask closes a list of log rows, so label and text share a row's
-// box, and the label fills the left column the rows' dates use.
+// smoke test checks both posts. The 404 closes its list of log rows with
+// a labeled row whose footer carries the hairline (NotFound.tsx), and puts
+// the ask inside it with `rule={false}`.
 function HiringAsk({
-  label,
   question,
   roleAbove,
+  rule = true,
 }: {
-  label?: string;
   question?: string;
   /** The page's top already says the role at every width (OpenToNote). */
   roleAbove?: boolean;
+  /** The hairline over the ask; off where a row around it draws its own. */
+  rule?: boolean;
 }) {
   const emailLink = useRef<HTMLAnchorElement>(null);
 
-  const ask = (
-    <p className={label ? 'hiring-ask-text' : 'hiring-ask hiring-ask-text'}>
-      {/* No-break spaces keep "team that is" together on narrow screens,
-          and in a post "a team that is?" and "Email me at". */}
-      {roleAbove ? (
-        <>
-          Hiring new grads, or know a&nbsp;team&nbsp;that&nbsp;is?{' '}
-          <InlineText text={WILL_MOVE} /> Email&nbsp;me&nbsp;at{' '}
-        </>
-      ) : (
-        <>
-          <InlineText text={LOOKING_FOR} /> If you're hiring or know a
-          team&nbsp;that&nbsp;is, email me at{' '}
-        </>
-      )}
-      <a className="link" href={MAILTO} ref={emailLink}>
-        {EMAIL}
-      </a>
-      .{' '}
-      <CopyButton
-        text={EMAIL}
-        what="email address"
-        copiedMessage="Email address copied"
-        inline
-        shownIn={emailLink}
-      />
-    </p>
-  );
-  const questionLine = question && <p className="hiring-ask-text hiring-ask-question">{question}</p>;
-
-  if (label) {
-    return (
-      <footer className="hiring-ask hiring-ask-row">
-        <p className="log-meta hiring-ask-label">{label}</p>
-        {ask}
-        {questionLine}
-      </footer>
-    );
-  }
-
   return (
     <>
-      {ask}
-      {questionLine}
+      <p className={rule ? 'hiring-ask hiring-ask-text' : 'hiring-ask-text'}>
+        {/* No-break spaces keep "team that is" together on narrow screens,
+            and in a post "a team that is?" and "Email me at". */}
+        {roleAbove ? (
+          <>
+            Hiring new grads, or know a&nbsp;team&nbsp;that&nbsp;is?{' '}
+            <InlineText text={WILL_MOVE} /> Email&nbsp;me&nbsp;at{' '}
+          </>
+        ) : (
+          <>
+            <InlineText text={LOOKING_FOR} /> If you're hiring or know a
+            team&nbsp;that&nbsp;is, email me at{' '}
+          </>
+        )}
+        <a className="link" href={MAILTO} ref={emailLink}>
+          {EMAIL}
+        </a>
+        .{' '}
+        <CopyButton
+          text={EMAIL}
+          what="email address"
+          copiedMessage="Email address copied"
+          inline
+          shownIn={emailLink}
+        />
+      </p>
+      {question && <p className="hiring-ask-text hiring-ask-question">{question}</p>}
     </>
   );
 }

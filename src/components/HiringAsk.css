@@ -20,9 +20,11 @@
   margin-top: var(--space-16);
 }
 
-/* Under log rows (the 404) the hairline keeps the rows' own rhythm
-   (log.css), so the gap above it matches the one above the rule before. */
-.log-row ~ .hiring-ask {
+/* The 404 puts the ask in a labeled row of its own (NotFound.tsx), which
+   carries the hairline. Under the log rows above it the hairline keeps the
+   rows' own rhythm (log.css), so the gap above it matches the one above
+   the rule before. */
+.log-row ~ .hiring-ask-row {
   margin-top: var(--space-32);
 }
 
@@ -33,22 +35,15 @@
   font-size: inherit;
 }
 
-/* On wide screens, under a list of log rows (the 404), the hairline runs
-   the full width like the rules between the rows, and only the text moves
-   in to the log's body column. */
+/* On wide screens the 404's row is a row of the log: the label in the left
+   column, on the first line's baseline, and the text in the body column,
+   with the hairline over the whole row like the rules between the rows. */
 @media (width > 45em) {
-  .log-row ~ .hiring-ask {
-    padding-left: var(--log-indent);
-  }
-
-  /* With a label, the ask is a row of the log: the label in the left
-     column, on the first line's baseline, and the text in the body column. */
   .log-row ~ .hiring-ask-row {
     display: grid;
     grid-template-columns: var(--log-rail) minmax(0, var(--log-body));
     column-gap: var(--log-gap);
     align-items: baseline;
-    padding-left: 0;
   }
 }
 

@@ -884,7 +884,7 @@ try {
       }
       // Shift+Tab back up the page from the footer: every ring clears it.
       await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
-      await page.evaluate(() => /** @type {HTMLElement | null} */ (document.querySelector('footer a'))?.focus());
+      await page.evaluate(() => /** @type {HTMLElement | null} */ (document.querySelector('.site-footer a'))?.focus());
       const covered = [];
       for (let i = 0; i < 80; i += 1) {
         await page.keyboard.press('Shift+Tab');
@@ -1535,7 +1535,7 @@ try {
     await cdp.send('Page.enable');
     await cdp.send('Page.setFontSizes', { fontSizes: { standard: 24, fixed: 20 } });
     let grids = 0;
-    // The 404 for its labeled closing ask (HiringAsk's row).
+    // The 404 for its labeled closing ask (NotFound's Contact row).
     const paths = ['/', '/writing', '/writing/two-sources-of-truth-zero-reconciliation', '/smoke-test-missing'];
     for (const path of paths) {
       await page.goto(`${origin}${path}`);
@@ -2482,7 +2482,7 @@ try {
     const links = 'a[href="/resume.pdf"], a[href^="https://www.linkedin.com/"]';
     /** @param {string} path */
     const expectOnce = async (path) => {
-      const hrefs = await page.locator('main, footer').locator(links).evaluateAll((found) =>
+      const hrefs = await page.locator('main, .site-footer').locator(links).evaluateAll((found) =>
         found.filter((a) => !a.closest('.hero')).map((a) => a.getAttribute('href')),
       );
       for (const href of ['/resume.pdf', 'https://www.linkedin.com/in/mevcaus']) {
@@ -2515,7 +2515,7 @@ try {
     const page = await context.newPage();
     for (const path of paths) {
       await page.goto(`${origin}${path}`);
-      const footer = page.locator('footer');
+      const footer = page.locator('.site-footer');
       const toSource = footer.locator(`a[href="${SOURCE_URL}"]`);
       expect((await toSource.count()) === 1, `${path}: the footer links the source ${await toSource.count()} times`);
       const named = footer.getByRole('link', { name: 'Source on GitHub for this site', exact: true });

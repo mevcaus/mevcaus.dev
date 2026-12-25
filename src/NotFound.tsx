@@ -83,8 +83,13 @@ function NotFound() {
       {/* What I'm looking for: a recruiter who followed a stale link
           learns the role without going home first. The address
           shows only here, so the report link above can't be mistaken for
-          the way to get in touch. */}
-      <HiringAsk label="Contact" />
+          the way to get in touch. Its label sits in the left column like
+          Writing's. The footer carries the hairline so it spans the row,
+          and the ask inside drops its own (`rule={false}`). */}
+      <footer className="hiring-ask hiring-ask-row">
+        <p className="log-meta hiring-ask-label">Contact</p>
+        <HiringAsk rule={false} />
+      </footer>
     </section>
   );
 }
