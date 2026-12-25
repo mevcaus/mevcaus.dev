@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 627 · Dec 25, 2:00 AM · `1225ae2`
+
+The hero's three links carry where they go in their accessible names instead of hidden text, so a Find in page search for Java no longer stops on invisible words.
+
+[Open this version live](https://4a5566de.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0200-1225ae2/desktop.jpg" width="480" alt="Cycle 627 desktop, full page"> <img src="history/2026-12-25-0200-1225ae2/mobile.jpg" width="195" alt="Cycle 627 mobile, top of page">
+
+
 ## Cycle 626 · Dec 25, 1:50 AM · `ccc4e43`
 
 The hero says I learned .NET and Angular on the job (was "learning"), and dates and labels turn darker when a reader's system asks for more contrast.
