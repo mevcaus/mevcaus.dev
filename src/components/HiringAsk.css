@@ -1,6 +1,7 @@
-/* Under a hairline like the one between home page sections. The hairline
-   takes the width of where it sits (a post sets its own, WritingPost.css),
-   and the text stops at the measure, like the paragraphs above it. */
+/* Under a hairline like the one between home page sections. On a post the
+   hairline is the first paragraph's top border, so it ends where the prose
+   above it does (WritingPost.css places it); under the 404's log rows it
+   runs their full width. The text stops at the measure. */
 .hiring-ask {
   margin-top: var(--space-48);
   padding-top: var(--space-32);
@@ -32,16 +33,11 @@
   font-size: inherit;
 }
 
-/* On wide screens the text indents to the log's body column. Under a list
-   of log rows (the 404), the hairline runs the full width like the rules
-   between the rows, and only the text moves in. */
+/* On wide screens, under a list of log rows (the 404), the hairline runs
+   the full width like the rules between the rows, and only the text moves
+   in to the log's body column. */
 @media (width > 45em) {
-  .hiring-ask {
-    margin-left: var(--log-indent);
-  }
-
   .log-row ~ .hiring-ask {
-    margin-left: 0;
     padding-left: var(--log-indent);
   }
 

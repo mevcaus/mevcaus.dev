@@ -382,10 +382,12 @@ try {
   // it looks like. It drops a block whose text is over a fifth links, or a
   // heading or list whose id or class says "contact", which once took the
   // hero's role line and the Contact heading out and left "Resume and
-  // profiles" naming nothing. Pinned in package.json: a new version can
-  // score blocks another way.
+  // profiles" naming nothing. A post's closing ask was once a footer that
+  // scored too low beside the post body, so Reader lost the only address
+  // it had; the links under it should still drop out (WritingPost.tsx).
+  // Pinned in package.json: a new version can score blocks another way.
   const readabilityScript = fileURLToPath(import.meta.resolve('@mozilla/readability/Readability.js'));
-  await test('Reader view keeps every heading, the hero\'s role, every home address, and no label alone', async () => {
+  await test('Reader view keeps every heading, the hero\'s role, every home address, a post\'s closing ask, and no label alone', async () => {
     const context = await browser.newContext();
     const page = await context.newPage();
     /** @type {string[]} */
@@ -394,7 +396,7 @@ try {
       await page.goto(origin + path, { waitUntil: 'networkidle' });
       await waitForReact(page);
       await page.addScriptTag({ path: readabilityScript });
-      const problems = await page.evaluate((home) => {
+      const problems = await page.evaluate(({ home, post }) => {
         const Readability = /** @type {typeof import('@mozilla/readability').Readability} */ (
           /** @type {Window & { Readability?: unknown }} */ (window).Readability
         );
@@ -411,8 +413,19 @@ try {
           const rest = [...(label.parentElement?.children ?? [])].filter((el) => el !== label && el.textContent?.trim());
           if (rest.length === 0) found.push(`label "${label.textContent?.trim()}" names nothing`);
         }
-        // A post's addresses sit in its byline note and closing ask, which
-        // Reader leaves out as it should. The home page's must each stay once.
+        // A post's byline note is an aside, which Reader leaves out, so its
+        // closing ask (HiringAsk) is a reader's one way to write there: its
+        // address and its question must stay. The home page's addresses
+        // must each stay once.
+        if (post) {
+          const readerText = reader.body.textContent?.replace(/\s+/g, ' ') ?? '';
+          const mailto = document.querySelector('main .hiring-ask a[href^="mailto:"]')?.getAttribute('href');
+          if (!mailto) found.push('has no closing ask with an email link');
+          else if (!reader.querySelector(`a[href="${mailto}"]`)) found.push("dropped the closing ask's email link");
+          const question = document.querySelector('main .hiring-ask-question')?.textContent?.replace(/\s+/g, ' ').trim();
+          if (question && !readerText.includes(question)) found.push(`dropped the closing question "${question}"`);
+          if (reader.querySelector('a[href="/"]') || readerText.includes('More about me')) found.push('kept the way-back links after the ask');
+        }
         if (home) {
           if (!reader.querySelector('.hero-ask')) found.push("dropped the hero's role line");
           const hrefs = new Set(
@@ -425,7 +438,7 @@ try {
           }
         }
         return found;
-      }, path === '/');
+      }, { home: path === '/', post: path.startsWith('/writing/') });
       lost.push(...problems.map((problem) => `${path}: ${problem}`));
     }
     await context.close();
@@ -1001,7 +1014,7 @@ try {
   // and the Truckstop post (whose code is internal) has none.
   await test('a post links its project repo only when it has one', async () => {
     const page = await context.newPage();
-    const repoLinks = () => page.locator('.post-links a[href^="https://github.com/"]');
+    const repoLinks = () => page.locator('.way-back a[href^="https://github.com/"]');
     await page.goto(`${origin}/writing/two-sources-of-truth-zero-reconciliation`);
     const href = await repoLinks().getAttribute('href');
     expect(href === 'https://github.com/mevcaus/JavaDropbox', `JavaDropbox post links ${href}`);
@@ -2094,7 +2107,7 @@ try {
     for (const post of paths.filter((path) => path.startsWith('/writing/'))) {
       await page.goto(`${origin}${post}`, { waitUntil: 'networkidle' });
       await waitForReact(page);
-      const next = page.locator('.post-links a', { hasText: /^Read next/ });
+      const next = page.locator('.way-back a', { hasText: /^Read next/ });
       if ((await next.count()) === 0) continue;
       const href = await next.getAttribute('href');
       if (href === null) continue;
@@ -2381,7 +2394,7 @@ try {
         return {
           byline: byline && byline.getClientRects().length > 0 ? /** @type {HTMLElement} */ (byline).innerText : null,
           below: Boolean(date && byline && byline.getBoundingClientRect().top >= date.getBoundingClientRect().bottom - 1),
-          links: [...document.querySelectorAll('.post-links a')].map((a) => ({
+          links: [...document.querySelectorAll('.way-back a')].map((a) => ({
             name: a.textContent?.trim() ?? '',
             shown: a.getClientRects().length > 0,
             after: getComputedStyle(a, '::after').content,
@@ -2809,7 +2822,7 @@ try {
           const box = dek.getBoundingClientRect();
           const opens = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest('a') === link;
           // Each other link's center and its top and bottom edges, 1px in.
-          const covered = [...document.querySelectorAll('.post-links a')]
+          const covered = [...document.querySelectorAll('.way-back a')]
             .filter((other) => other !== link)
             .filter((other) => {
               const r = other.getBoundingClientRect();
