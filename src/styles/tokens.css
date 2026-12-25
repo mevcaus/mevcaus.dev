@@ -149,8 +149,9 @@
    53.75em), so a reader with a larger default text size gets the layout
    a narrower window would, instead of large text in columns sized for
    16px. Queries about pixel facts stay in px: the code and drawing ones in
-   WritingPost.css and RouteLine.css (glyph widths), the rail's 1120px
-   (the 1040px frame), and the Projects figure's (its image's text size). */
+   WritingPost.css and RouteLine.css (glyph widths), the rail's offset
+   (window width against the 1040px frame, rail.css), and the Projects
+   figure's (its image's text size). */
 
 /* Tablets keep the log's two columns (log.css stacks them at 720px and
    below) with a narrower label column. 160px still fits the longest word

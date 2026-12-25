@@ -2543,15 +2543,16 @@ try {
   });
 
   // Every stop hangs out of its heading's box, so a focus ring hugs the
-  // word. Above phones the line runs through each stop's center: outside the
-  // text from 1120px, through the stops hanging in the gutter on tablets
-  // (rail.css). It starts on the first stop (the name's), ends on the
-  // last, and every stop stays inside the window. Pseudo-elements have no
-  // box to measure, so each is placed from its computed style. The hero
-  // draws its piece from its inner box, which holds the text edge as a
-  // section does. The phone breakpoint is 40em, so it moves with the
-  // reader's text size (960px at 24px text) while 1120px doesn't: both
-  // sizes are checked, and at the breakpoint itself no line is drawn.
+  // word. Above phones the line runs through each stop's center: outside
+  // the text from 1120px, through the stops hanging in the gutter on
+  // tablets, sliding between the two with no jump (rail.css). It starts
+  // on the first stop (the name's), ends on the last, and every stop stays
+  // inside the window. Pseudo-elements have no box to measure, so each is
+  // placed from its computed style. The hero draws its piece from its
+  // inner box, which holds the text edge as a section does. The phone
+  // breakpoint is 40em, so it moves with the reader's text size (960px at
+  // 24px text) while 1120px doesn't: both sizes are checked, and at the
+  // breakpoint itself no line is drawn.
   await test('every stop sits out of its heading, and above phones the rail meets each at its center, at 16 and 24px text', async () => {
     const page = await context.newPage();
     const cdp = await context.newCDPSession(page);
@@ -2645,6 +2646,28 @@ try {
           expect(Math.abs(part.lineTop - part.stopY) < 1.5, `${at}: section ${i}'s piece starts at ${part.lineTop}, its stop at ${part.stopY}`);
           expect(Math.abs(part.lineBottom - next.stopY) < 1.5, `${at}: section ${i}'s piece ends at ${part.lineBottom}, the next stop at ${next.stopY}`);
         }
+      }
+      // Dragging the window across 1120px moves the line smoothly: the text
+      // edge moves half of each step, and the offset takes up to all of
+      // that, so the line moves at most half a step. It once jumped 26px.
+      let before = { width: 0, x: 0 };
+      for (let width = 1040; width <= 1160; width += 4) {
+        await page.setViewportSize({ width, height: 900 });
+        const [x, workStop] = await page.locator('main .hero-inner').evaluate((inner) => {
+          const line = getComputedStyle(inner, '::after');
+          const heading = /** @type {HTMLElement} */ (document.querySelector('#work .section-title'));
+          const stop = getComputedStyle(heading, '::before');
+          return [
+            inner.getBoundingClientRect().left + parseFloat(line.left) + parseFloat(line.width) / 2,
+            heading.getBoundingClientRect().left + parseFloat(stop.left) + parseFloat(stop.width) / 2,
+          ];
+        });
+        expect(Math.abs(x - workStop) < 1, `${width}px at ${fontSize}px text: line at ${x}, Work's stop at ${workStop}`);
+        if (before.width) {
+          const moved = Math.abs(x - before.x);
+          expect(moved <= (width - before.width) / 2 + 0.5, `${before.width} to ${width}px at ${fontSize}px text: the line moved ${moved}px`);
+        }
+        before = { width, x };
       }
     }
     await page.close();
