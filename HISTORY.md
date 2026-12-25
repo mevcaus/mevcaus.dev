@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 623 · Dec 24, 11:56 PM · `7df556e`
+
+JavaDropbox and GoProxy link their repos once, from the top of each entry, so every project ends the same way and a keyboard reaches each repo once.
+
+[Open this version live](https://20acf4a8.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-24-2356-7df556e/desktop.jpg" width="480" alt="Cycle 623 desktop, full page"> <img src="history/2026-12-24-2356-7df556e/mobile.jpg" width="195" alt="Cycle 623 mobile, top of page">
+
+
 ## Cycle 622 · Dec 24, 11:46 PM · `cfa64c8`
 
 The load board drawing in the Truckstop post now gives each path its cost (slows the page about 200 ms, affects fewer than 20 loads), so it reads as a trade.
