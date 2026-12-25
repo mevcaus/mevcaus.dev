@@ -17,14 +17,16 @@ interface PostAsideProps {
 // write, for someone who arrives from a shared link. Beside the title on
 // wide screens, under it on phones (WritingPost.css). The byline is shown
 // only on phones, where the header's mark is just its glyph, and on paper,
-// which has no header, on the date's line so the first screen stays short.
+// which has no header: on the date's line on phones, so the first screen
+// stays short, and on a line of its own on paper.
 function PostAside({ date, updated, repo, job }: PostAsideProps) {
   return (
     <div className="post-aside">
       <p className="post-meta">
         <time dateTime={date}>{formatDate(date)}</time>
         <span className="phone-byline">
-          , <span className="nowrap">by {NAME}</span>
+          <span className="byline-comma">, </span>
+          <span className="nowrap">by {NAME}</span>
         </span>
         {(updated || repo) && (
           <span className="post-meta-links">

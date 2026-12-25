@@ -2224,8 +2224,9 @@ try {
     await context.close();
   });
 
-  // Paper has no header or footer, so a printed post names me on its date
-  // line and ends with its links, each followed by an address a reader can
+  // Paper has no header or footer, so a printed post names me under its
+  // date (a line of its own, with no comma left hanging after the date)
+  // and ends with its links, each followed by an address a reader can
   // type ("More about me" prints the bare domain).
   await test('a printed post names its author and ends with addresses', async () => {
     const context = await browser.newContext({ viewport: { width: 739, height: 979 } });
@@ -2235,8 +2236,10 @@ try {
       await page.goto(`${origin}/writing/${post.slug}`, { waitUntil: 'networkidle' });
       const printed = await page.evaluate(() => {
         const byline = document.querySelector('.post-meta .phone-byline');
+        const date = document.querySelector('.post-meta > time');
         return {
-          byline: byline && byline.getClientRects().length > 0 ? byline.textContent ?? '' : null,
+          byline: byline && byline.getClientRects().length > 0 ? /** @type {HTMLElement} */ (byline).innerText : null,
+          below: Boolean(date && byline && byline.getBoundingClientRect().top >= date.getBoundingClientRect().bottom - 1),
           links: [...document.querySelectorAll('.post-links a')].map((a) => ({
             name: a.textContent?.trim() ?? '',
             shown: a.getClientRects().length > 0,
@@ -2244,7 +2247,8 @@ try {
           })),
         };
       });
-      expect(printed.byline?.includes(`by ${NAME}`) === true, `${post.slug} prints its date line without "by ${NAME}" (${printed.byline})`);
+      expect(printed.byline?.trim() === `by ${NAME}`, `${post.slug} prints its byline as "${printed.byline}", not "by ${NAME}"`);
+      expect(printed.below, `${post.slug} prints its byline beside the date, not under it`);
       expect(printed.links.length >= 2, `${post.slug} prints ${printed.links.length} closing links`);
       for (const link of printed.links) {
         expect(link.shown, `${post.slug}: "${link.name}" doesn't print`);

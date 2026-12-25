@@ -266,6 +266,17 @@
   .phone-byline {
     display: inline;
   }
+
+  /* In the post's 160px date column the line broke after the date's
+     comma ("Dec. 14, 2026," / "by Mev Causevic"), so on paper the byline
+     takes a line of its own and drops the comma. */
+  .post-meta .phone-byline {
+    display: block;
+  }
+
+  .post-meta .byline-comma {
+    display: none;
+  }
 }
 
 /* The toggle's target reaches into the gutter, so its icon ends on the

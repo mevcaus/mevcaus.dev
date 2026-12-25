@@ -33,6 +33,13 @@
   border-color: var(--accent-hover);
 }
 
+/* The page's ring is --accent, the fill's own color, so around the filled
+   button it read as a thicker border. This is the one ring in ink, on
+   purpose: the page has one filled control. */
+.button--primary:focus-visible {
+  outline-color: var(--text);
+}
+
 /* The page's selection colors are the button's own, so selected text on
    it would look unselected, whether dragged or selected by a refused copy
    (CopyButton). Invert them here, and on the span inside the email
