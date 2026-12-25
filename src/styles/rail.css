@@ -106,57 +106,49 @@
   }
 }
 
-/* Above phones each stop hangs left of its heading, out of the heading's
-   box, so the heading starts on the text edge and a focus ring after a
-   header link hugs the word, not the stop. From 1120px (the frame plus
-   the offset on each side) the line has room 40px outside the text; on
-   tablets the stop sits in the gutter, 8px from the word (--rail-offset
-   below). */
-@media (width > 40em) {
-  .hero ~ .section .section-title {
-    position: relative;
-  }
-
-  /* Filled with the page and above the line, so the line stops at the
-     circle instead of crossing it. */
-  .hero ~ .section .section-title::before {
-    content: '';
-    position: absolute;
-    z-index: 1;
-    top: 50%;
-    left: calc(var(--rail-line) / 2 - var(--rail-offset) - var(--stop) / 2);
-    width: var(--stop);
-    height: var(--stop);
-    margin-top: calc(var(--stop) / -2);
-    border: var(--stroke) solid var(--rail-color);
-    border-radius: 50%;
-    background: var(--bg);
-  }
+/* Each stop hangs left of its heading, out of the heading's box, so a
+   focus ring after a header link hugs the word, not the stop. From
+   1120px (the frame plus the offset on each side) the line has room 40px
+   outside the text; on tablets the stop sits in the gutter, 8px from the
+   word (--rail-offset below). */
+.hero ~ .section .section-title {
+  position: relative;
 }
 
-/* Phones' 20px gutter is too narrow to hang it in, so each stop sits
-   inline before its heading. */
+/* Filled with the page and above the line, so the line stops at the
+   circle instead of crossing it. */
+.hero ~ .section .section-title::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: calc(var(--rail-line) / 2 - var(--rail-offset) - var(--stop) / 2);
+  width: var(--stop);
+  height: var(--stop);
+  margin-top: calc(var(--stop) / -2);
+  border: var(--stroke) solid var(--rail-color);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+/* Phones' 20px gutter is too narrow to hang it in, so the heading moves
+   over and its stop sits on the text edge, 16px from the word. This
+   breakpoint moves with the gutter's in tokens.css. */
 @media (width <= 40em) {
   .hero ~ .section .section-title {
-    display: flex;
-    align-items: center;
-    gap: var(--space-16);
+    --stop-room: calc(var(--stop) + var(--space-16));
+    margin-left: var(--stop-room);
   }
 
   .hero ~ .section .section-title::before {
-    content: '';
-    flex: none;
-    width: var(--stop);
-    height: var(--stop);
-    border: var(--stroke) solid var(--rail-color);
-    border-radius: 50%;
+    left: calc(-1 * var(--stop-room));
   }
 }
 
 /* On tablets the line runs through the stops hanging in the 32px gutter.
-   Phones' gutter is too narrow, so this breakpoint moves with the
-   gutter's in tokens.css. */
-@media (40em < width < 1120px) {
+   Phones set their stop's left in the rule above, so nothing there reads
+   this and it needs no lower bound. */
+@media (width < 1120px) {
   .hero,
   .section {
     /* Through the stop's center: 8px gap, half the stop, half the line. */

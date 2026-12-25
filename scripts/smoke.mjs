@@ -2488,7 +2488,8 @@ try {
     await page.close();
   });
 
-  // Above phones the line runs through each stop's center: outside the
+  // Every stop hangs out of its heading's box, so a focus ring hugs the
+  // word. Above phones the line runs through each stop's center: outside the
   // text from 1120px, through the stops hanging in the gutter on tablets
   // (rail.css). It starts on the first stop (the name's), ends on the
   // last, and every stop stays inside the window. Pseudo-elements have no
@@ -2497,7 +2498,7 @@ try {
   // section does. The phone breakpoint is 40em, so it moves with the
   // reader's text size (960px at 24px text) while 1120px doesn't: both
   // sizes are checked, and at the breakpoint itself no line is drawn.
-  await test('the page rail meets each stop at its center above phones, at 16 and 24px text', async () => {
+  await test('every stop sits out of its heading, and above phones the rail meets each at its center, at 16 and 24px text', async () => {
     const page = await context.newPage();
     const cdp = await context.newCDPSession(page);
     await cdp.send('Page.enable');
@@ -2511,6 +2512,37 @@ try {
         parts.filter((part) => getComputedStyle(part, '::after').content !== 'none').length,
       );
       expect(onPhone === 0, `${phoneMax}px at ${fontSize}px text: ${onPhone} rail piece(s) drawn on a phone`);
+      // Phones draw no line, but each stop still sits out of its heading's
+      // box (on the text edge, the word 16px after it), so a focus ring
+      // after a header link hugs the word there too.
+      for (const width of [280, 320, 390, phoneMax]) {
+        await page.setViewportSize({ width, height: 900 });
+        const stops = await page.locator('main .hero ~ .section').evaluateAll((sections) =>
+          sections.map((section) => {
+            const box = section.getBoundingClientRect();
+            const heading = /** @type {HTMLElement} */ (section.querySelector('.section-title'));
+            const head = heading.getBoundingClientRect();
+            const stop = getComputedStyle(heading, '::before');
+            const size = parseFloat(stop.height);
+            return {
+              absolute: stop.position === 'absolute',
+              textEdge: box.left + parseFloat(getComputedStyle(section).paddingLeft),
+              stopLeft: head.left + parseFloat(stop.left),
+              gap: -parseFloat(stop.left) - parseFloat(stop.width),
+              // Its center against the heading's, as flex centering gave before.
+              offCenter: parseFloat(stop.top) + parseFloat(stop.marginTop) + size / 2 - head.height / 2,
+            };
+          })
+        );
+        const at = `${width}px at ${fontSize}px text`;
+        expect(stops.length > 2, `${at}: fewer than three sections after the hero`);
+        for (const [i, stop] of stops.entries()) {
+          expect(stop.absolute, `${at}, section ${i}: the stop is inside its heading's box`);
+          expect(Math.abs(stop.stopLeft - stop.textEdge) < 1, `${at}, section ${i}: stop at ${stop.stopLeft}, text edge at ${stop.textEdge}`);
+          expect(Math.abs(stop.gap - 16) < 1, `${at}, section ${i}: ${stop.gap}px from the stop to the word`);
+          expect(Math.abs(stop.offCenter) < 1, `${at}, section ${i}: the stop is ${stop.offCenter}px off the heading's center`);
+        }
+      }
       const widths = fontSize === 16 ? [641, 768, 1024, 1119, 1120, 1180, 1440] : [phoneMax + 1, 1024, 1119, 1120, 1440];
       for (const width of widths) {
         await page.setViewportSize({ width, height: 900 });

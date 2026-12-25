@@ -186,7 +186,7 @@
 @media (max-width: 40em) {
   :root {
     /* Too narrow for a heading's stop to hang in the gutter, so rail.css
-       moves it inline at this same breakpoint. */
+       moves the heading over to make room at this same breakpoint. */
     --gutter: 20px;
   }
 }
