@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 633 · Dec 25, 4:22 AM · `46d849e`
+
+On tablets each section's rail stop hangs outside its heading, so the focus ring after a header link hugs the word instead of boxing the stop and the line; every page is pixel-identical otherwise.
+
+[Open this version live](https://76039322.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0422-46d849e/desktop.jpg" width="480" alt="Cycle 633 desktop, full page"> <img src="history/2026-12-25-0422-46d849e/mobile.jpg" width="195" alt="Cycle 633 mobile, top of page">
+
+
 ## Cycle 632 · Dec 25, 4:02 AM · `76a3f5e`
 
 Copy beside the email falls back to the browser's older copy command when the Clipboard API is refused or missing, as in LinkedIn's in-app browser, so it says Copied instead of a red Failed.
