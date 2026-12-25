@@ -596,4 +596,10 @@
   .post-contents {
     display: none;
   }
+
+  /* The next post's address on a line of its own, as /writing prints
+     each post's, so it never breaks at a hyphen in the slug. */
+  .post-next .text-link::after {
+    display: block;
+  }
 }

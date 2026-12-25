@@ -16,9 +16,11 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-// Node runs .ts directly (type stripping), and contact.ts imports nothing.
+// Node runs .ts directly (type stripping). contact.ts imports nothing, and
+// postIndex.ts and site.ts import other .ts files by their full names.
 import { EMAIL, ROLE_PHRASE } from '../src/data/contact.ts';
-import { SOURCE_URL } from '../src/data/site.ts';
+import { POST_INDEX } from '../src/data/postIndex.ts';
+import { NAME, SOURCE_URL } from '../src/data/site.ts';
 
 const BUILD = resolve('build');
 const FORMSPREE = 'https://formspree.io/**';
@@ -2219,6 +2221,38 @@ try {
       expect(link.bottom < 979, `"${link.name}" ends at ${link.bottom}px, past the first page`);
     });
     expect(printed.contactBreak === 'avoid', `Contact prints with break-inside: ${printed.contactBreak}`);
+    await context.close();
+  });
+
+  // Paper has no header or footer, so a printed post names me on its date
+  // line and ends with its links, each followed by an address a reader can
+  // type ("More about me" prints the bare domain).
+  await test('a printed post names its author and ends with addresses', async () => {
+    const context = await browser.newContext({ viewport: { width: 739, height: 979 } });
+    const page = await context.newPage();
+    await page.emulateMedia({ media: 'print' });
+    for (const post of POST_INDEX) {
+      await page.goto(`${origin}/writing/${post.slug}`, { waitUntil: 'networkidle' });
+      const printed = await page.evaluate(() => {
+        const byline = document.querySelector('.post-meta .phone-byline');
+        return {
+          byline: byline && byline.getClientRects().length > 0 ? byline.textContent ?? '' : null,
+          links: [...document.querySelectorAll('.post-links a')].map((a) => ({
+            name: a.textContent?.trim() ?? '',
+            shown: a.getClientRects().length > 0,
+            after: getComputedStyle(a, '::after').content,
+          })),
+        };
+      });
+      expect(printed.byline?.includes(`by ${NAME}`) === true, `${post.slug} prints its date line without "by ${NAME}" (${printed.byline})`);
+      expect(printed.links.length >= 2, `${post.slug} prints ${printed.links.length} closing links`);
+      for (const link of printed.links) {
+        expect(link.shown, `${post.slug}: "${link.name}" doesn't print`);
+        expect(/^" \S+"$/.test(link.after), `${post.slug}: "${link.name}" prints ${link.after} after it, not an address`);
+      }
+      const home = printed.links.find((link) => link.name === 'More about me');
+      expect(home?.after === '" mevcaus.dev"', `${post.slug}: "More about me" prints ${home?.after}, not the bare domain`);
+    }
     await context.close();
   });
 

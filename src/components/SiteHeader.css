@@ -260,6 +260,14 @@
   }
 }
 
+/* Paper has no header, so a printed post or /writing names me in the
+   byline at any page width. */
+@media print {
+  .phone-byline {
+    display: inline;
+  }
+}
+
 /* The toggle's target reaches into the gutter, so its icon ends on the
    text edge like the glyph on the left, but the target never comes closer
    than 6px to the screen's edge, so its focus ring fits. */

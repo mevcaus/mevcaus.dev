@@ -16,8 +16,8 @@ interface PostAsideProps {
 // A post's date, author, and repo, then what I'm looking for and where to
 // write, for someone who arrives from a shared link. Beside the title on
 // wide screens, under it on phones (WritingPost.css). The byline is shown
-// only on phones, where the header's mark is just its glyph, on the date's
-// line so the first screen stays short.
+// only on phones, where the header's mark is just its glyph, and on paper,
+// which has no header, on the date's line so the first screen stays short.
 function PostAside({ date, updated, repo, job }: PostAsideProps) {
   return (
     <div className="post-aside">

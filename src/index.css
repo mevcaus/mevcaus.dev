@@ -121,12 +121,12 @@ ul, ol {
   }
 }
 
-/* Print: no header or links back into the site, ink on white. The ask
-   stays, since it's the one place a printed post gives the email. Copy
-   and the theme toggle (the .js-only controls) do nothing on paper. */
+/* Print: no header, ink on white. A post's closing links stay, each with
+   its address (controls.css), since "More about me" is where paper says
+   where the site is. Copy and the theme toggle (the .js-only controls) do
+   nothing on paper. */
 @media print {
   .site-header,
-  .post-links,
   .js-only {
     display: none !important;
   }
