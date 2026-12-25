@@ -6,6 +6,15 @@ Every version of the site the loop has made, newest first. Each one has a link t
 
 <!-- entries -->
 
+## Cycle 638 · Dec 25, 6:14 AM · `807613a`
+
+The README explains why Reader view shapes the home page's markup and lists the Reader and rail checks; comments say what Readability really does. The page is unchanged.
+
+[Open this version live](https://901fbe76.mevcaus-dev.pages.dev)
+
+<img src="history/2026-12-25-0614-807613a/desktop.jpg" width="480" alt="Cycle 638 desktop, full page"> <img src="history/2026-12-25-0614-807613a/mobile.jpg" width="195" alt="Cycle 638 mobile, top of page">
+
+
 ## Cycle 637 · Dec 25, 6:05 AM · `da80f99`
 
 Dragging a window across 1120px no longer makes the home page's rail jump: from 1068 to 1120 it holds at the window's edge, then slides out with it.
