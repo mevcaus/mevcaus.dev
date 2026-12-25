@@ -2826,11 +2826,11 @@ try {
   // The same on every page, as an allowlist: hidden text is left only where
   // nothing drawn can carry a name. That's a live region (role="status",
   // empty until it speaks), the theme toggle's name (an icon-only button),
-  // and a post row's "About " before its project (it sits in a paragraph,
-  // which can't take an aria-label). Anything else names itself with
+  // a post row's "About " before its project (it sits in a paragraph,
+  // which can't take an aria-label), and the date column's comma. Anything else names itself with
   // aria-label, so Find in page for "email" or "update" stops only on words
   // a reader can see.
-  await test('hidden text is only a status, the theme toggle, or a post row\'s "About"', async () => {
+  await test('hidden text is only a status, the theme toggle, a post row\'s "About", or the date comma', async () => {
     const page = await context.newPage();
     for (const path of paths) {
       await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
@@ -2839,6 +2839,32 @@ try {
       // was renamed and this check would pass on nothing.
       const all = await page.locator('.visually-hidden').count();
       expect(all > 0, `${path}: no .visually-hidden elements at all`);
+      // Hidden by its own rules rather than the class (a section's CSS can
+      // copy them), so check what's drawn: any text in a box clipped to
+      // nothing must be a .visually-hidden the allowlist below reads, or the
+      // date column's comma (log.css), kept for the pause it gives a screen
+      // reader. 375x548 too, where Hero.css once clipped the hero's "Now".
+      const viewport = page.viewportSize();
+      for (const [width, height] of [[1440, 900], [390, 844], [375, 548]]) {
+        await page.setViewportSize({ width, height });
+        const unlisted = await page.evaluate(() =>
+          [...document.body.querySelectorAll('*')]
+            .filter((el) => {
+              if (!el.textContent?.trim() || el.closest('.visually-hidden, .log-meta-comma')) return false;
+              const style = getComputedStyle(el);
+              // Not drawn at all, so Find can't stop on it either.
+              if (style.display === 'none') return false;
+              const box = el.getBoundingClientRect();
+              const clipped =
+                style.clip === 'rect(0px, 0px, 0px, 0px)' || ['inset(50%)', 'inset(100%)'].includes(style.clipPath);
+              const tiny = ['hidden', 'clip'].includes(style.overflow) && box.width <= 1 && box.height <= 1;
+              return clipped || tiny;
+            })
+            .map((el) => el.textContent?.trim() ?? ''),
+        );
+        expect(unlisted.length === 0, `${path} at ${width}x${height}: hidden text outside .visually-hidden "${unlisted.join('", "')}"`);
+      }
+      if (viewport) await page.setViewportSize(viewport);
       const stray = await page.locator('.visually-hidden').evaluateAll((spans) =>
         spans
           .filter(
