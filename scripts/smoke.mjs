@@ -377,6 +377,60 @@ try {
     });
   }
 
+  // Reader view (Firefox runs this same library, and Safari's likely
+  // descends from the same original) keeps what a page reads as, not what
+  // it looks like. It drops a block that's mostly links, or a heading or
+  // list whose id or class says "contact", which once took the hero's role
+  // line and the Contact heading out and left "Resume and profiles" naming
+  // nothing. Pinned in package.json: a new version can score blocks another way.
+  const readabilityScript = fileURLToPath(import.meta.resolve('@mozilla/readability/Readability.js'));
+  await test('Reader view keeps every heading, the hero\'s role, every home address, and no label alone', async () => {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    /** @type {string[]} */
+    const lost = [];
+    for (const path of paths) {
+      await page.goto(origin + path, { waitUntil: 'networkidle' });
+      await waitForReact(page);
+      await page.addScriptTag({ path: readabilityScript });
+      const problems = await page.evaluate((home) => {
+        const Readability = /** @type {typeof import('@mozilla/readability').Readability} */ (
+          /** @type {Window & { Readability?: unknown }} */ (window).Readability
+        );
+        const parsed = new Readability(/** @type {Document} */ (document.cloneNode(true)), { keepClasses: true }).parse();
+        if (!parsed?.content) return ['no article at all'];
+        const reader = new DOMParser().parseFromString(parsed.content, 'text/html');
+        /** @param {Element} el */
+        const said = (el) => `${el.tagName} "${el.textContent?.replace(/\s+/g, ' ').trim()}"`;
+        const kept = new Set([...reader.querySelectorAll('h2, h3, h4')].map(said));
+        const found = [...document.querySelectorAll('main h2, main h3, main h4')]
+          .filter((heading) => !heading.closest('nav, aside') && !kept.has(said(heading)))
+          .map((heading) => `dropped ${said(heading)}`);
+        for (const label of reader.querySelectorAll('.log-row > .log-meta')) {
+          const rest = [...(label.parentElement?.children ?? [])].filter((el) => el !== label && el.textContent?.trim());
+          if (rest.length === 0) found.push(`label "${label.textContent?.trim()}" names nothing`);
+        }
+        // A post's addresses sit in its byline note and closing ask, which
+        // Reader leaves out as it should. The home page's must each stay once.
+        if (home) {
+          if (!reader.querySelector('.hero-ask')) found.push("dropped the hero's role line");
+          const hrefs = new Set(
+            [...document.querySelectorAll('main .profile-links a, main a[href^="mailto:"]')].map((a) => a.getAttribute('href')),
+          );
+          const readerHrefs = new Set([...reader.querySelectorAll('a')].map((a) => a.getAttribute('href')));
+          for (const href of hrefs) {
+            const absolute = href && new URL(href, location.href).href;
+            if (!readerHrefs.has(href) && !readerHrefs.has(absolute ?? null)) found.push(`dropped every link to ${href}`);
+          }
+        }
+        return found;
+      }, path === '/');
+      lost.push(...problems.map((problem) => `${path}: ${problem}`));
+    }
+    await context.close();
+    expect(lost.length === 0, `in Reader view:\n      ${lost.join('\n      ')}`);
+  });
+
   // With site data blocked, even reading localStorage throws. The page must
   // still pick a theme (or the toggle stays hidden) and switch without errors.
   await test('the theme works with site storage blocked', async () => {

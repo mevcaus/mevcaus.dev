@@ -78,6 +78,15 @@
   margin-bottom: calc(var(--link-pad) * -1);
 }
 
+/* Outside the log row (Hero.tsx says why), so it moves into the row's
+   body column itself where the log has two columns (log.css). */
+@media (width > 45em) {
+  .hero-actions {
+    max-width: var(--log-body);
+    margin-left: var(--log-indent);
+  }
+}
+
 /* The email and Copy (.email-actions, controls.css) fill a row, so
    Resume and the profiles start the next one together, apart from the
    email like in Contact. On one row, Copy read as a fourth link. Copy

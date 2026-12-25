@@ -19,7 +19,8 @@
   text-underline-offset: 6px;
 }
 
-.contact-links {
+/* Not .contact-links, for the reason in Contact.tsx. */
+.contact .profile-links {
   display: flex;
   flex-wrap: wrap;
   column-gap: var(--space-24);

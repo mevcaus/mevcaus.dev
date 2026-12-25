@@ -38,15 +38,19 @@ function Hero() {
           <p className="hero-ask">
             <InlineText text={ROLE_WANTED} />
           </p>
-          <ul className="hero-actions profile-links" role="list">
-            <EmailActions as="li" className="hero-email" />
-            {PROFILE_LINKS.map(({ label, href }) => (
-              <li key={href}>
-                <TextLink href={href}>{label}</TextLink>
-              </li>
-            ))}
-          </ul>
         </div>
+
+        {/* After the row, not in it: Reader view (Firefox's, and likely
+            Safari's) drops a block that is mostly links, and in the row these
+            took the role I want out with them. On its own a list stays. */}
+        <ul className="hero-actions profile-links" role="list">
+          <EmailActions as="li" className="hero-email" />
+          {PROFILE_LINKS.map(({ label, href }) => (
+            <li key={href}>
+              <TextLink href={href}>{label}</TextLink>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

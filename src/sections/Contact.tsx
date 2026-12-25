@@ -13,8 +13,10 @@ function Contact() {
   const emailLink = useRef<HTMLAnchorElement>(null);
 
   return (
-    <section className="section contact" id="contact" aria-labelledby="contact-title">
-      <h2 className="section-title" id="contact-title">Contact</h2>
+    // The heading's id isn't contact-title: Reader view drops a heading or
+    // list whose id or class says "contact" (smoke.mjs checks it).
+    <section className="section contact" id="contact" aria-labelledby="reach-title">
+      <h2 className="section-title" id="reach-title">Contact</h2>
 
       <div className="log-row">
         <p className="log-meta">Email</p>
@@ -48,7 +50,7 @@ function Contact() {
 
       <div className="log-row">
         <p className="log-meta">Resume and profiles</p>
-        <ul className="contact-links profile-links" role="list">
+        <ul className="profile-links" role="list">
           {PROFILE_LINKS.map(({ label, href }) => (
             <li key={href}>
               <TextLink href={href}>{label}</TextLink>
