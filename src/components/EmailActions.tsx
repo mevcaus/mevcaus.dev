@@ -12,13 +12,14 @@ interface EmailActionsProps {
 
 // The address as a page's one filled button, with Copy after it on the
 // same row (`.email-actions`, controls.css), since a mailto link does
-// nothing without a mail app.
+// nothing without a mail app. The space between them shows only without
+// CSS (a flex row drops it), so the two don't read as one word there.
 function EmailActions({ as: Row, className }: EmailActionsProps) {
   const emailLink = useRef<HTMLAnchorElement>(null);
 
   return (
     <Row className={`email-actions ${className}`}>
-      <EmailLink className="button button--primary" linkRef={emailLink} />
+      <EmailLink className="button button--primary" linkRef={emailLink} />{' '}
       <CopyButton
         text={EMAIL}
         shownIn={emailLink}

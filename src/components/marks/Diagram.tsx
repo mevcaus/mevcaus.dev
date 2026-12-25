@@ -2,6 +2,7 @@ import type { DiagramSpec } from '../../data/diagrams';
 import './Diagram.css';
 
 const STOP_RADIUS = 4.5;
+const STROKE = { stroke: 'currentColor', strokeWidth: 1.5 } as const;
 
 /** Draws a DiagramSpec at its own size: one unit is 1/16rem, so at the
     default 16px it's exactly the spec's px, and it grows with the reader's
@@ -21,11 +22,21 @@ function Diagram({ spec }: { spec: DiagramSpec }) {
       aria-hidden="true"
       focusable="false"
     >
+      {/* The attributes draw it in the text's ink when Diagram.css doesn't
+          load (styles off, or a stylesheet that failed); the CSS overrides
+          each one. */}
       {spec.lines.map((d) => (
-        <path key={d} className="diagram-line" d={d} />
+        <path key={d} className="diagram-line" d={d} fill="none" {...STROKE} />
       ))}
       {spec.dashed?.map((d) => (
-        <path key={d} className="diagram-line diagram-dashed" d={d} />
+        <path
+          key={d}
+          className="diagram-line diagram-dashed"
+          d={d}
+          fill="none"
+          {...STROKE}
+          strokeDasharray="4 4"
+        />
       ))}
       {spec.stops.map(({ x, y, filled }) => (
         <circle
@@ -34,6 +45,7 @@ function Diagram({ spec }: { spec: DiagramSpec }) {
           cx={x}
           cy={y}
           r={STOP_RADIUS}
+          {...(filled ? { fill: 'currentColor' } : { fill: 'Canvas', ...STROKE })}
         />
       ))}
       {spec.labels.map(({ x, y, text, ink }) => (
@@ -42,6 +54,7 @@ function Diagram({ spec }: { spec: DiagramSpec }) {
           className={ink ? `diagram-label diagram-${ink}` : 'diagram-label'}
           x={x}
           y={y}
+          fill="currentColor"
         >
           {text}
         </text>

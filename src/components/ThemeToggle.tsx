@@ -19,11 +19,14 @@ function ThemeToggle() {
       onClick={toggleTheme}
       title={hydrated ? label : undefined}
     >
-      <span className="visually-hidden theme-toggle-sun">Switch to light mode</span>
+      {/* The space shows only with no CSS, when both names do. */}
+      <span className="visually-hidden theme-toggle-sun">Switch to light mode</span>{' '}
       <span className="visually-hidden theme-toggle-moon">Switch to dark mode</span>
       <svg
         aria-hidden="true"
         className="theme-toggle-icon theme-toggle-sun"
+        width="18"
+        height="18"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -44,6 +47,8 @@ function ThemeToggle() {
       <svg
         aria-hidden="true"
         className="theme-toggle-icon theme-toggle-moon"
+        width="18"
+        height="18"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

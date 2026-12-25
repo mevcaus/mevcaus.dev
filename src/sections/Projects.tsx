@@ -83,7 +83,7 @@ function ProjectEntry({ project }: { project: Project }) {
             {
               '--figure-bg': figure.backdrop.background,
               '--figure-text': figure.backdrop.text,
-              ...(figure.narrow && { '--narrow-max': `${figure.narrow.width / 2}px` }),
+              ...(figure.narrow && { '--narrow-max': `${figure.narrow.width}px` }),
             } as CSSProperties
           }
         >

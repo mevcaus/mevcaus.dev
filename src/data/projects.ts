@@ -14,7 +14,8 @@ export interface FigureSource {
     be too small to read. Projects.tsx picks the screen width. */
 export interface NarrowImage {
   src: string;
-  /** Its size at 2x, so the page saves the right space for it. */
+  /** Its size on the page (the file is 2x), so the page saves the right
+      space for it, and with no CSS it never draws wider than that. */
   width: number;
   height: number;
 }
@@ -34,7 +35,8 @@ export interface Figure {
       opens in a screen reader's list of links. */
   subject: string;
   caption: string;
-  /** The full image's size, so the page saves the right space for it. */
+  /** Its largest size on the page (the column's cap), so the page saves
+      the right space for it, and with no CSS it never draws wider. */
   width: number;
   height: number;
   /** The image's own colors: its background fills the box while it loads,
@@ -194,13 +196,13 @@ export const PROJECTS: Project[] = [
         { src: '/encore-alert-668.webp', width: 668 },
         { src: '/encore-alert-1336.webp', width: 1336 },
       ],
-      narrow: { src: '/encore-alert-phone.webp', width: 700, height: 890 },
+      narrow: { src: '/encore-alert-phone.webp', width: 350, height: 445 },
       full: '/encore-alert.png',
       alt: "A sample encore restock alert in Discord for Radiohead's OK Computer on vinyl: price $34.99, store store.example.com, stock preorder or backorder (stock not tracked), a warning that the variant reads as available whether or not stock exists and checkout may still refuse, and three buttons: Add to cart (desktop), Open Shop app (phone), and Product page",
       subject: "encore's sample alert",
       caption: 'A sample alert with a made-up listing, price, and store.',
-      width: 1336,
-      height: 756,
+      width: 668,
+      height: 378,
       // Discord's dark theme, as in scripts/encore-alert.html.
       backdrop: { background: '#313338', text: '#dbdee1' },
     },
